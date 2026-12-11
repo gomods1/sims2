@@ -114,6 +114,12 @@ live); the Relationships page says each person's icons (friend, best friend, cru
 married, family, chemistry, pets; the game writes the kinds' names into the icons' captions);
 Create a Sim's star signs have their description and compatible signs in the details (not seen
 live). STRUCTS.md "People" has the layouts.
+Since 2026-12-11 (the tester's messages and log of 2026-12-08; static analysis only, **not seen
+live**, ROADMAP.md): placing checks the hand let go of the object ("X no se ha colocado" with the
+game's reason; it had said "colocado" for chairs left in the hand) and wraps a negative rotation
+before Enter; the mood meter is read; the aspiration meter adds its popup's level name, lifetime
+want and texts (`game::ReadAspirationState`); pets' neutral pairs say "ni X ni Y"; slow map steps
+are logged. `tools/decompile.py` finds Ghidra and Java without scoop's `current` junction.
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:

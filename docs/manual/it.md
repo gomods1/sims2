@@ -105,13 +105,15 @@ Il pannello del Sim dice l'aspirazione del Sim («Aspirazione: 24 per cento»). 
 
 Il misuratore dell'aspirazione dice anche il suo colore, il livello di aspirazione del gioco: platino, oro, verde scuro, verde chiaro, rosso, o "rosso, sul punto di fallire" quando il Sim è vicino a un fallimento dell'aspirazione. Maiusc+Invio su un desiderio o una paura nel pannello di desideri e paure lo blocca, come il clic destro del gioco (il gioco mostra un lucchetto): resta al cambio del giorno finché non si avvera; di nuovo Maiusc+Invio lo sblocca. Un desiderio bloccato dice "bloccato".
 
+Il misuratore dell'umore nel pannello dei bisogni dice come si sente il Sim: buono, neutro o cattivo, con quanto è pieno ("70 per cento, buono"). Invio sul misuratore dell'aspirazione mette nel buffer dei dettagli ciò che il gioco mostra puntandolo: il nome del livello di aspirazione del Sim, il desiderio di una vita con la sua descrizione e a cosa serve il misuratore. Anche i dettagli del misuratore dell'aspirazione di una vita iniziano con il desiderio di una vita.
+
 Le ricompense di carriera dicono la loro carriera e se il Sim le ha sbloccate ("Manichino chirurgico, carriera: Medicina, bloccata"). Con l'espansione degli hobby (FreeTime), il pulsante dei benefici delle aspirazioni di vita apre i benefici: ognuno dice il suo nome e se è ottenuto, scelto o bloccato, con la descrizione nel buffer dei dettagli; Invio lo sceglie o lo toglie, e Accetta compra ciò che è scelto. La pagina dell'inventario elenca ciò che il Sim porta con sé ("Telefono cellulare, 2"); Invio lo tira fuori per posizionarlo sul lotto, con gli stessi tasti del posizionamento in modalità Compra. Quando un Sim prende gli avanzi dal frigorifero, ogni piatto del "Seleziona un piatto" del gioco dice cosa contiene ("Zuppiera: Chili con carne").
 
 La pagina Socialità (le relazioni) dice per ogni persona la relazione giornaliera e quella di tutta la vita, poi le icone che il gioco mostra: amico/a, migliore amico/a, amicizia eterna, infatuazione, amore, coppia fissa, fidanzato/a, coniuge, nemico/a, famiglia, l'alchimia, e con gli animali il loro sesso e le relazioni degli animali (padrone, branco, mio, amico di zampa).
 
 La pagina Ricordi dice dopo il nome di ogni ricordo se è un "bel ricordo" o un "brutto ricordo", che il gioco mostra con uno sfondo verde o rosso.
 
-La pagina Chimica (Nightlife) dice ogni tratto con il suo titolo: attrazione o repulsione. La pagina di un animale dice ogni coppia di tratti come l'animale ce l'ha: uno dei due, o "tra" i due.
+La pagina Chimica (Nightlife) dice ogni tratto con la sua intestazione, ciò che attrae o respinge. La pagina della personalità di un animale dice ogni coppia di tratti come l'animale la ha: uno dei due, o nessuno ("né ... né ..."). Il gioco non dà un numero a queste coppie.
 
 Le opzioni del gioco (il pulsante Opzioni del pannello di controllo) si leggono allo stesso modo: ogni scelta dice la sua impostazione («Ombre: Alto») e i cursori, come il volume della musica, cambiano con freccia sinistra e freccia destra («Musica, cursore, 35 su 100»). I brani di una stazione radio sono un gruppo a parte; Invio attiva o disattiva un brano.
 
@@ -236,6 +238,8 @@ Un oggetto di più caselle dice quanto pavimento occupa ("occupa 2 caselle: 2 da
 Quando non ci sta, la riga dice perché con le parole del gioco ("Deve essere contro un muro"), o contro cosa urta, e finisce con ciò che funzionerebbe: l'orientamento che ci sta sulla stessa casella ("ci sta se ruotato, rivolto a sud"), altrimenti la casella più vicina dove ci sta ("posto più vicino a 1 casella a nord, rivolto a sud"). La luce della stanza arriva con la stanza, come nella mappa del lotto.
 
 I posti di una seduta iniziano dove qualcosa si usa da seduti, come un computer su una scrivania, e la seduta viene girata verso di esso: «rivolto a ovest, per usare Computer da seduti». Dopo aver posizionato un oggetto il mod dice come verrà usato: «per usare Computer da seduti», «si usa da Sedia da ufficio», «i Sim possono raggiungerlo» o «nessun Sim può raggiungerlo».
+
+Se dopo Invio l'oggetto resta in mano, non è stato posizionato nulla: la mod lo dice ("Sedia non è stato posizionato"), con il motivo del gioco quando lo dà.
 
 ### Spostare e vendere
 

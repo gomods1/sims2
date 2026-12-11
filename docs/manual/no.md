@@ -104,13 +104,15 @@ Sim-panelet sier simmens ambisjon ("Ambisjon: 24 prosent"). Med universitetsutvi
 
 Ambisjonsmåleren sier også fargen sin, spillets ambisjonsnivå: platina, gull, mørkegrønn, lysegrønn, rød, eller "rød, nær ved å mislykkes" når simmen er nær et ambisjonsnederlag. Skift+Enter på et ønske eller en frykt i panelet for ønsker og frykt låser det, som spillets høyreklikk (spillet viser en hengelås): det blir værende når dagen skifter til det oppfylles; Skift+Enter igjen låser det opp. Et låst ønske sier "låst".
 
+Humørmåleren i behovspanelet sier hvordan simmen har det: godt, nøytralt eller dårlig, med hvor full den er ("70 prosent, godt"). Enter på ambisjonsmåleren legger i detaljbufferen det spillet viser når man peker på den: navnet på simmens ambisjonsnivå, livsønsket med sin beskrivelse og hva måleren er til. Detaljene for livsambisjonsmåleren begynner også med livsønsket.
+
 Karrierebelønninger sier karrieren sin og om simmen har låst dem opp ("Kirurgisk dukke, karriere: Medisin, låst"). Med hobbyutvidelsen (FreeTime) åpner knappen for livsmålsfordeler fordelene: hver sier navnet sitt og om den er eid, valgt eller låst, med beskrivelsen i detaljbufferen; Enter velger den eller fjerner den, og Godta kjøper det som er valgt. Inventarsiden viser hva simmen bærer på ("Mobiltelefon, 2"); Enter tar det ut for å plassere det på tomten, med de samme tastene som ved plassering i kjøpemodus. Når en sim tar rester ut av kjøleskapet, sier hver rett i spillets "Velg en tallerken" hva som er på den ("Serveringsbolle: Chili con carne").
 
 Siden Forhold sier for hver person det daglige og det livslange forholdet og så ikonene spillet viser: venn, bestevenn, bestevenner for alltid, forelskelse, Den Store Kjærligheten, kjæreste, forlovet, gift, fiende, familie, kjemien, og for kjæledyr kjønnet deres og kjæledyrforholdene (mester, flokk, min, kjæledyrvenn).
 
 Siden Minner sier etter hvert minnes navn om det er et "godt minne" eller et "dårlig minne", noe spillet viser med en grønn eller rød bakgrunn.
 
-Siden Kjemi (Nattliv) sier hver egenskap med overskriften sin: Digger eller Digger ikke. Et kjæledyrs side sier hvert par egenskaper slik dyret har det: den ene av de to, eller "mellom" dem.
+Siden Kjemi (Nattliv) sier hver egenskap med overskriften sin, hva som tenner eller frastøter. Et kjæledyrs personlighetsside sier hvert par egenskaper slik dyret har det: én av de to, eller ingen av dem ("verken ... eller ..."). Spillet gir ikke disse parene noe tall.
 
 Spillets alternativer (kontrollpanelets Alternativer-knapp) leses på samme måte: hvert valg sier innstillingen sin ("Skygger: Høy"), og glidebryterne, som musikkvolumet, endres med Venstre pil og Høyre pil ("Musikk, glidebryter, 35 av 100"). En radiostasjons sanger er en egen gruppe; Enter slår en sang på eller av.
 
@@ -235,6 +237,8 @@ En gjenstand som tar flere ruter, sier hvor mye gulv den tar ("tar 2 ruter: 2 fr
 Når den ikke får plass, sier linjen hvorfor med spillets egne ord ("Må stå inntil en vegg"), eller hva den støter mot, og slutter med det som ville fungert: retningen som passer på samme rute ("passer snudd, vendt mot sør"), ellers den nærmeste ruten der den passer ("nærmeste sted den passer 1 flis mot nord, vendt mot sør"). Lyset i rommet kommer med rommet, som på tomtens kart.
 
 En sitteplass sine plasser begynner der noe brukes sittende, som en datamaskin på et skrivebord, og setet snus mot det: "vendt mot vest, for å bruke Datamaskin sittende". Etter at en gjenstand er plassert, sier moden hvordan den skal brukes: "for å bruke Datamaskin sittende", "brukes fra Kontorstol", "simmer kan nå den" eller "ingen simmer kan nå den".
+
+Hvis gjenstanden fortsatt er i hånden etter Enter, ble ingenting plassert: modden sier det ("Stol ble ikke plassert"), med spillets grunn når det gir en.
 
 ### Flytte og selge
 

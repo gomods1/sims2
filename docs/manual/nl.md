@@ -104,13 +104,15 @@ Het Sim-paneel noemt de wens van de Sim ("Wens: 24 procent"). Met de studentenui
 
 De wensmeter noemt ook zijn kleur, het wensniveau van het spel: platina, goud, donkergroen, lichtgroen, rood, of "rood, bijna mislukt" als de Sim dicht bij een mislukte levenswens is. Shift+Enter op een wens of angst in het paneel met wensen en angsten vergrendelt hem, zoals de rechterklik van het spel (het spel toont een hangslot): hij blijft als de dag verandert tot hij uitkomt; nog een keer Shift+Enter ontgrendelt hem. Een vergrendelde wens zegt "vergrendeld".
 
+De stemmingsmeter in het behoeftepaneel zegt hoe de Sim zich voelt: goed, neutraal of slecht, met hoe vol hij is ("70 procent, goed"). Enter op de wensmeter zet in de detailbuffer wat het spel toont als je ernaar wijst: de naam van het wensniveau van de Sim, de levenswens met zijn beschrijving en waar de meter voor dient. De details van de levenswensmeter beginnen ook met de levenswens.
+
 Carrièrebeloningen noemen hun carrière en of de Sim ze heeft vrijgespeeld ("Oefenpop, carrière: Geneeskunde, vergrendeld"). Met de hobby-uitbreiding (FreeTime) opent de knop voor de levensambitievoordelen de voordelen: elk noemt zijn naam en of het in bezit, gekozen of vergrendeld is, met de beschrijving in de detailbuffer; Enter kiest het of haalt het weg, en Accepteren koopt wat gekozen is. De inventarispagina somt op wat de Sim bij zich heeft ("Mobiele telefoon, 2"); Enter haalt het eruit om het op het perceel te plaatsen, met dezelfde toetsen als bij plaatsen in de koopmodus. Als een Sim restjes uit de koelkast pakt, zegt elk gerecht in het "Kies een bord" van het spel wat erop ligt ("Serveerschaal: Chili con carne").
 
 De pagina Relaties zegt van elke persoon de dagelijkse en de levenslange relatie en dan de pictogrammen die het spel toont: vriend(in), beste vriend(in), eeuwige beste vriend, verliefd, liefde, verkering, verloofd, getrouwd, vijand, familie, de chemie, en bij huisdieren hun geslacht en de huisdierrelaties (baasje, troep, van mij, huisdierenvriend(in)).
 
 De pagina Herinneringen zegt na de naam van elke herinnering of het een "goede herinnering" of een "slechte herinnering" is, wat het spel met een groene of rode achtergrond toont.
 
-De pagina Chemie (Nightlife) zegt elke eigenschap met haar kop: aantrekkingsfactor of afknapper. De pagina van een huisdier zegt elk paar eigenschappen zoals het dier het heeft: een van de twee, of "tussen" beide.
+De pagina Chemie (Nightlife) zegt elke eigenschap met haar kop, wat aantrekt of afstoot. De persoonlijkheidspagina van een huisdier zegt elk paar eigenschappen zoals het dier het heeft: een van de twee, of geen van beide ("niet ... en niet ..."). Het spel geeft deze paren geen getal.
 
 De opties van het spel (de knop Opties op het bedieningspaneel) worden net zo gelezen: elke keuze noemt haar instelling ("Schaduwen: Hoog") en de schuifregelaars, zoals het volume van de muziek, veranderen met pijl links en pijl rechts ("Muziek, schuifregelaar, 35 van 100"). De nummers van een radiozender zijn een eigen groep; Enter zet een nummer aan of uit.
 
@@ -235,6 +237,8 @@ Een object van meerdere vakken zegt hoeveel vloer het beslaat ("beslaat 2 vakken
 Als het niet past, zegt de regel waarom in de eigen woorden van het spel ("Moet tegen een muur staan"), of waar het tegenaan botst, en eindigt met wat wel zou gaan: de richting die op hetzelfde vak past ("past gedraaid, richting zuiden"), anders het dichtstbijzijnde vak waar het past ("dichtstbijzijnde plek waar het past 1 tegel naar het noorden, richting zuiden"). Het licht van de kamer komt met de kamer, zoals op de plattegrond van het kavel.
 
 De plekken van een zitmeubel beginnen waar iets zittend gebruikt wordt, zoals een computer op een bureau, en het zitmeubel wordt ernaartoe gedraaid: "naar het westen, om Computer zittend te gebruiken". Na het plaatsen zegt de mod hoe het gebruikt wordt: "om Computer zittend te gebruiken", "gebruikt vanaf Bureaustoel", "Sims kunnen erbij" of "geen Sim kan erbij".
+
+Blijft het voorwerp na Enter in de hand, dan is er niets geplaatst: de mod zegt het ("Stoel is niet geplaatst"), met de reden van het spel als het die geeft.
 
 ### Verplaatsen en verkopen
 

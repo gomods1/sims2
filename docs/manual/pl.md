@@ -141,13 +141,15 @@ Panel Sima mówi aspirację Sima („Aspiracja: 24 procent”). Z dodatkiem o st
 
 Miernik aspiracji mówi też swój kolor, poziom aspiracji w grze: platynowy, złoty, ciemnozielony, jasnozielony, czerwony albo „czerwony, bliski porażki”, gdy Simowi grozi porażka aspiracji. Shift+Enter na pragnieniu lub lęku w panelu pragnień i lęków blokuje je, jak prawy przycisk w grze (gra pokazuje kłódkę): zostaje po zmianie dnia, aż się spełni; ponowny Shift+Enter je odblokowuje. Zablokowane pragnienie mówi „zablokowane”.
 
+Miernik nastroju w panelu potrzeb mówi, jak czuje się Sim: dobry, neutralny lub zły nastrój, z poziomem wypełnienia ("70 procent, dobry"). Enter na mierniku aspiracji wkłada do bufora szczegółów to, co gra pokazuje po wskazaniu go: nazwę poziomu aspiracji Sima, pragnienie życia z jego opisem i do czego służy miernik. Szczegóły miernika aspiracji życiowej też zaczynają się od pragnienia życia.
+
 Nagrody za karierę mówią, do jakiej kariery należą i czy Sim je odblokował („Manekin chirurgiczny, kariera: Medycyna, zablokowana”). Z dodatkiem o hobby (FreeTime) przycisk korzyści z aspiracji życiowych otwiera korzyści: każda mówi swoją nazwę oraz czy jest posiadana, wybrana czy zablokowana, a jej opis jest w buforze szczegółów; Enter ją wybiera lub odznacza, a Akceptuj kupuje to, co wybrane. Strona ekwipunku wymienia, co Sim nosi przy sobie („Telefon komórkowy, 2”); Enter wyjmuje przedmiot, by postawić go na parceli, tymi samymi klawiszami co przy stawianiu w trybie kupowania. Gdy Sim wyjmuje resztki z lodówki, każde danie w oknie gry „Wybierz talerz” mówi, co na nim jest („Półmisek: Chili con carne”).
 
 Strona Związki mówi przy każdej osobie dzienną i trwałą relację, a potem ikony, które pokazuje gra: przyjaciel, najlepszy przyjaciel, najlepsi przyjaciele na zawsze, zauroczenie, miłość, stała sympatia, zaręczony(a), małżeństwo, wróg, rodzina, chemia, a przy zwierzętach ich płeć i relacje zwierząt (opiekun, stado, mój, zwierzęcy przyjaciel).
 
 Strona Wspomnienia mówi po nazwie każdego wspomnienia, czy to „dobre wspomnienie”, czy „złe wspomnienie”, co gra pokazuje zielonym lub czerwonym tłem.
 
-Strona Chemia (Nocne życie) mówi każdą cechę z jej nagłówkiem: co pociąga albo co odpycha. Strona zwierzaka mówi każdą parę cech tak, jak ma ją zwierzak: jedną z dwóch albo „między” nimi.
+Strona Chemia (Nocne życie) mówi każdą cechę z jej nagłówkiem, co pociąga, a co odpycha. Strona osobowości zwierzęcia mówi każdą parę cech tak, jak ma ją zwierzę: jedną z dwóch albo żadną ("ani ..., ani ..."). Gra nie daje tym parom liczby.
 
 Opcje gry (przycisk Opcje w panelu sterowania) są czytane tak samo: każdy wybór mówi swoje ustawienie („Cienie: Wysokie”), a suwaki, takie jak głośność muzyki, zmienia się strzałkami w lewo i w prawo („Muzyka, suwak, 35 z 100”). Utwory stacji radiowej są osobną grupą; Enter włącza lub wyłącza utwór.
 
@@ -290,6 +292,8 @@ z północy na południe"). Jego pierwszy wiersz, każdy obrót i R mówią też
 Gdy się nie mieści, wiersz mówi dlaczego, słowami gry ("Musi stać przy ścianie"), albo na co trafia, i kończy się tym, co by zadziałało: kierunkiem, w którym mieści się na tym samym polu ("zmieści się po obróceniu, skierowany w stronę południa"), a w innym razie najbliższym polem, gdzie się mieści ("najbliższe miejsce, gdzie się zmieści: w kierunku północy, 1 pole, skierowany w stronę południa"). Światło pokoju jest podawane razem z pokojem, jak na mapie parceli.
 
 Miejsca siedziska zaczynają się tam, gdzie czegoś używa się na siedząco, jak komputera na biurku, a siedzisko jest obrócone w jego stronę: „zwrócony na zachód, aby używać Komputer na siedząco”. Po postawieniu obiektu mod mówi, jak będzie używany: „aby używać Komputer na siedząco”, „używany z Krzesło biurowe”, „Simowie mogą do tego dojść” lub „żaden Sim nie może do tego dojść”.
+
+Jeśli po Enterze przedmiot zostaje w ręce, nic nie zostało postawione: mod to mówi ("Nie postawiono: Krzesło"), z powodem podanym przez grę, jeśli go podaje.
 
 ### Przenoszenie i sprzedawanie
 

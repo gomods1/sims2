@@ -136,13 +136,15 @@ Panel simíka řekne Simovu aspiraci („Aspirace: 24 procent“). S rozšířen
 
 Ukazatel aspirace řekne i svou barvu, úroveň aspirace ve hře: platinová, zlatá, tmavě zelená, světle zelená, červená, nebo „červená, blízko selhání“, když Simovi hrozí selhání aspirace. Shift+Enter na přání nebo obavě v panelu přání a obav ho zamkne jako pravé tlačítko ve hře (hra ukáže zámek): při změně dne nezmizí, dokud se nesplní; další Shift+Enter ho odemkne. Zamčené přání řekne „zamčeno“.
 
+Ukazatel nálady na panelu potřeb řekne, jak se Sim cítí: dobrá, neutrální nebo špatná nálada, s tím, jak je plný ("70 procent, dobrá"). Enter na ukazateli aspirace vloží do bufferu podrobností to, co hra ukáže po najetí na něj: název úrovně aspirace Sima, celoživotní přání s jeho popisem a k čemu ukazatel slouží. Podrobnosti ukazatele celoživotní aspirace také začínají celoživotním přáním.
+
 Odměny za kariéru říkají svou kariéru a zda je Sim odemkl („Chirurgická figurína, kariéra: Medicína, zamčeno“). S rozšířením o koníčcích (FreeTime) otevře tlačítko výhod celoživotní aspirace výhody: každá řekne svůj název a zda je získaná, vybraná nebo zamčená, popis je ve vyrovnávací paměti podrobností; Enter ji vybere nebo zruší výběr a Přijmout koupí vybrané. Stránka inventáře vypíše, co Sim nosí („Mobilní telefon, 2“); Enter předmět vyndá, abys ho položil na pozemek, stejnými klávesami jako při umisťování v režimu nákupu. Když Sim vyndá z lednice zbytky, každý pokrm v herní nabídce „Vyber talíř“ řekne, co na něm je („Servírovací mísa: Chili con carne“).
 
 Stránka Vztahy řekne u každé osoby denní a celoživotní vztah a pak ikony, které hra ukazuje: přítel, nejlepší přítel, nejlepší přítel navždy, zamilovanost, láska, chození spolu, zasnoubení, manželé, nepřítel, rodina, chemie, a u zvířat jejich pohlaví a zvířecí vztahy (páníček, smečka, můj Simík, zvířecí kamarád).
 
 Stránka Vzpomínky po názvu každé vzpomínky řekne, zda je to „dobrá vzpomínka“, nebo „špatná vzpomínka“, což hra ukazuje zeleným nebo červeným pozadím.
 
-Stránka Chemie (Noční život) řekne každou vlastnost s nadpisem, pod kterým je: co Sima přitahuje, nebo co ho odpuzuje. Stránka mazlíčka řekne každou dvojici vlastností tak, jak ji mazlíček má: jednu ze dvou, nebo „mezi“ nimi.
+Stránka Chemie (Noční život) řekne každou vlastnost s jejím nadpisem, co přitahuje a co odpuzuje. Stránka povahy zvířete řekne každou dvojici vlastností tak, jak ji zvíře má: jednu ze dvou, nebo žádnou ("ani ..., ani ..."). Hra těmto dvojicím nedává číslo.
 
 Možnosti hry (tlačítko Možnosti na ovládacím panelu) se čtou stejně: každá volba řekne své nastavení („Stíny: Vysoké“) a posuvníky, například hlasitost hudby, se mění šipkami vlevo a vpravo („Hudba, posuvník, 35 ze 100“). Skladby rozhlasové stanice jsou samostatná skupina; Enter skladbu zapne nebo vypne.
 
@@ -282,6 +284,8 @@ severu na jih"). Jeho první řádek, každé otočení a R také řeknou, na kt
 Když se nevejde, řádek řekne proč, slovy hry ("Musí stát u zdi"), nebo do čeho naráží, a skončí tím, co by šlo: natočením, ve kterém se vejde na stejné pole ("vejde se po otočení, natočeno na jih"), jinak nejbližším polem, kam se vejde ("nejbližší místo, kam se vejde: 1 pole na sever, natočeno na jih"). Světlo místnosti přijde s místností, stejně jako na mapě pozemku.
 
 Místa sedadla začínají tam, kde se něco používá vsedě, třeba počítač na psacím stole, a sedadlo se k tomu otočí: „směrem na západ, k používání Počítač vsedě“. Po umístění předmětu mod řekne, jak se bude používat: „k používání Počítač vsedě“, „používá se z Kancelářská židle“, „Simíci se k tomu dostanou“ nebo „žádný Sim se k tomu nedostane“.
+
+Pokud po Enteru zůstane předmět v ruce, nic se neumístilo: mod to řekne ("Židle nebylo umístěno") i s důvodem hry, pokud nějaký uvede.
 
 ### Přesouvání a prodej
 

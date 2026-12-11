@@ -105,13 +105,15 @@ Die Sim-Leiste sagt die Laufbahn des Sims („Laufbahn: 24 Prozent“). Mit der 
 
 Die Laufbahnanzeige sagt auch ihre Farbe, die Laufbahnstufe des Spiels: Platin, Gold, dunkelgrün, hellgrün, rot oder „rot, kurz vor dem Scheitern“, wenn dem Sim ein Laufbahnversagen droht. Umschalt+Eingabe auf einem Wunsch oder einer Angst in der Wünsche-und-Ängste-Leiste sperrt ihn wie der Rechtsklick des Spiels (das Spiel zeigt ein Schloss): er bleibt beim Tageswechsel, bis er erfüllt ist; noch einmal Umschalt+Eingabe entsperrt ihn. Ein gesperrter Wunsch sagt „gesperrt“.
 
+Die Stimmungsanzeige im Bedürfnisfeld sagt, wie sich der Sim fühlt: gut, neutral oder schlecht, mit ihrem Füllstand ("70 Prozent, gut"). Eingabe auf der Laufbahnanzeige legt in den Detailpuffer, was das Spiel beim Zeigen darauf anzeigt: den Namen der Laufbahnstufe des Sims, den Lebenswunsch mit seiner Beschreibung und wozu die Anzeige dient. Die Details der Lebenslaufbahnanzeige beginnen ebenfalls mit dem Lebenswunsch.
+
 Karrierebelohnungen nennen ihre Karriere und ob der Sim sie freigeschaltet hat („Chirurgische Puppe, Karriere: Medizin, gesperrt“). Mit der Freizeit-Erweiterung (FreeTime) öffnet die Schaltfläche für die Lebensziel-Vorteile die Vorteile: Jeder nennt seinen Namen und ob er erworben, gewählt oder gesperrt ist, die Beschreibung steht im Detailpuffer; Eingabe wählt ihn oder nimmt ihn zurück, und Annehmen kauft das Gewählte. Die Inventarseite listet, was der Sim bei sich trägt („Handy, 2“); Eingabe nimmt es heraus, um es auf dem Grundstück zu platzieren, mit denselben Tasten wie beim Platzieren im Kaufmodus. Wenn ein Sim Reste aus dem Kühlschrank nimmt, sagt jeder Teller im „Teller auswählen“ des Spiels, was darauf ist („Servierschüssel: Chili con Carne“).
 
 Die Seite Beziehungen sagt für jede Person die tägliche und die lebenslange Beziehung und dann die Symbole, die das Spiel zeigt: Freund, Bester Freund, Freunde fürs Leben, Verknallt, Liebe, Feste Beziehung, Verlobt, (Ehe-)Paar, Feind, Familie, die Chemie, und bei Haustieren ihr Geschlecht und die Haustierbeziehungen (Herr und Meister, Zarte Bande, Mein Ein und Alles, Tierfreund).
 
 Die Seite Erinnerungen sagt nach dem Namen jeder Erinnerung, ob es eine „gute Erinnerung“ oder eine „schlechte Erinnerung“ ist, was das Spiel mit einem grünen oder roten Hintergrund zeigt.
 
-Die Seite Chemie (Nightlife) sagt jede Eigenschaft mit ihrer Überschrift: Antörner oder Abtörner. Die Seite eines Haustiers sagt jedes Eigenschaftspaar so, wie das Tier es hat: eine der beiden oder „zwischen“ ihnen.
+Die Seite Chemie (Nightlife) sagt jede Eigenschaft mit ihrer Überschrift, was anzieht oder abstößt. Die Persönlichkeitsseite eines Haustiers sagt jedes Eigenschaftspaar so, wie das Tier es hat: eine der beiden oder keine ("weder ... noch ..."). Das Spiel gibt diesen Paaren keine Zahl.
 
 Die Optionen des Spiels (der Schalter Optionen in der Steuerleiste) werden genauso gelesen: jede Auswahl sagt ihre Einstellung („Schatten: Hoch“), und die Schieberegler, etwa die Lautstärke der Musik, ändern sich mit Pfeil nach links und Pfeil nach rechts („Musik, Schieberegler, 35 von 100“). Die Lieder eines Radiosenders sind eine eigene Gruppe; die Eingabetaste schaltet ein Lied ein oder aus.
 
@@ -236,6 +238,8 @@ Ein Objekt über mehrere Felder sagt, wie viel Boden es belegt („belegt 2 Feld
 Wenn es nicht passt, sagt die Zeile mit den Worten des Spiels, warum („Muss an einer Wand stehen“), oder woran es stößt, und endet mit dem, was gehen würde: der Ausrichtung, in der es auf demselben Feld passt („passt gedreht, Ausrichtung: Süden“), sonst dem nächsten Feld, auf das es passt („nächster passender Platz 1 Feld Richtung Norden, Ausrichtung: Süden“). Das Licht des Zimmers kommt mit dem Zimmer, wie auf dem Grundstücksplan.
 
 Die Plätze einer Sitzgelegenheit beginnen dort, wo etwas im Sitzen benutzt wird, etwa ein Computer auf einem Schreibtisch, und der Sitz wird dorthin gedreht: „nach Westen, um Computer im Sitzen zu benutzen“. Nach dem Platzieren sagt der Mod, wie das Objekt benutzt wird: „um Computer im Sitzen zu benutzen“, „benutzt von Bürostuhl aus“, „Sims können es erreichen“ oder „kein Sim kann es erreichen“.
+
+Bleibt der Gegenstand nach Eingabe in der Hand, wurde nichts platziert: Der Mod sagt es ("Stuhl wurde nicht platziert"), mit dem Grund des Spiels, wenn es einen nennt.
 
 ### Verschieben und verkaufen
 

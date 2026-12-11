@@ -2,6 +2,8 @@
 // for any of them without a click in the 3D view.
 #pragma once
 
+#include <climits>
+
 #include <string>
 #include <vector>
 
@@ -64,6 +66,15 @@ struct Wish {
     int points = 0;
 };
 bool SimWishes(int objectId, bool fears, std::vector<Wish>* out);
+// What the aspiration meter's popup shows of a Sim: the aspiration level (0..5, -1 unknown), the
+// score it marks gold or platinum (INT_MIN unknown), the lifetime want's name and blurb (empty
+// when the Sim has none).
+struct AspirationState {
+    int level = -1;
+    int score = INT_MIN;
+    std::string lifetimeWant, lifetimeBlurb;
+};
+bool ReadAspirationState(int objectId, AspirationState* out);
 // A Sim's name by neighbor id (the neighborhood's Sims, on the lot or not); last may be null.
 bool NeighborName(int neighborId, std::string* first, std::string* last);
 

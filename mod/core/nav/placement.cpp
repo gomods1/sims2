@@ -75,6 +75,7 @@ struct State {
     bool door = false;            // Enter put down a door: is it usable? (doorX, doorY, doorDirection)
     int placedId = 0;             // Enter put down this object (not a door): can Sims get to it?
     uint32_t placedGuid = 0;      // and its GUID
+    game::Ptr placedObject = 0;   // the object the hand held at Enter: still held after it, nothing went down
     int doorX = 0, doorY = 0, doorDirection = 0;
     // The room the last line named (said again when it changes: "leaving X, entering Y").
     int lastRoom = -2, lastRoomLevel = 0;
@@ -1066,6 +1067,15 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
             return true;
         }
         {
+            // A tester's chairs held at rotation -4 (the game's , and . leave it unwrapped) were
+            // judged to fit and not put down, three chairs on two tiles, while 0, 2 and 4 went
+            // down (2026-12-08 log). The game's own setters write it wrapped (0xa067d1bd,
+            // 0xa0680d8b: 0, 2, 4, 6) and applies it mod 8 (slot 74): the same facing, wrapped.
+            int r = game::HeldRotation(game::CurrentTool());
+            if (r < 0 || r > 7) {
+                game::SetHeldRotation(game::CurrentTool(), ((r % 8) + 8) % 8);
+                Log("placing: rotation %d wrapped to %d", r, ((r % 8) + 8) % 8);
+            }
             game::HeldObject h;
             game::ReadHeldObject(game::CurrentTool(), &h);
             Log("placing at %d,%d floor %d, direction %d (rotation %d, object variable %d)", g.x, g.y, g.level, Direction(),
@@ -1078,6 +1088,7 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
         g.doorDirection = held.direction;
         g.placedId = g.door || held.objectType == 9 ? 0 : HeldId(held);
         g.placedGuid = held.guid;
+        g.placedObject = held.holding ? held.object : 0;
         game::MouseClick(kSceneX + (g.jitter ? 1 : 0), kSceneY);
         g.placing = true;
         g.placedAt = GetTickCount64();
@@ -1192,6 +1203,24 @@ void Tick() {
         game::HeldObject held;
         bool holding = game::ReadHeldObject(game::CurrentTool(), &held) && held.holding;
         Log("after placing: tool %p holding %d", (void*)game::CurrentTool(), holding ? 1 : 0);
+        // A placed object leaves the hand: a buy hands over a new copy, a move or the inventory's
+        // last item empties it. The same object still held went nowhere (a tester's chairs,
+        // 2026-12-08: the click left them in the hand and the mod said "placed"): say so, with the
+        // reason the game shows the sighted player on the click.
+        if (holding && g.placedObject && held.object == g.placedObject) {
+            std::string reason = game::PlacementReason(game::CurrentTool());
+            Log("not placed: still holding %p (%s)", (void*)held.object, reason.c_str());
+            std::string line = util::Format(S(Str::PlaceNotPlaced), g.name.c_str());
+            if (!reason.empty()) line += ": " + util::CleanForSpeech(reason);
+            speech::Say(line);
+            g.placing = false;
+            g.door = false;
+            g.placedId = 0;
+            g.placedObject = 0;
+            Send();
+            return;
+        }
+        g.placedObject = 0;
         std::string line = util::Format(S(Str::PlacePlaced), g.name.c_str());
         if (g.door) {
             std::string blocker;

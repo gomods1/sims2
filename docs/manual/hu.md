@@ -146,13 +146,15 @@ A Sim-panel elmondja a Sim törekvését („Törekvés: 24 százalék”). Az e
 
 A törekvésmérő a színét is megmondja, a játék törekvésszintjét: platina, arany, sötétzöld, világoszöld, piros, vagy „piros, a kudarc szélén”, ha a Simet törekvési kudarc fenyegeti. A Shift+Enter egy vágyon vagy félelmen a vágyak és félelmek paneljén zárolja, mint a játék jobb kattintása (a játék lakatot mutat): napváltáskor megmarad, amíg teljesül; újabb Shift+Enter feloldja. A zárolt vágy azt mondja: „zárolva”.
 
+A szükségletpanel hangulatmérője megmondja, hogyan érzi magát a Sim: jó, semleges vagy rossz, és mennyire van tele ("70 százalék, jó"). Az Enter a törekvésmérőn a részletek pufferébe teszi, amit a játék mutat, ha rámutatunk: a Sim törekvésszintjének nevét, az életre szóló vágyat a leírásával, és hogy mire való a mérő. Az életre szóló törekvés mérőjének részletei is az életre szóló vággyal kezdődnek.
+
 A karrierjutalmak megmondják a karrierjüket, és hogy a Sim feloldotta-e őket („Sebészeti bábu, karrier: Orvoslás, zárolva”). A hobbis kiegészítővel (FreeTime) az életcél-előnyök gombja megnyitja az előnyöket: mindegyik megmondja a nevét, és hogy megszerezted, kiválasztottad vagy zárolva van, a leírása a részletek pufferében van; az Enter kiválasztja vagy visszavonja, az Elfogadás megveszi a kiválasztottakat. A leltár oldala felsorolja, mi van a Simnél („Mobiltelefon, 2”); az Enter kiveszi, hogy letehesd a telken, ugyanazokkal a billentyűkkel, mint a vásárlás módban való elhelyezésnél. Amikor egy Sim maradékot vesz ki a hűtőből, a játék „Válassz tányért” ablakában minden étel megmondja, mi van rajta („Tálalótál: Chili con carne”).
 
 A Kapcsolatok oldal minden személynél elmondja a napi és az életre szóló kapcsolatot, aztán a játék által mutatott ikonokat: barát, legjobb barát, Mindörökké Legjobb Barátod, rajongás, szerelem, komoly kapcsolat, eljegyezve, házas, ellenség, család, a kémia, háziállatoknál pedig a nemüket és a háziállat-kapcsolatokat (gazdi, falka, jóbarát, állat barát).
 
 Az Emlékek oldal minden emlék neve után megmondja, hogy „jó emlék” vagy „rossz emlék”, amit a játék zöld vagy piros háttérrel mutat.
 
-A Kémia oldal (Éjszakai élet) minden tulajdonságot a címével mond: vonzerő vagy taszító. Egy háziállat oldala minden tulajdonságpárt úgy mond, ahogy az állatnak van: a kettő egyikét, vagy hogy „között”.
+A Kémia oldal (Éjszakai élet) minden tulajdonságot a címével mond, mi vonz és mi taszít. Egy háziállat személyiségoldala minden tulajdonságpárt úgy mond, ahogy az állatnak van: a kettő egyikét, vagy egyiket sem ("se nem ..., se nem ..."). A játék ezekhez a párokhoz nem ad számot.
 
 A játék beállításait (a vezérlőpult Beállítások gombja) ugyanígy olvassa: minden választás elmondja a beállítását („Árnyékok: Magas”), a csúszkák, például a zene hangereje, a Balra és a Jobbra nyíllal változnak („Zene, csúszka, 35 / 100”). Egy rádióállomás dalai külön csoportot alkotnak; az Enter be- vagy kikapcsol egy dalt.
 
@@ -297,6 +299,8 @@ A több mezős tárgy elmondja, mennyi padlót foglal ("2 mezőt foglal: 2 nyuga
 Ha nem fér el, a sor elmondja, miért, a játék saját szavaival ("Fal mellé kell tenni"), vagy hogy mibe ütközik, és azzal zárul, ami működne: az irány, amelyben ugyanazon a mezőn elfér ("elforgatva elfér, irány: délre"), különben a legközelebbi mező, ahol elfér ("a legközelebbi hely, ahol elfér: 1 mező, északra, irány: délre"). A szoba fénye a szobával együtt hangzik el, mint a telek térképén.
 
 Egy ülőhely helyei ott kezdődnek, ahol valamit ülve használnak, például egy íróasztalon álló számítógépet, és az ülés felé fordul: „nyugat felé, ülve használni ezt: Számítógép”. Egy tárgy elhelyezése után a mod elmondja, hogyan fogják használni: „ülve használni ezt: Számítógép”, „innen használják: Irodai szék”, „a Simek elérik” vagy „egyetlen Sim sem éri el”.
+
+Ha Enter után a tárgy a kézben marad, semmi nem került le: a mod ezt mondja ("Szék nem került a helyére"), a játék okával, ha megad egyet.
 
 ### Áthelyezés és eladás
 

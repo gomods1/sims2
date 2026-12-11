@@ -64,6 +64,11 @@
     X(ValueOfMax, "%d of %d")                                                                                          \
     X(SliderRange, "%1$s to %2$s")                                                                                     \
     X(RadioBetween, "between %1$s and %2$s")                                                                           \
+    X(PetTraitNeither, "neither %1$s nor %2$s")                                                                        \
+    X(MoodMeterName, "Mood")                                                                                           \
+    X(MoodWordGood, "good")                                                                                            \
+    X(MoodWordBad, "bad")                                                                                              \
+    X(MoodWordNeutral, "neutral")                                                                                      \
     X(PointsLeft, "%d points left")                                                                                    \
     X(LabelValue, "%s: %s")                                                                                            \
     X(NextPage, "next page")                                                                                           \
@@ -231,6 +236,7 @@
     X(PlaceFits, "fits")                                                                                               \
     X(PlaceBlocked, "does not fit here")                                                                               \
     X(PlacePlaced, "%s placed")                                                                                        \
+    X(PlaceNotPlaced, "%s was not placed")                                                                             \
     X(PlaceFacing, "facing %s")                                                                                        \
     X(PlaceNoSpot, "it fits nowhere on this lot, turned any way")                                                      \
     X(PlaceRoomSpots, "%1$s, %2$d spots")                                                                              \

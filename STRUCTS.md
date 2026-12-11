@@ -329,6 +329,22 @@ subclass used for labels showing a value (tooltip names it).
   gender (CAS STR# 0x85 0 / 1); 0xf0 "Enemies/rivals" while the float +0x1c > 0.001 (a fading
   strip), 0xfa "Contacts" while +0x20 > 0.001 (Nightlife's furious and contact, by Live STR# 0x84
   37 / 36: a guess). Game strings: a UI script's captionres index is 1-based, `GameString`'s 0-based.
+- The aspiration meter's popup (cTSWinProcAspirationScorePopup slot 26, 0xa075a5be, UI
+  0x4906502a; static analysis 2026-12-11): text 0xa003 Live STR# 0x91 [23] "%s's Aspiration Level
+  is:", 0xa006 the moniker, Live STR# 0x9a adults (person 19..50 by person data 58), 0x9c teens
+  (16..18), 0x9d elders (above 50), 0x9b children (2: base 1, 3..15: base 14), 13 entries an
+  aspiration from base 1 Romance, 14 Family, 27 Popularity, 40 Fortune, 53 Knowledge, 66 Pleasure,
+  79 Grilled Cheese (1-based: entry base - 1 + 2 * level + female), the level from the want
+  simulator's slot 10, then " (Gold)" [37] or " (Platinum)" [38] by its slot 12 (50, 75); 0xa009
+  [0x9f 7] "%s's Lifetime Want is:" with 0xa00c the want's name and 0xa00e its blurb (the
+  simulator's slot 20 by neighbor id; instance slots 6 and 7), the section hidden when there is
+  none. The string loader 0xa01d0e90 takes 1-based indices. game/addresses.h `want`.
+- The mood meter: the live panel's "needs meter - collapsed" / "- expanded" (0x49064803 / 04), a
+  cTSWinProcGradientFillBar -100..100 set up as the aspiration bar (0xa0641055); its hover popup
+  cTSWinProcMoodPopup shows Live STR# 0x86 [14] "The Mood Meter", [12] its text, [13] the
+  platinum bonus (a pet: 0xe8 [29]).
+- A person's age tests (cITSPerson slots 40..45 on person data 58, with 186 = 0): 40 is 2, 41
+  3..15, 42 16..18, 44 19..50, 45 above 50; slot 36 is male (data 65 = 0).
 - The options panels: sliders are `cGZWinScrollbar2` (game/addresses.h `scrollbar`), the radio
   choices plain buttons under a heading (a text or a word-like button: "Sombras"). The sound
   panel (cTSWinProcOptionsPanelSound) saves the volumes to `Config/userProps.xml` (MusicVolume...)

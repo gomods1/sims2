@@ -104,13 +104,15 @@ Sim-panelet siger simmens stræben ("Stræben: 24 procent"). Med universitetsudv
 
 Stræbensmåleren siger også sin farve, spillets stræbensniveau: platin, guld, mørkegrøn, lysegrøn, rød eller "rød, tæt på at mislykkes", når simmen er tæt på et stræbensnederlag. Skift+Enter på et ønske eller en frygt i panelet med ønsker og frygt låser det, som spillets højreklik (spillet viser en hængelås): det bliver, når dagen skifter, indtil det opfyldes; Skift+Enter igen låser det op. Et låst ønske siger "låst".
 
+Humørmåleren i behovspanelet siger, hvordan simmen har det: godt, neutralt eller dårligt, med hvor fuld den er ("70 procent, godt"). Enter på stræbensmåleren lægger i detaljebufferen det, spillet viser, når man peger på den: navnet på simmens stræbensniveau, livsønsket med sin beskrivelse, og hvad måleren er til. Detaljerne for livsstræbensmåleren begynder også med livsønsket.
+
 Karrierebelønninger siger deres karriere, og om simmen har låst dem op ("Kirurgisk dukke, karriere: Medicin, låst"). Med hobbyudvidelsen (FreeTime) åbner knappen for livsmålsfordele fordelene: hver siger sit navn, og om den er ejet, valgt eller låst, med beskrivelsen i detaljebufferen; Enter vælger den eller fravælger den, og Accepter køber det valgte. Inventarsiden viser, hvad simmen bærer på ("Mobiltelefon, 2"); Enter tager det ud for at placere det på grunden, med de samme taster som ved placering i købstilstand. Når en sim tager rester ud af køleskabet, siger hver ret i spillets "Vælg en tallerken", hvad der er på den ("Serveringsskål: Chili con carne").
 
 Siden Forhold siger for hver person det daglige og det livslange forhold og så de ikoner, spillet viser: ven, bedste ven, nære venner for evigt, forelskelse, kærlighed, kommer sammen, forlovet, gift, fjende, familie, kemien, og for kæledyr deres køn og kæledyrsforholdene (herre, med i flokken, min, kæledyrsven).
 
 Siden Minder siger efter hvert mindes navn, om det er et "godt minde" eller et "dårligt minde", hvilket spillet viser med en grøn eller rød baggrund.
 
-Siden Kemi (Natteliv) siger hver egenskab med sin overskrift: tiltrækning eller frastødning. Et kæledyrs side siger hvert par egenskaber, som kæledyret har det: den ene af de to eller "mellem" dem.
+Siden Kemi (Natteliv) siger hver egenskab med sin overskrift, hvad der tænder eller slukker. Et kæledyrs personlighedsside siger hvert par egenskaber, som dyret har det: den ene af de to eller ingen af dem ("hverken ... eller ..."). Spillet giver ikke disse par et tal.
 
 Spillets indstillinger (knappen Indstillinger på kontrolpanelet) læses på samme måde: hvert valg siger sin indstilling ("Skygger: Høj"), og skyderne, som musikkens lydstyrke, ændres med Venstre pil og Højre pil ("Musik, skyder, 35 af 100"). En radiostations sange er en gruppe for sig; Enter slår en sang til eller fra.
 
@@ -235,6 +237,8 @@ En genstand på flere felter siger, hvor meget gulv den fylder ("fylder 2 felter
 Når den ikke kan stå der, siger linjen hvorfor med spillets egne ord ("Skal stå op ad en væg"), eller hvad den støder mod, og slutter med det, der ville virke: den retning, der passer på samme felt ("passer drejet, vendt mod syd"), ellers det nærmeste felt, hvor den passer ("nærmeste sted det passer 1 flise mod nord, vendt mod syd"). Værelsets lys kommer med værelset, som på grundens kort.
 
 Et siddemøbels pladser begynder der hvor noget bruges siddende, som en computer på et skrivebord, og sædet drejes mod det: "vendt mod vest, til at bruge Computer siddende". Efter at en genstand er placeret siger mod'en hvordan den bruges: "til at bruge Computer siddende", "bruges fra Kontorstol", "Sims kan nå den" eller "ingen Sim kan nå den".
+
+Hvis genstanden stadig er i hånden efter Enter, blev intet placeret: modden siger det ("Stol blev ikke placeret"), med spillets grund, når det giver en.
 
 ### Flyt og sælg
 

@@ -105,13 +105,15 @@ O painel do Sim diz a aspiração do Sim ("Aspiração: 24 por cento"). Com a ex
 
 O medidor de aspiração diz também a sua cor, o nível de aspiração do jogo: platina, ouro, verde-escuro, verde-claro, vermelho, ou "vermelho, prestes a falhar" quando o Sim está perto de um fracasso de aspiração. Shift+Enter num desejo ou medo do painel de desejos e medos bloqueia-o, como o clique direito do jogo (o jogo mostra um cadeado): fica quando o dia muda até se realizar; Shift+Enter de novo desbloqueia. Um desejo bloqueado diz "bloqueado".
 
+O medidor de humor do painel das necessidades diz como o Sim se sente: bom, neutro ou mau, com o quanto está cheio ("70 por cento, bom"). Enter sobre o medidor de aspiração põe no buffer de detalhes o que o jogo mostra ao apontá-lo: o nome do nível de aspiração do Sim, o desejo de toda a vida com a sua descrição e para que serve o medidor. Os detalhes do medidor de aspiração de vida também começam pelo desejo de toda a vida.
+
 As recompensas de carreira dizem a sua carreira e se o Sim já as desbloqueou ("Manequim cirúrgico, carreira: Medicina, bloqueada"). Com a expansão dos passatempos (FreeTime), o botão dos benefícios das aspirações de vida abre os benefícios: cada um diz o seu nome e se está obtido, escolhido ou bloqueado, com a descrição no buffer de detalhes; Enter escolhe-o ou retira-o, e Aceitar compra o que está escolhido. A página do inventário lista o que o Sim leva consigo ("Telemóvel, 2"); Enter tira-o para o colocar no lote, com as mesmas teclas que ao colocar no modo Comprar. Quando um Sim tira restos do frigorífico, cada prato do "Seleciona um prato" do jogo diz o que tem ("Taça de servir: Chili com carne").
 
 A página Relacionamentos diz de cada pessoa o relacionamento diário e o de toda a vida e depois os ícones que o jogo mostra: amizade, amizade especial, amizade verdadeira, paixão, amor, namorar firme, noivado, casados, inimizade, família, a química, e com os animais o sexo deles e as relações de animal (mestre, matilha, meu, bicho amigo).
 
 A página Memórias diz, depois do nome de cada memória, se é uma "boa lembrança" ou uma "má lembrança", o que o jogo mostra com um fundo verde ou vermelho.
 
-A página Química (Vida Noturna) diz cada traço com o seu título: atração ou repulsa. A página de um animal diz cada par de traços como o animal o tem: um dos dois, ou "entre" eles.
+A página Química (Vida Noturna) diz cada traço com o seu cabeçalho, o que atrai ou repele. A página de personalidade de um animal diz cada par de traços como o animal o tem: um dos dois, ou nenhum ("nem ... nem ..."). O jogo não dá número a estes pares.
 
 As opções do jogo (o botão Opções do painel de controle) são lidas da mesma forma: cada escolha diz sua configuração ("Sombras: Alta") e os controles deslizantes, como o volume da música, mudam com Seta para a esquerda e Seta para a direita ("Música, controle deslizante, 35 de 100"). As músicas de uma estação de rádio são um grupo próprio; Enter liga ou desliga uma música.
 
@@ -236,6 +238,8 @@ Um objeto de vários quadrados diz quanto piso ocupa ("ocupa 2 quadrados: 2 de o
 Quando não cabe, a linha diz por que nas palavras do próprio jogo ("Deve ficar encostado na parede"), ou no que esbarra, e termina com o que daria certo: a direção que cabe no mesmo quadrado ("cabe se girado, virado para o sul"), senão o quadrado mais próximo onde cabe ("lugar mais próximo onde cabe a 1 quadrado ao norte, virado para o sul"). A luz do cômodo vem com o cômodo, como no mapa do lote.
 
 Os lugares de um assento começam onde algo se usa sentado, como um computador numa secretária, e o assento é virado para ele: «virado a oeste, para usar Computador sentado». Depois de colocar um objeto, o mod diz como vai ser usado: «para usar Computador sentado», «usa-se a partir de Cadeira de escritório», «os Sims conseguem chegar» ou «nenhum Sim consegue chegar».
+
+Se depois de Enter o objeto continuar na mão, nada foi colocado: o mod di-lo ("Cadeira não foi colocado"), com o motivo do jogo quando o dá.
 
 ### Mover e vender
 

@@ -222,6 +222,37 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     live** (Create a Sim not opened).
   - Holding a want (his 2026-11-27 note): done on 2026-12-05 (Shift+Enter). The word, face and
     rhythm minigames worked for him.
+- 2026-12-11, the tester's text messages of 2026-12-08 (Sims 2) and his log of that morning (v0.8.0,
+  his save). Static analysis only (the game was not run in this session): **none of it seen live**.
+  - Chairs he could not put down "at the first try", then "no furniture at all", then a new bed
+    after a dog broke his: in the log three chairs on two tiles were judged to fit, Enter clicked,
+    and the hand still held the same object (id 509 each time), yet the mod said "colocado". All
+    of them were held at rotation -4 (north after the game's own turning keys); the desk (4), the
+    computer (2) and a chair at 0 went down. Now Enter wraps the rotation to 0..6 first (the game's
+    own setters write it wrapped and apply it mod 8, so the facing is the same), and placing checks
+    that the hand let go of the object: if it still holds the same one the mod says "X no se ha
+    colocado" with the game's reason (the tool's error set). Check live: a chair turned north with
+    the game's , / . keys goes down; if not, the reason now said tells the cause.
+  - Mood (Sims 1's "bien, neutral, mal"): the needs panel's mood meter (0x49064803 / 04, a
+    gradient bar -100..100) was not read; it is now an item of the needs group, "El medidor de
+    ánimo: 70 por ciento, bueno" (the bands good / neutral / bad from +-10 are the mod's), Enter its
+    popup's text (Live STR# 0x86).
+  - "The aspiration bar's message": the meter's hover popup (cTSWinProcAspirationScorePopup, UI
+    0x4906502a) has the level's name ("Don Juan", "(Oro)" / "(Platino)"), the lifetime want with
+    its blurb, and the meter's description; the meter's item adds the name, Enter the rest. The
+    lifetime want also starts the lifetime aspiration meter's details (he looked for it there).
+    STRUCTS.md "People".
+  - Pets' stats "entre Híper y Perezoso, but not the number": a pair has no number (the pet has one
+    trait of the pair or neither, person data 199); now "ni Híper ni Perezoso".
+  - The map "very slow at times": nothing in the log (the map was not used); a step over 100 ms is
+    logged now with where the time went ("map: slow step"). Ask for a log after it happens.
+  - "Tracking objects in build mode to place things near them no longer works": nothing in the
+    log; the keys are unchanged (Ctrl+Shift+PageDown/PageUp while placing). Ask what he pressed.
+  - **Not done**: a date's progress (Nightlife's date / outing score, Live STR# 0xd4 "Horrible"
+    .. "Dream Date", "Rockin'" .. "Disaster"; the wants panel UI 0x49064900 has a "Popup Anchor
+    Date/outing Score", the want popup 0x49064903 its icons 0xa01a / 0xa01b) and the dean's visit
+    (University). Where the panel reads the score was not found statically: look at it live during
+    a date.
 
 ## Next
 

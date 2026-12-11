@@ -689,8 +689,9 @@ struct Walker {
         return true;
     }
 
-    // A pair of a pet's personality traits (PetTraitMark): "Genio", "Bobo" or "entre Genio y
-    // Bobo", the chosen trait's tooltip in the details. The names beside the row are left out
+    // A pair of a pet's personality traits (PetTraitMark): "Genio", "Bobo" or "ni Genio ni Bobo",
+    // the chosen trait's tooltip in the details. A pair has no number: the pet has one trait or
+    // neither (person data 199's two bits); "entre Híper y Perezoso" made a tester ask for one. The names beside the row are left out
     // (Visit): a tester heard them as "no disponible" and could not tell which the pet had.
     bool PetTraitRow(Ptr w, Ptr groupKey) {
         int mark = PetTraitMark(w);
@@ -708,7 +709,7 @@ struct Walker {
         it.role = Role::Text;
         if (mark == 1) it.label = names[0], it.detail = details[0];
         else if (mark == 3) it.label = names[1], it.detail = details[1];
-        else it.label = util::Format(S(Str::RadioBetween), names[0].c_str(), names[1].c_str());
+        else it.label = util::Format(S(Str::PetTraitNeither), names[0].c_str(), names[1].c_str());
         if (it.label.empty()) return false;
         it.rect = game::ScreenRect(w);
         Add(groupKey, it);
@@ -1131,6 +1132,70 @@ struct Walker {
         return true;
     }
 
+    // A game string with one "%s" or "%d" filled in (the game's own phrasing in every language).
+    static std::string FillGameString(std::string text, const std::string& value) {
+        size_t at = text.find("%s");
+        if (at == std::string::npos) at = text.find("%d");
+        if (at != std::string::npos) text.replace(at, 2, value);
+        return util::CleanForSpeech(text);
+    }
+
+    // Two texts read one after the other, with one full stop between them.
+    static std::string JoinSentences(std::string a, const std::string& b) {
+        while (!a.empty() && a.back() == ' ') a.pop_back();
+        if (a.empty() || b.empty()) return a.empty() ? b : a;
+        char last = a.back();
+        return a + (last == '.' || last == '!' || last == '?' ? " " : ". ") + b;
+    }
+
+    // A Sim's first name, for the game's "%s's ..." texts.
+    static std::string SimFirstName(int sim) {
+        game::LotObject o;
+        if (!game::ReadLotObject(sim, &o)) return "";
+        std::string name = world::DisplayName(o);
+        size_t space = name.find(' ');
+        return space == std::string::npos ? name : name.substr(0, space);
+    }
+
+    // The aspiration level's name the meter's popup shows (0xa075a5be): Live.package STR# 0x9a
+    // adults, 0x9c teens, 0x9d elders, 0x9b children, 13 entries an aspiration (6 levels, male then
+    // female, a blank) from Romance; the primary aspiration (person data 46 without the
+    // secondary); the age from person data 58 (the person's slots 40..45: 2, 3..15, 16..18,
+    // 19..50, above 50) for humans (186 = 0).
+    static std::string AspirationMoniker(int sim, int level) {
+        if (level < 0 || level > 5) return "";
+        int age = 0, species = 0, gender = 0, bits = 0;
+        if (!game::PersonDatum(sim, game::addr::person::kDataAge, &age)) return "";
+        game::PersonDatum(sim, game::addr::person::kDataSpecies, &species);
+        game::PersonDatum(sim, game::addr::person::kDataGender, &gender);
+        game::PersonDatum(sim, game::addr::person::kDataAspiration, &bits);
+        if (species != 0) return "";
+        int secondary = game::SecondaryAspiration(sim);
+        int primary = secondary > 0 ? (bits ^ secondary) : bits;
+        unsigned table = 0;
+        int base = 0;  // 1-based, as the game's string call takes it
+        if (age >= 2 && age <= 15) {
+            table = 0x9b;
+            base = age == 2 ? 1 : 14;
+        } else {
+            table = age >= 19 && age <= 50 ? 0x9a : age >= 16 && age <= 18 ? 0x9c : age > 50 ? 0x9d : 0;
+            static const struct { int bit, base; } kBases[] = {{1, 1}, {2, 14}, {4, 40}, {0x10, 27}, {0x20, 53}, {0x80, 66}, {0x100, 79}};
+            for (const auto& b : kBases)
+                if (primary == b.bit) base = b.base;
+        }
+        if (!table || !base) return "";
+        return util::CleanForSpeech(game::GameString("Live.package", table, base - 1 + 2 * level + (gender == 1 ? 1 : 0)));
+    }
+
+    // "Lo que Ana más desea en la vida: Alcanzar la cima de la carrera de Medicina. <blurb>": the
+    // lifetime want as the aspiration meter's popup names it (Live.package STR# 0x9f [7]).
+    static std::string LifetimeWantText(int sim, const game::AspirationState& a) {
+        if (a.lifetimeWant.empty()) return "";
+        std::string head = FillGameString(game::GameString("Live.package", 0x9f, 7), SimFirstName(sim));
+        std::string line = head.empty() ? util::CleanForSpeech(a.lifetimeWant) : head + " " + util::CleanForSpeech(a.lifetimeWant);
+        return JoinSentences(line, util::CleanForSpeech(a.lifetimeBlurb));
+    }
+
     // The live panel's aspiration meter (a gradient bar captioned "aspiration bar", -100..100,
     // person data 160): read as a percentage among the panel's items (a tester did not know how
     // the Sim's aspiration stood).
@@ -1152,25 +1217,55 @@ struct Walker {
                                       Str::AspirationLevel4, Str::AspirationLevel5, Str::AspirationLevel6};
         int level = score >= 75 ? 5 : score >= 50 ? 4 : score >= 25 ? 3 : score >= 0 ? 2 : score >= -50 ? 1 : 0;
         it.label += std::string(", ") + S(kLevels[level]);
+        // What sighted players get by pointing at the meter (its popup, UI 0x4906502a; a tester
+        // asked for "the bar's message" as the influence meter's): the level's name ("Don Juan
+        // (Gold)"), the lifetime want, the meter's description. Enter says it.
+        int sim = game::SelectedSimId();
+        game::AspirationState a;
+        if (sim && game::ReadAspirationState(sim, &a)) {
+            std::string name = SimFirstName(sim);
+            std::string moniker = AspirationMoniker(sim, a.level);
+            if (!moniker.empty()) {
+                if (a.score >= 75) moniker += " " + util::CleanForSpeech(game::GameString("Live.package", 0x91, 38));
+                else if (a.score >= 50) moniker += " " + util::CleanForSpeech(game::GameString("Live.package", 0x91, 37));
+                it.label += ", " + moniker;
+                it.detail = JoinSentences(it.detail,
+                                          FillGameString(game::GameString("Live.package", 0x91, 23), name) + " " + moniker);
+            }
+            it.detail = JoinSentences(it.detail, LifetimeWantText(sim, a));
+        }
+        it.detail = JoinSentences(it.detail, util::CleanForSpeech(game::GameString("Live.package", 0x91, 32)));
+        it.detail = JoinSentences(it.detail, util::CleanForSpeech(game::GameString("Live.package", 0x91, 33)));
         it.rect = game::ScreenRect(k);
         Add(groupKey, it);
         return true;
     }
 
-    // A game string with one "%s" or "%d" filled in (the game's own phrasing in every language).
-    static std::string FillGameString(std::string text, const std::string& value) {
-        size_t at = text.find("%s");
-        if (at == std::string::npos) at = text.find("%d");
-        if (at != std::string::npos) text.replace(at, 2, value);
-        return util::CleanForSpeech(text);
-    }
-
-    // Two texts read one after the other, with one full stop between them.
-    static std::string JoinSentences(std::string a, const std::string& b) {
-        while (!a.empty() && a.back() == ' ') a.pop_back();
-        if (a.empty() || b.empty()) return a.empty() ? b : a;
-        char last = a.back();
-        return a + (last == '.' || last == '!' || last == '?' ? " " : ". ") + b;
+    // The live panel's mood meter ("needs meter - collapsed" / "- expanded", 0x49064803 / 04, a
+    // gradient bar -100..100 like the aspiration bar): a tester missed the Sims 1 mod's mood ("is
+    // the Sim fine, neutral or bad"). "El medidor del estado de ánimo: 70 por ciento, bueno"; Enter
+    // says the popup's text (Live.package STR# 0x86 [14] its title, [12] its text; a pet's 0xe8 [29]).
+    bool MoodMeter(Ptr k, Ptr groupKey) {
+        std::string caption = game::Caption(k);
+        if (caption != "needs meter - collapsed" && caption != "needs meter - expanded") return false;
+        int percent;
+        if (!game::Visible(k) || !game::MeterPercent(k, &percent)) return true;
+        int score = percent * 2 - 100;
+        std::string title = util::CleanForSpeech(game::GameString("Live.package", 0x86, 14));
+        if (title.empty()) title = S(Str::MoodMeterName);
+        Item it;
+        it.widget = k;
+        it.role = Role::Text;
+        it.label = util::Format(S(Str::MotiveValue), title.c_str(), percent) + ", " +
+                   S(score >= 10 ? Str::MoodWordGood : score <= -10 ? Str::MoodWordBad : Str::MoodWordNeutral);
+        int sim = game::SelectedSimId(), species = 0;
+        bool pet = sim && game::PersonDatum(sim, game::addr::person::kDataSpecies, &species) && species != 0;
+        it.detail = pet ? util::CleanForSpeech(game::GameString("Live.package", 0xe8, 29))
+                        : JoinSentences(util::CleanForSpeech(game::GameString("Live.package", 0x86, 12)),
+                                        util::CleanForSpeech(game::GameString("Live.package", 0x86, 13)));
+        it.rect = game::ScreenRect(k);
+        Add(groupKey, it);
+        return true;
     }
 
     // University's influence meter (the live panel's "Influence Bar", one "capacity N influence"
@@ -1238,6 +1333,9 @@ struct Walker {
         it.detail = util::CleanForSpeech(game::GameString("UIText.package", 0x2c1, 2 * level + 2));
         std::string left = FillGameString(game::GameString("UIText.package", 0xbb41, 21), std::to_string(std::max(points - spent, 0)));
         it.detail = JoinSentences(it.detail, left);
+        // The lifetime want lives in the aspiration meter's popup; a tester looked for it here.
+        game::AspirationState a;
+        if (game::ReadAspirationState(sim, &a)) it.detail = JoinSentences(LifetimeWantText(sim, a), it.detail);
         it.rect = game::ScreenRect(k);
         Add(groupKey, it);
         return true;
@@ -1467,6 +1565,7 @@ struct Walker {
             if (RadioRow(k, w)) continue;
             if (ScrollSlider(k, w)) continue;
             if (AspirationMeter(k, w)) continue;
+            if (MoodMeter(k, w)) continue;
             if (InfluenceMeter(k, w)) continue;
             if (LifetimeMeter(k, w)) continue;
             if (JobFriends(k, w)) continue;

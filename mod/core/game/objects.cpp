@@ -602,6 +602,67 @@ bool SimWishes(int objectId, bool fears, std::vector<Wish>* out) {
     return true;
 }
 
+bool ReadAspirationState(int objectId, AspirationState* out) {
+    *out = AspirationState{};
+    LotObject o;
+    int nid = 0;
+    if (!ReadLotObject(objectId, &o) || !o.person) return false;
+    Ptr person = o.ptr + addr::person::kInterface;
+    if (!IsKindOf(person, "cTSPerson") || !PersonDatum(objectId, addr::person::kDataNeighborId, &nid) || nid <= 0)
+        return false;
+    Ptr g = Rd<Ptr>(Va(addr::globals::kInstance));
+    if (!g) return false;
+    typedef Ptr(__thiscall * GetFn)(Ptr);
+    typedef int(__thiscall * LevelFn)(Ptr, Ptr);
+    typedef int(__thiscall * ScoreFn)(Ptr, Ptr, char);
+    typedef Ptr(__thiscall * LifetimeFn)(Ptr, int);
+    typedef void(__thiscall * NameFn)(Ptr, RZString*, int, int, int);
+    typedef void(__thiscall * BlurbFn)(Ptr, RZString*);
+    Ptr sim = 0;
+    if (!Guarded([&] { sim = Slot<GetFn>(g, addr::want::kGlobalsSlotSimulator)(g); }) || !sim ||
+        !IsKindOf(sim, "cTSWantSimulator"))
+        return false;
+    if (auto level = CheckedSlot<LevelFn>(sim, addr::want::kSlotLevel, addr::want::kLevelFn)) {
+        int v = -1;
+        if (Guarded([&] { v = level(sim, person); }) && v >= 0 && v <= 5) out->level = v;
+    }
+    if (auto score = CheckedSlot<ScoreFn>(sim, addr::want::kSlotScore, addr::want::kScoreFn)) {
+        int v = 0;
+        if (Guarded([&] { v = score(sim, person, 0); })) out->score = v;
+    }
+    auto lifetime = CheckedSlot<LifetimeFn>(sim, addr::want::kSlotLifetime, addr::want::kLifetimeFn);
+    Ptr inst = 0;
+    if (!lifetime || !Guarded([&] { inst = lifetime(sim, nid & 0xffff); }) || !inst ||
+        !IsKindOf(inst, "cTSWantInstance"))
+        return true;
+    // Named once per instance and its fields (a name leaves a block in the game's allocator, as
+    // SimWishes says): the lifetime want changes rarely.
+    static std::map<std::vector<uint32_t>, std::pair<std::string, std::string>> named;
+    if (named.size() > 100) named.clear();
+    std::vector<uint32_t> key = {inst};
+    for (int off : {0x0c, 0x10, 0x14, 0x18, 0x1c, 0x28, 0x2c, 0x30}) key.push_back(Rd<uint32_t>(inst + off));
+    auto known = named.find(key);
+    if (known == named.end()) {
+        std::pair<std::string, std::string> texts;
+        if (auto name = CheckedSlot<NameFn>(inst, addr::want::kInstanceSlotName, addr::want::kInstanceNameFn)) {
+            RZString s = {};
+            s.vtable = Va(addr::person::kRZStringVtable);
+            s.cap = 15;
+            if (Guarded([&] { name(inst, &s, 0, '|', '|'); })) texts.first = Text(s);
+        }
+        if (auto blurb = CheckedSlot<BlurbFn>(inst, addr::want::kInstanceSlotBlurb, addr::want::kInstanceBlurbFn)) {
+            RZString s = {};
+            s.vtable = Va(addr::person::kRZStringVtable);
+            s.cap = 15;
+            if (Guarded([&] { blurb(inst, &s); })) texts.second = Text(s);
+        }
+        known = named.emplace(key, texts).first;
+    }
+    out->lifetimeWant = known->second.first;
+    out->lifetimeBlurb = known->second.second;
+    return true;
+}
+
 namespace {
 
 // Person data 8 (the outfit worn) as the outfit flag the outfit data takes (0xa023f55f's jump

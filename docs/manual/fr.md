@@ -105,13 +105,15 @@ Le panneau du Sim dit l'aspiration du Sim (« Aspiration : 24 pour cent »). Ave
 
 La jauge d'aspiration dit aussi sa couleur, le niveau d'aspiration du jeu : platine, or, vert foncé, vert clair, rouge, ou « rouge, au bord de l'échec » quand le Sim frôle l'échec d'aspiration. Maj+Entrée sur un souhait ou une peur du panneau des souhaits et des peurs le verrouille, comme le clic droit du jeu (le jeu montre un cadenas) : il reste au changement de jour jusqu'à ce qu'il soit réalisé ; Maj+Entrée à nouveau le déverrouille. Un souhait verrouillé dit « verrouillé ».
 
+La jauge d'humeur du panneau des besoins dit comment se sent le Sim : bonne, neutre ou mauvaise, avec son niveau ("70 pour cent, bonne"). Entrée sur la jauge d'aspiration met dans le tampon de détails ce que le jeu montre quand on la pointe : le nom du niveau d'aspiration du Sim, le souhait de toute une vie avec sa description et à quoi sert la jauge. Les détails de la jauge d'aspiration à vie commencent aussi par le souhait de toute une vie.
+
 Les récompenses de carrière disent leur carrière et si le Sim les a débloquées (« Mannequin chirurgical, carrière : Médecine, verrouillée »). Avec l'extension des loisirs (FreeTime), le bouton des avantages d'aspiration de vie ouvre les avantages : chacun dit son nom et s'il est obtenu, choisi ou verrouillé, sa description dans le tampon des détails ; Entrée le choisit ou le retire, et Accepter achète ce qui est choisi. La page Inventaire liste ce que porte le Sim (« Téléphone portable, 2 ») ; Entrée le sort pour le placer sur le terrain, avec les mêmes touches que pour placer en mode Achat. Quand un Sim sort des restes du réfrigérateur, chaque plat du « Choisir une assiette » du jeu dit ce qu'il contient (« Saladier : Chili con carne »).
 
 La page Relations dit pour chaque personne la relation du jour et celle de toute la vie, puis les icônes que le jeu montre : ami(e), ami(e) proche, meilleurs amis pour la vie, entiché(e), amour, petit(e) ami(e), fiancé(e), mariage, ennemi(e), famille, la chimie, et pour les animaux leur sexe et les relations d'animal (maître, meute, rien qu'à moi, ami des animaux).
 
 La page Souvenirs dit après le nom de chaque souvenir s'il s'agit d'un « bon souvenir » ou d'un « mauvais souvenir », ce que le jeu montre par un fond vert ou rouge.
 
-La page Chimie (Nightlife) dit chaque trait avec son titre : attirance ou répulsion. La page d'un animal dit chaque paire de traits comme l'animal l'a : l'un des deux, ou « entre » les deux.
+La page Chimie (Nightlife) dit chaque trait avec son titre, ce qui attire ou ce qui rebute. La page de personnalité d'un animal dit chaque paire de traits telle que l'animal l'a : l'un des deux, ou aucun ("ni l'un ni l'autre"). Le jeu ne donne pas de nombre à ces paires.
 
 Les options du jeu (le bouton Options du panneau de contrôle) se lisent de la même façon : chaque choix dit son réglage (« Ombres : Elevé(e) ») et les glissières, comme le volume de la musique, changent avec flèche gauche et flèche droite (« Musique, glissière, 35 sur 100 »). Les morceaux d'une station de radio forment un groupe à part ; Entrée active ou désactive un morceau.
 
@@ -236,6 +238,8 @@ Un objet de plusieurs cases dit la surface qu'il occupe (« occupe 2 cases : 2 d
 Quand il ne tient pas, la ligne dit pourquoi avec les mots du jeu (« Doit être contre un mur »), ou ce qu'il heurte, et finit par ce qui marcherait : l'orientation qui tient sur la même case (« tient une fois tourné, orientation : sud »), sinon la case la plus proche où il tient (« place la plus proche à 1 case direction nord, orientation : sud »). La lumière de la pièce vient avec la pièce, comme sur la carte du terrain.
 
 Les emplacements d'un siège commencent là où quelque chose s'utilise assis, comme un ordinateur sur un bureau, et le siège est tourné vers lui : « face à l'ouest, pour utiliser Ordinateur assis ». Après avoir posé un objet, le mod dit comment il sera utilisé : « pour utiliser Ordinateur assis », « utilisé depuis Chaise de bureau », « les Sims peuvent l'atteindre » ou « aucun Sim ne peut l'atteindre ».
+
+Si après Entrée l'objet reste dans la main, rien n'a été placé : le mod le dit ("Chaise n'a pas été placé"), avec la raison du jeu quand il en donne une.
 
 ### Déplacer et vendre
 

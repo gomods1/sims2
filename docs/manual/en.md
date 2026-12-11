@@ -150,13 +150,15 @@ The Sim panel says the Sim's aspiration ("Aspiration: 24 percent"). With Univers
 
 The aspiration meter also says its colour, the game's aspiration level: platinum, gold, dark green, light green, red, or "red, failing" when the Sim is near an aspiration failure. Shift+Enter on a want or fear in the wants and fears panel puts a hold on it, as the game's right click does (the game shows a padlock): it stays when the day changes until it comes true; Shift+Enter again takes the hold off. A held want says "locked".
 
+The needs panel's mood meter says how the Sim feels: good, neutral or bad, with how full it is ("70 percent, good"). Enter on the aspiration meter puts in the details buffer what the game shows when pointing at it: the name of the Sim's aspiration level ("Don Juan (Gold)"), the Sim's lifetime want with its description, and what the meter is for. The lifetime aspiration meter's details start with the lifetime want too.
+
 Career rewards say their career and whether the Sim has unlocked them ("Surgical Dummy, career: Medicine, locked"). With FreeTime, the aspiration rewards' lifetime aspiration benefits button opens the benefits: each says its name and whether it is owned, chosen or locked, with its description in the details buffer; Enter chooses or unchooses one, and Accept buys what is chosen. The Inventory page lists what the Sim carries ("Mobile phone, 2"); Enter takes it out to place it on the lot, with the same keys as placing in buy mode. When a Sim takes leftovers out of the fridge, each dish in the game's "Select a plate" says what is on it ("Serving Bowl: Chili con Carne").
 
 The Relationships page says each person's daily and lifetime relationship and then the icons the game shows: friend, best friend, best friends forever, crush, love, going steady, engaged, married, enemy, family, the chemistry, and with pets their gender and the pet relationships (master, pack, mine, pet friend).
 
 The Memories page says after each memory's name whether it is a "good memory" or a "bad memory", which the game shows with a green or a red background.
 
-The Chemistry page (Nightlife) says each trait with its heading, turn-ons or turn-off. A pet's Petology page says each pair of traits as the pet has it: one of the two, or "between" them.
+The Chemistry page (Nightlife) says each trait with its heading, turn-ons or turn-off. A pet's Petology page says each pair of traits as the pet has it: one of the two, or neither ("neither Hyper nor Lazy"). The game gives these pairs no number.
 
 The game's options (the control panel's Options button) are read the same way: each choice says its setting ("Shadows: High") and the sliders, such as the music volume, change with Left and Right ("Music, slider, 35 of 100"). A radio station's songs are a group of their own; Enter switches a song on or off.
 
@@ -304,6 +306,8 @@ when turned, facing south"), else the nearest tile where it fits ("nearest fit 1
 facing south"). The room's light comes with the room, as on the lot map.
 
 A seat's spots come first where something is used sitting down, such as a computer on a desk, and the seat is turned toward it: "facing west, to use Computer sitting down". After an object is placed the mod says how it will be used: "to use Computer sitting down", "used from Office chair", "Sims can reach it" or "no Sim can reach it".
+
+If Enter leaves the object in the hand, nothing was placed: the mod says so ("Chair was not placed"), with the game's reason when it gives one.
 
 ### Moving and selling
 

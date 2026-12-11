@@ -105,13 +105,15 @@ El panel del Sim dice la aspiración del Sim («Aspiración: 24 por ciento»). C
 
 El medidor de aspiración dice también su color, el nivel de aspiración del juego: platino, oro, verde oscuro, verde claro, rojo, o "rojo, a punto de fallar" cuando el Sim está cerca de un fracaso de aspiración. Mayúsculas+Intro en un deseo o miedo del panel de deseos y miedos lo bloquea, como el clic derecho del juego (el juego muestra un candado): no se quita al cambiar de día hasta que se cumpla; Mayúsculas+Intro otra vez lo desbloquea. Un deseo bloqueado dice "bloqueado".
 
+El medidor de ánimo del panel de necesidades dice cómo se siente el Sim: bueno, neutral o malo, con lo lleno que está ("70 por ciento, bueno"). Intro sobre el medidor de aspiración pone en el búfer de detalles lo que el juego muestra al señalarlo: el nombre del nivel de aspiración del Sim, el deseo de toda la vida con su descripción y para qué sirve el medidor. Los detalles del medidor de aspiraciones vitales también empiezan por el deseo de toda la vida.
+
 Las recompensas de profesión dicen su profesión y si el Sim ya las desbloqueó ("Maniquí quirúrgico, profesión: Medicina, bloqueada"). Con la expansión de aficiones (FreeTime), el botón de recompensas por aspiraciones vitales abre los beneficios: cada uno dice su nombre y si está obtenido, elegido o bloqueado, con su descripción en el búfer de detalles; Intro lo elige o lo quita, y Aceptar compra lo elegido. La página del inventario lista lo que lleva el Sim ("Teléfono móvil, 2"); Intro lo saca para colocarlo en el solar, con las mismas teclas que al colocar en el modo Comprar. Cuando un Sim coge sobras de la nevera, cada plato del "Selecciona un plato" del juego dice qué lleva ("Bol para servir: Chili con carne").
 
 La página Relaciones dice de cada persona la relación diaria y la de toda la vida, y luego los iconos que muestra el juego: amigo, mejor amigo, amigos para siempre, encaprichado, amor, con pareja estable, comprometido, casado/a, enemigo, familia, la química, y con las mascotas su sexo y las relaciones de mascota (amo, manada, mío, mascota amiga).
 
 La página Recuerdos dice tras el nombre de cada recuerdo si es un "buen recuerdo" o un "mal recuerdo", lo que el juego muestra con un fondo verde o rojo.
 
-La página Química (Noctámbulos) dice cada rasgo con su título: lo que le pone o lo que le corta. La página de una mascota dice cada par de rasgos como lo tiene la mascota: uno de los dos, o "entre" ambos.
+La página Química (Noctámbulos) dice cada rasgo con su encabezado, lo que le gusta o lo que no. La página de Petología de una mascota dice cada par de rasgos como lo tiene la mascota: uno de los dos, o ninguno ("ni Hiperactivo ni Perezoso"). El juego no da número a estos pares.
 
 Las opciones del juego (el botón Opciones del panel de control) se leen igual: cada opción dice su valor («Sombras: Alto») y los controles deslizantes, como el volumen de la música, cambian con Izquierda y Derecha («Música, control deslizante, 35 de 100»). Las canciones de una emisora de radio son un grupo aparte; Intro activa o desactiva una canción.
 
@@ -236,6 +238,8 @@ Un objeto de varias casillas dice cuánto suelo ocupa («ocupa 2 casillas: 2 de 
 Cuando no cabe, la línea dice por qué con las palabras del juego («Debe estar contra una pared») o con qué choca, y termina con lo que serviría: la orientación en que cabe en la misma casilla («cabe girado, mirando al sur»), si no la casilla más cercana donde cabe («sitio más cercano donde cabe a 1 casilla al norte, mirando al sur»). La luz de la habitación viene con la habitación, como en el mapa del solar.
 
 Los sitios de un asiento empiezan por donde algo se usa sentado, como un ordenador sobre un escritorio, y el asiento se gira hacia ello: «mirando al oeste, para usar Ordenador sentado». Tras colocar un objeto el mod dice cómo se usará: «para usar Ordenador sentado», «se usa desde Silla de oficina», «los Sims pueden llegar» o «ningún Sim puede llegar».
+
+Si tras Intro el objeto sigue en la mano, no se ha colocado nada: el mod lo dice ("Silla no se ha colocado"), con el motivo del juego cuando lo da.
 
 ### Mover y vender
 

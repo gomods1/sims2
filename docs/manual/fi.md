@@ -141,13 +141,15 @@ Sim-paneeli kertoo simin tavoitteen ("Tavoite: 24 prosenttia"). Yliopistolaajenn
 
 Tavoitemittari kertoo myös värinsä, pelin tavoitetason: platina, kulta, tummanvihreä, vaaleanvihreä, punainen tai "punainen, epäonnistumassa", kun simiä uhkaa tavoitteen epäonnistuminen. Vaihto+Enter toiveen tai pelon kohdalla toiveiden ja pelkojen paneelissa lukitsee sen kuten pelin oikea napsautus (peli näyttää lukon): se säilyy päivän vaihtuessa, kunnes se täyttyy; uusi Vaihto+Enter avaa lukon. Lukittu toive sanoo "lukittu".
 
+Tarvepaneelin mielialamittari kertoo, miltä simistä tuntuu: hyvä, neutraali tai huono, ja kuinka täynnä mittari on ("70 prosenttia, hyvä"). Enter tavoitemittarin kohdalla vie lisätietopuskuriin sen, mitä peli näyttää, kun sitä osoitetaan: simin tavoitetason nimen, elämän toiveen kuvauksineen ja mihin mittari on tarkoitettu. Elämän tavoitemittarin lisätiedot alkavat myös elämän toiveella.
+
 Urapalkinnot kertovat uransa ja sen, onko simi avannut ne ("Kirurgin harjoitusnukke, ura: Lääketiede, lukittu"). Harrastuslaajennuksen (FreeTime) kanssa elämänpäämäärän etujen painike avaa edut: jokainen kertoo nimensä ja sen, onko se omistettu, valittu vai lukittu, ja sen kuvaus on tietopuskurissa; Enter valitsee sen tai poistaa valinnan, ja Hyväksy ostaa valitut. Tavaraluettelosivu luettelee, mitä simi kantaa mukanaan ("Matkapuhelin, 2"); Enter ottaa sen esiin tontille asetettavaksi samoilla näppäimillä kuin asettaminen ostotilassa. Kun simi ottaa jääkaapista tähteitä, pelin "Valitse lautanen" -valikon jokainen annos kertoo, mitä siinä on ("Tarjoilukulho: Chili con carne").
 
 Suhteet-sivu kertoo jokaisen henkilön päivittäisen ja elinikäisen suhteen ja sitten pelin näyttämät kuvakkeet: ystävä, hyvä ystävä, bestikset, ihastus, rakastettu, seurustelusuhde, kihloissa, avio-/avoliitto, vihamies, sukulainen, yhteensopivuus, ja lemmikeillä niiden sukupuolen ja lemmikkisuhteet (johtaja, lauman jäsen, oma, lemmikkikamu).
 
 Muistot-sivu kertoo jokaisen muiston nimen jälkeen, onko se "hyvä muisto" vai "huono muisto"; peli näyttää sen vihreällä tai punaisella taustalla.
 
-Kemia-sivu (Yöelämä) kertoo jokaisen piirteen otsikkonsa kanssa: viehätystekijä tai karkote. Lemmikin sivu kertoo jokaisen piirreparin niin kuin lemmikillä on: toisen niistä tai niiden "välillä".
+Kemia-sivu (Yöelämä) kertoo jokaisen piirteen otsikkoineen, mikä viehättää tai karkottaa. Lemmikin persoonallisuussivu kertoo jokaisen piirreparin niin kuin lemmikillä on: toisen kahdesta tai ei kumpaakaan ("ei ... eikä ..."). Peli ei anna näille pareille lukua.
 
 Pelin asetukset (ohjauspaneelin Asetukset-painike) luetaan samalla tavalla: jokainen valinta kertoo asetuksensa ("Varjot: Korkea"), ja liukusäätimet, kuten musiikin äänenvoimakkuus, muuttuvat nuolella vasemmalle ja nuolella oikealle ("Musiikki, liukusäädin, 35/100"). Radioaseman kappaleet ovat oma ryhmänsä; Enter kytkee kappaleen päälle tai pois.
 
@@ -289,6 +291,8 @@ pohjoisesta etelään"). Sen ensimmäinen rivi, jokainen käännös ja R kertova
 Kun se ei mahdu, rivi kertoo syyn pelin omin sanoin ("Täytyy olla seinää vasten") tai mihin se törmää, ja päättyy siihen, mikä toimisi: suunta, jossa se mahtuu samaan ruutuun ("mahtuu käännettynä, suunta: etelä"), muuten lähin ruutu, johon se mahtuu ("lähin paikka johon mahtuu 1 ruutu pohjoissuuntaan, suunta: etelä"). Huoneen valo kerrotaan huoneen mukana, kuten tontin kartalla.
 
 Istuimen paikat alkavat sieltä, missä jotain käytetään istuen, kuten kirjoituspöydän tietokone, ja istuin käännetään sitä kohti: "länteen päin, käyttämään Tietokone istuen". Esineen sijoittamisen jälkeen modi kertoo, miten sitä käytetään: "käyttämään Tietokone istuen", "käytetään paikasta Toimistotuoli", "simit pääsevät sen luo" tai "mikään Sim ei pääse sen luo".
+
+Jos esine jää Enterin jälkeen käteen, mitään ei asetettu: modi kertoo sen ("Tuoli ei asettunut paikalleen") ja pelin syyn, kun peli sellaisen antaa.
 
 ### Siirtäminen ja myyminen
 

@@ -104,13 +104,15 @@ Sim-panelen säger simmens ambition ("Ambition: 24 procent"). Med universitetsex
 
 Ambitionsmätaren säger också sin färg, spelets ambitionsnivå: platina, guld, mörkgrön, ljusgrön, röd, eller "röd, nära att misslyckas" när simmen är nära ett ambitionsmisslyckande. Skift+Enter på en önskan eller rädsla i panelen för önskningar och rädslor låser den, som spelets högerklick (spelet visar ett hänglås): den stannar när dagen byts tills den uppfylls; Skift+Enter igen låser upp den. En låst önskan säger "låst".
 
+Humörmätaren i behovspanelen säger hur simmen mår: bra, neutralt eller dåligt, med hur full den är ("70 procent, bra"). Enter på ambitionsmätaren lägger i detaljbufferten det spelet visar när man pekar på den: namnet på simmens ambitionsnivå, livsönskan med sin beskrivning och vad mätaren är till för. Detaljerna för livsambitionsmätaren börjar också med livsönskan.
+
 Karriärbelöningar säger sin karriär och om simmen har låst upp dem ("Kirurgdocka, karriär: Medicin, låst"). Med hobbyexpansionen (FreeTime) öppnar knappen för livsmålsförmåner förmånerna: var och en säger sitt namn och om den är ägd, vald eller låst, med beskrivningen i detaljbufferten; Enter väljer den eller tar bort den, och Acceptera köper det valda. Inventariesidan listar vad simmen bär på ("Mobiltelefon, 2"); Enter tar fram det för att placera det på tomten, med samma tangenter som vid placering i köpläget. När en sim tar rester ur kylskåpet säger varje rätt i spelets "Välj en tallrik" vad som finns på den ("Serveringsskål: Chili con carne").
 
 Sidan Relationer säger för varje person den dagliga och den livslånga relationen och sedan ikonerna som spelet visar: vän, bästa vän, bästisar för evigt, förälskelse, kärlek, kilar stadigt, förlovad, gift, ovän, familj, personkemin, och för husdjur deras kön och husdjursrelationerna (herre, flock, min, djurkompis).
 
 Sidan Minnen säger efter varje minnes namn om det är ett "gott minne" eller ett "dåligt minne", vilket spelet visar med en grön eller röd bakgrund.
 
-Sidan Kemi (Nattliv) säger varje egenskap med sin rubrik: preferens eller det som stöter bort. Ett husdjurs sida säger varje par egenskaper så som djuret har det: den ena av de två, eller "mellan" dem.
+Sidan Kemi (Nattliv) säger varje egenskap med sin rubrik, vad som tänder eller stöter bort. Ett husdjurs personlighetssida säger varje par egenskaper som djuret har det: en av de två eller ingen av dem ("varken ... eller ..."). Spelet ger inte dessa par något tal.
 
 Spelets alternativ (knappen Alternativ på kontrollpanelen) läses på samma sätt: varje val säger sin inställning ("Skuggor: Hög") och skjutreglagen, som musikens volym, ändras med Pil vänster och Pil höger ("Musik, skjutreglage, 35 av 100"). En radiostations låtar är en egen grupp; Enter slår på eller av en låt.
 
@@ -235,6 +237,8 @@ Ett föremål som tar flera rutor säger hur mycket golv det tar ("tar 2 rutor: 
 När det inte får plats säger raden varför med spelets egna ord ("Måste stå mot en vägg"), eller vad det krockar med, och slutar med det som skulle fungera: riktningen som får plats på samma ruta ("får plats vriden, vänd mot söder"), annars den närmaste rutan där det får plats ("närmaste plats där den får plats 1 ruta åt norr, vänd mot söder"). Rummets ljus kommer med rummet, som på tomtens karta.
 
 En sittplats ställen börjar där något används sittande, som en dator på ett skrivbord, och sätet vrids mot det: "vänd mot väster, för att använda Dator sittande". När ett föremål har placerats säger moddet hur det kommer att användas: "för att använda Dator sittande", "används från Kontorsstol", "simmar kan nå den" eller "ingen Sim kan nå den".
+
+Om föremålet är kvar i handen efter Enter placerades inget: modden säger det ("Stol placerades inte"), med spelets skäl när det ger ett.
 
 ### Flytta och sälja
 

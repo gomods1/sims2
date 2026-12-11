@@ -117,7 +117,11 @@ std::string Line(bool full) {
 }
 
 void SayHere(bool full = false) {
+    // A tester found the map "very slow at times" (2026-12-08, no log of it): a slow step is logged
+    // with where its time went.
+    ULONGLONG t0 = GetTickCount64();
     std::string line = Line(full);
+    ULONGLONG t1 = GetTickCount64();
     std::vector<std::string> details = {line};
     for (const game::LotObject& o : world::ThingsAt(g.x, g.y, g.level)) {
         std::string where = world::DisplayName(o);
@@ -126,8 +130,13 @@ void SayHere(bool full = false) {
     }
     details.push_back(util::Format(S(Str::FloorNumber), g.level));
     buffers::SetDetails(details);
+    ULONGLONG t2 = GetTickCount64();
     speech::Say(line);
     cues::Tile(g.level, g.x, g.y);
+    ULONGLONG t3 = GetTickCount64();
+    if (t3 - t0 > 100)
+        Log("map: slow step at %d,%d floor %d: %llu ms (line %llu, details %llu, speech and cues %llu)", g.x, g.y, g.level,
+            t3 - t0, t1 - t0, t2 - t1, t3 - t2);
 }
 
 bool AtSim() {

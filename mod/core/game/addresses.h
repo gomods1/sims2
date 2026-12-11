@@ -477,6 +477,8 @@ constexpr int kDataOutfit = 8, kDataNeighborId = 31, kDataAge = 58, kDataGender 
 // (cTSWinProcReputationDialog 0xa0780bda) names it from Live.package STR# 0x333 entries 3..13,
 // "moniker|threshold": the first whose threshold t has value <= t (t < 0) or value < t + 20.
 constexpr int kDataReputation = 228;
+// 46 the aspirations (bits as inventory::kSecondaryAspirationGuid's: primary | secondary).
+constexpr int kDataAspiration = 46;
 constexpr int kDataGreetStatus = 34, kDataNpcType = 155, kDataAspirationScore = 160, kDataRewardPoints = 161;
 // 20 body temperature (Seasons; the Lua table's old name "xxxi: Style ( Hot Date )"), -100 frozen
 // to 100 heatstroke: the social worker controller (objects group 0x7f029114, BHAV 0x1002) warns
@@ -513,6 +515,18 @@ constexpr uintptr_t kInstanceNameFn = 0xa054e790;
 // University's influence. Fulfilling a want replaces the whole list (seen live), so the points tell
 // which one it was.
 constexpr int kInstancePoints = 0x2c;
+// The aspiration meter's hover popup (cTSWinProcAspirationScorePopup slot 26, 0xa075a5be, UI
+// 0x4906502a; static analysis 2026-12-11): the simulator's slot 10 (thiscall (cITSPerson*) ret 4)
+// is the Sim's aspiration level 0..5 (person data 162 x 10 against that Sim's thresholds), slot 12
+// (cITSPerson*, bool store) ret 8 the score the popup marks "(Gold)" from 50 and "(Platinum)" from
+// 75 (with store set it also writes it back: the mod passes 0), slot 20 (short neighbor id) ret 4
+// the Sim's lifetime want (a cTSWantInstance*, 0 for none: the popup hides its section). The
+// popup names it with the instance's slot 6 (details on) and shows slot 7's blurb (cIGZString*
+// out) ret 4.
+constexpr int kSlotLevel = 10, kSlotScore = 12, kSlotLifetime = 20;
+constexpr uintptr_t kLevelFn = 0xa048d330, kScoreFn = 0xa048d430, kLifetimeFn = 0xa048d920;
+constexpr int kInstanceSlotBlurb = 7;
+constexpr uintptr_t kInstanceBlurbFn = 0xa054fab0;
 }  // namespace want
 
 // A Sim's personal inventory (static analysis 2026-11-10, the Sim panel's inventory page
