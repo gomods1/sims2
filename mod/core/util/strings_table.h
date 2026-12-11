@@ -14,7 +14,7 @@
     X(KeysLot, "Lot: Tab goes through the needs, the action queue, things by kind, things by room and the game's panels. Page Down and Page Up go through the lot's things, nearest first; Shift with them changes the kind of thing, Control with them the room. Enter on a thing opens its interactions, or picks it up in buy mode; Control+Enter walks the selected Sim there. Control+E the Sim's state, Control+1 to 9 choose a Sim, Control+Up and Down the details.") \
     X(KeysPlacement, "Placing: arrows one tile, Shift five, Page Down and Page Up the spots where it fits, Control with them the rooms, Shift with them or comma and period turn it, Home back to the Sim, Enter puts it down, Delete sells it, Escape stops.") \
     X(KeysBuild, "Building: arrows move the corner, Shift five, PageUp and PageDown the level, Space marks the start, Enter builds from the mark, Control+Enter removes, Home back to the Sim, R repeats, Escape leaves.")\
-    X(KeysNeighborhood, "Neighborhood: the lots list comes first, Enter opens a lot's panel. To move a family in, choose it in the family bin, then press Enter on a lot. Tab the panels.")\
+    X(KeysNeighborhood, "Neighborhood: the lots list comes first, Enter opens a lot's panel. To move a family in, choose it in the family bin, then press Enter on a lot. Tab the panels. On a building where several families live, Enter lists them: Enter on one plays it, Backspace goes back to the lots. To move a family out, press the Families panel's button for moving a family out, then Enter on its lot, or on the family in a building; the game asks you to confirm.")\
     /* Control state */                                                                                                \
     X(Checked, "checked")                                                                                              \
     X(NotChecked, "not checked")                                                                                       \
@@ -79,6 +79,7 @@
     /* Neighborhood: lots and families */                                                                              \
     X(GroupLots, "lots")                                                                                               \
     X(LotFamily, "%s family")                                                                                          \
+    X(ChooseFamilyInPanel, "%s: choose this family in the lot panel, then Enter Lot")                                  \
     X(LotForSale, "for sale")                                                                                          \
     X(LotCommunity, "community lot")                                                                                   \
     X(LotApartmentsEmpty, "apartment building, no tenants")                                                            \

@@ -63,6 +63,10 @@ De eerste groep van de buurt is **kavels**: elk kavel noemt zijn naam, zijn soor
 
 Om een familie te laten intrekken, kies je de familie in het familiedepot (het familiepaneel) en druk je daarna op Enter op een kavel: het spel vraagt of ze er moeten intrekken en wat het kost.
 
+Wonen er meerdere gezinnen in één appartementengebouw, dan toont Enter op het gebouw ze, met hun leden en hun geld; Backspace gaat terug naar de kavels. Enter op een gezin speelt het: de mod kiest zijn appartement in het paneel van het spel en betreedt de kavel. Lukt dat niet, dan blijft het paneel open: kies daar het gezin en dan Kavel betreden.
+
+Om een gezin te laten vertrekken, druk op de verhuisknop in het gezinnenpaneel, dan Enter op de kavel van het gezin of op het gezin in de lijst van een gebouw. Het spel vraagt om bevestiging, en jij antwoordt.
+
 ## Een familie en Sims maken
 
 Familie creëren, Sim creëren en Huisdier creëren zijn groepen zoals elk scherm:

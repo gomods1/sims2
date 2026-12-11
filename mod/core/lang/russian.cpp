@@ -35,7 +35,10 @@ const Translation kEntries[] = {
      "Enter строит от метки, Ctrl+Enter сносит, Home — к симу, R повторяет, Escape выход."},
     {Str::KeysNeighborhood,
      "Район: сначала список участков, Enter открывает панель участка. Чтобы заселить семью, выберите её в "
-     "корзине семей и нажмите Enter на участке. Tab — панели."},
+     "корзине семей и нажмите Enter на участке. Tab — панели. На здании, где живут несколько семей, Enter "
+     "перечисляет их: Enter на семье начинает игру за неё, Backspace возвращает к участкам. Чтобы выселить "
+     "семью, нажмите кнопку выселения в панели семей, затем Enter на её участке или на семье в здании; игра "
+     "попросит подтвердить."},
     // Control state
     {Str::Checked, "отмечено"},
     {Str::NotChecked, "не отмечено"},
@@ -100,6 +103,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "участки"},
     {Str::LotFamily, "семья %s"},
+    {Str::ChooseFamilyInPanel, "%s: выберите эту семью в панели участка, затем Войти на участок"},
     {Str::LotForSale, "продаётся"},
     {Str::LotCommunity, "общественный участок"},
     {Str::LotApartmentsEmpty, "многоквартирный дом, без жильцов"},

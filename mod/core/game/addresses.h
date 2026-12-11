@@ -340,6 +340,15 @@ constexpr uint32_t kLotAtScreen = 0xa079a5a4;  // slot 24: thiscall (int pos[2],
                                                // -> bool; a ray against the scene's "LotData" nodes
 constexpr int kSlotDispatch = 8;
 constexpr int kChosenFamily = 0x7c;            // the move-in tool: the family chosen in the bin, 0 none
+constexpr int kMsgDown = 4;                    // dispatcher messages: the click, then its release
+constexpr int kMsgUp = 5;
+// cTSUserToolEvictFamily ("Déménager la famille", a button of the Families panel) shares the
+// dispatcher; its slot 17 writes the household under the cursor to +0x78 on message 3, and message
+// 4 evicts that household (found 2026-11-28 by a session with another assistant; checked live
+// 2026-11-28 23:29: +0x78 = 19, Dupont moved out of the "Sentinelle" apartments, Ruy stayed).
+// +0x7d is the mode the game's own button set; the mod leaves it.
+constexpr int kEvictChosenFamily = 0x78;
+constexpr int kEvictMode = 0x7d;
 }  // namespace nhoodtool
 
 // Scene graph nodes (nTSSG::cObject and subclasses): what the tools' object pick returns.
@@ -605,6 +614,10 @@ namespace lotinfo {
 constexpr uint32_t kWindowId = 0xcdc02de3;
 constexpr int kInterface = 12;
 constexpr uintptr_t kShow = 0xa07b7b27;
+// The apartment panel's "Enter Lot" (captionres {7f3a262a, 00860009}; UI script 0x08000600). Its
+// units' "choose family button"s are 0x000dN22 (N the unit); pressing one selects that household
+// for "Enter Lot" (checked live 2026-11-28 23:25: Dupont, not Ruy, was loaded).
+constexpr uint32_t kApartmentEnter = 0x000d0002;
 }  // namespace lotinfo
 
 // cGZWinBtn, from the complete object (the cIGZWinBtn interface is at +0, cGZWin at +4).

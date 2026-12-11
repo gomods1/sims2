@@ -63,6 +63,10 @@ Nabolagets første gruppe er **grunde**: hver siger sit navn, sin slags, hvem de
 
 For at flytte en familie ind skal du vælge familien i familiebeholderen (familiepanelet) og derefter trykke Enter på en grund: spillet spørger, om de skal flytte ind, og hvad det koster.
 
+Når flere familier bor i den samme lejlighedsbygning, viser Enter på bygningen dem med deres medlemmer og penge; Backspace går tilbage til grundene. Enter på en familie spiller den: modden vælger dens lejlighed i spillets panel og går ind på grunden. Hvis det ikke lykkes, forbliver panelet åbent: vælg familien der og derefter Gå ind på grund.
+
+For at flytte en familie ud, tryk på flytteknappen i familiepanelet, derefter Enter på familiens grund eller på familien i en bygnings liste. Spillet beder om bekræftelse, og du svarer.
+
 ## Skab en familie og Sims
 
 Lav familie, Lav en simmer og Lav et kæledyr er grupper som enhver skærm:

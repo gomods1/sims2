@@ -89,6 +89,10 @@ Pierwsza grupa okolicy to **parcele**: każda mówi swoją nazwę, rodzaj, kto n
 Aby wprowadzić rodzinę, wybierz ją w pojemniku rodzin (panel rodzin), a potem naciśnij Enter na
 parceli: gra zapyta, czy ją wprowadzić i ile to kosztuje.
 
+Gdy w jednym budynku mieszkalnym mieszka kilka rodzin, Enter na budynku wylicza je wraz z członkami i pieniędzmi; Backspace wraca do parcel. Enter na rodzinie nią gra: mod wybiera jej mieszkanie w panelu gry i wchodzi na parcelę. Jeśli się nie uda, panel zostaje otwarty: wybierz tam rodzinę, a potem Wejdź na parcelę.
+
+Aby wyprowadzić rodzinę, naciśnij przycisk wyprowadzki w panelu rodzin, potem Enter na parceli rodziny lub na rodzinie na liście budynku. Gra prosi o potwierdzenie, a ty odpowiadasz.
+
 ## Tworzenie rodziny i Simów
 
 Stwórz rodzinę, Stwórz Sima i Stwórz zwierzę to grupy jak każdy ekran:

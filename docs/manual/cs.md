@@ -86,6 +86,10 @@ První skupina sousedství jsou **parcely**: každá řekne svůj název, druh, 
 Chcete-li nastěhovat rodinu, vyberte ji v zásobníku rodin (panel rodin) a potom stiskněte Enter
 na pozemku: hra se zeptá, zda ji nastěhovat a kolik to stojí.
 
+Když v jednom bytovém domě žije více rodin, Enter na domě je vypíše i s členy a penězi; Backspace se vrátí k pozemkům. Enter na rodině ji hraje: mod vybere její byt v panelu hry a vstoupí na pozemek. Pokud se to nepodaří, panel zůstane otevřený: vyberte tam rodinu a potom Vstoupit na pozemek.
+
+Chcete-li rodinu vystěhovat, stiskněte tlačítko vystěhování v panelu rodin, potom Enter na pozemku rodiny nebo na rodině v seznamu budovy. Hra požádá o potvrzení a odpovíte vy.
+
 ## Vytvoření rodiny a Simů
 
 Vytvořit rodinu, Vytvořit Sima a Vytvořit zvíře jsou skupiny jako kterákoli obrazovka:

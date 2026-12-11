@@ -35,7 +35,10 @@ const Translation kEntries[] = {
      "początek, Enter buduje od znacznika, Ctrl+Enter usuwa, Home powrót do Sima, R powtarza, Escape kończy."},
     {Str::KeysNeighborhood,
      "Okolica: najpierw lista parcel, Enter otwiera panel parceli. Aby wprowadzić rodzinę, wybierz ją w "
-     "pojemniku rodzin i naciśnij Enter na parceli. Tab panele."},
+     "pojemniku rodzin i naciśnij Enter na parceli. Tab panele. Na budynku, w którym mieszka kilka rodzin, Enter "
+     "je wylicza: Enter na jednej nią gra, Backspace wraca do parcel. Aby wyprowadzić rodzinę, naciśnij przycisk "
+     "wyprowadzki w panelu rodzin, potem Enter na jej parceli lub na rodzinie w budynku; gra prosi o "
+     "potwierdzenie."},
     // Control state
     {Str::Checked, "zaznaczone"},
     {Str::NotChecked, "niezaznaczone"},
@@ -100,6 +103,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "parcele"},
     {Str::LotFamily, "rodzina %s"},
+    {Str::ChooseFamilyInPanel, "%s: wybierz tę rodzinę w panelu parceli, a potem Wejdź na parcelę"},
     {Str::LotForSale, "na sprzedaż"},
     {Str::LotCommunity, "parcela publiczna"},
     {Str::LotApartmentsEmpty, "blok mieszkalny, bez lokatorów"},

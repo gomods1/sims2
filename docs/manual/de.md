@@ -63,6 +63,10 @@ Die erste Gruppe der Nachbarschaft ist **Grundstücke**: jedes sagt seinen Namen
 
 Um eine Familie einziehen zu lassen, wähle die Familie im Familienbehälter (der Familienleiste) und drücke dann Eingabe auf einem Grundstück: das Spiel fragt, ob sie einziehen soll und was es kostet.
 
+Wohnen mehrere Familien in einem Apartmenthaus, listet Eingabe auf dem Gebäude sie mit ihren Mitgliedern und ihrem Geld auf; Rücktaste geht zurück zu den Grundstücken. Eingabe auf einer Familie spielt sie: der Mod wählt ihre Wohnung in der Leiste des Spiels und betritt das Grundstück. Gelingt das nicht, bleibt die Leiste offen: wähle die Familie dort und dann Grundstück betreten.
+
+Um eine Familie ausziehen zu lassen, drücke in der Familienleiste die Schaltfläche zum Ausziehen, dann Eingabe auf dem Grundstück der Familie oder auf der Familie in der Liste eines Gebäudes. Das Spiel fragt nach einer Bestätigung, und du antwortest.
+
 ## Eine Familie und Sims erstellen
 
 „Familie erstellen“, „Einen Sim erstellen“ und „Haustier erstellen“ sind Gruppen wie jeder Bildschirm:

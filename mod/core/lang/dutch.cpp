@@ -36,7 +36,10 @@ const Translation kEntries[] = {
      "Escape stopt."},
     {Str::KeysNeighborhood,
      "Buurt: eerst de lijst met kavels, Enter opent het paneel van een kavel. Om een gezin te laten verhuizen, "
-     "kies het in de gezinnenbak en druk Enter op een kavel. Tab de panelen."},
+     "kies het in de gezinnenbak en druk Enter op een kavel. Tab de panelen. Bij een gebouw waar meerdere "
+     "gezinnen wonen, toont Enter ze: Enter op een gezin speelt het, Backspace gaat terug naar de kavels. Om een "
+     "gezin te laten vertrekken, druk op de verhuisknop in het gezinnenpaneel, dan Enter op zijn kavel of op het "
+     "gezin in een gebouw; het spel vraagt om bevestiging."},
     // Control state
     {Str::Checked, "aangevinkt"},
     {Str::NotChecked, "niet aangevinkt"},
@@ -101,6 +104,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "kavels"},
     {Str::LotFamily, "familie %s"},
+    {Str::ChooseFamilyInPanel, "%s: kies dit gezin in het paneel van de kavel en dan Kavel betreden"},
     {Str::LotForSale, "te koop"},
     {Str::LotCommunity, "gemeenschapskavel"},
     {Str::LotApartmentsEmpty, "appartementengebouw, zonder huurders"},

@@ -33,7 +33,10 @@ const Translation kEntries[] = {
      "kezdetet, Enter épít a jeltől, Ctrl+Enter bont, Home vissza a Simhez, R ismétel, Escape kilép."},
     {Str::KeysNeighborhood,
      "Szomszédság: először a telkek listája, az Enter megnyitja a telek paneljét. Család beköltöztetéséhez "
-     "válaszd ki a családtárolóban, majd nyomj Entert egy telken. Tab a panelek."},
+     "válaszd ki a családtárolóban, majd nyomj Entert egy telken. Tab a panelek. Olyan épületen, ahol több "
+     "család él, az Enter felsorolja őket: egy családon az Enter azzal játszik, a Backspace visszalép a "
+     "telkekhez. Család kiköltöztetéséhez nyomd meg a családpanel kiköltöztetés gombját, majd Entert a telkén "
+     "vagy az épületben a családon; a játék megerősítést kér."},
     // Control state
     {Str::Checked, "bejelölve"},
     {Str::NotChecked, "nincs bejelölve"},
@@ -98,6 +101,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "telkek"},
     {Str::LotFamily, "%s család"},
+    {Str::ChooseFamilyInPanel, "%s: válaszd ki ezt a családot a telek paneljén, majd Belépés a telekre"},
     {Str::LotForSale, "eladó"},
     {Str::LotCommunity, "közösségi telek"},
     {Str::LotApartmentsEmpty, "társasház, lakók nélkül"},

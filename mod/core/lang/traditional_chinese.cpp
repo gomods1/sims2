@@ -26,7 +26,9 @@ const Translation kEntries[] = {
     {Str::KeysBuild,
      "建造：方向鍵移動角點，加 Shift 移動五格，Page Up 和 Page Down 切換樓層，空白鍵標記起點，Enter 從起點建造，Ctrl+Enter 拆除，Home 回到模擬市民處，R "
      "重複，Escape 離開。"},
-    {Str::KeysNeighborhood, "街坊：首先是地段清單，Enter 開啟地段面板。要讓家庭入住，先在家庭箱中選中家庭，再在地段上按 Enter。Tab 切換面板。"},
+    {Str::KeysNeighborhood,
+     "街坊：首先是地段清單，Enter 開啟地段面板。要讓家庭入住，先在家庭箱中選中家庭，再在地段上按 Enter。Tab 切換面板。在住著多個家庭的樓房上按 Enter 會列出這些家庭：在某個家庭上按 Enter "
+     "即可遊玩，Backspace 返回地段。要讓家庭搬走，先按家庭面板中的搬走按鈕，再在該家庭的地段上或樓房中的該家庭上按 Enter；遊戲會要求確認。"},
     // Control state
     {Str::Checked, "已核取"},
     {Str::NotChecked, "未核取"},
@@ -91,6 +93,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "地段"},
     {Str::LotFamily, "%s家"},
+    {Str::ChooseFamilyInPanel, "%s：請在地段面板中選擇這個家庭，然後進入地段"},
     {Str::LotForSale, "待售"},
     {Str::LotCommunity, "公共地段"},
     {Str::LotApartmentsEmpty, "公寓大樓，無住戶"},

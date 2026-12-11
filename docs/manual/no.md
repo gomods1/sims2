@@ -63,6 +63,10 @@ Nabolagets første gruppe er **tomter**: hver tomt sier navnet sitt, slaget sitt
 
 For å flytte inn en familie velger du familien i familiebeholderen (familiepanelet), og trykker deretter Enter på en tomt: spillet spør om de skal flytte inn og hva det koster.
 
+Når flere familier bor i samme leilighetsbygg, viser Enter på bygget dem med medlemmer og penger; Backspace går tilbake til tomtene. Enter på en familie spiller den: modden velger leiligheten dens i spillets panel og går inn på tomten. Hvis det ikke går, blir panelet stående åpent: velg familien der og deretter Gå inn på tomten.
+
+For å flytte ut en familie, trykk på flytteknappen i familiepanelet, deretter Enter på familiens tomt eller på familien i en bygnings liste. Spillet ber om bekreftelse, og du svarer.
+
 ## Lage en familie og simmer
 
 Lag familie, Lag sim og Lag kjæledyr er grupper som alle andre skjermer:

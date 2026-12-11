@@ -63,6 +63,10 @@ Le premier groupe du quartier est **terrains** : chacun dit son nom, son type, q
 
 Pour installer une famille, choisissez-la dans la réserve de familles (le panneau des familles), puis appuyez sur Entrée sur un terrain : le jeu demande s'il faut l'y installer et ce que cela coûte.
 
+Quand plusieurs familles vivent dans un même immeuble d'appartements, Entrée sur l'immeuble les liste, avec leurs membres et leurs fonds ; Retour arrière revient aux terrains. Entrée sur une famille la joue : le mod choisit son appartement dans le panneau du jeu et entre sur le terrain. S'il n'y arrive pas, le panneau reste ouvert : choisissez-y la famille, puis Accéder au terrain.
+
+Pour faire déménager une famille, appuyez sur Déménager la famille dans le panneau Familles, puis Entrée sur le terrain de la famille, ou sur la famille dans la liste d'un immeuble. Le jeu demande de confirmer, et c'est vous qui répondez.
+
 ## Créer une famille et des Sims
 
 Créer une famille, Créer un Sim et Créer un animal sont des groupes comme n'importe quel écran :

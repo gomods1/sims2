@@ -34,7 +34,10 @@ const Translation kEntries[] = {
      "l'inizio, Invio costruisce dal segno, Ctrl+Invio rimuove, Home torna al Sim, R ripete, Esc esce."},
     {Str::KeysNeighborhood,
      "Quartiere: prima la lista dei lotti, Invio apre il pannello di un lotto. Per trasferire una famiglia, "
-     "sceglila nel contenitore delle famiglie e premi Invio su un lotto. Tab i pannelli."},
+     "sceglila nel contenitore delle famiglie e premi Invio su un lotto. Tab i pannelli. Su un edificio dove "
+     "vivono più famiglie, Invio le elenca: Invio su una la gioca, Backspace torna ai lotti. Per far traslocare "
+     "una famiglia, premi il pulsante del trasloco nel pannello delle famiglie, poi Invio sul suo lotto, o sulla "
+     "famiglia in un edificio; il gioco chiede di confermare."},
     // Control state
     {Str::Checked, "selezionata"},
     {Str::NotChecked, "non selezionata"},
@@ -99,6 +102,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "lotti"},
     {Str::LotFamily, "famiglia %s"},
+    {Str::ChooseFamilyInPanel, "%s: scegli questa famiglia nel pannello del lotto, poi Entra nel lotto"},
     {Str::LotForSale, "in vendita"},
     {Str::LotCommunity, "lotto comunitario"},
     {Str::LotApartmentsEmpty, "condominio, senza inquilini"},

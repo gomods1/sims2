@@ -32,7 +32,9 @@ const Translation kEntries[] = {
      "staví od značky, Ctrl+Enter odstraní, Home zpět k Simovi, R zopakuje, Escape ukončí."},
     {Str::KeysNeighborhood,
      "Sousedství: nejprve seznam pozemků, Enter otevře panel pozemku. Chcete-li nastěhovat rodinu, vyberte ji v "
-     "zásobníku rodin a stiskněte Enter na pozemku. Tab panely."},
+     "zásobníku rodin a stiskněte Enter na pozemku. Tab panely. Na budově, kde žije více rodin, je Enter vypíše: "
+     "Enter na jedné ji hraje, Backspace se vrátí k pozemkům. Chcete-li rodinu vystěhovat, stiskněte tlačítko "
+     "vystěhování v panelu rodin, potom Enter na jejím pozemku nebo na rodině v budově; hra požádá o potvrzení."},
     // Control state
     {Str::Checked, "zaškrtnuto"},
     {Str::NotChecked, "nezaškrtnuto"},
@@ -97,6 +99,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "parcely"},
     {Str::LotFamily, "rodina %s"},
+    {Str::ChooseFamilyInPanel, "%s: vyberte tuto rodinu v panelu pozemku a potom Vstoupit na pozemek"},
     {Str::LotForSale, "na prodej"},
     {Str::LotCommunity, "veřejná parcela"},
     {Str::LotApartmentsEmpty, "bytový dům, bez nájemníků"},

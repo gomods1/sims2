@@ -63,6 +63,10 @@ O primeiro grupo da vizinhança é **lotes**: cada um diz seu nome, seu tipo, qu
 
 Para mudar uma família, escolha-a na caixa de famílias (o painel de famílias) e pressione Enter em um lote: o jogo pergunta se deve mudá-la para lá e quanto custa.
 
+Quando várias famílias moram no mesmo prédio de apartamentos, Enter no prédio as lista, com os membros e o dinheiro; Backspace volta aos lotes. Enter numa família a joga: o mod escolhe o apartamento dela no painel do jogo e entra no lote. Se não conseguir, o painel fica aberto: escolha ali a família e depois Entrar no lote.
+
+Para mudar uma família para fora, pressione o botão de mudança do painel de famílias e depois Enter no lote da família, ou na família na lista de um prédio. O jogo pede confirmação, e você responde.
+
 ## Criar uma família e Sims
 
 Criar uma Família, Criar um Sim e Criar um Animal são grupos como qualquer tela:

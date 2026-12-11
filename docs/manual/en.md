@@ -85,6 +85,10 @@ The neighborhood's first group is **lots**: each says its name, its kind, who li
 To move a family in, choose the family in the family bin (the families panel), then press Enter
 on a lot: the game asks whether to move them in and what it costs.
 
+When several families live in one apartment building, Enter on it lists them, with their members and funds; Backspace goes back to the lots. Enter on a family plays it: the mod chooses its apartment in the game's panel and enters the lot. If it cannot, the panel stays open: choose the family there, then Enter Lot.
+
+To move a family out, press the Families panel's button for moving a family out, then Enter on the family's lot, or on the family in a building's list. The game asks for confirmation, and you answer it.
+
 ## Creating a family and Sims
 
 Create a Family, Create a Sim and Create a Pet are groups like any screen:

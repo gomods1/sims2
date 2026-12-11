@@ -34,7 +34,10 @@ const Translation kEntries[] = {
      "Enter constrói a partir da marca, Ctrl+Enter remove, Home volta ao Sim, R repete, Esc sai."},
     {Str::KeysNeighborhood,
      "Vizinhança: primeiro a lista de lotes, Enter abre o painel de um lote. Para mudar uma família, escolha-a "
-     "na caixa de famílias e pressione Enter num lote. Tab os painéis."},
+     "na caixa de famílias e pressione Enter num lote. Tab os painéis. Num prédio onde moram várias famílias, "
+     "Enter lista-as: Enter numa delas a joga, Backspace volta aos lotes. Para mudar uma família para fora, "
+     "pressione o botão de mudança do painel de famílias e depois Enter no lote dela, ou na família num prédio; "
+     "o jogo pede confirmação."},
     // Control state
     {Str::Checked, "marcado"},
     {Str::NotChecked, "não marcado"},
@@ -99,6 +102,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "lotes"},
     {Str::LotFamily, "família %s"},
+    {Str::ChooseFamilyInPanel, "%s: escolha esta família no painel do lote e depois Entrar no lote"},
     {Str::LotForSale, "à venda"},
     {Str::LotCommunity, "lote comunitário"},
     {Str::LotApartmentsEmpty, "prédio de apartamentos, sem inquilinos"},

@@ -35,7 +35,10 @@ const Translation kEntries[] = {
      "repite; Escape sale."},
     {Str::KeysNeighborhood,
      "Barrio: primero la lista de solares; Intro abre el panel del solar. Para mudar una familia, elígela en el "
-     "contenedor de familias y pulsa Intro sobre un solar. Tab, los paneles."},
+     "contenedor de familias y pulsa Intro sobre un solar. Tab, los paneles. En un edificio donde viven varias "
+     "familias, Intro las lista: Intro sobre una la juega, Retroceso vuelve a los solares. Para mudar fuera a "
+     "una familia, pulsa el botón de mudanza del panel de familias y luego Intro sobre su solar, o sobre la "
+     "familia en un edificio; el juego pide confirmación."},
     // Control state
     {Str::Checked, "marcado"},
     {Str::NotChecked, "no marcado"},
@@ -100,6 +103,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "solares"},
     {Str::LotFamily, "familia %s"},
+    {Str::ChooseFamilyInPanel, "%s: elige esta familia en el panel del solar y luego Entrar en el solar"},
     {Str::LotForSale, "en venta"},
     {Str::LotCommunity, "solar comunitario"},
     {Str::LotApartmentsEmpty, "edificio de apartamentos, sin inquilinos"},

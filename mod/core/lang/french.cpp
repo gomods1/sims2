@@ -36,7 +36,10 @@ const Translation kEntries[] = {
      "Sim ; R répète ; Échap quitte."},
     {Str::KeysNeighborhood,
      "Quartier : d'abord la liste des terrains ; Entrée ouvre le panneau d'un terrain. Pour installer une "
-     "famille, choisissez-la dans la réserve de familles puis Entrée sur un terrain. Tab, les panneaux."},
+     "famille, choisissez-la dans la réserve de familles puis Entrée sur un terrain. Tab, les panneaux. Sur un "
+     "immeuble où vivent plusieurs familles, Entrée les liste : Entrée sur l'une la joue, Retour arrière revient "
+     "aux terrains. Pour faire déménager une famille, appuyez sur Déménager la famille dans le panneau Familles, "
+     "puis Entrée sur son terrain, ou sur la famille dans un immeuble ; le jeu demande de confirmer."},
     // Control state
     {Str::Checked, "coché"},
     {Str::NotChecked, "non coché"},
@@ -101,6 +104,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "terrains"},
     {Str::LotFamily, "famille %s"},
+    {Str::ChooseFamilyInPanel, "%s : choisissez cette famille dans le panneau du terrain, puis Accéder au terrain"},
     {Str::LotForSale, "à vendre"},
     {Str::LotCommunity, "terrain communautaire"},
     {Str::LotApartmentsEmpty, "immeuble d'appartements, sans locataires"},

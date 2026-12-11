@@ -29,7 +29,9 @@ const Translation kEntries[] = {
      "건축: 화살표로 모서리 이동, Shift와 함께 다섯 칸, Page Up과 Page Down으로 층, 스페이스로 시작점, Enter로 시작점부터 건설, Ctrl+Enter로 철거, "
      "Home으로 심에게, R 반복, Escape 종료."},
     {Str::KeysNeighborhood,
-     "동네: 먼저 부지 목록, Enter로 부지 패널을 엽니다. 가족을 이사시키려면 가족 보관함에서 가족을 고르고 부지에서 Enter를 누르세요. Tab 패널."},
+     "동네: 먼저 부지 목록, Enter로 부지 패널을 엽니다. 가족을 이사시키려면 가족 보관함에서 가족을 고르고 부지에서 Enter를 누르세요. Tab 패널. 여러 가족이 사는 건물에서는 "
+     "Enter로 가족 목록이 나옵니다. 가족에서 Enter를 누르면 그 가족을 플레이하고, Backspace는 부지로 돌아갑니다. 가족을 이사 내보내려면 가족 패널의 이사 버튼을 누른 다음, 그 "
+     "부지나 건물 안의 가족에서 Enter를 누르세요. 게임이 확인을 요청합니다."},
     // Control state
     {Str::Checked, "체크됨"},
     {Str::NotChecked, "체크 안 됨"},
@@ -94,6 +96,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "부지"},
     {Str::LotFamily, "%s 가족"},
+    {Str::ChooseFamilyInPanel, "%s: 부지 패널에서 이 가족을 고른 다음 부지 들어가기를 누르세요"},
     {Str::LotForSale, "매물"},
     {Str::LotCommunity, "공공 부지"},
     {Str::LotApartmentsEmpty, "아파트 건물, 입주자 없음"},

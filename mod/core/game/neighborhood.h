@@ -40,6 +40,14 @@ bool ShowLotInfo(int lotId, int arg2, int mode);
 // With a family chosen in the family bin (the move-in tool), a click on a lot as the mouse makes
 // it: the game then asks what it asks (buy the lot, move in). False when no family is chosen.
 bool ClickLotWithTool(int lotId);
+// The lot panel's "Déménager la famille" button arms cTSUserToolEvictFamily.
+bool EvictToolArmed();
+// With that tool armed: clicks `lotId` for exactly this household (an apartment building holds
+// several). The game asks its own question; the player answers it. False when not armed.
+bool EvictFamily(int lotId, int familyId);
+// Opens the lot panel for this household, chooses its unit in the apartment panel and presses
+// "Enter Lot". False, with the panel left open for the player, when the unit is not found once.
+bool EnterLotAs(int lotId, int familyId, const std::string& familyName);
 void InitNeighborhoodHooks();  // from InitHooks
 
 }  // namespace game

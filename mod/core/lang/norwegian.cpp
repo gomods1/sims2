@@ -34,7 +34,10 @@ const Translation kEntries[] = {
      "Enter bygger fra merket, Ctrl+Enter fjerner, Home tilbake til simen, R gjentar, Escape avslutter."},
     {Str::KeysNeighborhood,
      "Nabolag: først listen over tomter, Enter åpner en tomts panel. For å flytte inn en familie, velg den i "
-     "familiebeholderen og trykk Enter på en tomt. Tab panelene."},
+     "familiebeholderen og trykk Enter på en tomt. Tab panelene. På en bygning der flere familier bor, viser "
+     "Enter dem: Enter på en spiller den, Backspace går tilbake til tomtene. For å flytte ut en familie, trykk "
+     "på flytteknappen i familiepanelet, deretter Enter på tomten dens eller på familien i en bygning; spillet "
+     "ber om bekreftelse."},
     // Control state
     {Str::Checked, "avmerket"},
     {Str::NotChecked, "ikke avmerket"},
@@ -99,6 +102,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "tomter"},
     {Str::LotFamily, "familien %s"},
+    {Str::ChooseFamilyInPanel, "%s: velg denne familien i tomtens panel og deretter Gå inn på tomten"},
     {Str::LotForSale, "til salgs"},
     {Str::LotCommunity, "felles tomt"},
     {Str::LotApartmentsEmpty, "leilighetsbygg, ingen leietakere"},

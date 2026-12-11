@@ -90,6 +90,10 @@ ott (a társasházak a lakóikkal), és a méretét („40 × 30 mező”). Az E
 Család beköltöztetéséhez válaszd ki a családot a családtárolóban (a családok panelje), majd nyomj
 Entert egy telken: a játék megkérdezi, beköltöztesse-e őket, és mennyibe kerül.
 
+Ha egy társasházban több család él, az épületen az Enter felsorolja őket a tagjaikkal és a pénzükkel; a Backspace visszalép a telkekhez. Egy családon az Enter azzal játszik: a mod kiválasztja a lakását a játék paneljén, és belép a telekre. Ha ez nem sikerül, a panel nyitva marad: ott válaszd ki a családot, majd Belépés a telekre.
+
+Család kiköltöztetéséhez nyomd meg a családpanel kiköltöztetés gombját, majd Entert a család telkén vagy a családon egy épület listájában. A játék megerősítést kér, és te válaszolsz.
+
 ## Család és Simek készítése
 
 A Család készítése, a Sim készítése és a Háziállat készítése ugyanolyan csoportok, mint bármelyik

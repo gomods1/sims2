@@ -11,6 +11,13 @@ namespace nav::neighborhood {
 bool ViewActive();              // the neighborhood's control panel is on screen
 Group LotsGroup();              // kLotsGroup: every lot, homes of families first
 std::vector<std::string> LotDetails(const Item& it);
-void OpenLot(const Item& it);   // shows the lot info panel for it
+// Enter on a lot: the move-in tool's click, else a building's families listed (true: the lots
+// group now lists them), else with "Déménager la famille" armed its family moved out, else the
+// lot info panel.
+bool OpenLot(const Item& it);
+// Enter on one of a building's families: moves it out with "Déménager la famille" armed, else
+// plays it (its unit chosen in the apartment panel, then "Enter Lot").
+void OpenFamily(const Item& it);
+int CloseLot();                 // Backspace: the lots again; the building that was open, 0 none
 
 }  // namespace nav::neighborhood

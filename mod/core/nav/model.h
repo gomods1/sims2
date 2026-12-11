@@ -27,6 +27,9 @@ enum class Role {
     LotObject,  // a thing of the lot (number = its object id): Enter its interactions
     InventoryItem,  // an item of a Sim's inventory (number = its token, widget = the inventory page):
                     // Enter takes it out to place it on the lot
+    LotFamily,  // one of the families living in an apartment building, listed by Enter on the
+                // building (number = family = its id): Enter plays it, or with the game's
+                // "Déménager la famille" tool armed moves it out
     ModManual,  // the "mod help" group's buttons: Enter says this screen's keys, as Control+F1
                 // does (number 1), or opens the manual (number 2, nav/manual.h)
 };

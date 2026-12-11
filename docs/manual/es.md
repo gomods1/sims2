@@ -63,6 +63,10 @@ El primer grupo del barrio es **solares**: cada uno dice su nombre, su tipo, qui
 
 Para mudar una familia, elígela en el contenedor de familias (el panel de familias) y pulsa Intro sobre un solar: el juego pregunta si quieres mudarla y cuánto cuesta.
 
+Cuando varias familias viven en un mismo edificio de apartamentos, Intro sobre el edificio las lista, con sus miembros y sus fondos; Retroceso vuelve a los solares. Intro sobre una familia la juega: el mod elige su apartamento en el panel del juego y entra en el solar. Si no puede, el panel queda abierto: elige allí la familia y luego Entrar en el solar.
+
+Para mudar fuera a una familia, pulsa el botón de mudanza del panel de familias y luego Intro sobre el solar de la familia, o sobre la familia en la lista de un edificio. El juego pide confirmación, y respondes tú.
+
 ## Crear una familia y Sims
 
 Crear una familia, Crear un Sim y Crear una mascota son grupos como cualquier pantalla:

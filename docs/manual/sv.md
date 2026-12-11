@@ -63,6 +63,10 @@ Grannskapets första grupp är **tomter**: varje tomt säger sitt namn, sin sort
 
 För att flytta in en familj väljer du familjen i familjekorgen (familjepanelen) och trycker sedan Enter på en tomt: spelet frågar om de ska flytta in och vad det kostar.
 
+När flera familjer bor i samma lägenhetshus listar Enter på huset dem, med medlemmar och pengar; Backspace går tillbaka till tomterna. Enter på en familj spelar den: modden väljer dess lägenhet i spelets panel och går in på tomten. Om det inte går förblir panelen öppen: välj familjen där och sedan Gå in på tomten.
+
+För att flytta ut en familj, tryck på flyttknappen i familjepanelen, sedan Enter på familjens tomt eller på familjen i en byggnads lista. Spelet ber om bekräftelse, och du svarar.
+
 ## Skapa en familj och simmar
 
 Skapa en familj, Skapa en sim och Skapa ett husdjur är grupper som vilken skärm som helst:

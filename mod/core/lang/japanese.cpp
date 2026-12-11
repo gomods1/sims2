@@ -26,7 +26,9 @@ const Translation kEntries[] = {
      "、Escapeで終了。"},
     {Str::KeysBuild,
      "建築：矢印で角を移動、Shiftで5マス、Page UpとPage Downで階、スペースで始点、Enterで始点から建てる、Ctrl+Enterで撤去、Homeでシムの所へ、Rで繰り返し、Escapeで終了。"},
-    {Str::KeysNeighborhood, "近所：最初に区画の一覧、Enterで区画のパネルを開く。家族を引っ越させるには、家族一覧で家族を選び、区画でEnter。Tabでパネル。"},
+    {Str::KeysNeighborhood,
+     "近所：最初に区画の一覧、Enterで区画のパネルを開く。家族を引っ越させるには、家族一覧で家族を選び、区画でEnter。Tabでパネル。複数の家族が住む建物ではEnterで家族を一覧表示し、家族でEnterを押すと"
+     "その家族をプレイ、Backspaceで区画に戻ります。家族を引っ越させるには、家族パネルの引っ越しボタンを押し、その区画、または建物の中の家族でEnterを押します。ゲームが確認を求めます。"},
     // Control state
     {Str::Checked, "チェック"},
     {Str::NotChecked, "チェックなし"},
@@ -91,6 +93,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "区画"},
     {Str::LotFamily, "%s家"},
+    {Str::ChooseFamilyInPanel, "%s：区画のパネルでこの家族を選び、区画に入るを押してください"},
     {Str::LotForSale, "売り出し中"},
     {Str::LotCommunity, "コミュニティ区画"},
     {Str::LotApartmentsEmpty, "アパート、入居者なし"},

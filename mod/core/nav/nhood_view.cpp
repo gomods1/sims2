@@ -6,6 +6,7 @@
 #include "../game/gz.h"
 #include "../game/neighborhood.h"
 #include "../game/rtti.h"
+#include "../speech/speech.h"
 #include "../util/strings.h"
 #include "../util/text.h"
 #include "buffers.h"
@@ -52,6 +53,18 @@ std::string Status(const LotEntry& lot, const std::vector<FamilyEntry>& resident
     return S(Str::LotForSale);
 }
 
+// The building whose families are listed (Enter on it), 0 when the lots are.
+int g_openLot = 0;
+
+std::vector<FamilyEntry> LotResidents(int lotId, const std::vector<LotEntry>& lots,
+                                      const std::vector<FamilyEntry>& families) {
+    for (const LotEntry& lot : lots)
+        if (lot.id == lotId) return Residents(lot, lots, families);
+    return {};
+}
+
+std::vector<FamilyEntry> LotResidents(int lotId) { return LotResidents(lotId, game::Lots(), game::Families()); }
+
 bool HasProcShown(Ptr w, const char* procClass, int depth) {
     if (!w || depth > 12 || !game::Visible(w)) return false;
     if (game::IsKindOf(game::Rd<Ptr>(w + 0x12c), procClass)) return true;
@@ -70,6 +83,25 @@ Group LotsGroup() {
     g.name = S(Str::GroupLots);
     std::vector<LotEntry> lots = game::Lots();
     std::vector<FamilyEntry> families = game::Families();
+    // A building's families, one level down (Enter on it; Backspace back, as a kind's things).
+    if (g_openLot) {
+        std::vector<FamilyEntry> residents = LotResidents(g_openLot, lots, families);
+        if (residents.size() > 1) {
+            for (const LotEntry& lot : lots)
+                if (lot.id == g_openLot) g.name = lot.name;
+            for (const FamilyEntry& f : residents) {
+                Item it;
+                it.role = Role::LotFamily;
+                it.number = f.id;
+                it.family = f.id;
+                it.value = f.name;
+                it.label = util::Format(S(Str::FamilySummary), f.name.c_str(), f.members, util::Money(f.funds).c_str());
+                g.items.push_back(it);
+            }
+            return g;
+        }
+        g_openLot = 0;  // one family left (the other moved out): the lots again
+    }
     struct Row {
         Item item;
         bool home;
@@ -115,11 +147,42 @@ std::vector<std::string> LotDetails(const Item& it) {
     return lines;
 }
 
-void OpenLot(const Item& it) {
+bool OpenLot(const Item& it) {
     // A family chosen in the family bin: the lot is clicked with the game's move-in tool, which
-    // asks whether to move the family there (and at what cost). Otherwise the lot's panel opens.
-    if (game::ClickLotWithTool(it.number)) return;
+    // asks whether to move the family there (and at what cost).
+    if (game::ClickLotWithTool(it.number)) return false;
+    std::vector<FamilyEntry> residents = LotResidents(it.number);
+    // Several families in one building: the player chooses one (to play it, or to move it out).
+    if (residents.size() > 1) {
+        g_openLot = it.number;
+        return true;
+    }
+    // "Déménager la famille" armed on a house: its only family.
+    if (game::EvictToolArmed() && residents.size() == 1) {
+        game::EvictFamily(it.number, residents[0].id);
+        return false;
+    }
     game::ShowLotInfo(it.number, it.family, 0);
+    return false;
+}
+
+void OpenFamily(const Item& it) {
+    int lot = g_openLot;
+    if (!lot) return;
+    if (game::EvictToolArmed()) {
+        game::EvictFamily(lot, it.family);
+        return;
+    }
+    // Entering the lot leaves the neighborhood; if the unit is not found the panel stays open
+    // and the player chooses there.
+    g_openLot = 0;
+    if (!game::EnterLotAs(lot, it.family, it.value)) speech::Say(util::Format(S(Str::ChooseFamilyInPanel), it.value.c_str()));
+}
+
+int CloseLot() {
+    int was = g_openLot;
+    g_openLot = 0;
+    return was;
 }
 
 }  // namespace nav::neighborhood

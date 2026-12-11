@@ -88,6 +88,10 @@ asuu (kerrostalot asukkaineen), ja kokonsa ("40 kertaa 30 ruutua"). Enter tontin
 Muuttaaksesi perheen tontille valitse perhe perhesäiliöstä (perheiden paneeli) ja paina sitten
 Enter tontin kohdalla: peli kysyy, muutetaanko perhe sinne ja mitä se maksaa.
 
+Kun samassa kerrostalossa asuu useita perheitä, Enter talon kohdalla luettelee ne jäsenineen ja rahoineen; Askelpalautin palaa tontteihin. Enter perheen kohdalla pelaa sitä: modi valitsee sen asunnon pelin paneelista ja siirtyy tontille. Jos se ei onnistu, paneeli jää auki: valitse perhe siellä ja sitten Siirry tontille.
+
+Muuttaaksesi perheen pois paina perhepaneelin poismuuttopainiketta ja sitten Enter perheen tontin tai rakennuksen luettelon perheen kohdalla. Peli pyytää vahvistusta, ja sinä vastaat.
+
 ## Perheen ja simien luominen
 
 Luo perhe, Luo simi ja Luo lemmikki ovat ryhmiä kuten mikä tahansa näkymä:

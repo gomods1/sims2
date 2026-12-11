@@ -36,7 +36,10 @@ const Translation kEntries[] = {
      "lopettaa."},
     {Str::KeysNeighborhood,
      "Naapurusto: ensin tonttien luettelo, Enter avaa tontin paneelin. Muuttaaksesi perheen, valitse se "
-     "perhesäiliöstä ja paina Enter tontin kohdalla. Tab paneelit."},
+     "perhesäiliöstä ja paina Enter tontin kohdalla. Tab paneelit. Rakennuksessa, jossa asuu useita perheitä, "
+     "Enter luettelee ne: Enter perheen kohdalla pelaa sitä, Askelpalautin palaa tontteihin. Muuttaaksesi "
+     "perheen pois paina perhepaneelin poismuuttopainiketta ja sitten Enter sen tontin tai rakennuksen perheen "
+     "kohdalla; peli pyytää vahvistusta."},
     // Control state
     {Str::Checked, "valittu"},
     {Str::NotChecked, "ei valittu"},
@@ -101,6 +104,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "tontit"},
     {Str::LotFamily, "perhe %s"},
+    {Str::ChooseFamilyInPanel, "%s: valitse tämä perhe tontin paneelista ja sitten Siirry tontille"},
     {Str::LotForSale, "myytävänä"},
     {Str::LotCommunity, "yleinen tontti"},
     {Str::LotApartmentsEmpty, "kerrostalo, ei asukkaita"},

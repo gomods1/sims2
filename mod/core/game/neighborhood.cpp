@@ -104,23 +104,97 @@ void InitNeighborhoodHooks() {
              (void**)&g_lotAtScreen);
 }
 
+namespace {
+
+// A click of the tool on `lotId`, as the mouse makes it: down (4), then up (5), through the
+// tools' dispatcher (ToolMessage, its 4 stack arguments; the 3 passed before 2026-11-29 left the
+// stack 4 bytes off). LotAtScreen answers with the lot. A dialog the click opens runs its loop
+// inside this call; the mod keeps ticking meanwhile, so the player hears and answers it.
+bool ClickLot(Ptr tool, int lotId) {
+    const int x = 1280, y = 640;
+    MouseMove(x, y);  // the tool reads mouse input only while a cursor shows
+    g_forcedLot = lotId;
+    bool ok = ToolMessage(tool, 0, addr::nhoodtool::kMsgDown, x, y);
+    ok = ok && ToolMessage(tool, 0, addr::nhoodtool::kMsgUp, x, y);
+    g_forcedLot = -1;
+    return ok;
+}
+
+void FindWindows(Ptr w, bool (*match)(Ptr), std::vector<Ptr>& out, int depth) {
+    if (!w || depth > 30 || !Visible(w)) return;
+    if (match(w)) out.push_back(w);
+    for (Ptr c : Children(w)) FindWindows(c, match, out, depth + 1);
+}
+
+// The apartment panel's units (UI script 0x08000600, ids 0x000dN00 for unit N): its family name
+// and size text is 0x000dN21 ("Dupont (3)"), its "choose family button" 0x000dN22.
+bool IsUnitName(Ptr w) {
+    uint32_t id = WinId(w);
+    uint32_t unit = (id >> 8) & 0xff;
+    return (id & 0xffff00ff) == 0x000d0021 && unit >= 1 && unit <= 0x20;
+}
+
+bool NameMatches(const std::string& caption, const std::string& name) {
+    return !name.empty() &&
+           (caption == name || (caption.size() > name.size() + 1 && caption.compare(0, name.size(), name) == 0 &&
+                                caption[name.size()] == ' ' && caption[name.size() + 1] == '('));
+}
+
+}  // namespace
+
 bool ClickLotWithTool(int lotId) {
     Ptr tool = CurrentTool();
     // The neighborhood's tool is always this one; it moves a family only once one is chosen.
     if (!IsKindOf(tool, "cTSUserToolNeighborhoodMoveIn") || !Rd<int>(tool + addr::nhoodtool::kChosenFamily)) return false;
-    typedef void(__thiscall * DispatchFn)(Ptr, int, int, int*);
-    Ptr vt = Rd<Ptr>(tool);
-    auto dispatch = InImage(vt) ? (DispatchFn)Rd<Ptr>(vt + addr::nhoodtool::kSlotDispatch * 4) : nullptr;
-    if (!dispatch) return false;
-    int pos[2] = {1280, 640};
-    MouseMove(pos[0], pos[1]);  // the tool reads mouse input only while a cursor shows
-    g_forcedLot = lotId;
     Log("move-in tool %p: click on lot %d", (void*)tool, lotId);
-    // A dialog the click opens runs its loop inside this call; the mod keeps ticking meanwhile.
-    bool ok = Guarded([&] { dispatch(tool, 0, 4, pos); });
-    ok = ok && Guarded([&] { dispatch(tool, 0, 5, pos); });
-    g_forcedLot = -1;
-    return ok;
+    return ClickLot(tool, lotId);
+}
+
+bool EvictToolArmed() { return IsKindOf(CurrentTool(), "cTSUserToolEvictFamily"); }
+
+bool EvictFamily(int lotId, int familyId) {
+    Ptr tool = CurrentTool();
+    if (!IsKindOf(tool, "cTSUserToolEvictFamily") || familyId <= 0) return false;
+    // The game's own click (slot 17, message 3) writes the household under the mouse to +0x78;
+    // the mod writes the one the player chose, then clicks. The game then asks its own question
+    // ("Oui" / "Non"), which the player answers: the mod never confirms an eviction itself.
+    if (!WriteU32(tool + addr::nhoodtool::kEvictChosenFamily, (uint32_t)familyId)) return false;
+    Log("evict tool %p: family %d, click on lot %d (mode %d)", (void*)tool, familyId, lotId,
+        Rd<uint8_t>(tool + addr::nhoodtool::kEvictMode));
+    return ClickLot(tool, lotId);
+}
+
+bool EnterLotAs(int lotId, int familyId, const std::string& familyName) {
+    // With the family's id the dialog opens on its building; which unit "Entrer" plays is the one
+    // chosen in it (left alone, the game takes the last hovered one: Ruy instead of Dupont).
+    if (!ShowLotInfo(lotId, familyId, 0)) return false;
+    Ptr dialog = FindWindowById(MainWindow(), addr::lotinfo::kWindowId, 0);
+    std::vector<Ptr> names;
+    FindWindows(dialog, IsUnitName, names, 0);
+    Ptr unit = 0;
+    int matches = 0;
+    for (Ptr w : names)
+        if (NameMatches(Caption(w), familyName)) {
+            unit = w;
+            matches++;
+        }
+    if (matches != 1) {
+        Log("enter lot %d as %s: %d of %d units match, the panel stays open", lotId, familyName.c_str(), matches,
+            (int)names.size());
+        return false;
+    }
+    Ptr choose = FindWindowById(dialog, (WinId(unit) & 0xffffff00) | 0x22, 0);
+    Ptr enter = FindWindowById(dialog, addr::lotinfo::kApartmentEnter, 0);
+    if (!choose || !Visible(choose) || !enter || !Visible(enter)) {
+        Log("enter lot %d as %s: choose %p, enter %p not shown, the panel stays open", lotId, familyName.c_str(),
+            (void*)choose, (void*)enter);
+        return false;
+    }
+    bool chosen = Press(choose);
+    bool entered = chosen && Enabled(enter) && Press(enter);
+    Log("enter lot %d as family %d %s: choose %s, enter %s", lotId, familyId, familyName.c_str(),
+        chosen ? "pressed" : "refused", entered ? "pressed" : "refused");
+    return entered;
 }
 
 bool ShowLotInfo(int lotId, int arg2, int mode) {

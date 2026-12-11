@@ -63,6 +63,10 @@ Il primo gruppo del quartiere è **lotti**: ognuno dice il suo nome, il suo tipo
 
 Per trasferire una famiglia, sceglila nel contenitore delle famiglie (il pannello delle famiglie), poi premi Invio su un lotto: il gioco chiede se trasferirla e quanto costa.
 
+Quando più famiglie vivono nello stesso condominio, Invio sull'edificio le elenca, con i loro membri e i loro fondi; Backspace torna ai lotti. Invio su una famiglia la gioca: la mod sceglie il suo appartamento nel pannello del gioco ed entra nel lotto. Se non ci riesce, il pannello resta aperto: scegli lì la famiglia, poi Entra nel lotto.
+
+Per far traslocare una famiglia, premi il pulsante del trasloco nel pannello delle famiglie, poi Invio sul lotto della famiglia, o sulla famiglia nell'elenco di un edificio. Il gioco chiede di confermare, e rispondi tu.
+
 ## Creare una famiglia e i Sim
 
 Crea una famiglia, Crea un Sim e Crea un animale sono gruppi come qualsiasi schermata:

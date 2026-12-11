@@ -652,9 +652,21 @@ void Activate() {
         game::ClickWindow(it->widget);
         return;
     }
-    if (it->role == Role::Lot) {
-        Log("open lot %d (family %d)", it->number, it->family);
-        neighborhood::OpenLot(*it);
+    if (it->role == Role::Lot || it->role == Role::LotFamily) {
+        // A copy: the game code the click runs (a dialog's loop) refreshes the groups.
+        Item item = *it;
+        Ptr key = g.groups[g.group].key;
+        Log("open %s %d (family %d)", item.role == Role::Lot ? "lot" : "family", item.number, item.family);
+        if (item.role == Role::LotFamily) {
+            neighborhood::OpenFamily(item);
+            return;
+        }
+        if (!neighborhood::OpenLot(item)) return;
+        // a building's families, from the first
+        g.groups = Collect(g.root);
+        for (int gi = 0; gi < (int)g.groups.size(); gi++)
+            if (g.groups[gi].key == key) SetFocus(gi, 0);
+        AnnounceFocus(true);
         return;
     }
     if (it->role == Role::Level) {
@@ -772,8 +784,9 @@ bool Back() {
     if (g.group < 0) return false;
     Ptr key = g.groups[g.group].key;
     int was = world::Close(key);
+    if (!was && key == kLotsGroup) was = neighborhood::CloseLot();
     if (!was) return CatalogBack();
-    // back to the kinds or rooms, on the one that was open
+    // back to the kinds, rooms or lots, on the one that was open
     g.groups = Collect(g.root);
     for (int gi = 0; gi < (int)g.groups.size(); gi++) {
         if (g.groups[gi].key != key) continue;

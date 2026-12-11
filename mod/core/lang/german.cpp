@@ -38,7 +38,10 @@ const Translation kEntries[] = {
     {Str::KeysNeighborhood,
      "Nachbarschaft: zuerst die Liste der Grundstücke, Eingabe öffnet die Leiste eines Grundstücks. Um eine "
      "Familie einziehen zu lassen, wähle sie im Familienbehälter und drücke Eingabe auf einem Grundstück. Tab "
-     "die Leisten."},
+     "die Leisten. Bei einem Gebäude, in dem mehrere Familien wohnen, listet Eingabe sie auf: Eingabe auf einer "
+     "spielt sie, Rücktaste geht zurück zu den Grundstücken. Um eine Familie ausziehen zu lassen, drücke in der "
+     "Familienleiste die Schaltfläche zum Ausziehen, dann Eingabe auf ihrem Grundstück oder auf der Familie in "
+     "einem Gebäude; das Spiel fragt nach einer Bestätigung."},
     // Control state
     {Str::Checked, "aktiviert"},
     {Str::NotChecked, "nicht aktiviert"},
@@ -103,6 +106,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "Grundstücke"},
     {Str::LotFamily, "Familie %s"},
+    {Str::ChooseFamilyInPanel, "%s: wähle diese Familie in der Leiste des Grundstücks, dann Grundstück betreten"},
     {Str::LotForSale, "zu verkaufen"},
     {Str::LotCommunity, "Gemeinschaftsgrundstück"},
     {Str::LotApartmentsEmpty, "Wohnhaus, keine Mieter"},

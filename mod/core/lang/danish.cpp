@@ -35,7 +35,10 @@ const Translation kEntries[] = {
      "Enter bygger fra mærket, Ctrl+Enter fjerner, Home tilbage til Simmen, R gentager, Escape afslutter."},
     {Str::KeysNeighborhood,
      "Kvarter: først listen over grunde, Enter åbner en grunds panel. For at flytte en familie ind, vælg den i "
-     "familiebeholderen og tryk Enter på en grund. Tab panelerne."},
+     "familiebeholderen og tryk Enter på en grund. Tab panelerne. På en bygning hvor flere familier bor, viser "
+     "Enter dem: Enter på en spiller den, Backspace går tilbage til grundene. For at flytte en familie ud, tryk "
+     "på flytteknappen i familiepanelet, derefter Enter på dens grund eller på familien i en bygning; spillet "
+     "beder om bekræftelse."},
     // Control state
     {Str::Checked, "markeret"},
     {Str::NotChecked, "ikke markeret"},
@@ -100,6 +103,7 @@ const Translation kEntries[] = {
     // Neighborhood: lots and families
     {Str::GroupLots, "grunde"},
     {Str::LotFamily, "familien %s"},
+    {Str::ChooseFamilyInPanel, "%s: vælg denne familie i grundens panel og derefter Gå ind på grund"},
     {Str::LotForSale, "til salg"},
     {Str::LotCommunity, "fællesgrund"},
     {Str::LotApartmentsEmpty, "lejlighedsbygning, ingen lejere"},
