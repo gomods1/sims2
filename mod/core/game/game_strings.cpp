@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstring>
 #include <map>
+#include <tuple>
 #include <vector>
 
 #include "../util/game_settings.h"
@@ -356,6 +357,162 @@ std::string ObjectString(uint32_t group, unsigned instance, int index, bool engl
         if (it->second.empty() && language != 1) it->second = ParseStr(str, 1);
     }
     return index >= 0 && index < (int)it->second.size() ? it->second[index] : std::string();
+}
+
+namespace {
+
+// The Create a Sim catalog: every resource of the property set types in each pack's Catalog\Skins
+// and Catalog\Bins packages, by key; read on demand.
+struct CasResource {
+    std::wstring path;
+    uint32_t off, size;
+    bool compressed;
+};
+std::map<std::tuple<uint32_t, uint32_t, uint32_t>, CasResource> g_cas;
+bool g_casIndexed = false;
+
+bool ReadAtFile(HANDLE f, uint32_t off, void* out, uint32_t n) {
+    LARGE_INTEGER at;
+    at.QuadPart = off;
+    DWORD got = 0;
+    return SetFilePointerEx(f, at, nullptr, FILE_BEGIN) && ReadFile(f, out, n, &got, nullptr) && got == n;
+}
+
+bool IsCasType(uint32_t t) {
+    switch (t) {
+    case 0xEBCF3E27:  // clothing, hair, faces (GZPS "skin")
+    case 0xAC598EAC:  // face templates (the heads grid)
+    case 0x2C1FD8A1:  // texture overlays: makeup, eyebrows, beards, eye colours
+    case 0x0C1FE246:  // mesh overlays: glasses, jewelry, beards
+    case 0x8C93E35C:  // face archetypes
+    case 0x0C93E3DE:  // face modifiers (the face page's fine adjustments: "Eyes Up Down")
+    case 0xD1954460:  // body options: a pet's ear and tail shapes ("Dog Up Ear")
+        return true;
+    }
+    return false;
+}
+
+void IndexCasPackage(const std::wstring& path) {
+    HANDLE f = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0,
+                           nullptr);
+    if (f == INVALID_HANDLE_VALUE) return;
+    std::vector<uint8_t> head(0x60);
+    if (ReadAtFile(f, 0, head.data(), 0x60) && memcmp(head.data(), "DBPF", 4) == 0) {
+        uint32_t count = U32(head, 0x24), index = U32(head, 0x28), minor = U32(head, 0x3c);
+        uint32_t esz = minor == 2 ? 24 : 20;
+        std::vector<uint8_t> idx((size_t)count * esz);
+        if (count < 1000000 && ReadAtFile(f, index, idx.data(), (uint32_t)idx.size())) {
+            std::map<std::tuple<uint32_t, uint32_t, uint32_t>, bool> compressed;
+            for (uint32_t k = 0; k < count; k++) {
+                size_t p = (size_t)k * esz;
+                if (U32(idx, p) != kTypeDir) continue;
+                uint32_t off = U32(idx, p + esz - 8), size = U32(idx, p + esz - 4);
+                std::vector<uint8_t> dir(size);
+                if (!ReadAtFile(f, off, dir.data(), size)) continue;
+                uint32_t step = minor == 2 ? 20 : 16;
+                for (uint32_t q = 0; q + step <= size; q += step)
+                    if (IsCasType(U32(dir, q))) compressed[{U32(dir, q), U32(dir, q + 4), U32(dir, q + 8)}] = true;
+            }
+            for (uint32_t k = 0; k < count; k++) {
+                size_t p = (size_t)k * esz;
+                uint32_t type = U32(idx, p);
+                if (!IsCasType(type)) continue;
+                std::tuple<uint32_t, uint32_t, uint32_t> key{type, U32(idx, p + 4), U32(idx, p + 8)};
+                if (g_cas.count(key)) continue;  // a newer pack's
+                g_cas[key] = {path, U32(idx, p + esz - 8), U32(idx, p + esz - 4), compressed.count(key) != 0};
+            }
+        }
+    }
+    CloseHandle(f);
+}
+
+void IndexCas() {
+    if (g_casIndexed) return;
+    g_casIndexed = true;
+    ULONGLONG t0 = GetTickCount64();
+    static const wchar_t* const kPacks[] = {L"EP9", L"SP7", L"EP8", L"SP6", L"EP7", L"SP5", L"SP4", L"EP6",
+                                             L"EP5", L"EP4", L"SP2", L"SP1", L"EP3", L"EP2", L"EP1", L"Base"};
+    for (const wchar_t* pack : kPacks)
+        for (const wchar_t* sub : {L"Skins", L"Bins"}) {
+            std::wstring dir = InstallDir() + L"\\" + pack + L"\\TSData\\Res\\Catalog\\" + sub + L"\\";
+            WIN32_FIND_DATAW fd;
+            HANDLE h = FindFirstFileW((dir + L"*.package").c_str(), &fd);
+            if (h == INVALID_HANDLE_VALUE) continue;
+            do IndexCasPackage(dir + fd.cFileName);
+            while (FindNextFileW(h, &fd));
+            FindClose(h);
+        }
+    Log("Create a Sim catalog: %d property sets in %llu ms", (int)g_cas.size(), GetTickCount64() - t0);
+}
+
+// A property set's values as text: binary CPF (0xCBE750E0) or XML ("<AnyString key=...>").
+std::map<std::string, std::string> ParsePropertySet(const std::vector<uint8_t>& d) {
+    std::map<std::string, std::string> out;
+    if (d.size() >= 10 && U32(d, 0) == 0xCBE750E0) {
+        uint32_t n = U32(d, 6);
+        size_t p = 10;
+        for (uint32_t k = 0; k < n && k < 4096; k++) {
+            if (p + 8 > d.size()) break;
+            uint32_t type = U32(d, p), len = U32(d, p + 4);
+            p += 8;
+            if (p + len > d.size()) break;
+            std::string name((const char*)d.data() + p, len);
+            p += len;
+            if (type == 0x0B8BEA18) {  // string
+                if (p + 4 > d.size()) break;
+                uint32_t vlen = U32(d, p);
+                p += 4;
+                if (p + vlen > d.size()) break;
+                out[name] = std::string((const char*)d.data() + p, vlen);
+                p += vlen;
+            } else if (type == 0xCBA908E1) {  // bool
+                if (p >= d.size()) break;
+                out[name] = std::to_string(d[p]);
+                p += 1;
+            } else if (type == 0xABC78708) {  // float
+                float v;
+                if (p + 4 > d.size()) break;
+                memcpy(&v, d.data() + p, 4);
+                out[name] = std::to_string(v);
+                p += 4;
+            } else {  // uint32 (0xEB61E4F7), int32 (0x0C264712)
+                out[name] = std::to_string(U32(d, p));
+                p += 4;
+            }
+        }
+        return out;
+    }
+    std::string xml(d.begin(), d.end());
+    for (size_t at = 0; (at = xml.find("key=\"", at)) != std::string::npos;) {
+        size_t end = xml.find('"', at + 5);
+        if (end == std::string::npos) break;
+        std::string key = xml.substr(at + 5, end - at - 5);
+        size_t open = xml.find('>', end), close = open == std::string::npos ? open : xml.find('<', open);
+        if (close == std::string::npos) break;
+        out[key] = xml.substr(open + 1, close - open - 1);
+        at = close;
+    }
+    return out;
+}
+
+}  // namespace
+
+std::map<std::string, std::string> CasPropertySet(uint32_t type, uint32_t group, uint32_t instance) {
+    IndexCas();
+    auto it = g_cas.find({type, group, instance});
+    if (it == g_cas.end() || it->second.size > 1024 * 1024) return {};
+    HANDLE f = CreateFileW(it->second.path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+                           OPEN_EXISTING, 0, nullptr);
+    if (f == INVALID_HANDLE_VALUE) return {};
+    std::vector<uint8_t> raw(it->second.size);
+    bool ok = ReadAtFile(f, it->second.off, raw.data(), it->second.size);
+    CloseHandle(f);
+    if (!ok) return {};
+    if (it->second.compressed && raw.size() > 9 && raw[4] == 0x10 && raw[5] == 0xFB) {
+        size_t usz = (raw[6] << 16) | (raw[7] << 8) | raw[8];
+        raw = RefPack(raw.data() + 9, raw.size() - 9, usz);
+    }
+    return ParsePropertySet(raw);
 }
 
 int StringLanguageCode() {

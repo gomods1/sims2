@@ -37,7 +37,7 @@ Jeder Bildschirm, jeder Dialog, jede Leiste und jeder Modus funktioniert gleich.
 
 Steuerelemente sagen nach ihrem Namen, was sie sind, wie bei einem Screenreader: „Annehmen, Schalter“, „Optionen, Schalter, ausgewählt“, „Schüchtern bis Extrovertiert, Schieberegler, 6 von 10“.
 
-- **Schieberegler** (die Persönlichkeit in „Einen Sim erstellen“): Pfeil nach links und Pfeil nach rechts ändern den Wert und sagen die übrigen Punkte.
+- **Schieberegler** (die Persönlichkeit in „Einen Sim erstellen“): Pfeil nach links und Pfeil nach rechts ändern den Wert und sagen die übrigen Punkte. Pos1 und Ende gehen an seine Enden. Auf der Gesichtsseite von „Einen Sim erstellen“ und „Ein Haustier erstellen“ ist jede Feineinstellung ein Schieberegler, gesprochen als neutral oder plus oder minus von 100 (Umschalt mit Links und Rechts macht größere Schritte); eine fertige Form sagt, wie stark sie angewendet ist, und Links und Rechts ändern auch das.
 - **Textfelder** (Familien- und Sim-Namen, die Cheat-Konsole): geh mit den Pfeiltasten auf das Feld und tippe: es bekommt die Tastatur, sobald der Fokus darauf ist. Jeder Buchstabe wird wiederholt, und die Rücktaste sagt, was sie löscht. Pfeil nach links, Pfeil nach rechts, Pos1 und Ende bewegen sich im Feld und sagen das Zeichen dort; Entf sagt das Zeichen, das es entfernt.
 - **Nur lesbare Elemente**, die das Spiel beim Darüberfahren erklärt (eine Fähigkeit, ein Hobby, ein Berufsfeld): Eingabe spricht die Erklärung.
 - **Deaktivierte Steuerelemente** sagen „nicht verfügbar“ und werden nicht aktiviert.
@@ -72,7 +72,21 @@ Um eine Familie ausziehen zu lassen, drücke in der Familienleiste die Schaltfl�
 „Familie erstellen“, „Einen Sim erstellen“ und „Haustier erstellen“ sind Gruppen wie jeder Bildschirm:
 
 - Tippe den Familiennamen und die Namen jedes Sims in ihre Textfelder.
-- Alter, Geschlecht, Haut, Körper und die Raster der Köpfe, Frisuren und Kleidung („3 von 6“; Haustierrassen mit Namen).
+- Alter, Geschlecht, Haut, Körper und die Raster der Köpfe, Frisuren, Kleidung, des Make-ups und der Accessoires („3 von 6“;
+  Haustierrassen mit Namen). Jedes Vorschaubild wird beschrieben: ein Kopf nach Haar-, Augen- und
+  Hautfarbe („Schwarzes Haar, Augenfarbe: Braun, Hautton: dunkel, 2 von 12“), Frisuren, Kleidung
+  und das Übrige zuerst nach Stil, die Farbe getrennt („Cornrows, lang, Rotes Haar“, „dick, Farbe: schwarz“, „T-Shirt, kurze Ärmel,
+  Farbe: grau“). Die Wörter stammen aus den eigenen Namen des Spiels, einige haben daher nur eine Farbe
+  oder nichts.
+  Die Hautfarbmuster nennen ihren Ton („Hautton: hell“). Die zwei Körperformen in Schritt 1 heißen „Fitness: schlank“ und „Fitness: kräftig“. Eine gewählte Schaltfläche wird nur als „ausgewählt“ gesagt.
+- **Die Gesichtsseite**: Jeder Teil (Braue, Augen, Nase, Mund, Kiefer, das ganze Gesicht) hat eine Gruppe fertiger Formen, die man an ihrer Nummer unterscheidet, und eine Gruppe feiner Anpassungen, jede mit Namen („Nasenbreite“, „Augen, höher oder tiefer“) und mit ihrem linken und rechten Ende.
+- **Strg+Umschalt+E** sagt alle bisher getroffenen Entscheidungen für den Sim oder das Haustier, das gerade erstellt wird. Nach jeder Wahl wird kurz darauf der gewählte Teil ganz gesagt, seine Farbe und Form zusammen (die Haarfarbe mit der Frisur, die Augenfarbe mit der Form der Augen).
+- **Die Haarseite** hat drei getrennte Gruppen: Haarfarbe (schwarz, braun, blond, rot, benutzerdefiniert), Frisuren (das Raster; jede Frisur wird beschrieben, ihre Farbe am Ende gesagt) und Outfits (die Outfit-Reiter und die Schaltfläche, die das Haar für jedes Outfit festlegt).
+- **Schritte**: Beim Wechsel zu einem anderen Schritt von „Einen Sim erstellen“ wird zuerst sein Name gesagt („Schritt 3: Haare & Gesicht“).
+- **Raster**: Auf und Ab gehen Vorschaubild für Vorschaubild, Pfeil nach links und Pfeil nach rechts blättern die Seite des Rasters um („Seite 2 von 5“ und das erste Vorschaubild der neuen Seite). Mit Tab in eine Gruppe landet man auf dem, was dort gewählt ist.
+- **Strg+F** findet eine Auswahl, die mit Worten angezeigt wird: Tippe eine Farbe oder einen Stil („rot“, „lockig“), Auf und Ab gehen durch die Treffer, die Eingabetaste wählt, Escape führt zurück. Es wird nur die angezeigte Seite durchsucht.
+- **Fertig** warnt einmal, wenn der Vorname leer ist oder Persönlichkeitspunkte übrig sind; nochmals die Eingabetaste beendet trotzdem.
+- **Haustier erstellen** funktioniert genauso. Fell, Farben, Zeichnungen, Fellschmuck und Halsbänder werden nach ihren Namen beschrieben („Zotteliges Fell, getigert“, „Pudelschnitt, weiß“), die fertigen Formen nach ihrem Typ („Schlappohren, Laufhundtyp“) und jede Anpassung danach, was sie bewirkt („längere Schnauze“, „hängende Lefzen“). Eine Zeichnung sagt, wo sie liegt („Socke, vorne links“, „Rücken, weicher Rand, große Größe“), ein Halsband sein Muster und seine Farbe („Knochen, Farbe: schwarz“), Ohren und Schwänze ihre Form („über den Rücken geringelter Schwanz“). Auf der Fellseite bilden die Ebenen eine eigene Gruppe: Eingabe auf einer Ebene wählt sie aus, dann ändern die Farb- und Zeichnungsraster diese Ebene, und die Deckkraft der Ebene ist ein Schieberegler (Pfeil nach links und Pfeil nach rechts).
 - **Persönlichkeit**: Pfeil nach links und Pfeil nach rechts geben jedem Merkmalspaar einen Punkt oder nehmen ihn weg („6 von 10, 4 Punkte übrig“).
 - Laufbahn, Sternzeichen und Antörner sind Schalter. Jedes Sternzeichen legt seine Beschreibung in den Details-Puffer, mit den Zeichen, mit denen es sich versteht, und denen, mit denen nicht. Jedes Feld sagt, ob es ein Antörner oder der Abtörner ist, dann die Eigenschaft darin oder „leer“.
 - **Der Stammbaum** (Familienbeziehungen): Eingabe auf einem Sim nimmt ihn auf, Eingabe auf einem anderen Sim verbindet sie (das Spiel fragt dann, wie sie verwandt sind), Eingabe auf demselben Sim legt ihn wieder ab.
@@ -111,7 +125,7 @@ Die Persönlichkeit auf der Seite Simologie sagt jedes Merkmalspaar mit seinem W
 |---|---|
 | Strg+1 bis Strg+9 | Wählt den ersten bis neunten Sim der Familie aus. |
 | Strg+E | Der ausgewählte Sim in einer Zeile: wo er ist, was er tut, dringende Bedürfnisse. Auch, ob er friert oder überhitzt. |
-| Strg+Umschalt+E | Wie ein Sim aussieht: Alter, Haare, Haut, Augen, Brille, Körper und Kleidung, mit den Worten des Spiels. Der fokussierte Sim unter den Dingen des Grundstücks, sonst der ausgewählte. Die Details eines Sims (Strg+Pfeil nach oben darauf) sagen es auch. |
+| Strg+Umschalt+E | Wie ein Sim aussieht: Alter, Haare, Haut, Augen, Brille, Körper und Kleidung, mit den Worten des Spiels. Der fokussierte Sim unter den Dingen des Grundstücks, sonst der ausgewählte; in „Einen Sim erstellen“ der Sim, der gerade erstellt wird. Die Details eines Sims (Strg+Pfeil nach oben darauf) sagen es auch. |
 | Strg+Umschalt+A | Was der Körper eines Sims gerade tut, beschrieben nach den Animationen, die das Spiel abspielt: die Leerlaufbewegungen, Reaktionen und Arten, Dinge zu tun, die den Reiz des Spiels ausmachen. Der fokussierte Sim unter den Dingen des Grundstücks, sonst der ausgewählte. |
 | Strg+T | Sagt jede neue Stunde der Uhr an („es ist 14:00“), oder hört damit auf. Nützlich bei höchster Geschwindigkeit. |
 | Strg+Umschalt+F | Die Kamera folgt dem ausgewählten Sim oder bleibt frei. |
@@ -302,4 +316,4 @@ Die Einstellungen des Mods stehen in `Sims2Access\Sims2Access.ini` im Ordner des
 
 ## Noch nicht fertig
 
-Tapeten, gezeichnete Dächer und Gelände im Baumodus; die Wünsche und Ängste benennen, über die Sims sprechen; Namen für die Köpfe, Frisuren und Kleidung in „Einen Sim erstellen“; die eigenen Bildschirme der Erweiterungen (Uni, Nightlife, Geschäfte, Jahreszeiten, Urlaub, Wohnungen, Magie) werden bisher nur von der allgemeinen Navigation gelesen.
+Tapeten, gezeichnete Dächer und Gelände im Baumodus; die Wünsche und Ängste benennen, über die Sims sprechen; die eigenen Bildschirme der Erweiterungen (Uni, Nightlife, Geschäfte, Jahreszeiten, Urlaub, Wohnungen, Magie) werden bisher nur von der allgemeinen Navigation gelesen.

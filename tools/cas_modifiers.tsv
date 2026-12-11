@@ -1,0 +1,130 @@
+# Create a Sim's face page: the fine adjustments (face modifier property sets 0x0C93E3DE, their "name").
+# Id	English	the game's names, lower case, separated by |
+CheekSize	cheek size	cheek size
+CheekboneDepth	cheekbones, forward or back	cheekbone fwd back
+CheekboneSize	cheekbone size	cheekbone size
+CheekboneHeight	cheekbones, higher or lower	cheekbone up down
+EarSize	ear size	ear size
+FaceFullness	face, gaunt or full	face gaunt-plump
+FaceDepth	face, drawn in or pushed out	face pull-push
+FaceLength	face, short or long	face short-long
+LowerFaceWidth	lower face width	lower face width
+UnderChin	under the chin, up or down	underneck up down
+UpperFaceWidth	upper face width	upper face width
+BrowArch	brow arch	brow arch
+BrowDepth	brow, in or out	brow in out
+BrowRidge	brow ridge shape	brow orbit shape
+BrowTilt	brow tilt	brow rotate
+BrowThickness	brow thickness	brow thickness
+BrowHeight	brow, higher or lower	brow up down
+Forehead	forehead, in or out	forehead in out
+EyeSpacing	eyes, closer together or farther apart	eye closeness
+EyeDepth	eyes, deep set or not	eye deepness
+EyeSize	eye size	eye size
+EyeSquint	eye squint	eye squint
+EyeWidth	eye width	eye width
+EyelashSize	eyelash size	eyelash size
+EyeTilt	eye tilt	eyes rotate
+EyeHeight	eyes, higher or lower	eyes up down
+RoundEyes	round eyes	moon eyes
+EyeSockets	eye sockets, higher or lower	orbit up down
+BridgeCurve	nose bridge curve	bridge curve
+BridgeDepth	nose bridge, in or out	bridge in-out
+BridgeWidth	nose bridge width	bridge width
+NoseDepth	nose, in or out	nose in out
+NoseLength	nose length	nose length
+NoseSize	nose size	nose size
+NoseTipTurn	nose tip turn	nose tip turn
+NoseTipHeight	nose tip, up or down	nose tip up down
+NoseTurnedUp	nose, turned up or down	nose turned up-down
+NoseHeight	nose, higher or lower	nose up down
+NoseWidth	nose width	nose width
+NostrilWidth	nostril width	nostril width
+LipThickness	lip thickness	lips thickness
+LowerLipPinch	lower lip pinch	lower lip pinch
+LowerLipThickness	lower lip thickness	lower lip thickness
+MouthCorners	mouth corners, down or up	mouth corner down-up
+MouthCornerDepth	mouth corners, forward or back	mouth corner fwd-back
+MouthDepth	mouth, in or out	mouth in out
+MouthHeight	mouth, higher or lower	mouth up down
+MouthWidth	mouth width	mouth width
+UpperLipPinch	upper lip pinch	upper lip pinch
+UpperLipThickness	upper lip thickness	upper lip thickness
+ChinDepth	chin, in or out	chin in out
+ChinPoint	chin point	chin point
+ChinHeight	chin, up or down	chin up down
+JawDepth	jaw, in or out	jaw in out
+JawShape	jaw, square or angled	jaw square-angled
+JawTaper	jaw taper	jaw taper
+JawWidth	jaw width	jaw width
+# Pets (Create a Pet: cats, large and small dogs); each is one change, not a pair of ends.
+PetHeadBigger	bigger head	lgdog body big head|lgdog face big head|lgdog flop big head|lgdog up big head|smdog big head body|smdog big head face|smdog big head flop|smdog big head up|cat headbig
+PetHeadSmaller	smaller head	cat headsmall
+PetHeadNarrow	narrower head	cat headnarrow
+PetHeadWide	wider head	cat headwide
+PetSkullBig	bigger skull	lgdog skull big (face)|lgdog skull big (flop)|lgdog skull big (up)|smdog face skull big
+PetSkullSmall	smaller skull	lgdog skull small (face)|lgdog skull small (flop)|lgdog skull small (up)|smdog face skull small
+PetSkullNarrow	narrower skull	lgdog skull narrow (face)|lgdog skull narrow (flop)|lgdog skull narrow (up)|smdog skull narrow (face)|smdog skull narrow (flop)|smdog skull narrow (up)
+PetSkullWide	wider skull	lgdog skull wide (face)|lgdog skull wide (flop)|lgdog skull wide (up)|smdog skull wide (face)|smdog skull wide (flop)|smdog skull wide (up)
+PetFaceHigh	face higher	lgdog face high|smdog face high|cat facehigh
+PetFaceLow	face lower	lgdog face low|smdog face low|cat facelow
+PetFaceNarrow	narrower face	lgdog face narrow|smdog face narrow
+PetFaceWide	wider face	lgdog face wide|smdog face wide
+PetCheeks	fuller cheeks	lgdog cheeks|smdog cheek
+PetBrowBack	brow further back	lgdog brow back|smdog brow back
+PetBrowForward	brow further forward	lgdog brow forward|smdog brow forward
+PetEyesClose	eyes closer together	lgdog eyes close|smdog eyes close|cat eyesclose
+PetEyesWide	eyes further apart	lgdog eyes wide|smdog eyes wide|cat eyeswide
+PetEyesIn	eyes set deeper	cat eyes in|lgdog eyes in|smdog eyes in
+PetEyesOut	eyes set further out	cat eyes out|lgdog eyes out|smdog eyes out
+PetEyesLarge	larger eyes	lgdog eyes large|smdog eyes large|cat eyeslarge
+PetEyesSmall	smaller eyes	lgdog eyes small|smdog eyes small|cat eyessmall
+PetOrbitsBack	eye sockets further back	lgdog orbits back|smdog orbits back|cat orbitback
+PetOrbitsForward	eye sockets further forward	lgdog orbits forward|smdog orbits forward|cat orbitforward
+PetOrbitsUp	eye sockets higher	lgdog orbits up|smdog orbits up|cat orbitup
+PetOrbitsDown	eye sockets lower	lgdog orbits down|smdog orbits down|cat orbitdown
+PetSnoutLong	longer snout	lgdog snout long|smdog snout long|cat snoutlong
+PetSnoutFlat	flatter snout	lgdog snout flat|smdog snout flat
+PetSnoutNarrow	narrower snout	lgdog snout narrow|smdog snout narrow
+PetSnoutWide	wider snout	lgdog snout wide|smdog snout wide|cat snoutwide
+PetSnoutTall	taller snout	lgdog snout tall|smdog snout tall
+PetSnoutPushedIn	pushed-in snout	lgdog snout pushed in|smdog snout pushed-in|cat snoutpushedin
+PetSnoutPointy	pointier snout	cat snoutpointy
+PetNoseBack	nose further back	lgdog nose back|smdog nose back
+PetNoseForward	nose further forward	lgdog nose forward|smdog nose forward
+PetNoseFlat	flatter nose	lgdog nose flat|smdog nose flat
+PetNoseNarrow	narrower nose	lgdog nose narrow|smdog nose narrow
+PetNoseWide	wider nose	lgdog nose wide|smdog nose wide
+PetNoseTall	taller nose	lgdog nose tall|smdog nose tall
+PetNoseBridge	higher nose bridge	lgdog nose bridge|smdog bridge
+PetJawNarrow	narrower jaw	lgdog jaw narrow|smdog jaw narrow
+PetJawWide	wider jaw	lgdog jaw wide|smdog jaw wide
+PetJowlsUp	jowls lifted	lgdog jowl up|smdog jowl up
+PetJowlsDown	hanging jowls	lgdog jowls down|smdog jowl down
+PetEarsUpShort	short pricked ears	lgdog ears up short|smdog ears up short|smdog ear up small
+PetEarsUpLong	long pricked ears	lgdog ears up long|smdog ears up long|smdog ear up big
+PetEarsUpClipped	clipped pricked ears	lgdog ears up clipped|smdog ears up clipped
+PetEarsFlopShort	short floppy ears	lgdog ears flop - short|smdog ears down short|smdog ear down small
+PetEarsFlopLong	long floppy ears	lgdog ears flop - long|smdog ears down long|smdog ear down big
+PetEarsLabrador	hanging ears, like a labrador	lgdog ears down labrador|smdog ears down labrador
+PetEarsShort	shorter ears	cat ear short
+PetEarsLong	longer ears	cat ears long
+PetNeckThick	thicker neck	lgdog thick neck (body)|lgdog thick neck (face)|smdog neck body thick|smdog neck face thick
+PetNeckThin	thinner neck	lgdog thin neck (body)|lgdog thin neck (face)|smdog neck body thin|smdog neck face thin
+PetFrontThick	heavier front legs	lgdog thick fore|smdog thick fore|cat frontlegheavy
+PetFrontThin	thinner front legs	lgdog thin fore|smdog thin fore|cat frontlegthin
+PetHindThick	heavier hind legs	lgdog thick hind|smdog thick hind|cat backlegheavy|cat haunchheavy
+PetHindThin	thinner hind legs	lgdog thin hind|smdog thin hind|cat backlegthin|cat haunchthin
+PetMiddleThick	heavier middle	lgdog thick mid|smdog thick mid|cat midheavy
+PetMiddleThin	thinner middle	lgdog thin mid|smdog thin mid|cat midthin
+PetChestHeavy	heavier chest	cat chestheavy
+PetChestThin	thinner chest	cat chestthin
+PetPawsBig	bigger paws	lgdog paws big|smdog paws big
+PetPawsSmall	smaller paws	lgdog paws small|smdog paws small
+PetRearPawsBig	bigger hind paws	lgdog rear paws big|smdog paws big rear
+PetRearPawsSmall	smaller hind paws	lgdog rear paws small|smdog paws small rear
+PetSprinter	slender, like a sprinter	lgdog sprinter|smdog sprinter
+PetWolf	sturdy, like a wolf	lgdog wolf|smdog wolf
+PetTailThickness	tail thickness	lgdog body tail (thin - thick)|smdog tail - body (thin - thick)
+PetTailThick	thicker tail	lgdog tail bob - thick|lgdog tail bob brush - thick|lgdog tail long - thick|lgdog tail long brush - thick|lgdog tail spitz - thick|lgdog tail spitz brush - thick|smdog tail bob thick|smdog tail bob brush - thick|smdog tail long thick|smdog tail long brush thick|smdog tail spitz thick|smdog tail spitz brush thick|cat long brush thick|cat long flowing tail thick|cat longtailthick
+PetTailThin	thinner tail	lgdog tail bob - thin|lgdog tail bob brush - thin|lgdog tail long - thin|lgdog tail long brush - thin|lgdog tail spitz - thin|lgdog tail spitz brush - thin|smdog tail bob thin|smdog tail bob brush - thin|smdog tail long thin|smdog tail long brush thin|smdog tail spitz thin|smdog tail spitz brush thin|cat long brush thin|cat long flowing tail thin|cat longtailthin

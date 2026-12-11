@@ -37,7 +37,7 @@ Hver skærm, dialogboks, hvert panel og hver tilstand virker på samme måde. De
 
 Kontrolelementer siger, hvad de er, efter deres navn, som en skærmlæser gør: "Acceptér, knap", "Indstillinger, knap, valgt", "Genert til Udadvendt, skyder, 6 af 10".
 
-- **Skydere** (personligheden i Lav en simmer): Venstre pil og Højre pil ændrer værdien og siger, hvor mange point der er tilbage.
+- **Skydere** (personligheden i Lav en simmer): Venstre pil og Højre pil ændrer værdien og siger, hvor mange point der er tilbage. Home og End går til enderne. På ansigtssiden i Lav en simmer og Lav et kæledyr er hver finjustering én skyder, der læses som neutral eller plus eller minus af 100 (Skift med Venstre og Højre tager større trin); en færdig form siger, hvor meget af den der bruges, og Venstre og Højre ændrer også det.
 - **Tekstfelter** (navne på familier og Sims, snydekonsollen): gå til feltet med pilene, og skriv: det får tastaturet, så snart fokus er på det. Hvert bogstav gentages, og Backspace siger, hvad den sletter. Venstre pil, Højre pil, Home og End flytter i feltet og siger tegnet der; Delete siger det tegn, den fjerner.
 - **Skrivebeskyttede elementer**, som spillet forklarer, når musen holdes over dem (en færdighed, en interesse, et jobområde): Enter siger forklaringen.
 - **Deaktiverede kontrolelementer** siger "ikke tilgængelig" og aktiveres ikke.
@@ -72,7 +72,20 @@ For at flytte en familie ud, tryk på flytteknappen i familiepanelet, derefter E
 Lav familie, Lav en simmer og Lav et kæledyr er grupper som enhver skærm:
 
 - Skriv familienavnet og hver Sims navne i deres tekstfelter.
-- Alder, køn, hud, krop og gitrene med hoveder, frisurer og tøj ("3 af 6"; kæledyrsracer med navn).
+- Alder, køn, hud, krop og gitrene med hoveder, frisurer, tøj, makeup og tilbehør ("3 af 6";
+  kæledyrsracer med navn). Hvert miniaturebillede beskrives: et hoved ved farven på hår, øjne og
+  hud ("Sort hår, Øjenfarve: Brun, Hudtone: mørk, 2 af 12"), frisurer, tøj og resten ved deres
+  stil først og farven for sig ("cornrows, langt, Rødt hår", "tyk, farve: sort", "T-shirt, korte ærmer, farve: grå"). Ordene kommer fra
+  spillets egne navne for dem, så nogle få har kun en farve eller intet.
+  Hudfarveprøverne siger deres tone ("Hudtone: lys"). De to kropsformer i trin 1 hedder "Form: slank" og "Form: kraftig". En valgt knap siges kun "valgt".
+- **Ansigtssiden**: hver del (bryn, øjne, næse, mund, kæbe, hele ansigtet) har en gruppe færdige former, som kendes på deres nummer, og en gruppe finjusteringer, hver med et navn ("næsebredde", "øjne, højere eller lavere") og sin venstre og højre ende.
+- **Ctrl+Skift+E** siger alle valg, der er truffet indtil nu for den Sim eller det kæledyr, der laves. Efter hvert valg siges den valgte del et øjeblik senere hel, med farve og form sammen (hårfarven med frisuren, øjenfarven med øjnenes form).
+- **Hårsiden** har tre adskilte grupper: hårfarve (sort, brun, blond, rød, brugerdefineret), frisurer (gitteret; hver frisure beskrives, og dens farve siges til sidst) og outfits (outfit-fanerne og knappen, der sætter håret for hvert outfit).
+- **Trin**: når du går til et andet trin i Lav en simmer, siges dets navn først ("Trin 3: Hår og ansigt").
+- **Gitre**: Op og Ned går miniature for miniature, Venstre pil og Højre pil bladrer gitterets side ("side 2 af 5" og den første miniature på den nye side). Tab ind i en gruppe lander på det, der er valgt der.
+- **Ctrl+F** finder et valg, der vises med ord: skriv en farve eller en stil ("rød", "krøllet"), pilene går gennem resultaterne, Enter vælger, Escape går tilbage. Kun den viste side gennemsøges.
+- **Færdig** advarer én gang, når fornavnet er tomt, eller der er point tilbage i personligheden; Enter igen afslutter alligevel.
+- **Lav et kæledyr** fungerer på samme måde. Pels, farver, aftegninger, pelstilbehør og halsbånd beskrives ud fra deres navne ("strithåret pels, tigret", "puddelklip, hvid"), de færdige former ud fra deres type ("hængeører, jagthundtype") og hver finjustering ud fra, hvad den gør ("længere snude", "hængende kæber"). En aftegning siger, hvor den sidder ("sok, foran til venstre", "ryg, blød kant, stor størrelse"), et halsbånd sit mønster og sin farve ("knogler, farve: sort"), ørerne og halerne deres form ("hale krøllet over ryggen"). På pelssiden udgør lagene en gruppe for sig: Enter på et lag vælger det, derefter ændrer farve- og aftegningsgitrene det lag, og lagets dækkeevne er en skyder (Venstre pil og Højre pil).
 - **Personlighed**: Venstre pil og Højre pil giver eller tager et point fra hvert par af træk ("6 af 10, 4 point tilbage").
 - Stræben, stjernetegn og tiltrækning er knapper. Hvert stjernetegn lægger sin beskrivelse i detaljebufferen, med de tegn, det kommer godt ud af det med, og dem, det ikke gør. Hver plads siger, om den er tiltrækning eller frastødning, og så egenskaben i den, eller "tomt".
 - **Stamtræet** (Familieforhold): Enter på en Sim samler den op, Enter på en anden Sim forbinder dem (spillet spørger så, hvordan de er i familie), Enter på den samme Sim lægger den ned igen.
@@ -111,7 +124,7 @@ Personligheden på siden Simologi siger hvert par af træk med sin værdi; Enter
 |---|---|
 | Ctrl+1 til Ctrl+9 | Vælger familiens første til niende Sim. |
 | Ctrl+E | Den valgte Sim på én linje: hvor, hvad den laver, akutte behov. Også om simmen fryser eller har det for varmt. |
-| Ctrl+Skift+E | Hvordan en Sim ser ud: alder, hår, hud, øjne, briller, krop og tøj, med spillets ord. Den Sim der har fokus blandt grundens ting, ellers den valgte. En Sims detaljer (Ctrl+Pil op på den) siger det også. |
+| Ctrl+Skift+E | Hvordan en Sim ser ud: alder, hår, hud, øjne, briller, krop og tøj, med spillets ord. Den Sim der har fokus blandt grundens ting, ellers den valgte; i Lav en simmer den Sim, der laves. En Sims detaljer (Ctrl+Pil op på den) siger det også. |
 | Ctrl+Skift+A | Hvad en Sims krop gør nu, beskrevet ud fra de animationer, spillet afspiller: hvilebevægelser, reaktioner og måder at gøre ting på, som giver spillet dets charme. Den Sim der har fokus blandt grundens ting, ellers den valgte. |
 | Ctrl+T | Siger hver ny time på uret ("klokken er 14:00"), eller holder op. Nyttigt ved højeste hastighed. |
 | Ctrl+Skift+F | Kameraet følger den valgte Sim, eller forbliver frit. |
@@ -302,4 +315,4 @@ Moddens indstillinger ligger i `Sims2Access\Sims2Access.ini` i spillets mappe, a
 
 ## Ikke færdigt endnu
 
-Tapet, tegnede tage og terræn i byggetilstand; at navngive de ønsker og frygter, Sims taler om; navne på hoveder, frisurer og tøj i Lav en simmer; udvidelsernes egne skærme (universitet, natteliv, forretning, årstider, ferie, lejligheder, magi) læses indtil videre kun af den generelle navigation.
+Tapet, tegnede tage og terræn i byggetilstand; at navngive de ønsker og frygter, Sims taler om; udvidelsernes egne skærme (universitet, natteliv, forretning, årstider, ferie, lejligheder, magi) læses indtil videre kun af den generelle navigation.

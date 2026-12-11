@@ -37,7 +37,7 @@ Chaque écran, boîte de dialogue, panneau et mode fonctionne de la même façon
 
 Les commandes disent ce qu'elles sont après leur nom, comme le fait un lecteur d'écran : « Accepter, bouton », « Options, bouton, sélectionné », « de Timide à Extraverti, glissière, 6 sur 10 ».
 
-- **Glissières** (la personnalité dans Créer un Sim) : flèche gauche et flèche droite changent la valeur et disent les points restants.
+- **Glissières** (la personnalité dans Créer un Sim) : flèche gauche et flèche droite changent la valeur et disent les points restants. Origine et Fin la mènent à ses extrémités. Sur la page du visage de Créer un Sim et Créer un animal, chaque réglage fin est une glissière, dite neutre, ou plus ou moins sur 100 (Maj avec flèche gauche et flèche droite fait de plus grands pas) ; une forme toute faite dit à quel point elle est appliquée, et flèche gauche et flèche droite le changent aussi.
 - **Champs de texte** (noms de familles et de Sims, la console des codes) : allez sur le champ avec les flèches et tapez : il reçoit le clavier dès que la sélection est sur lui. Chaque lettre est répétée, et Retour arrière dit ce qu'il efface. Flèche gauche, flèche droite, Origine et Fin se déplacent dans le champ et disent le caractère qui s'y trouve ; Suppr dit le caractère qu'il enlève.
 - **Éléments en lecture seule** que le jeu explique au survol (une compétence, un centre d'intérêt, un secteur professionnel) : Entrée dit l'explication.
 - **Les commandes désactivées** disent « indisponible » et ne s'activent pas.
@@ -72,7 +72,21 @@ Pour faire déménager une famille, appuyez sur Déménager la famille dans le p
 Créer une famille, Créer un Sim et Créer un animal sont des groupes comme n'importe quel écran :
 
 - Tapez le nom de la famille et les noms de chaque Sim dans leurs champs de texte.
-- Âge, sexe, peau, corps et les grilles de têtes, coiffures et vêtements (« 3 sur 6 » ; les races des animaux par leur nom).
+- Âge, sexe, peau, corps et les grilles de têtes, coiffures, vêtements, maquillage et accessoires (« 3 sur 6 » ;
+  les races des animaux par leur nom). Chaque vignette est décrite : une tête par la couleur de
+  ses cheveux, de ses yeux et de sa peau (« Cheveux noirs, Couleur des yeux : Marrons, Couleur de
+  peau : foncé, 2 sur 12 »), les coiffures, vêtements et le reste par leur style d'abord, puis leur couleur à part
+  (« nattes collées, long, Cheveux roux », « épais, couleur : noir », « t-shirt, manches courtes, couleur : gris »). Les mots viennent
+  des noms que le jeu leur donne, si bien que quelques-uns n'ont qu'une couleur ou rien.
+  Les échantillons de peau disent leur teinte (« Couleur de peau : clair »). Les deux silhouettes de l'étape 1 s'appellent « Corpulence : mince » et « Corpulence : forte ». Un bouton choisi est dit « sélectionné » seulement.
+- **La page du visage** : chaque partie (sourcil, yeux, nez, bouche, mâchoire, visage entier) a un groupe de formes toutes faites, distinguées par leur numéro, et un groupe de réglages fins, chacun nommé (« largeur du nez », « yeux, plus haut ou plus bas ») avec ses extrémités gauche et droite.
+- **Contrôle+Maj+E** dit tous les choix faits jusqu'ici pour le Sim ou l'animal en cours de création. Après chaque choix, un instant plus tard, la partie choisie est dite en entier, sa couleur et sa forme ensemble (la couleur des cheveux avec la coiffure, la couleur des yeux avec la forme des yeux).
+- **La page des cheveux** a trois groupes séparés : la couleur des cheveux (noir, brun, blond, roux, personnalisée), les coiffures (la grille ; chaque coiffure est décrite, sa couleur dite à la fin) et les tenues (les onglets de tenue et le bouton qui règle les cheveux de chaque tenue).
+- **Étapes** : passer à une autre étape de Créer un Sim dit d'abord son nom (« Étape 3 : Cheveux et visage »).
+- **Grilles** : Haut et Bas vont vignette par vignette, flèche gauche et flèche droite tournent la page de la grille (« page 2 sur 5 » et la première vignette de la nouvelle page). Tab dans un groupe tombe sur ce qui y est choisi.
+- **Contrôle+F** trouve un choix montré par ses mots : tapez une couleur ou un style (« rouge », « bouclé »), les flèches parcourent les résultats, Entrée choisit, Échap revient. Seule la page affichée est parcourue.
+- **Terminé** prévient une fois quand le prénom est vide ou qu'il reste des points de personnalité ; Entrée de nouveau termine quand même.
+- **Créer un animal** fonctionne de la même façon. Les pelages, les couleurs, les marques, les accessoires de poil et les colliers sont décrits par leur nom (« pelage hirsute, bringé », « toilettage de caniche, blanc »), les formes toutes faites par leur type (« oreilles tombantes, type chien courant ») et chaque réglage par ce qu'il fait (« museau plus long », « babines pendantes »). Une marque dit où elle se trouve (« chaussette, avant gauche », « dos, bord doux, grande taille »), un collier son motif et sa couleur (« os, couleur : noir »), les oreilles et la queue leur forme (« queue enroulée sur le dos »). Sur la page du pelage, les calques forment un groupe à part : Entrée sur un calque le choisit, puis les grilles de couleurs et de marques changent ce calque, et l'opacité du calque est un curseur (Gauche et Droite).
 - **Personnalité** : flèche gauche et flèche droite ajoutent ou retirent un point à chaque paire de traits (« 6 sur 10, 4 points restants »).
 - L'aspiration, le signe astrologique et les attirances sont des boutons. Chaque signe astrologique met sa description dans le tampon des détails, avec les signes avec lesquels il s'entend et ceux avec lesquels il ne s'entend pas. Chaque case dit si c'est une attirance ou la répulsion, puis le trait qu'elle contient, ou « vide ».
 - **L'arbre généalogique** (Relations familiales) : Entrée sur un Sim le prend, Entrée sur un autre Sim les relie (le jeu demande alors quel lien les unit), Entrée sur le même Sim le repose.
@@ -111,7 +125,7 @@ La Personnalité de la page Simologie dit chaque paire de traits avec sa valeur 
 |---|---|
 | Contrôle+1 à Contrôle+9 | Sélectionne le premier au neuvième Sim de la famille. |
 | Contrôle+E | Le Sim sélectionné en une phrase : où il est, ce qu'il fait, besoins urgents. Aussi s'il a trop froid ou trop chaud. |
-| Contrôle+Maj+E | À quoi ressemble un Sim : âge, cheveux, peau, yeux, lunettes, corps et tenue, avec les mots du jeu. Le Sim sélectionné parmi les choses du terrain, sinon le Sim actif. Les détails d'un Sim (Contrôle+Flèche haut dessus) le disent aussi. |
+| Contrôle+Maj+E | À quoi ressemble un Sim : âge, cheveux, peau, yeux, lunettes, corps et tenue, avec les mots du jeu. Le Sim sélectionné parmi les choses du terrain, sinon le Sim actif ; dans Créer un Sim, le Sim en cours de création. Les détails d'un Sim (Contrôle+Flèche haut dessus) le disent aussi. |
 | Contrôle+Maj+A | Ce que fait maintenant le corps d'un Sim, décrit d'après les animations que le jeu lui fait jouer : les attentes, les réactions et les façons de faire qui font le charme du jeu. Le Sim sélectionné parmi les choses du terrain, sinon le Sim actif. |
 | Contrôle+T | Annonce chaque nouvelle heure de l'horloge (« il est 14:00 »), ou arrête. Utile à la vitesse maximale. |
 | Contrôle+Maj+F | La caméra suit le Sim sélectionné, ou reste libre. |
@@ -302,4 +316,4 @@ Les réglages du mod sont dans `Sims2Access\Sims2Access.ini` dans le dossier du 
 
 ## Pas encore fait
 
-Le papier peint, les toits dessinés et le terrain en mode Construction ; nommer les souhaits et peurs dont parlent les Sims ; les noms des têtes, coiffures et vêtements de Créer un Sim ; les écrans propres aux extensions (université, vie nocturne, entreprise, saisons, vacances, appartements, magie) ne sont lus pour l'instant que par la navigation générique.
+Le papier peint, les toits dessinés et le terrain en mode Construction ; nommer les souhaits et peurs dont parlent les Sims ; les écrans propres aux extensions (université, vie nocturne, entreprise, saisons, vacances, appartements, magie) ne sont lus pour l'instant que par la navigation générique.

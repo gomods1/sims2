@@ -497,6 +497,31 @@ bool LotViewActive() {
     return false;
 }
 
+bool CreateASimActive() {
+    // Create a Sim's (or a Pet's) control bar, a container captioned at design time.
+    std::vector<Ptr> stack = {game::MainWindow()};
+    int visited = 0;
+    while (!stack.empty() && visited < 600) {
+        Ptr w = stack.back();
+        stack.pop_back();
+        visited++;
+        if (!w || !game::Visible(w)) continue;
+        std::string caption = game::Caption(w);
+        if (caption == "CreateSim Controls" || caption == "Create-A-Pet Controls") return true;
+        for (Ptr c : game::Children(w)) stack.push_back(c);
+    }
+    return false;
+}
+
+int CreateASimSimId() {
+    // Hypothesis (not seen live): Create a Sim runs on a lot of its own whose only shown Sim is the
+    // one being made; the newest person object is taken in case the family's others are there too.
+    int best = 0;
+    for (const LotObject& o : game::LotObjects())
+        if (o.person && o.id > best) best = o.id;
+    return best;
+}
+
 void Reset() {
     g_focusId = -1;
     g_openKind = 0;

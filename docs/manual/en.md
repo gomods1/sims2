@@ -51,7 +51,7 @@ Controls say what they are after their name, as a screen reader does: "Accept, b
 "Options, button, selected", "Shy to Outgoing, slider, 6 of 10".
 
 - **Sliders** (Create a Sim's personality): Left and Right change the value and say the points
-  left.
+  left. Home and End go to its ends. On the face page of Create a Sim and Create a Pet, each fine adjustment is one slider, said as neutral, or plus or minus out of 100 (Shift with Left and Right takes bigger steps); a ready-made shape says how much of it is applied, and Left and Right change that too.
 - **Text fields** (family and Sim names, the cheat console): arrow onto the field and type: it
   gets the keyboard as soon as the focus is on it. Each letter is echoed, and Backspace says what
   it deletes. Left, Right, Home and End move in the field and say the character there; Delete
@@ -94,7 +94,41 @@ To move a family out, press the Families panel's button for moving a family out,
 Create a Family, Create a Sim and Create a Pet are groups like any screen:
 
 - Type the family name and each Sim's names in their text fields.
-- Age, sex, skin, body and the grids of heads, hair and clothes ("3 of 6"; pet breeds by name).
+- Age, sex, skin, body and the grids of heads, hair, clothes, makeup and accessories ("3 of 6";
+  pet breeds by name). Each thumbnail is described: a head by its hair, eye and skin colours
+  ("Black hair, Eye color: Brown, Skin tone: dark, 2 of 12"), hair, clothes and the rest by
+  their style first and its colour apart ("cornrows, long, Red hair", "thick, colour: black",
+  "t-shirt, short sleeves, colour: grey"). The
+  words come from the game's own names for them, so a few have only a colour or nothing.
+  The skin swatches say their tone ("Skin tone: light"). The two body shapes of step 1 are
+  "Fitness: slim" and "Fitness: heavy". A chosen button is said "selected" only.
+- **The face page**: each part (brow, eyes, nose, mouth, jaw, the whole face) has a group of
+  ready-made shapes and a group of fine adjustments. Each shape says how that part differs from
+  an ordinary face ("wide nose, drooping nose tip", "close-set eyes"; "average" when it does
+  not stand out), measured from the game's face models. Each adjustment is named ("nose
+  width", "eyes, higher or lower") with its left and right end.
+- **Control+Shift+E** says every choice made so far for the Sim or pet being created. After each
+  choice, a moment later, the part chosen is said whole, its colour and shape together (the hair
+  colour with the style, the eye colour with the eyes' shape).
+- **The hair page** has three separate groups: hair colour (black, brown, blond, red, custom), hair
+  styles (the grid; each style is described, its colour said at the end) and outfits (the outfit
+  tabs and the button that sets the hair for each outfit).
+- **Steps**: going to another step of Create a Sim says its name first ("Step 3: Hair & Face").
+- **Grids**: Up and Down go thumbnail by thumbnail, Left and Right turn the grid's page ("page 2
+  of 5" and the first thumbnail of the new page). Tab into a group lands on what is chosen there.
+- **Control+F** finds a choice shown by its words: type a colour or a style ("red", "curly"), the
+  arrows go through the matches, Enter chooses, Escape goes back. Only the page shown is
+  searched.
+- **Done** warns once when the first name is empty or personality points are left; Enter again
+  finishes anyway.
+- **Create a Pet** works the same way. Coats, colours, markings, fur accessories and collars
+  are described from their names ("shaggy coat, brindle", "poodle cut, white"), the ready-made
+  shapes by their type ("floppy, hound type"), and each adjustment by what it does ("longer
+  snout", "hanging jowls"). A marking says where it lies ("sock, front left", "back, soft edge,
+  large size"), a collar its pattern and colour ("bones, colour: black"), the ears and tails
+  their shape ("tail curled over the back"). On the coat page the layers are a group of their
+  own: Enter on a layer selects it, then the colour and markings grids change that layer, and the
+  layer's opacity is a slider (Left and Right).
 - **Personality**: Left and Right add or take a point from each pair of traits ("6 of 10, 4
   points left").
 - Aspiration, star sign and turn-ons are buttons. Each star sign puts its description in the details buffer, with the signs it gets on with and those it does not. Each turn-on slot says whether it is a turn-on or the turn-off, then the trait in it, or "blank".
@@ -136,7 +170,7 @@ The Simology page's Personality says each pair of traits with its value; Enter o
 |---|---|
 | Control+1 to Control+9 | Select the first to ninth Sim of the family. |
 | Control+E | The selected Sim in one line: where, what it is doing, urgent needs. Too cold or too hot, if so. |
-| Control+Shift+E | What a Sim looks like: age, hair, skin, eyes, glasses, body and outfit, in the game's words. The Sim focused among the lot's things, else the selected one. A Sim's details (Control+Up on it) say it too. |
+| Control+Shift+E | What a Sim looks like: age, hair, skin, eyes, glasses, body and outfit, in the game's words. The Sim focused among the lot's things, else the selected one; in Create a Sim, the Sim being made. A Sim's details (Control+Up on it) say it too. |
 | Control+Shift+A | What a Sim's body is doing now, described from the animations the game runs on it: the idles, reactions and ways of doing things that make the game's charm. The Sim focused among the lot's things, else the selected one. |
 | Control+T | Say each new hour of the clock ("it is 14:00"), or stop. Useful at the fastest speed. |
 | Control+Shift+F | The camera follows the selected Sim, or stays free. |
@@ -362,6 +396,5 @@ The keys that change them save them at once.
 
 ## Not done yet
 
-Wallpaper, drawn roofs and terrain in build mode; naming the wants and fears Sims talk about; names for Create a Sim's heads, hair and
-clothes; the expansions' own screens (university, nightlife, business, seasons, vacations,
+Wallpaper, drawn roofs and terrain in build mode; naming the wants and fears Sims talk about; the expansions' own screens (university, nightlife, business, seasons, vacations,
 apartments, magic) are only read by the generic navigation so far.

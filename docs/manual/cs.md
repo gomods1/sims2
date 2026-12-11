@@ -51,7 +51,7 @@ Ovládací prvky po svém názvu řeknou, co jsou, jako to dělá čtečka obraz
 tlačítko", "Možnosti, tlačítko, vybráno", "Plachý – Společenský, posuvník, 6 z 10".
 
 - **Posuvníky** (povaha na obrazovce Vytvořit Sima): šipky vlevo a vpravo mění hodnotu a řeknou, kolik bodů
-  zbývá.
+  zbývá. Home a End jej posunou na konce. Na stránce obličeje ve Vytvořit Sima a Vytvořit zvíře je každá jemná úprava jeden posuvník, čtený jako neutrální nebo plus či minus ze 100 (Shift s šipkami vlevo a vpravo dělá větší kroky); hotový tvar řekne, nakolik je použit, a šipky vlevo a vpravo to také mění.
 - **Textová pole** (jména rodin a Simů, konzole cheatů): přejděte šipkami na pole a pište: pole
   dostane klávesnici, jakmile je na něm fokus. Každé písmeno se zopakuje a Backspace řekne, co
   maže. Šipky vlevo a vpravo, Home a End se v poli pohybují a řeknou znak na tom místě; Delete
@@ -95,8 +95,26 @@ Chcete-li rodinu vystěhovat, stiskněte tlačítko vystěhování v panelu rodi
 Vytvořit rodinu, Vytvořit Sima a Vytvořit zvíře jsou skupiny jako kterákoli obrazovka:
 
 - Napište příjmení rodiny a jména každého Sima do jejich textových polí.
-- Věk, pohlaví, pleť, postava a mřížky hlav, účesů a oblečení ("3 z 6"; plemena zvířat podle
-  názvu).
+- Věk, pohlaví, pleť, postava a mřížky hlav, účesů, oblečení, make-upu a doplňků ("3 z 6"; plemena zvířat podle
+  názvu). Každý náhled je popsán: hlava barvou vlasů, očí a pleti ("Černé vlasy, Barva očí: Hnědé,
+  Odstín pleti: tmavý, 2 z 12"), účesy, oblečení a ostatní nejdřív stylem a barva zvlášť ("přilepené copánky,
+  dlouhé, Zrzavé vlasy", "husté, barva: černá", "tričko, krátké rukávy, barva: šedá"). Slova pocházejí z vlastních názvů hry,
+  takže některé mají jen barvu nebo nic.
+  Vzorky pleti říkají svůj odstín ("Odstín pleti: světlý"). Dvě postavy v kroku 1 se jmenují "Kondice: štíhlá" a "Kondice: silná". Vybrané tlačítko se říká jen "vybráno".
+- **Stránka obličeje**: každá část (obočí, oči, nos, ústa, čelist, celý obličej) má skupinu hotových tvarů, rozlišených číslem, a skupinu jemných úprav, každou pojmenovanou ("šířka nosu", "oči, výš nebo níž") s jejím levým a pravým koncem.
+- **Control+Shift+E** řekne všechny dosavadní volby pro Sima nebo zvíře, které se tvoří. Po každé volbě se o chvíli později řekne vybraná část celá, její barva a tvar spolu (barva vlasů s účesem, barva očí s tvarem očí).
+- **Stránka vlasů** má tři oddělené skupiny: barva vlasů (černá, hnědá, blond, zrzavá, vlastní), účesy (mřížka; každý účes je popsán, jeho barva se řekne na konci) a oblečení (karty oblečení a tlačítko, které nastaví vlasy pro každé oblečení).
+- **Kroky**: přechod na jiný krok Vytvořit Sima nejdřív řekne jeho název ("Krok 3: Vlasy a obličej").
+- **Mřížky**: Nahoru a Dolů jdou miniaturu po miniatuře, šipky vlevo a vpravo otáčejí stránky mřížky ("stránka 2 z 5" a první miniatura nové stránky). Tab do skupiny skočí na to, co je tam vybráno.
+- **Control+F** najde volbu zobrazenou slovy: napište barvu nebo styl ("červená", "kudrnaté"), šipky procházejí nálezy, Enter vybere, Escape se vrátí. Hledá se jen na zobrazené stránce.
+- **Hotovo** jednou upozorní, když je prázdné křestní jméno nebo zbývají body povahy; další Enter přesto dokončí.
+- **Vytvořit zvíře** funguje stejně. Srst, barvy, znaky, doplňky do srsti a obojky se popisují
+  podle svých názvů ("huňatá srst, žíhaná", "pudlí střih, bílá"), hotové tvary podle svého typu
+  ("svěšené uši, typ honič") a každá úprava podle toho, co dělá ("delší čenich", "visící tváře").
+  Znak říká, kde leží ("ponožka, přední levá", "záda, měkký okraj, velká velikost"), obojek svůj
+  vzor a barvu ("kosti, barva: černá"), uši a ocasy svůj tvar ("ocas stočený přes záda"). Na
+  stránce srsti tvoří vrstvy samostatnou skupinu: Enter na vrstvě ji vybere, pak mřížky barev a
+  znaků mění tuto vrstvu a průhlednost vrstvy je posuvník (šipky vlevo a vpravo).
 - **Povaha**: šipky vlevo a vpravo přidají nebo uberou bod z každé dvojice vlastností ("6 z 10,
   zbývá bodů: 4").
 - Aspirace, znamení zvěrokruhu a to, co Sima přitahuje, jsou tlačítka. Každé znamení dá svůj popis do paměti podrobností spolu se znameními, se kterými si rozumí, a těmi, se kterými ne. Každé políčko řekne, zda Sima přitahuje, nebo odpuzuje, a pak vlastnost, která v něm je, nebo „prázdné“.
@@ -138,7 +156,7 @@ Osobnost na stránce Simologie řekne každou dvojici vlastností s její hodnot
 |---|---|
 | Control+1 až Control+9 | Vybere prvního až devátého Sima rodiny. |
 | Control+E | Vybraný Sim na jednom řádku: kde je, co dělá, naléhavé potřeby. Také příliš velkou zimu nebo horko. |
-| Control+Shift+E | Jak Sim vypadá: věk, vlasy, pleť, oči, brýle, postava a oblečení, slovy hry. Sim zaměřený mezi věcmi pozemku, jinak vybraný. Podrobnosti Sima (Control+Šipka nahoru na něm) to řeknou také. |
+| Control+Shift+E | Jak Sim vypadá: věk, vlasy, pleť, oči, brýle, postava a oblečení, slovy hry. Sim zaměřený mezi věcmi pozemku, jinak vybraný; ve Vytvořit Sima Sim, který se tvoří. Podrobnosti Sima (Control+Šipka nahoru na něm) to řeknou také. |
 | Control+Shift+A | Co teď dělá tělo simíka, popsané podle animací, které hra přehrává: pohyby v nečinnosti, reakce a způsoby, jak dělá věci, které dávají hře kouzlo. Sim zaměřený mezi věcmi pozemku, jinak vybraný. |
 | Control+T | Ohlásí každou novou hodinu na hodinách („je 14:00“), nebo přestane. Hodí se při nejvyšší rychlosti. |
 | Control+Shift+F | Kamera sleduje vybraného Sima, nebo je volná. |
@@ -355,6 +373,5 @@ Klávesy, které je mění, je hned uloží.
 
 ## Zatím nehotové
 
-Tapety, kreslené střechy a terén v režimu stavby; pojmenování přání a obav, o kterých Simové mluví; názvy hlav, účesů a oblečení na obrazovce Vytvořit
-Sima; vlastní obrazovky rozšíření (univerzita, noční život, podnikání, roční období, dovolená, byty,
+Tapety, kreslené střechy a terén v režimu stavby; pojmenování přání a obav, o kterých Simové mluví; vlastní obrazovky rozšíření (univerzita, noční život, podnikání, roční období, dovolená, byty,
 magie) zatím čte jen obecná navigace.

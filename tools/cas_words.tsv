@@ -1,0 +1,232 @@
+# Create a Sim's thumbnail words: Id (Str::Cas<Id>), English, then the sub-words of the game's internal names it stands for.
+# tools/cas_words.py writes mod/core/nav/cas_words_data.h from this file; translations are in mod/core/lang like every string.
+Bald	bald	bald
+SemiBald	balding	semibald
+Short	short	short
+Long	long	long
+MediumLength	medium length	medium
+Slicked	slicked back	slick slicked
+Gelled	gelled	gel gelled
+Combed	combed	combed
+CombOver	comb-over	combover
+Spiky	spiky	spike spiky spikey pikey spikes
+CenterPart	center part	centerpart cp
+SidePart	side part	sidepart sideswoop swoop
+Punk	punk	punk
+Flipped	flipped ends	flip flipped
+Tucked	tucked	tuck tuckin tucked
+Untucked	untucked	untucked hang overhang hanging
+Hat	hat	hat
+Cap	cap	cap ballcap capup visor
+Beanie	knit hat	beanie snow angora knit
+Earmuffs	earmuffs	earmuffs
+BucketHat	bucket hat	bucket
+Fedora	fedora	fedora fedoraband fargo
+Cowboy	cowboy hat	cowboy
+Straw	straw	straw
+Beret	beret	beret
+Helmet	helmet	helmet hardhat
+Witch	witch	witch
+Pompadour	pompadour	pompodore pompadour
+Puffs	puffs	poofs puff puffs
+Pigtails	pigtails	pigtails
+Braids	braids	braid braids braided frenchbraid
+Rocker	rocker	rocker
+Mohawk	mohawk	mohawk
+CloseCropped	close-cropped	closecrop crop cropped buzz
+Bun	bun	bun lowbun knot
+Ponytail	ponytail	ponytail pony
+High	high	high
+Low	low	low
+Mop	mop	mop mob messy messed shaggy shag
+Simple	plain	simple plain
+Fuzzy	frizzy	fuzzy frizzy
+Barrette	hair clip	barrette barrett
+Curly	curly	curly curls curl
+Wavy	wavy	wavy wave frontalwave waves
+Flowing	flowing	flowing
+Straight	straight	straight
+Afro	afro	afro
+Dreads	dreadlocks	dreads dreadlock dreadlocks
+Cornrows	cornrows	cornrows
+BobCut	bob	bob bowl ricebowl
+Bangs	bangs	bangs fringe
+Updo	updo	updo
+Twist	twisted	twist twists
+Choppy	choppy	choppy pgchoppy
+Headband	headband	headband band
+Bandana	bandana	bandana
+Hood	hood	hood hooded
+Scarf	scarf	scarf
+Naked	nothing	naked nude bare
+Swimwear	swimwear	swimwear swimsuit swim
+Bikini	bikini	bikini
+SwimTrunks	swim trunks	trunks
+Pajamas	pajamas	pajamas pjs
+Boxers	boxers	boxers
+Underwear	underwear	underwear
+Nightgown	nightgown	nightgown nightie
+Robe	robe	robe bathrobe
+Towel	towel	towel
+TShirt	t-shirt	tshirt tee
+Shirt	shirt	shirt oxford
+Polo	polo shirt	polo
+ShortSleeve	short sleeves	shortsleeve
+LongSleeve	long sleeves	longsleeve
+Sleeveless	sleeveless	sleeveless
+Collar	collar	collar collared
+VNeck	V-neck	vneck
+CrewNeck	crew neck	crewneck
+Turtleneck	turtleneck	turtleneck
+TankTop	tank top	tank tanktop
+Halter	halter top	halter
+Sweater	sweater	sweater
+Sweatshirt	sweatshirt	sweatshirt hoodie
+Vest	vest	vest
+Jacket	jacket	jacket blazer
+Coat	coat	coat labcoat parka
+Open	open	open
+Closed	closed	closed
+Pants	trousers	pants slacks trousers
+Jeans	jeans	jeans denim
+Shorts	shorts	shorts
+Skirt	skirt	skirt
+Dress	dress	dress sundress
+Gown	gown	gown
+Suit	suit	suit powersuit
+Tuxedo	tuxedo	tux tuxedo
+Overalls	overalls	overalls
+Tracksuit	tracksuit	tracksuit track sweats
+Cargo	cargo	cargo
+Baggy	baggy	baggy loose
+Tight	tight	tight hug
+Flared	flared	flared flaired flares
+Leggings	leggings	leggings
+Boots	boots	boots
+Sneakers	sneakers	sneaks sneakers
+Sandals	sandals	sandals
+Heels	heels	heels
+Uniform	uniform	uniform scrubs
+Apron	apron	apron
+Blouse	blouse	blouse bloused
+Belt	belt	belt
+Tie	tie	tie
+Plaid	plaid	plaid
+Striped	striped	stripes striped stripe
+Floral	floral	floral flower flowers
+Leather	leather	leather
+Tweed	tweed	tweed
+Kimono	kimono	kimono yukata
+Maternity	maternity	maternity
+Formal	formal	formal
+Athletic	athletic	athletic sport sporty workout gym
+Waist	at the waist	waist
+Earring	earring	earring learring rearring
+Stud	stud	gemstud ballstud stud
+Hoop	hoop	hoop hoopsmall
+Large	large	large big
+Small	small	small
+Ring	ring	ring bandring lbandring rbandring gemstonering
+Bracelet	bracelet	bracelet lbracelet rbracelet bangle
+Watch	watch	watch
+Necklace	necklace	necklace chain
+Glasses	glasses	eyeglasses glasses
+Sunglasses	sunglasses	sunglasses
+Rimless	rimless	noframe rimless
+Frame	frame	frame
+Thin	thin	thin tweased tweezed
+Thick	thick	thick
+Mustache	mustache	mustache moustache
+Beard	beard	beard
+Goatee	goatee	goatee vandyke
+Stubble	stubble	stubble
+Sideburns	sideburns	sideburns
+Eyebrows	eyebrows	brow brows eyebrows eyebrow
+Bushy	bushy	bushy
+Lipstick	lipstick	lip lips lipstick
+Eyeshadow	eyeshadow	eyeshadow shadow
+Eyeliner	eyeliner	eyeliner liner
+Makeup	makeup	makeup
+Blush	blush	blush cheeks
+Pale	pale	pale pales
+Costume	costume	mask mascot costume gorilla
+Vampire	vampire	vampire
+Zombie	zombie	zombie
+Werewolf	werewolf	lycan lycanthropy werewolf
+Alien	alien	alien
+Pirate	pirate	pirate
+Chef	chef	chef
+Classic	classic	classic
+Cute	cute	cute
+Logo	logo	logo
+Pattern	patterned	pattern patterned print
+Camo	camouflage	camo
+Dark	dark	dk dark
+Light	light	lt light
+Black	black	black
+White	white	white
+Grey	grey	grey gray
+Brown	brown	brown
+Red	red	red maroon burgundy
+Blue	blue	blue skyblue
+Navy	navy blue	navy
+Aqua	turquoise	aqua teal turquoise
+Green	green	green olive
+Yellow	yellow	yellow
+Orange	orange	orange
+Pink	pink	pink
+Purple	purple	purple violet lavender
+Beige	beige	beige tan cream khaki
+Gold	gold	gold golden
+Silver	silver	silver
+# Pets (Create a Pet): coats, markings, fur accessories, collars, the ready-made shapes' types.
+PetPoodle	poodle cut	poodle
+PetFloppy	floppy	flop archflop
+PetUpright	upright	archup uparch
+PetBrush	bushy	brush
+PetSpitz	curled over the back	spitz
+PetNeon	neon	neon
+PetBrightRed	bright red	targetred
+PetMediumBrown	medium brown	medbrown
+PetStars	stars	stars
+PetBrindle	brindle	brindle
+PetZebra	zebra stripes	zebra
+PetSpeckles	speckles	speckles
+PetDalmatian	dalmatian spots	dalmatian dalmation
+PetWolfType	wolf type	wolf
+PetTabby	tabby	tabby
+PetDoberman	doberman markings	doberman
+PetSpots	spots	spots
+PetHead	head	head
+PetBackRump	back and rump	backrump
+PetWholeBody	whole body	allbody
+PetHound	hound type	hound
+PetMuscular	muscular, fighting dog type	fighter
+PetSprinterType	slender, sprinter type	sprinter
+PetHeavy	heavy	heavy
+PetBlocky	blocky	block
+PetPushedIn	pushed-in face	pushedin
+PetTapered	tapered	tapered
+PetStandard	standard	archbase
+PetDiagonal	diagonal stripes	diag
+PetHearts	hearts	hearts
+PetBones	bones	bones
+PetPaws	paw prints	paws
+PetSmooth	smooth	smooth
+PetCoatFlowing	flowing coat	=fl
+PetCoatFurry	furry coat	=fr
+PetCoatSmooth	smooth coat	=sm
+PetCoatCurly	curly coat	=cr
+PetCoatShaggy	shaggy coat	=sh
+PetHeadLeft	head, left side	headlt
+PetHeadRight	head, right side	headrt
+PetSocks	socks	sock
+PetMuzzleTip	muzzle tip	muzzletip muzzle
+PetInnerEars	inner ears	innerear
+PetEarTips	ear tips	eartip
+PetOcicat	ocicat spots	ocicat
+PetTail	tail	tail
+Firefighter	firefighter	firefighter
+Tailored	tailored	tailored
+Houndstooth	houndstooth	houndstooth houndstoo
+PoodleSkirt	poodle skirt	poodleskirt

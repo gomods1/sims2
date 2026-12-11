@@ -4,6 +4,7 @@
 #include <climits>
 #include <cstdlib>
 #include <map>
+#include <set>
 
 #include "../game/addresses.h"
 #include "../game/buy.h"
@@ -12,8 +13,10 @@
 #include "../game/hooks.h"
 #include "../game/objects.h"
 #include "../game/rtti.h"
+#include "../util/log.h"
 #include "../util/strings.h"
 #include "../util/text.h"
+#include "cas_words.h"
 #include "live.h"
 #include "nhood_view.h"
 #include "world.h"
@@ -65,7 +68,42 @@ bool Wrapper(Ptr w) {
     return controls == 1;
 }
 
+// A section of Create a Sim / Create a Pet built by the game as a "component" window ("archetype
+// component", "modifier component", "eye color overlays component"...): a group of its own.
+bool CasComponent(Ptr w) {
+    std::string c = game::Caption(w);
+    static const char kEnd[] = " component";
+    return c.size() > sizeof(kEnd) - 1 && c.compare(c.size() - (sizeof(kEnd) - 1), std::string::npos, kEnd) == 0;
+}
+
+// The collections of a bin (heads 0xcb980e88, Sims 0xcb980e86, clothes 0xcb980e84, a pet's breeds
+// 0xfeedca02): "All" (0x6cfd0000, a breed bin's 0x11d4a77c), "Collections" (0x6cfd0001), Add to /
+// Remove from Collection (0xecfd6f92 / 0xcdebbaec) and the custom collections' row (0x0cfd6ec6:
+// its collections, Previous / Next, Create / Delete Collection). The key: the bin's "All" button,
+// else the custom row. 0 for anything else. The heads' and clothes' grids were mixed with them.
+Ptr CollectionsKey(Ptr w) {
+    auto child = [](Ptr scope, uint32_t want) -> Ptr {
+        for (Ptr s : game::Children(scope))
+            if (game::WinId(s) == want) return s;
+        return 0;
+    };
+    Ptr row = 0, p = w;
+    for (int up = 0; up < 3 && p; up++, p = game::Parent(p))
+        if (game::WinId(p) == 0x0cfd6ec6) row = p;
+    uint32_t id = game::WinId(w);
+    if (!row && id != 0x6cfd0000 && id != 0x6cfd0001 && id != 0xecfd6f92 && id != 0xcdebbaec && id != 0x11d4a77c) return 0;
+    Ptr bin = game::Parent(row ? row : w);
+    if (!bin) return 0;
+    if (Ptr all = child(bin, 0x6cfd0000)) return all;
+    if (Ptr all = child(bin, 0x11d4a77c)) return all;
+    return row ? row : child(bin, 0x0cfd6ec6);
+}
+
 // The group an item belongs to: the nearest panel around it, else its container (past wrappers).
+// A wrapper is judged by the controls shown at the time: the face page's ready-made shapes and fine
+// adjustments, with only their Next button shown, were each taken for a wrapper and merged with the
+// whole face page until a choice showed their Previous button (the player, 2026-12-07); a CAS
+// component is never passed.
 Ptr GroupOf(Ptr parent, Ptr root) {
     int depth = 0;
     for (Ptr p = parent; p && depth < 40; p = game::Parent(p), depth++) {
@@ -73,7 +111,7 @@ Ptr GroupOf(Ptr parent, Ptr root) {
         if (p == root) break;
     }
     Ptr p = parent;
-    while (p != root && Wrapper(p) && game::Parent(p) && !game::ProcClass(p).size()) p = game::Parent(p);
+    while (p != root && Wrapper(p) && game::Parent(p) && !game::ProcClass(p).size() && !CasComponent(p)) p = game::Parent(p);
     return p;
 }
 
@@ -374,6 +412,17 @@ bool StandingSlider(Ptr w) {
     return false;
 }
 
+// Create a Pet's containers of a few buttons each (UI 0xfeedca01, 0xfeedca05, 0xfeedca06), by their
+// design-time captions: nav/describe.cpp names them.
+bool PetSection(Ptr w) {
+    static const char* const kCaptions[] = {"Species", "Age (Dog)", "Age (Cat)", "Fur Controls (Dog)",
+                                            "Fur Controls (Cat)", "Layer Controls", "Dog Icons", "Cat Icons"};
+    std::string c = game::Caption(w);
+    for (const char* k : kCaptions)
+        if (c == k) return true;
+    return false;
+}
+
 // A plain button that is the only one on among at least four alike (same flags but the on bit):
 // the chosen one of a set (Create a Sim's aspiration and star sign, the options page shown).
 // Plain buttons are also on for other reasons (Accept and Cancel after a press), hence the count.
@@ -396,6 +445,65 @@ struct Walker {
 
     void Add(Ptr container, Item it) {
         Ptr groupKey = GroupOf(container, root);
+        // Create a Sim's hair page mixes, in one component, the hair colours, the outfit tabs and the
+        // styles' grid (the player: colours and styles apart). The colours (ids 0x8800-0x8804) and the
+        // outfit tabs (0x921bfda1...) each get a group of their own, keyed by a window of theirs:
+        // the "Custom" colour, the "Everyday" tab (nav/describe.cpp names them).
+        if (it.widget) {
+            uint32_t id = game::WinId(it.widget);
+            auto sibling = [](Ptr scope, uint32_t want) -> Ptr {
+                for (Ptr s : game::Children(scope))
+                    if (game::WinId(s) == want) return s;
+                return 0;
+            };
+            if (!it.grid && PetSection(game::Parent(it.widget))) {
+                // Create a Pet's small sections (species, age, coat type, the coat's layer
+                // buttons, the body part tabs): each its own group, never the page's.
+                groupKey = game::Parent(it.widget);
+            } else if (game::WinId(game::Parent(it.widget)) == 0xfeedcacc) {
+                // The coat's layers (CoatLayer): the list's own group, "Layers Grid".
+                Ptr list = game::Parent(game::Parent(it.widget));
+                groupKey = game::Caption(game::Parent(list)) == "Layers Grid" ? game::Parent(list) : list;
+            } else if (id >= 0x8800 && id <= 0x8804) {
+                Ptr component = id == 0x8804 ? game::Parent(it.widget) : game::Parent(game::Parent(it.widget));
+                if (Ptr custom = sibling(component, 0x8804)) groupKey = custom;
+            } else if ((id >= 0x921bfda1 && id <= 0x921bfda6) || (id >= 0x921bfdb0 && id <= 0x921bfdb2)) {
+                if (Ptr everyday = sibling(game::Parent(it.widget), 0x921bfda1)) groupKey = everyday;
+            } else if (Ptr collections = CollectionsKey(it.widget)) {
+                // The collections (All, Collections, Add to / Remove from Collection, the custom
+                // collections' row) of every bin: heads, Sims, clothes, breeds.
+                groupKey = collections;
+            } else if (id >= 0x4cb80000 && id <= 0x4cb8000f) {
+                // The face page's part tabs (hair, brow, eyes, nose...) were mixed with the eyes'
+                // adjustments (the player, 2026-12-07: each its own section). A pet's (dog's) too.
+                if (Ptr first = sibling(game::Parent(it.widget), 0x4cb80000)) groupKey = first;
+            } else if (id >= 0x4cb40000 && id <= 0x4cb4000f) {
+                // A cat's part tabs.
+                if (Ptr first = sibling(game::Parent(it.widget), 0x4cb40000)) groupKey = first;
+            } else if (id == 0x0de60000 && game::IsText(it.widget)) {
+                // A face part's heading ("Changer d'yeux") goes with the part tabs it follows, not
+                // alone (its page is a wrapper of the components, which are groups of their own).
+                Ptr page = game::Parent(it.widget), face = game::Parent(page);
+                Ptr tabs = face ? sibling(face, 0x4cb80000) : 0;
+                if (face && !tabs)
+                    for (Ptr s : game::Children(face))
+                        if (!tabs && game::Visible(s)) tabs = sibling(s, 0x4cb80000) ? sibling(s, 0x4cb80000) : sibling(s, 0x4cb40000);
+                if (tabs && !CasComponent(page)) groupKey = tabs;
+            } else if (id >= 0x6c6e0000 && id <= 0x6c6e0006) {
+                // Step 4's tabs (jewelry, makeup, costume makeup, glasses, brows, stubble, beards)
+                // were mixed with the makeup page's heading.
+                if (Ptr first = sibling(game::Parent(it.widget), 0x6c6e0000)) groupKey = first;
+            } else if (!it.grid) {
+                // The clothes page (seen 2026-12-07) mixed in one group the tops / bottoms / full
+                // outfits tabs (0x01000000-2), the outfit kinds (0x02000000-f: everyday, formal...),
+                // the collections (0x6cfd0000-1, 0xecfd6f92) and the clothes' grid (0x10000000...).
+                Ptr parent = game::Parent(it.widget);
+                bool clothes = sibling(parent, 0x01000000) && sibling(parent, 0x02000000);
+                if (clothes && id >= 0x01000000 && id <= 0x0100000f) groupKey = sibling(parent, 0x01000000);
+                else if (clothes && id >= 0x02000000 && id <= 0x0200000f) groupKey = sibling(parent, 0x02000000);
+                // (The collections: CollectionsKey above.)
+            }
+        }
         auto found = groups.find(groupKey);
         if (found == groups.end()) {
             order.push_back(groupKey);
@@ -678,8 +786,8 @@ struct Walker {
         return true;
     }
 
-    // A grid of choices without names (Create a Sim's heads, hair, clothes: thumbnails whose
-    // captions are resource keys): "3 of 6", selected or not.
+    // A grid of choices (Create a Sim's heads, hair, clothes: thumbnails whose captions are
+    // resource keys, described by nav/cas_words.cpp): "short, gelled, black hair, 3 of 6".
     bool Grid(Ptr k, Ptr groupKey) {
         if (!game::IsKindOf(k, "cGZWinGrid")) return false;
         std::vector<Ptr> buttons;
@@ -699,23 +807,172 @@ struct Walker {
             return "";
         };
         if (buttons.empty()) return false;
+        // A grid of ready-made face shapes: the part of the face it changes (its component's
+        // hidden constants, UI 0xcb980e82), which its shapes are described by.
+        std::vector<std::string> constants;
+        if (Ptr component = game::Parent(k))
+            for (Ptr c : game::Children(component))
+                if (game::IsText(c)) constants.push_back(game::Caption(c));
+        int region = cas::ArchetypeRegion(constants);
+        // The jewelry page shows two grids at once for earrings, bracelets and rings, components
+        // captioned "Left" (above) and "Right" (UI 0xcb980e85, "LeftRight"), each beside a button
+        // of the same caption whose tooltip names the side: both landed in one group as "1 of 3",
+        // numbered apart as "1 of 3 1" and "1 of 3 2" (heard 2026-12-07). Their cells without a
+        // description of their own (the "no jewelry" one) say the side.
+        std::string side;
+        if (Ptr component = game::Parent(k)) {
+            std::string cap = game::Caption(component);
+            if (cap == "Left" || cap == "Right") {
+                if (Ptr box = game::Parent(component))
+                    for (Ptr c : game::Children(box)) {
+                        if (c == component || !game::IsButton(c) || game::Caption(c) != cap) continue;
+                        std::string tipTitle, tipRest;
+                        SplitTip(game::Tooltip(c), &tipTitle, &tipRest);
+                        side = tipTitle;
+                    }
+                if (side.empty()) side = S(cap == "Left" ? Str::CasJewLeft : Str::CasJewRight);
+            }
+        }
         std::sort(buttons.begin(), buttons.end(), [](Ptr a, Ptr b) {
             RECT ra = game::ScreenRect(a), rb = game::ScreenRect(b);
             return ra.top / 8 != rb.top / 8 ? ra.top < rb.top : ra.left < rb.left;
         });
+        // The face page's cells hold a slider (cGZWinSlider, child 3): a fine adjustment's
+        // (UI 0xcb980e52) between its two end buttons, read as one slider item in place of the
+        // buttons; a ready-made shape's hidden one (UI 0xcb980e51, how much of the shape is
+        // applied), which the shape's button keeps for Left/Right. STRUCTS.md "Create a Sim".
+        auto cellSlider = [](Ptr cell) -> Ptr {
+            for (Ptr c : game::Children(cell)) {
+                if (game::IsKindOf(c, "cGZWinSlider")) return c;
+                for (Ptr d : game::Children(c))
+                    if (game::IsKindOf(d, "cGZWinSlider")) return d;
+            }
+            return 0;
+        };
+        std::map<Ptr, Ptr> sliderOf;     // button -> its cell's slider
+        std::set<Ptr> adjustments;       // the first button of each adjustment cell
+        {
+            std::set<Ptr> cellsSeen;
+            std::vector<Ptr> kept;
+            for (Ptr b : buttons) {
+                Ptr cell = game::Parent(b);
+                Ptr s = cell != k ? cellSlider(cell) : 0;
+                if (s) {
+                    int inCell = 0;
+                    for (Ptr o : buttons) inCell += game::Parent(o) == cell;
+                    if (inCell >= 2 && game::Visible(s)) {
+                        if (!cellsSeen.insert(cell).second) continue;  // its other end
+                        adjustments.insert(b);
+                        sliderOf[b] = s;
+                    } else if (inCell == 1) {
+                        sliderOf[b] = s;
+                    }
+                }
+                kept.push_back(b);
+            }
+            buttons.swap(kept);
+        }
         for (size_t i = 0; i < buttons.size(); i++) {
+            if (adjustments.count(buttons[i])) {
+                Ptr s = sliderOf[buttons[i]];
+                std::string title, rest;
+                SplitTip(game::Tooltip(buttons[i]), &title, &rest);
+                if (title.empty()) title = cas::DescribeThumbnail(game::Caption(buttons[i]), region);
+                Item it;
+                it.widget = s;
+                it.slider = s;
+                it.role = Role::Slider;
+                it.grid = k;
+                it.rect = game::ScreenRect(s);
+                it.label = title;
+                it.choice = title;
+                it.detail = rest;
+                it.value = FaceSliderValue(s);
+                Add(groupKey, it);
+                continue;
+            }
             Item it;
             it.widget = buttons[i];
             it.role = Role::Toggle;
+            it.grid = k;
             it.rect = game::ScreenRect(buttons[i]);
             std::string title, rest;
             SplitTip(game::Tooltip(buttons[i]), &title, &rest);
             it.label = util::Format(S(Str::ValueOfMax), (int)i + 1, (int)buttons.size());
+            if (!side.empty()) {
+                std::string own = cas::DescribeThumbnail(game::Caption(buttons[i]), region);
+                if (own.empty()) it.label = side + ", " + it.label;  // a described piece says its side itself
+                else if (title.empty()) title = own;
+            }
             if (title.empty()) title = cellName(buttons[i]);
+            if (title.empty()) title = cas::DescribeThumbnail(game::Caption(buttons[i]), region);
+            if (title.empty()) {
+                // Development: what such a thumbnail carries, once each, to find its words.
+                static std::set<std::string> logged;
+                Ptr cellW = game::Parent(buttons[i]);
+                std::string what = game::ClassName(buttons[i]) + " id " + std::to_string(game::WinId(buttons[i])) + " caption '" +
+                                   game::Caption(buttons[i]) + "' tip '" + game::Tooltip(buttons[i]) + "' cell " +
+                                   game::ClassName(cellW) + " '" + game::Caption(cellW) + "' grid '" + game::Caption(k) + "'";
+                if (logged.size() < 400 && logged.insert(what).second) LogVerbose("grid thumbnail without words: %s", what.c_str());
+            }
+            // A cell with two buttons of one meaning (a face adjustment's two ends, each side of
+            // its slider): which end. Not yet seen in the game.
+            Ptr cell = game::Parent(buttons[i]);
+            if (!title.empty() && cell != k) {
+                std::vector<Ptr> pair;
+                for (Ptr b : buttons)
+                    if (game::Parent(b) == cell) pair.push_back(b);
+                if (pair.size() == 2 && cas::DescribeThumbnail(game::Caption(pair[0])) == cas::DescribeThumbnail(game::Caption(pair[1]))) {
+                    Ptr other = pair[0] == buttons[i] ? pair[1] : pair[0];
+                    bool left = game::ScreenRect(buttons[i]).left < game::ScreenRect(other).left;
+                    title += std::string(", ") + S(left ? Str::CasEndLeft : Str::CasEndRight);
+                }
+            }
+            it.choice = title;
             if (!title.empty()) it.label = title + ", " + it.label;
             it.detail = rest;
+            // A ready-made shape: how much of it is applied (its hidden slider), when any.
+            auto shape = sliderOf.find(buttons[i]);
+            if (shape != sliderOf.end()) {
+                it.slider = shape->second;
+                int value, lo, hi;
+                if (game::Slider(it.slider, &value, &lo, &hi) && value > lo) it.value = FaceSliderValue(it.slider);
+            }
             Add(groupKey, it);
         }
+        return true;
+    }
+
+    // A layer of Create a Pet's coat (UI 0xfeedcacc in the "Layers Grid", 0xfeedca05): a "Select
+    // Layer" button (0xaa) and a name button (0xcc) holding the layer's name in a text field. One
+    // item: the name (else "layer 2"), pressing selects it; the colour and markings grids then
+    // change that layer. Not yet seen in the game.
+    bool CoatLayer(Ptr k, Ptr groupKey) {
+        if (game::WinId(k) != 0xfeedcacc) return false;
+        Ptr select = 0, nameButton = 0;
+        for (Ptr c : game::Children(k)) {
+            if (!game::Visible(c) || !game::IsButton(c)) continue;
+            if (game::WinId(c) == 0xaa) select = c;
+            else if (game::WinId(c) == 0xcc) nameButton = c;
+        }
+        if (!select && !nameButton) return false;
+        std::string name;
+        if (nameButton)
+            for (Ptr c : game::Children(nameButton))
+                if (game::IsTextEdit(c)) name = util::CleanForSpeech(game::TextEditText(c));
+        Ptr list = game::Parent(k);
+        int number = 1;
+        for (Ptr s : game::Children(list))
+            if (s != k && game::WinId(s) == 0xfeedcacc && game::Visible(s) && game::Area(s).top < game::Area(k).top) number++;
+        Item it;
+        it.widget = select ? select : nameButton;
+        it.role = Role::Toggle;
+        it.label = name.empty() ? util::Format(S(Str::PetLayer), number) : name;
+        std::string title, rest;
+        SplitTip(game::Tooltip(nameButton ? nameButton : select), &title, &rest);
+        it.detail = rest.empty() ? title : title + ". " + rest;
+        it.rect = game::ScreenRect(k);
+        Add(groupKey, it);
         return true;
     }
 
@@ -1203,6 +1460,7 @@ struct Walker {
             if (TurnOnCell(k, motiveKids, w)) continue;
             if (PetTraitRow(k, w)) continue;
             if (LtaCell(k, motiveKids, w)) continue;
+            if (CoatLayer(k, w)) continue;
             if (Grid(k, w)) continue;
             if (ListBox(k, w)) continue;
             if (Relationship(k, w)) continue;
@@ -1433,6 +1691,15 @@ Ptr InputRoot() {
 
 // The interaction menu: its entries (cPieMenuItemWinProc windows, ids 1000 + n in the game's
 // order), each named by its text.
+std::string FaceSliderValue(Ptr slider) {
+    int value, lo, hi;
+    if (!slider || !game::Slider(slider, &value, &lo, &hi)) return "";
+    if (lo >= 0) return util::Format(S(Str::CasShapeAmount), (value - lo) * 100 / (hi - lo));
+    if (value == 0) return S(Str::CasSliderNeutral);
+    return util::Format(S(value > 0 ? Str::CasSliderPlus : Str::CasSliderMinus), value > 0 ? value : -value,
+                        value > 0 ? hi : -lo);
+}
+
 Group PieGroup(Ptr menu) {
     Group g;
     g.key = kPieGroup;
@@ -1552,10 +1819,131 @@ std::vector<Group> Collect(Ptr root) {
                 g.items = sorted;
             }
         }
+        // Create a Sim's grids: their Previous / Next buttons (hair 0x8cb8c2c3 / 0xacb8c2cf, the face
+        // page's 0x4008 / 0x4009) sat among the thumbnails ("Suivant" between 6 and 7 of 9);
+        // Left / Right turn the pages. The outfit tabs the game disables while one hair serves every
+        // outfit were all "indisponible" (2026-12-07): left out while disabled.
+        {
+            bool hasGrid = false, clothesGrid = false;
+            for (const Item& it : g.items) {
+                hasGrid |= it.grid != 0;
+                uint32_t gid = it.grid && it.widget ? game::WinId(it.widget) : 0;
+                clothesGrid |= gid >= 0x10000000 && gid < 0x10000100;
+            }
+            // The "Make a Selection" list's Previous / Next (UI 0xcafe7000): Left / Right turn its
+            // pages. By id or design caption, beside a scroll bar and the page holding at least two
+            // of the group's other buttons (a few levels down: each trait has a cell), so never a
+            // tutorial's Next; they stayed among the traits on 2026-12-08.
+            std::set<Ptr> pageButtons;
+            for (const Item& it : g.items) {
+                if (!it.widget || it.grid) continue;
+                uint32_t id = game::WinId(it.widget);
+                std::string cap = game::Caption(it.widget);
+                if (id != 0x1004 && id != 0x1005 && cap != "Next" && cap != "Previous") continue;
+                Ptr parent = game::Parent(it.widget);
+                bool bar = false;
+                for (Ptr s : game::Children(parent)) {
+                    int v, lo, hi, page;
+                    if (game::Visible(s) && game::Scrollbar(s, &v, &lo, &hi, &page)) bar = true;
+                }
+                int cells = 0;
+                for (const Item& o : g.items) {
+                    if (!o.widget || o.widget == it.widget) continue;
+                    Ptr a = game::Parent(o.widget);
+                    for (int up = 0; a && up < 5; a = game::Parent(a), up++)
+                        if (game::Parent(a) == parent) {
+                            if (!game::IsButton(a)) cells++;
+                            break;
+                        }
+                }
+                static std::set<Ptr> logged;
+                if (logged.insert(it.widget).second)
+                    Log("page button %p (%s, id %x): scroll bar %d, cells %d", (void*)it.widget, cap.c_str(), id, bar, cells);
+                if (bar && cells >= 2) pageButtons.insert(it.widget);
+            }
+            g.items.erase(std::remove_if(g.items.begin(), g.items.end(),
+                                         [&](const Item& it) {
+                                             if (!it.widget || it.grid) return false;
+                                             uint32_t id = game::WinId(it.widget);
+                                             if (hasGrid && (id == 0x8cb8c2c3 || id == 0xacb8c2cf || id == 0x4008 || id == 0x4009))
+                                                 return true;
+                                             if (pageButtons.count(it.widget)) return true;
+                                             // The clothes grid's Previous / Next (0x11f / 0x120; the
+                                             // UI script 0xcb980e84 has Previous as 0x121).
+                                             if (clothesGrid && (id == 0x11f || id == 0x120 || id == 0x121)) return true;
+                                             return id >= 0x921bfda1 && id <= 0x921bfdb0 && id != 0x921bfda7 &&
+                                                    !game::Enabled(it.widget) && !game::ButtonOn(it.widget) &&
+                                                    game::Caption(game::Parent(it.widget)) == "hair component";
+                                         }),
+                          g.items.end());
+            if (g.items.empty()) continue;
+            // A selection list's traits in the order they show, row by row: the game makes the
+            // cells again on each page and the window tree's order then differs (after a page turn
+            // the focus was not on the page's first trait, 2026-12-08). Texts (the title) stay first.
+            if (!pageButtons.empty())
+                std::stable_sort(g.items.begin(), g.items.end(), [](const Item& a, const Item& b) {
+                    bool ta = a.role == Role::Text, tb = b.role == Role::Text;
+                    if (ta != tb) return ta;
+                    if (ta) return false;
+                    if (a.rect.top / 8 != b.rect.top / 8) return a.rect.top < b.rect.top;
+                    return a.rect.left < b.rect.left;
+                });
+            // Each choice says its place on the page ("Puanteur, 1 sur 6"), as Create a Sim's grids do.
+            if (!pageButtons.empty()) {
+                int count = 0, at = 0;
+                for (const Item& it : g.items) count += it.role != Role::Text;
+                for (Item& it : g.items)
+                    if (it.role != Role::Text) it.label += ", " + util::Format(S(Str::ValueOfMax), ++at, count);
+            }
+        }
+        // Create a Family's chooser (UI 0xcb980e56): its head ("add sim", id 5) and, once open, its
+        // first choice (0xcde6b91f) are both "Créer un Sim"; the player heard "Créer un Sim 1 / 2"
+        // and the head closed the choices (2026-12-07). While the choices show, the head is left out.
+        {
+            bool open = false;
+            for (const Item& it : g.items) open |= it.widget && game::WinId(it.widget) == 0xcde6b91f;
+            if (open)
+                g.items.erase(std::remove_if(g.items.begin(), g.items.end(),
+                                             [](const Item& it) {
+                                                 return it.widget && game::WinId(it.widget) == 5 && game::Caption(it.widget) == "add sim";
+                                             }),
+                              g.items.end());
+            if (g.items.empty()) continue;
+        }
         // Controls that still share a label (four "Tono de piel" swatches, two body shapes) are
         // told apart by their order: "Tono de piel 2".
         std::map<std::string, int> counts, seen;
         // (A slider named as the word above it, "Suavizar bordes", is no other control's double.)
+        for (const Item& it : g.items)
+            if (it.role != Role::Text && it.role != Role::Slider) counts[it.label]++;
+        // Create a Sim's skin swatches share the tooltip "Tono de piel"; their captions are the tone
+        // ids "0000000n-0000-0000-0000-000000000000" (1 light ... 4 dark): "Tono de piel: claro".
+        for (Item& it : g.items) {
+            if (it.role == Role::Text || it.role == Role::Slider || counts[it.label] < 2 || !it.widget) continue;
+            std::string c = game::Caption(it.widget);
+            if (c.size() != 36 || c.compare(8, 28, "-0000-0000-0000-000000000000") != 0) continue;
+            static const Str kSkin[] = {Str::LookSkinLight, Str::LookSkinMedium, Str::LookSkinMediumDark, Str::LookSkinDark};
+            int tone = (int)strtoul(c.substr(0, 8).c_str(), nullptr, 16);
+            if (tone >= 1 && tone <= 4) it.label = util::Format(S(Str::LabelValue), it.label.c_str(), S(kSkin[tone - 1]));
+        }
+        // Create a Sim's two body shapes (UI 0xcb980e81, ids 0x2c720000 left, 0x2c720001 right):
+        // their tooltips point one string too far (CAS STR# 0x85 12 and 13: the right one reads
+        // "Custom skin tones"). Strings 11 and 12 are the two shapes: most languages name both
+        // "Fitness", Russian tells them apart ("Стройное телосложение", "Полное телосложение"),
+        // so the left one is slim. Where they differ the game's own names are spoken.
+        for (Item& it : g.items) {
+            if (it.role == Role::Text || !it.widget) continue;
+            uint32_t id = game::WinId(it.widget);
+            if (id != 0x2c720000 && id != 0x2c720001) continue;
+            std::string slim = game::GameString("CAS.package", 0x85, 11), heavy = game::GameString("CAS.package", 0x85, 12);
+            std::string name = slim.empty() ? it.label : slim;
+            if (!slim.empty() && !heavy.empty() && slim != heavy) it.label = util::CleanForSpeech(id == 0x2c720000 ? slim : heavy);
+            else it.label = util::Format(S(Str::LabelValue), name.c_str(), S(id == 0x2c720000 ? Str::CasBodySlim : Str::CasBodyLarge));
+            it.detail.clear();
+            static std::set<std::string> logged;
+            if (logged.insert(it.label).second) LogVerbose("Create a Sim body shape %x: %s", id, it.label.c_str());
+        }
+        counts.clear();
         for (const Item& it : g.items)
             if (it.role != Role::Text && it.role != Role::Slider) counts[it.label]++;
         for (Item& it : g.items)
@@ -1595,6 +1983,47 @@ std::vector<Group> Collect(Ptr root) {
     if (root == game::MainWindow() && neighborhood::ViewActive()) {
         Group lots = neighborhood::LotsGroup();
         if (!lots.items.empty()) out.insert(out.begin(), std::move(lots));
+    }
+    // Create a Sim's personality step (UI 0xcb980e83): its two page tabs by what they show (the
+    // game's "Préf./Tue-l'amour" is cut short), and the star sign before the personality bars: a
+    // sign sets the points, so the player picks it first (2026-12-08, the player's wish).
+    // The whole step in the order it is made: its pages, the sign, the personality, the
+    // aspiration, then the chosen aspiration's description and rewards (these windows came first
+    // of all, before the control panel, in the reports of 2026-12-08).
+    {
+        int zodiac = -1, bars = -1, tabs = -1, aspiration = -1, panel = -1;
+        for (int i = 0; i < (int)out.size(); i++) {
+            Group& g = out[i];
+            std::string caption = g.key > 0x10000 ? game::Caption(g.key) : "";
+            if (caption == "Zodiac") zodiac = i;
+            else if (caption == "TAE Aspirations") aspiration = i;
+            else if (caption == "CAS PUC" && panel < 0) panel = i;
+            for (Item& it : g.items) {
+                if (!it.widget) continue;
+                uint32_t id = game::WinId(it.widget);
+                if (id == 0x6fa06348) it.label = S(Str::CasPageAspiration), tabs = i;
+                else if (id == 0x6fa0634e) it.label = S(Str::CasPageTurnOns), tabs = i;
+                if (bars < 0 && (game::ProcClass(it.widget) == "cTSWinProcStepFillBar" ||
+                                 game::ProcClass(game::Parent(it.widget)) == "cTSWinProcStepFillBar"))
+                    bars = i;
+            }
+        }
+        if (bars >= 0) {
+            std::vector<int> order;
+            for (int i : {tabs, zodiac, bars, aspiration})
+                if (i >= 0) order.push_back(i);
+            if (aspiration >= 0)
+                for (int i = 0; i < panel; i++) order.push_back(i);  // the aspiration's details
+            std::vector<bool> moved(out.size(), false);
+            for (int i : order) moved[i] = true;
+            std::vector<Group> sorted;
+            for (int i = 0; i < (int)out.size(); i++) {
+                if (i == bars)
+                    for (int j : order) sorted.push_back(std::move(out[j]));
+                if (!moved[i]) sorted.push_back(std::move(out[i]));
+            }
+            out = std::move(sorted);
+        }
     }
     // The main screen ends with the mod's help: this screen's keys (Control+F1) and the manual
     // (Control+Shift+F1). Not on dialogs (their text and buttons are all there is to them) nor on

@@ -37,7 +37,7 @@ Varje skärm, dialogruta, panel och läge fungerar på samma sätt. Det du rör 
 
 Kontroller säger vad de är efter sitt namn, som en skärmläsare gör: "Godkänn, knapp", "Alternativ, knapp, vald", "Blyg till Utåtriktad, skjutreglage, 6 av 10".
 
-- **Skjutreglage** (personligheten i Skapa en sim): Pil vänster och Pil höger ändrar värdet och säger hur många poäng som är kvar.
+- **Skjutreglage** (personligheten i Skapa en sim): Pil vänster och Pil höger ändrar värdet och säger hur många poäng som är kvar. Home och End går till ändarna. På ansiktssidan i Skapa en sim och Skapa ett husdjur är varje finjustering ett reglage, som läses som neutralt eller plus eller minus av 100 (Skift med Pil vänster och Pil höger tar större steg); en färdig form säger hur mycket av den som används, och Pil vänster och Pil höger ändrar det också.
 - **Textfält** (namn på familjer och simmar, fuskkonsolen): gå till fältet med pilarna och skriv: det får tangentbordet så snart fokus är på det. Varje bokstav upprepas, och Backspace säger vad den raderar. Pil vänster, Pil höger, Home och End flyttar i fältet och säger tecknet där; Delete säger tecknet den tar bort.
 - **Skrivskyddade objekt** som spelet förklarar när musen hålls över dem (en färdighet, ett intresse, ett yrkesområde): Enter läser upp förklaringen.
 - **Inaktiverade kontroller** säger "inte tillgänglig" och aktiveras inte.
@@ -72,7 +72,20 @@ För att flytta ut en familj, tryck på flyttknappen i familjepanelen, sedan Ent
 Skapa en familj, Skapa en sim och Skapa ett husdjur är grupper som vilken skärm som helst:
 
 - Skriv familjenamnet och varje sims namn i deras textfält.
-- Ålder, kön, hy, kropp och rutnäten med huvuden, frisyrer och kläder ("3 av 6"; husdjursraser med namn).
+- Ålder, kön, hy, kropp och rutnäten med huvuden, frisyrer, kläder, smink och tillbehör ("3 av 6";
+  husdjursraser med namn). Varje miniatyr beskrivs: ett huvud genom färgen på hår, ögon och hy
+  ("Svart hår, Ögonfärg: Brun, Hudton: mörk, 2 av 12"), frisyrer, kläder och resten genom stil
+  först och färgen för sig ("cornrows, långt, Rött hår", "tjock, färg: svart", "t-shirt, korta ärmar, färg: grå"). Orden kommer från
+  spelets egna namn på dem, så några få har bara en färg eller ingenting.
+  Hudproverna säger sin ton ("Hudton: ljus"). De två kroppsformerna i steg 1 heter "Kroppstyp: smal" och "Kroppstyp: kraftig". En vald knapp sägs bara "vald".
+- **Ansiktssidan**: varje del (ögonbryn, ögon, näsa, mun, käke, hela ansiktet) har en grupp färdiga former, som skiljs åt med sitt nummer, och en grupp finjusteringar, var och en med ett namn ("näsbredd", "ögon, högre eller lägre") och med sin vänstra och högra ände.
+- **Ctrl+Skift+E** säger alla val som gjorts hittills för den sim eller det husdjur som skapas. Efter varje val sägs den valda delen en stund senare hel, med färg och form tillsammans (hårfärgen med frisyren, ögonfärgen med ögonens form).
+- **Hårsidan** har tre separata grupper: hårfärg (svart, brun, blond, röd, egen), frisyrer (rutnätet; varje frisyr beskrivs och dess färg sägs sist) och outfits (outfitflikarna och knappen som ställer in håret för varje outfit).
+- **Steg**: att gå till ett annat steg i Skapa en sim säger först dess namn ("Steg 3: Hår och ansikte").
+- **Rutnät**: Upp och Ned går miniatyr för miniatyr, Pil vänster och Pil höger bläddrar rutnätets sida ("sida 2 av 5" och den första miniatyren på den nya sidan). Tabb in i en grupp landar på det som är valt där.
+- **Ctrl+F** hittar ett val som visas med ord: skriv en färg eller en stil ("röd", "lockigt"), pilarna går genom träffarna, Enter väljer, Escape går tillbaka. Bara sidan som visas söks igenom.
+- **Klar** varnar en gång när förnamnet är tomt eller personlighetspoäng återstår; Enter igen avslutar ändå.
+- **Skapa ett husdjur** fungerar likadant. Päls, färger, teckningar, pälstillbehör och halsband beskrivs efter sina namn ("burrig päls, tigrerad", "pudelklippning, vit"), de färdiga formerna efter sin typ ("hängöron, spårhundstyp") och varje justering efter vad den gör ("längre nos", "hängande läppar"). En teckning säger var den sitter ("socka, fram vänster", "rygg, mjuk kant, stor storlek"), ett halsband sitt mönster och sin färg ("botten, färg: svart"), öronen och svansarna sin form ("svans ringlad över ryggen"). På pälssidan utgör lagren en egen grupp: Enter på ett lager väljer det, sedan ändrar färg- och teckningsrutnäten det lagret, och lagrets opacitet är ett skjutreglage (Pil vänster och Pil höger).
 - **Personlighet**: Pil vänster och Pil höger lägger till eller tar bort ett poäng från varje par av egenskaper ("6 av 10, 4 poäng kvar").
 - Ambition, stjärntecken och preferenser är knappar. Varje stjärntecken lägger sin beskrivning i detaljbufferten, med de tecken det kommer överens med och de det inte kommer överens med. Varje ruta säger om den är en preferens eller det som stöter bort, sedan egenskapen i den, eller "tomt".
 - **Släktträdet** (Familjerelationer): Enter på en sim plockar upp den, Enter på en annan sim förenar dem (spelet frågar sedan hur de är släkt), Enter på samma sim lägger ner den igen.
@@ -111,7 +124,7 @@ Personligheten på sidan Simologi säger varje par av egenskaper med sitt värde
 |---|---|
 | Ctrl+1 till Ctrl+9 | Väljer familjens första till nionde sim. |
 | Ctrl+E | Den valda simmen på en rad: var, vad den gör, akuta behov. Även om simmen fryser eller är för varm. |
-| Ctrl+Skift+E | Hur en Sim ser ut: ålder, hår, hud, ögon, glasögon, kropp och kläder, med spelets ord. Den Sim som har fokus bland tomtens saker, annars den valda. En Sims detaljer (Ctrl+Pil upp på den) säger det också. |
+| Ctrl+Skift+E | Hur en Sim ser ut: ålder, hår, hud, ögon, glasögon, kropp och kläder, med spelets ord. Den Sim som har fokus bland tomtens saker, annars den valda; i Skapa en sim den sim som skapas. En Sims detaljer (Ctrl+Pil upp på den) säger det också. |
 | Ctrl+Skift+A | Vad en Sims kropp gör nu, beskrivet utifrån de animationer spelet spelar upp: vilorörelser, reaktioner och sätt att göra saker som ger spelet dess charm. Den Sim som har fokus bland tomtens saker, annars den valda. |
 | Ctrl+T | Säger varje ny timme på klockan ("klockan är 14:00"), eller slutar. Användbart på högsta hastighet. |
 | Ctrl+Skift+F | Kameran följer den valda simmen, eller förblir fri. |
@@ -302,4 +315,4 @@ Moddens inställningar finns i `Sims2Access\Sims2Access.ini` i spelets mapp, avs
 
 ## Inte klart än
 
-Tapeter, ritade tak och terräng i byggläge; att namnge de önskningar och rädslor simmar pratar om; namn på huvuden, frisyrer och kläder i Skapa en sim; expansionernas egna skärmar (universitet, nattliv, företag, årstider, semester, lägenheter, magi) läses än så länge bara av den allmänna navigeringen.
+Tapeter, ritade tak och terräng i byggläge; att namnge de önskningar och rädslor simmar pratar om; expansionernas egna skärmar (universitet, nattliv, företag, årstider, semester, lägenheter, magi) läses än så länge bara av den allmänna navigeringen.

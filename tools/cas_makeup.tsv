@@ -1,0 +1,479 @@
+# Create a Sim's makeup, glasses and jewelry (texture overlays 0x2C1FD8A1 subtypes 2, 4, 6, 7;
+# mesh overlays 0x0C1FE246 subtypes 5, 8) by family GUID: the kind, the phrase ids (Str::<Id>;
+# CasGlassFrameLabel / CasGlassLensLabel / CasJewStoneLabel introduce the colours after them,
+# CasMakeShadeLight / CasMakeShadeDark format the colour after them), the representative's name.
+# Written by tools/cas_makeup.py. Lines "#= Id English" are this script's own phrases.
+#= CasMakeShadeLight	light %s
+#= CasMakeShadeDark	dark %s
+#= CasMakeSheer	sheer touch
+#= CasMakeGlitter	glitter
+#= CasMakeWholeFace	whole face
+#= CasMakeForehead	forehead
+#= CasMakeAroundEyes	around the eyes
+#= CasMakeCheeks	cheeks
+#= CasMakeMouth	mouth
+#= CasMakeChin	chin and jaw
+#= CasMakeNeck	neck
+#= CasMakeSpots	small spots
+#= CasMakeThinLine	thin line
+#= CasMakeWide	wide
+#= CasGlassSun	sunglasses
+#= CasGlassClear	clear lenses
+#= CasGlassTinted	tinted lenses
+#= CasGlassGoggles	goggles
+#= CasGlassSnorkel	diving mask and snorkel
+#= CasGlassMonocle	monocle
+#= CasGlassEyePatch	eye patch
+#= CasGlassMask	mask
+#= CasGlassFangs	fangs
+#= CasGlassRound	round lenses
+#= CasGlassOval	oval lenses
+#= CasGlassRect	rectangular lenses
+#= CasGlassDrop	drop-shaped lenses, aviator style
+#= CasGlassBig	oversized
+#= CasGlassNarrow	narrow
+#= CasGlassRimless	rimless
+#= CasGlassThinFrame	thin frame
+#= CasGlassThickFrame	thick frame
+#= CasGlassFrameLabel	frame:
+#= CasGlassLensLabel	lenses:
+#= CasGlassTortoise	tortoiseshell
+#= CasJewEarring	earring
+#= CasJewBracelet	bracelet
+#= CasJewWatch	watch
+#= CasJewNecklace	necklace
+#= CasJewChoker	choker
+#= CasJewRing	ring
+#= CasJewThumbRing	thumb ring
+#= CasJewNose	nose piercing
+#= CasJewLip	lip piercing
+#= CasJewBrow	eyebrow piercing
+#= CasJewLeft	on the left
+#= CasJewRight	on the right
+#= CasJewMiddle	in the middle
+#= CasJewHoop	hoop
+#= CasJewStud	stud
+#= CasJewChandelier	chandelier
+#= CasJewFan	fan-shaped
+#= CasJewShell	shells
+#= CasJewBeads	beads
+#= CasJewChain	chain
+#= CasJewCharm	with a charm
+#= CasJewTooth	with a tooth
+#= CasJewFlower	with a flower
+#= CasJewGem	with a stone
+#= CasJewShort	close to the lobe
+#= CasJewLong	hangs below the ear
+#= CasJewNeckShort	close to the neck
+#= CasJewNeckLong	down on the chest
+#= CasJewWide	wide
+#= CasJewGold	gold-coloured
+#= CasJewSilver	silver-coloured
+#= CasJewStoneLabel	stone:
+0035c4a9-c04c-4443-a3a5-819b4c45012f	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColGreen	ufaccrearringgemstud_silver_green
+022604ba-855f-46d6-b79e-45304aa0aeaa	jewelry	CasJewWatch,CasJewLeft,CasClothColGreen,CasJewGold	cfacclbraceletwatch_green
+025c6dff-09c1-4b80-b577-3a81e20b3d56	jewelry	CasJewThumbRing,CasJewRight,CasJewSilver	ufaccrthumbring_silver
+03f40676-fa97-4deb-9d71-7746e13df9d5	costume	CasClothColWhite,CasClothColPink,CasClothColBlue,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup10
+04ee5d6b-c8d4-4107-a182-bce24b06543e	glasses	CasGlassSun,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColGrey	umaccessorysunglassesdesigner_frame_ltsilver
+05e5eccc-5df2-4fe5-a385-97b3de35bb0b	glasses	CasGlassGoggles,CasGlassRound,CasGlassThickFrame,CasGlassFrameLabel,CasClothColBlack,CasClothColBlue,CasGlassLensLabel,CasClothColRed	afaccessoryravegoggles_bluered
+06644fb0-6618-4d25-af2c-3c97fdc86bd0	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColYellow	ufacclearringgemstud_silver_topaz
+073dfd40-cb17-40b8-94e9-1b116ce6c4a8	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColBlue	ufaccrearringgemstud_gold_blue
+07f57308-fb9b-4194-b446-cc92e067c21a	glasses	CasGlassClear,CasGlassRect,CasGlassRimless,CasGlassFrameLabel,CasGlassTortoise,CasClothColBrown,CasClothColRed	afaccessoryeyeglassesnoframe_tortoiseShell
+08e43138-68a5-44c3-90ad-fe71340e001f	jewelry	CasJewBracelet,CasJewRight,CasJewWide,CasJewSilver	ufaccrbraceletcuffcpiece_heart
+091610c0-ecdd-49ff-bc3c-8e2c7db2953d	jewelry	CasJewEarring,CasJewStud,CasJewRight,CasJewShort,CasJewGold	ufaccrearringballstud_gold
+0b32321c-614d-4b6a-b87a-04878f49c1b8	glasses	CasGlassClear,CasGlassRect,CasGlassNarrow,CasGlassThickFrame,CasGlassFrameLabel,CasClothColBlack	afaccessoryeyeglassesthickrims
+0bb987b3-f426-4841-a1d1-5b88f969f449	costume	CasClothColBlack,CasMakeAroundEyes	uuface_burgularmask
+0bc24586-8aa7-48d3-bd27-13ad2515bf00	jewelry	CasJewBracelet,CasJewBeads,CasJewLeft,CasClothColBeige,CasClothColBlack	ufacclbraceletcbeads_tea
+0cd414b8-702d-4f2f-8f4f-47191037d07b	jewelry	CasJewEarring,CasJewHoop,CasJewRight,CasJewGold	ufaccrearringhoopsmall_gold
+0eb189f7-2f36-4391-8e81-d3fe6bf33472	costume	CasClothColPink,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup6
+0efdafb3-82fa-4051-b1a3-6c63901e4151	costume	CasClothColGreen,CasMakeWholeFace	effacewitch_bad
+0f42b180-181d-449e-8d70-d803cbf32594	jewelry	CasJewWatch,CasJewLeft,CasClothColGreen	cfacclbraceletwatch_yellow
+0f9adb0e-21b9-42fc-8706-1ef8f2600c9f	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColYellow	ufaccrgemstonering_silver_topaz
+0fd95ad4-4a30-47ba-a618-b6bfc94f4fe4	costume	CasClothColPurple,CasClothColGreen,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	amfacestadiumpaint_greenpurple
+105c8099-807e-4933-93eb-7556462a1c6d	glasses	CasGlassSun,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	umaccessorysunglassesdesigner_frame_water
+11157c20-464e-41a4-b845-98a5b8b31748	costume	CasClothColBlack,CasClothColGreen,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	uuface_camo
+1151d110-6d95-4035-bee8-c66dca24bc7a	jewelry	CasJewBracelet,CasJewLeft,CasJewSilver	ufacclbraceletbangle_silver
+12b71f30-ee05-483b-8926-c40190dfa30d	jewelry	CasJewNose,CasJewRight,CasJewSilver	ufaccrnosepin_silver
+12c1078f-af5a-4c44-bdee-620a6c3868aa	blush	CasClothColOrange,CasClothColBeige,CasMakeWholeFace	uuface_makeuppales2base
+13945934-2a0f-4ec7-94f6-1904ebdd3563	costume	CasClothColRed,CasClothColBlack,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	efface_gypsy
+13cfdb33-9354-460a-ba53-6eeb9d5f3bc2	glasses	CasGlassSun,CasGlassRect,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColGrey,CasGlassLensLabel,CasClothColPurple	ufaccessorysunglassesdesigner_frame_pink
+13f8ff0a-10bf-4c10-a610-759912299bc6	jewelry	CasJewBracelet,CasJewLeft,CasClothColGreen	ufacclbraceletbangle_jade
+1621cda0-f727-474f-bc5f-7e038c612188	jewelry	CasJewWatch,CasJewLeft,CasClothColBlack	ufacclbraceletwatch_pink
+176b384c-f1b3-4cd7-8bb7-48d05e2329b8	jewelry	CasJewBrow,CasJewRight,CasJewGold	ufaccrbrowring_gold
+17986108-5b84-480e-ab3e-fcb20c3e972c	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColRed	ufacclearringgemstud_gold_red
+17a8c2df-2e37-4e82-8f48-9c867ae145b5	jewelry	CasJewNecklace,CasJewCharm,CasClothColBrown,CasClothColRed	ufaccnecklacecarvedcharm_cherrywood
+1843785c-64f1-4005-bf68-ef6f790e6224	jewelry	CasJewNecklace,CasJewBeads,CasJewNeckShort,CasClothColGreen	ufaccnecklacecbeads_jade
+184a2f68-8dcd-4705-8411-e0b1cbab784c	eyes	CasMakeShadeLight,CasClothColGreen,CasClothColBlack	uuface_eyeshadowmint
+18f64f68-7984-49b0-8fb0-558f4f1c9c2e	eyes	CasClothColBlack,CasMakeThinLine	uuface_eyeliner
+1a0e008b-9993-45bc-8459-7dd3ed0f5432	jewelry	CasJewRing,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColPurple	ufaccrbandring_silverring_purple
+1ab45f92-b301-4766-8be8-2028493868c0	jewelry	CasJewNecklace,CasJewShell,CasJewSilver	ufaccnecklaceshell_brown
+1aee6158-1ca9-48af-8b62-8518881411f0	jewelry	CasJewBracelet,CasJewShell,CasJewLeft,CasClothColBrown	ufacclbraceletpukashell_tiger
+1b13c6b2-c7ab-4e38-9dc8-6db924b3a25f	jewelry	CasJewBracelet,CasJewShell,CasJewLeft,CasJewWide,CasClothColGrey	ufacclbraceletshell_white
+1b4483af-6e28-4709-ab4a-55c8c7aaacb8	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColRed	ufacclgemstonering_silver_red
+1c2a72b2-d1b6-41f2-affd-52f0a982c86c	glasses	CasGlassSun,CasGlassRect,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	umaccessorysunglassesretro_frame_black
+1c55b5f2-7f6b-44f9-9acb-3122f0ca4c6a	jewelry	CasJewBracelet,CasJewShell,CasJewRight,CasClothColBeige,CasClothColRed	ufaccrbraceletpukashell_white
+1e787191-b153-42e2-a522-04d1ab97baab	lipstick	CasClothColBrown,CasClothColRed	uuface_lip_mocha
+1f10e574-4777-4471-a87e-c7a623d6d583	lipstick	CasMakeShadeDark,CasClothColRed	uuface_lip_dkmaroon
+205c09e6-7376-4910-b4f2-5b00d46255bc	lipstick	CasMakeShadeDark,CasClothColRed	uuface_lip_sparklingwine
+20ebb7c2-274a-449b-8abd-4543ce7d18c4	jewelry	CasJewNecklace,CasJewShell,CasJewNeckShort,CasClothColBrown	ufaccnecklacepukashell_tiger
+21b7da48-4fd3-4ba4-9da9-58edc7413e3b	glasses	CasGlassClear,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	amaccessoryeyeglassesaviatorframe_black
+247178af-bd48-45ef-a5c1-af307dc10e2e	jewelry	CasJewNecklace,CasJewCharm,CasClothColBlack,CasClothColBlue	ufaccnecklacepaintedcharm_octopus
+2523ef49-bef1-4790-9cc5-6207c1e967f8	jewelry	CasJewRing,CasJewRight,CasClothColGreen,CasJewStoneLabel,CasClothColGreen	ufaccrbandring_jade
+2595adb9-4f33-4a2a-b646-5d84c391d743	jewelry	CasJewBracelet,CasJewShell,CasJewRight,CasJewSilver	ufaccrbraceletpukashell_coral
+2596e7d0-0120-4cc3-b79e-477f559cf2a2	lipstick	CasMakeShadeLight,CasClothColBlue,CasMakeGlitter	uuface_lip_ice
+25b75257-264f-4f69-ae71-90d991744898	glasses	CasGlassEyePatch,CasClothColBlack	umacceyepatch_brown
+25d9efed-c540-4d23-8add-a03c06873924	jewelry	CasJewEarring,CasJewStud,CasJewLeft,CasJewShort,CasJewGold	ufacclearringballstud_gold
+2772019e-b0d8-4077-802f-bcb8c8b65223	costume	CasClothColRed,CasMakeNeck	uuface_hickey_s2
+27ccfb8a-28a9-4e56-a2b6-1ab8bffafa0d	eyes	CasClothColNavy,CasMakeThinLine,CasMakeGlitter	uuface_eyeshadownpurple
+281d104f-ca8a-455d-9370-66c9172134ad	jewelry	CasJewEarring,CasJewStud,CasJewRight,CasJewShort,CasJewSilver	ufaccrearringballstud_silver
+28786041-fd80-4c38-b6aa-4e4a1c962c77	jewelry	CasJewNecklace,CasJewBeads,CasJewNeckShort,CasClothColPink	ufaccnecklacecbeads_rosequartz
+28c40a89-492c-4c0e-a616-3bff48595fd0	costume	CasClothColYellow,CasMakeForehead,CasMakeCheeks,CasMakeSpots	affacewitch_good
+29ca4ef7-551a-42e2-a5f3-034d79ff42ba	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColBlue	ufacclgemstonering_silver_blue
+29cab768-4936-46cc-878b-b09ddca786df	costume	CasClothColWhite,CasMakeWholeFace	uuface_mime
+2a8dfe7b-f39d-43bb-be28-95bd0895a5d7	jewelry	CasJewBracelet,CasJewLeft,CasJewWide,CasJewSilver	ufacclbraceletcuffcpiece_heart
+2ac41aa9-dab9-468f-a253-3ec62b847f3b	eyes	CasClothColWhite,CasMakeWide,CasMakeSheer	uuface_eyeshadowsilverglitter
+2acb3def-0e42-4e01-8a55-6a55bf929c01	eyes	CasClothColBlack,CasClothColPurple	uuface_eyeshadowpurple
+2b1821a9-e563-4eb1-8ad8-c864ef1c5d35	jewelry	CasJewEarring,CasJewChandelier,CasJewLeft,CasJewLong,CasClothColBlack,CasJewSilver	ufacclearringchandelier_pink
+2c1c7215-0aeb-4e35-aa7f-6a5225057360	jewelry	CasJewRing,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColBrown	ufaccrbandring_silverring_amber
+2c6b0f4f-fd39-4a4c-8693-090af09ec1a0	eyes	CasMakeShadeLight,CasClothColBlue,CasClothColBlack,CasMakeWide,CasMakeSheer	uuface_eyeshadegraylight
+2ca48d04-f4e3-4840-8d76-3be0b973455b	jewelry	CasJewRing,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColGreen	ufacclbandring_silverring_green
+2cd132ba-6b60-4756-aae7-16390609f630	glasses	CasGlassSun,CasGlassRect,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack,CasClothColBeige	ufaccessorysunglassesdesigner_frame_black
+2cdbbf3d-5298-466f-abe7-718e3085b977	jewelry	CasJewRing,CasJewGem,CasJewRight,CasClothColGrey	ufaccrstonering_green
+2cff2196-c281-4808-bfc7-bf06db5f36ee	jewelry	CasJewBracelet,CasJewBeads,CasJewRight,CasClothColRed	ufaccrbraceletbeaded_red
+2e827463-0333-48bd-b597-7b54eaf8404c	costume	CasClothColRed,CasClothColBlue,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	amfacestadiumpaint_bluered
+2f3f7bd6-2caf-4eb1-95db-7a8255ad3d10	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColPurple	ufaccrgemstonering_gold_purple
+2f9f533c-4783-4880-a7e1-1799a09145ae	costume	CasClothColWhite,CasClothColPurple,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup7
+3045667b-2f08-4393-9449-c14a1e71e5f2	jewelry	CasJewBracelet,CasJewBeads,CasJewLeft,CasClothColRed	ufacclbraceletbeaded_red
+309e536d-8476-4b98-b152-30f38ee25637	costume	CasClothColTurquoise,CasClothColOrange,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	amfacestadiumpaint_blueorange
+30a575c8-3b20-4933-b08e-1d9a8af12ff7	jewelry	CasJewChoker,CasClothColPink	ufaccnecklacechoker_pink
+30e214a2-b76e-4b6d-acef-69db762f59d2	jewelry	CasJewNecklace,CasJewShell,CasClothColGrey,CasClothColRed	ufaccnecklaceshell_rose
+31c3b31a-c787-4992-8816-40545db5ea96	jewelry	CasJewNecklace,CasJewCharm,CasClothColBlack	ufaccnecklacepaintedcharm_cherry
+32978784-6ecf-4615-8739-046cb8a7e0fc	blush	CasClothColBeige,CasMakeWholeFace,CasMakeSheer	uuface_makeuppales3base
+32fcb903-ddfc-4a67-b59a-2d087c854a06	costume	CasClothColOrange,CasClothColBlue,CasClothColBeige,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	amfacestadiumpaint_number
+35d544d9-0538-417b-9d47-66d9b32ba722	jewelry	CasJewLip,CasJewRight,CasJewSilver	ufaccrlipring_silver
+361ede64-d35f-4cd1-8ad2-4a634f051d36	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColRed	ufaccrearringgemstud_gold_red
+36e4e47a-25c8-4057-a067-590984fe1335	costume	CasClothColRed,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup9
+38b8e430-e438-4446-a244-09ff193ef568	eyes	CasClothColBlack,CasClothColGreen,CasMakeSheer	uuface_eyeshadowmintlight
+39280a51-f444-42e6-afd6-0b169b7d0c5c	jewelry	CasJewWatch,CasJewLeft,CasClothColBlack	ufacclbraceletwatch_black
+3a1847f7-be14-409f-a561-710af2d34d5a	jewelry	CasJewWatch,CasJewLeft,CasJewWide,CasClothColBlack	umacclbraceletwatch_silver
+3a211539-537a-480a-88fc-a235b0b6d740	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColWhite	ufacclearringgemstud_gold_clear
+3a2db371-b456-451e-9588-de1c6f8a57f2	costume	CasClothColTurquoise,CasMakeWholeFace	uuface_rainbow
+3a9025f1-3cbb-4bbf-8a12-756c38057cd4	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColGreen	ufacclgemstonering_silver_green
+3bb0e69d-cc2f-40c4-a653-283cbc1a49b7	glasses	CasGlassSnorkel,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	cuaccsnorkel_black
+3bc28d7e-d1f6-405b-8612-8b57cbffe2d2	lipstick	CasMakeShadeDark,CasClothColPink	uuface_lip_dkpink
+3d1429d2-6a9b-441f-9719-eae5c6fc644b	costume	CasClothColWhite,CasClothColPurple,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeChin,CasMakeSpots	uuface_fancy
+3e31cdd3-b53f-4938-a6b3-1dc1e8c5f90b	jewelry	CasJewNecklace,CasJewNeckShort,CasClothColBrown,CasJewSilver	ufaccnecklacehemp_black
+4015f3c9-71ab-4b00-aa0e-485238eea3f8	jewelry	CasJewBracelet,CasJewRight,CasJewGold	ufaccrbraceletbangle_gold
+40bd1f63-f284-4ef3-a802-07e9f0088732	jewelry	CasJewRing,CasJewFlower,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColPink	ufacclplumeriaring_silver
+40cb81df-5c29-448a-ac92-430d7558e9f1	jewelry	CasJewBracelet,CasJewBeads,CasJewLeft,CasClothColBlack	ufacclbraceletcbeads_turquoise
+410813b4-4139-454f-844c-17fbedecc4f8	lipstick	CasClothColRed	uuface_lip_dullred
+418350cd-9d6e-42d0-884d-d1cb0602dce4	jewelry	CasJewNecklace,CasJewGem,CasClothColGreen,CasClothColGrey,CasClothColYellow	ufaccnecklaceseaglass_green
+430e6263-1997-49c5-957b-45407238a586	jewelry	CasJewEarring,CasJewFan,CasJewLeft,CasJewLong,CasJewGold	ufacclearringfan_pink
+4354bcf4-6190-4533-8ba9-8c9f912fb0d3	jewelry	CasJewNecklace,CasJewNeckShort,CasClothColBrown,CasClothColGrey	ufaccnecklacehemp_natural
+4360a790-29f1-4391-8392-b29839d8b321	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColGreen	ufaccrgemstonering_gold_green
+4420008a-c5d7-4628-9932-6efbe9b20b57	glasses	CasGlassMonocle,CasClothColBlack,CasClothColYellow	umaccmonocle_monocle_black
+44b0bb41-6318-4066-a0ac-b6ec390549c6	jewelry	CasJewWatch,CasJewRight,CasJewWide,CasJewSilver	umaccrbraceletwatch_titanium
+44c0fb60-6780-4b97-861c-55d87aa37b5b	jewelry	CasJewRing,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColPurple	ufacclbandring_goldring_purple
+450ad65a-b04c-472f-99e6-1e481ed33fb7	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewSilver	ufaccrstonering_obsidian
+4535f0a3-5417-45a1-882d-cf64123a2f7c	eyes	CasMakeShadeLight,CasClothColYellow,CasClothColBlack,CasClothColGreen,CasMakeThinLine,CasMakeGlitter	uuface_eyeshadowngreen
+455283b8-3980-42df-9db8-4787567de6a9	jewelry	CasJewEarring,CasJewHoop,CasJewLeft,CasJewGold	ufacclearringhoopsmall_gold
+47631c2a-3fec-4145-a843-464c97276154	glasses	CasGlassSnorkel,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	cuaccsnorkel_black
+47cad3c5-26a0-4235-9a38-ae1e042c89f5	blush	CasMakeShadeDark,CasClothColOrange,CasClothColBeige,CasMakeWholeFace,CasMakeSheer	uuface_makeuppales4base
+48bc7b80-391c-4e99-9434-05fa846c6703	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColWhite	ufaccrearringgemstud_silver_clear
+4b37855b-bf49-4bd7-b236-d27ddd71f161	jewelry	CasJewRing,CasJewFlower,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColGreen	ufaccrplumeriaring_gold
+4b4d492a-6cd5-4213-92f3-3e93842d4171	jewelry	CasJewEarring,CasJewFan,CasJewRight,CasJewLong,CasJewGold	ufaccrearringfan_pink
+4b907ce2-d469-4846-b819-6b0ef8b47d5b	eyes	CasClothColBlack,CasMakeGlitter	uuface_eyeshadowslant
+4be34bb4-c939-46fe-a405-b499b599ed7b	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColPurple	ufaccrgemstonering_silver_purple
+4c89edef-7113-4f44-854a-f3b316bd4937	jewelry	CasJewNecklace,CasJewShell,CasClothColTurquoise	ufaccnecklaceshell_aqua
+4d31debd-e6d6-498c-9172-5b6bc7bea45f	glasses	CasGlassSnorkel,CasClothColRed,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	cuaccsnorkel_pink
+4f30955a-b865-4e44-b028-f128aff9cecd	jewelry	CasJewLip,CasJewMiddle,CasJewGold	ufaccclipring_gold
+5045886e-8937-49d4-878c-31b54010fbc9	jewelry	CasJewNecklace,CasJewCharm,CasClothColBrown	ufaccnecklacepaintedcharm_cameo
+504a0c4a-2083-4d9f-8a54-47dfc514b1ff	jewelry	CasJewRing,CasJewGem,CasJewRight,CasClothColGrey,CasClothColNavy	ufaccrstonering_blue
+5088b7f1-bb06-4eef-bfba-c100d13889a6	costume	CasClothColGreen,CasMakeWholeFace	amfacewitch_bad
+5162fae5-92ec-48c8-89db-2d31163d4750	jewelry	CasJewEarring,CasJewFan,CasJewRight,CasJewLong,CasClothColGrey	ufaccrearringfan_black
+522ced79-8f81-4d42-a456-2e049714db9a	costume	CasClothColBlack,CasMakeAroundEyes	uuface_burgularmask_CAS
+532c14f2-b585-44dd-98f6-ec7389537d39	glasses	CasGlassSun,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	afaccessorysunglasseship
+535c36d3-2357-4259-8483-caf794581dca	costume	CasClothColYellow,CasClothColBlue,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	amfacestadiumpaint_blueyellow
+55c28e95-4568-4819-ba85-3497cd21cbd6	glasses	CasGlassGoggles,CasGlassRound,CasGlassThickFrame,CasGlassFrameLabel,CasClothColBlack,CasGlassLensLabel,CasClothColBrown	afaccessoryravegoggles_redyellow
+567d232a-b49b-4777-92e6-ba5c61ab5e14	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColRed	ufacclgemstonering_gold_red
+56bbe9d2-788b-4b88-8d37-32711d1735eb	jewelry	CasJewEarring,CasJewHoop,CasJewLeft,CasJewLong,CasJewSilver	ufacclearringhooplarge_silver
+57306414-6b66-443e-b685-bc0f561baa8f	jewelry	CasJewBracelet,CasJewBeads,CasJewLeft,CasClothColBrown	ufacclbraceletcbeads_buffalo
+5809f133-7e9b-40ed-b934-4d5c5b1b562b	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColGreen	ufacclgemstonering_gold_green
+584eabd4-1e64-4a65-8e54-608efc5d05c8	jewelry	CasJewBracelet,CasJewShell,CasJewRight,CasJewWide,CasClothColGrey	ufaccrbraceletshell_white
+5a0fb238-d5da-46a3-8a7e-f7678a1dd17d	lipstick	CasMakeShadeLight,CasClothColOrange,CasMakeGlitter	uuface_liporangeice
+5a207b96-b59d-47cc-85e5-4b5c4a631fcf	glasses	CasGlassClear,CasGlassRound,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	afaccessoryeyeglassesthinrims
+5aad32b1-fc37-4a2b-89b0-67b76e4f1b98	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColGreen	ufacclearringgemstud_gold_green
+5b3ffccd-0de8-48d1-b63c-b761b820ea46	glasses	CasGlassSun,CasGlassRound,CasGlassThickFrame,CasGlassFrameLabel,CasClothColGreen,CasClothColBlack	ufaccessorysunglassesretro_frame_green
+5bc1b1fe-408d-49f5-add2-a48bbdfe7720	lipstick	CasClothColRed	uuface_lip_terracotta
+5c692e7c-c618-41b6-ab8d-679c3be64981	glasses	CasGlassClear,CasGlassRound,CasGlassBig,CasGlassThickFrame,CasGlassFrameLabel,CasClothColBlack	amaccessoryeyeglassesdoc
+5c8da851-0003-4b0e-9414-71f12270be60	glasses	CasGlassSun,CasGlassRound,CasGlassThinFrame,CasGlassFrameLabel,CasGlassTortoise,CasClothColRed,CasClothColBrown,CasGlassLensLabel,CasClothColGreen	afaccessorysunglassesthinrims_tortoiseShell
+5d161f36-9785-4cba-bc23-06c4f9cae49c	glasses	CasGlassGoggles,CasGlassRound,CasGlassThickFrame,CasGlassFrameLabel,CasClothColBlack,CasClothColBlue,CasGlassLensLabel,CasClothColGreen	afaccessoryravegoggles_bluegreen
+5d2485b4-3901-4fd0-9a16-37d47969ce37	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColWhite	ufacclearringgemstud_silver_clear
+5de3bbf4-2f94-4f35-920f-1c8db1638f4e	jewelry	CasJewNecklace,CasJewShell,CasJewNeckShort,CasJewSilver	ufaccnecklacepukashell_coral
+5dec2068-b28f-42bb-ba90-bc70dbfcf148	jewelry	CasJewThumbRing,CasJewLeft,CasJewSilver	ufacclthumbring_silver
+5ef7925d-25e1-4ba6-baa1-31cd5002e425	costume	CasClothColRed,CasMakeNeck	uuface_hickey_s4
+5f20c195-0b99-4721-bed7-828e64c4b4fa	glasses	CasGlassFangs,CasClothColWhite	affacevampireteeth
+5f32012d-1f7c-4942-b6be-36a4edf9ef38	lipstick	CasMakeShadeDark,CasClothColRed	uuface_lip_purpleblack
+6096a5a0-bb95-41b0-b6cf-85afb6f4e446	costume	CasClothColBlue,CasMakeWholeFace,CasMakeSheer	uufaceburns_frost
+61d90711-f2ea-42b5-ace1-997e84beacd3	costume	CasClothColBlack,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeSpots	uuface_aging2
+6282eb8b-9399-4448-b485-863bf11332f2	jewelry	CasJewEarring,CasJewChandelier,CasJewRight,CasJewLong,CasClothColBlack,CasJewSilver	ufaccrearringchandelier_pink
+6388e6ac-3eff-414f-8736-10e25232d4b9	lipstick	CasClothColBrown	uuface_lip_umber
+638da9b3-46e3-4db7-8ad3-66e7ee58068a	costume	CasClothColBlack,CasMakeCheeks	uuface_antiglare
+6458909e-127b-4a1c-8f9a-18f5806927bb	costume	CasClothColGreen,CasMakeWholeFace	tffacewitch_bad
+6491b9eb-5bb1-4173-8355-ca0ef7a3b12d	jewelry	CasJewRing,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColGreen	ufaccrbandring_goldring_green
+64a3673b-4c6e-4832-99a6-f098cb5178bc	jewelry	CasJewBracelet,CasJewShell,CasJewLeft,CasClothColBeige,CasClothColRed	ufacclbraceletpukashell_white
+64d0eb21-238e-4319-add2-1467755d126e	jewelry	CasJewBracelet,CasJewShell,CasJewLeft,CasJewSilver	ufacclbraceletpukashell_coral
+6514ea10-885f-40eb-8462-3bf5aba8cc79	jewelry	CasJewRing,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColBrown	ufaccrbandring_goldring_amber
+66a6bf81-1c68-4408-8c4b-d26030b03ff1	eyes	CasClothColBlack,CasClothColPurple	uuface_eyeshadowburgundy
+6774aac9-404b-43ac-96be-10eba737bfa8	jewelry	CasJewBrow,CasJewLeft,CasJewGold	ufacclbrowring_gold
+6794c119-e99d-47b7-8b63-424d20bec571	jewelry	CasJewBracelet,CasJewBeads,CasJewRight,CasJewGold	ufaccrbraceletbeaded_brown
+689c4895-7574-41f3-bb35-ba10d2173361	jewelry	CasJewBracelet,CasJewRight,CasJewWide,CasJewSilver,CasClothColTurquoise	ufaccrbraceletcuffcpiece_butterfly
+69454062-9f72-4cbf-9847-41fd4d172157	jewelry	CasJewRing,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColWhite	ufaccrbandring_silverring_silver
+6bfbb585-2e31-46e5-a064-62511f9fb374	costume	CasClothColGrey,CasMakeWholeFace	uuface_zombie
+6bfd1818-d05c-49ad-9bfe-e113446b8286	jewelry	CasJewBracelet,CasJewLeft,CasJewWide,CasClothColBrown	ufacclbraceletcuff_gold
+6c68a93b-b883-4777-a113-a5b393fe818d	jewelry	CasJewNose,CasJewLeft,CasJewSilver	ufacclnosering_silver
+6e80bd7f-3190-46ff-b5b6-46d740c9041b	jewelry	CasJewEarring,CasJewShell,CasJewRight,CasJewLong,CasJewSilver	ufaccrearringshell_blue
+6fb966e2-3f78-4dd3-8eb7-69d45fc3ed6d	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColBlue	ufaccrgemstonering_gold_blue
+6ffce976-4d7f-49f6-b966-fd4a93e08693	jewelry	CasJewNecklace,CasJewBeads,CasJewNeckShort,CasClothColRed,CasClothColBeige	ufaccnecklacecbeads_carnelian
+704eb0cb-ef00-4a22-a391-ba7ff16691ff	jewelry	CasJewWatch,CasJewRight,CasClothColBlack	ufaccrbraceletwatch_pink
+709b4d35-6395-497c-be25-92cba492f973	jewelry	CasJewNecklace,CasJewGem,CasClothColBrown	ufaccnecklaceseaglass_sharktoothbig
+70d9410b-2572-48e1-b0b5-f46a4c63c2b2	jewelry	CasJewEarring,CasJewHoop,CasJewRight,CasJewLong,CasJewGold	ufaccrearringhooplarge_gold
+71439556-6aca-4a7a-96a8-87ace29d101e	costume	CasClothColYellow,CasMakeForehead,CasMakeCheeks,CasMakeSpots	effacewitch_good
+720cd04c-75d7-4be5-9171-ca3fe6e77631	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColRed	ufaccrgemstonering_gold_red
+728e0c7d-f6bd-4cbf-badf-430e0eb92c16	glasses	CasGlassSun,CasGlassRect,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBrown	umaccessorysunglassesretro_frame_gold
+7470d4dd-156a-4559-a76e-d63c2ee024fb	glasses	CasJewNose,CasClothColYellow	afaccessorynosering
+749ecde7-3fa8-4731-a90f-1d597f48ce21	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColPurple	ufaccrearringgemstud_gold_purple
+75091d4f-36e6-4654-8268-473ebdec241d	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColBlue	ufacclgemstonering_gold_blue
+75b67139-43b1-4926-b319-64a6a0c7c190	blush	CasClothColPink,CasMakeSheer	uuface_makeupfaintblush
+75d68a83-57a0-4df4-b147-976f8de8fa80	glasses	CasGlassSun,CasGlassRect,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack,CasGlassLensLabel,CasClothColOrange	afaccessorysunglassesthinframe_black_lensBrown
+7610d6c9-77f7-47f0-9f9c-29222b25648f	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColBlue	ufacclearringgemstud_silver_blue
+773764f6-5892-4392-94b9-b6238a4f5655	glasses	CasGlassSun,CasGlassOval,CasGlassThinFrame,CasGlassFrameLabel,CasClothColRed	afaccessorysunglassesevenmorehip_frametortoiseshell_lensdark
+7806874d-903e-4644-8b08-7d7ba1eb60b8	jewelry	CasJewNose,CasJewLeft,CasJewSilver	ufacclnosepin_silver
+780b6ad5-53c4-41be-ba62-610f0a83047e	glasses	CasGlassEyePatch,CasClothColBlack	umacceyepatch_black
+79a4eed3-0ce7-474f-9b6e-ba64c166405e	blush	CasClothColBeige,CasMakeWholeFace	uuface_makeupverypales1base
+7bd46236-83ab-4247-b1f6-95396379f0ae	glasses	CasGlassSnorkel,CasClothColNavy,CasGlassLensLabel,CasClothColNavy	cuaccsnorkel_blue
+7c219b02-e3d5-4df6-b609-de5bf448bf68	jewelry	CasJewRing,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColGreen	ufacclbandring_goldring_green
+7c26cc59-6346-4b8b-9a5b-d182a0f64ca3	lipstick	CasMakeShadeDark,CasClothColRed	uuface_lip_classicred
+7cb60004-e351-4a00-8adc-60cea5745b98	jewelry	CasJewEarring,CasJewShell,CasJewLeft,CasJewLong,CasJewSilver	ufacclearringshell_creamsalmon
+7d3f7d9a-8363-4cf5-bbed-89ef66052270	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColPurple	ufacclearringgemstud_silver_purple
+7d850c22-9c74-4a9f-adb0-eaa6fc80c3b3	glasses	CasGlassSnorkel,CasClothColNavy,CasGlassLensLabel,CasClothColNavy	cuaccsnorkel_blue
+7e07ca88-b8ea-443d-a227-7a8b19675c7a	jewelry	CasJewNose,CasJewMiddle,CasJewGold	ufacccnosering_gold
+7e2e6100-abe9-4ec6-9349-3bc2f0bda827	blush	CasClothColBeige,CasClothColOrange,CasMakeWholeFace	uuface_makeupverypales2base
+7f1edd96-2a41-4fc2-9071-fa007400d3e7	glasses	CasGlassMonocle,CasClothColBrown,CasClothColGrey,CasClothColYellow	umaccmonocle_monocle_silver
+7f76dfcd-013f-4da5-aded-8805b60c8f42	costume	CasClothColPurple,CasMakeNeck	uuface_hickey_s3
+7f80b909-383a-493a-b0ba-8b45e46ff983	jewelry	CasJewBracelet,CasJewRight,CasJewWide,CasJewSilver	ufaccrbraceletcuffcpiece_gem
+7f9b5033-2e1f-45ce-b7c0-ae2562062b49	costume	CasClothColPink,CasClothColWhite,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeSpots	uuface_badmakeup11
+7fd1ef18-4999-4ff9-aac1-54abb6d0522b	glasses	CasGlassGoggles,CasGlassFrameLabel,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	afaccgoggle_brown
+809b65c7-aaa4-47f2-be1c-7bdcc86320cc	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColPurple	ufacclgemstonering_gold_purple
+81a2eecb-4ce6-45ee-993c-f0137e15c7af	costume	CasClothColOrange,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	uuface_tiger
+81d70a52-85c8-4b7b-9bef-9a23cfd3a660	costume	CasClothColBrown,CasMakeWholeFace,CasMakeSheer	uufacesun_tan
+82543345-66a5-4699-8901-17faa4827a6a	jewelry	CasJewNecklace,CasJewGem,CasJewSilver	ufaccnecklaceseaglass_toothlong1
+827570c1-665b-4234-bfe4-94e5552ab9fe	costume	CasClothColRed,CasMakeAroundEyes,CasMakeMouth	uuface_glam1
+829bcd3c-d9e3-40d2-bf8a-e1ed10d421a2	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColBlue	ufaccrgemstonering_silver_blue
+832a976c-ed72-466d-8909-70c828676fe4	costume	CasClothColGreen,CasMakeWholeFace	affacewitch_bad
+834da3d9-2f8d-41b5-b853-b36f53deb86e	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColYellow	ufaccrearringgemstud_silver_topaz
+83722c86-2eda-4b18-92ed-fa8c1426409b	costume	CasClothColGrey,CasMakeWholeFace	amfacehumanstatue_silver
+862141ac-a256-4dbb-a1b5-35356524b234	jewelry	CasJewEarring,CasJewShell,CasJewRight,CasJewLong,CasJewSilver	ufaccrearringshell_tanbrown
+888e99b3-d832-4e62-b85c-5ac11b6c56b6	jewelry	CasJewEarring,CasJewFan,CasJewRight,CasJewLong,CasJewGold	ufaccrearringfan_blue
+895893e5-6af1-496f-88d9-64f2f8a3bee5	jewelry	CasJewEarring,CasJewShell,CasJewLeft,CasJewLong,CasJewSilver	ufacclearringshell_blue
+8966a2bb-acf6-4309-a63c-360f3fef7579	jewelry	CasJewWatch,CasJewRight,CasJewWide,CasClothColBlack	umaccrbraceletwatch_silver
+89afb973-2cf4-4e4c-996e-c252ffaf69a9	jewelry	CasJewLip,CasJewRight,CasJewGold	ufaccrlipring_gold
+89be5ea6-61fa-40bb-bdba-06650536c390	jewelry	CasJewNecklace,CasJewChain,CasJewGold	ufaccnecklacechain_gold
+8a2ec0df-b07d-4b68-bb46-0352ad31c422	lipstick	CasMakeShadeLight,CasClothColPink	uuface_lip_palepink
+8a7bf101-0d50-46bf-9e76-6fceac97f5b3	lipstick	CasClothColPink,CasMakeGlitter	uuface_lipdrenchedp
+8a80c7fc-d2a5-46ef-bc38-e0c8ff43cda5	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColWhite	ufacclgemstonering_silver_clear
+8a965970-2c52-4bcd-8203-6f217bd231fa	jewelry	CasJewBracelet,CasJewRight,CasJewWide,CasJewSilver	ufaccrbraceletcuff_silver
+8b29385f-45b0-4931-a64b-c7e472d920c7	glasses	CasGlassSun,CasGlassRect,CasGlassThinFrame,CasGlassFrameLabel,CasClothColGrey	afaccessorysunglassesthinframe_silver_lensDark
+8b3f2678-ff69-4692-9a3e-6b48ef378f5b	blush	CasMakeShadeLight,CasClothColPink	uuface_makeupsioux
+8bbd625a-c039-4e40-9f38-e4fe60b4d1a9	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColWhite	ufacclgemstonering_gold_clear
+8d531d03-6250-4d90-92e3-4c9009886989	glasses	CasGlassClear,CasGlassRect,CasGlassRimless,CasGlassFrameLabel,CasClothColBlack	afaccessoryeyeglassesnoframe_black
+8d6a0ce8-c462-4cbb-89dc-f76027ae54a2	jewelry	CasJewBracelet,CasJewBeads,CasJewRight,CasClothColBlack	ufaccrbraceletbeaded_black
+8dc67eac-2fe7-48ff-ba79-d7850d8439d7	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColYellow	ufacclgemstonering_gold_topaz
+8ddf0fda-72e1-4179-8779-2a70f4fbf411	costume	CasClothColBlack,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	uuface_tamoko
+8ed820af-e6a1-47b4-9856-d8739252d496	lipstick	CasClothColRed	uuface_lip_redbrown
+8ef9836c-cde8-4bf2-a578-23debf96261e	jewelry	CasJewBracelet,CasJewBeads,CasJewRight,CasClothColGreen,CasClothColBlue	tfaccrbraceletbeaded_multi
+8fe78a7f-c2b2-46ed-9329-ee838241591c	jewelry	CasJewNecklace,CasJewGem,CasJewSilver,CasClothColBrown	ufaccnecklaceseaglass_sharktooth
+90689012-5a2d-488f-a60f-80d9066c5d54	eyes	CasMakeShadeLight,CasClothColPink,CasClothColBlack,CasMakeWide	uuface_eyeshadowpinkfade
+913c6d4d-157c-45d0-b19b-ad955052aa8f	jewelry	CasJewRing,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColWhite	ufacclbandring_silverring_silver
+9310ff07-dfdc-49c1-aa4e-472b39647f7f	jewelry	CasJewRing,CasJewFlower,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColPink	ufaccrplumeriaring_silver
+9396b574-b418-496b-a83b-de91866f2009	costume	CasClothColGrey,CasMakeWholeFace	uuface_skintonezombie
+94350e2a-d319-4815-a55b-ba22439b10b6	jewelry	CasJewBrow,CasJewRight,CasJewSilver	ufaccrbrowring_silver
+94879689-6cb2-4445-a5e5-0e4a9d252d6a	costume	CasClothColPurple,CasMakeWholeFace	amface_face_genie
+969aa602-3abc-469f-b3ee-47d740643dcd	jewelry	CasJewNecklace,CasJewGem,CasClothColGrey,CasClothColTurquoise	ufaccnecklaceseaglass_blue
+975476c0-341b-4b8b-b5f5-820cb3957b95	jewelry	CasJewNose,CasJewRight,CasJewSilver	ufaccrnosering_silver
+975c062d-aca7-44fc-818e-acc1e4509719	jewelry	CasJewWatch,CasJewLeft,CasClothColBlack	ufacclbraceletwatch_blue
+97768449-e3b9-403b-9640-ac3bb412e844	costume	CasClothColYellow,CasMakeForehead,CasMakeCheeks,CasMakeSpots	tffacewitch_good
+996395be-35db-4f33-a6a3-f7b2863e1abd	jewelry	CasJewNecklace,CasJewCharm,CasJewSilver,CasClothColRed	ufaccnecklacecarvedcharm_ivory
+99b12f32-468c-4b2b-8167-0de8b7770ef1	eyes	CasMakeShadeLight,CasClothColGrey,CasMakeSpots,CasMakeGlitter	uuface_eyeshadowsioux
+9a4476c0-4a35-494b-a5dd-50a335592e06	costume	CasClothColPink,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks	uuface_pinkwings
+9a5eb113-20af-41d8-bfe4-a4d1db0e23c2	costume	CasClothColPink,CasMakeNeck	uuface_hickey_s1
+9ac69997-5a76-45d2-8d49-9e8e1b3fa986	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColGreen	ufaccrgemstonering_silver_green
+9b517c71-09b8-4a2b-9508-2c9a9245b012	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColPurple	ufacclgemstonering_silver_purple
+9b629b1b-ea50-44f1-87db-d8b1f1936344	jewelry	CasJewLip,CasJewLeft,CasJewGold	ufaccllipring_gold
+9bc73e53-9398-40c3-8aa0-a2f0d4c726eb	costume	CasClothColBlack,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeSpots,CasMakeSheer	uuface_aging1
+9dbe8990-5428-4778-9c8d-f9041d621262	jewelry	CasJewBracelet,CasJewLeft,CasJewWide,CasJewSilver,CasClothColTurquoise	ufacclbraceletcuffcpiece_butterfly
+9dc70668-52d3-4f36-94d6-8667642cb104	costume	CasClothColGreen,CasMakeWholeFace	tmfacewitch_bad
+9ede0a94-4c9a-4123-b95d-ec874e87beb7	glasses	CasGlassSun,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	afaccessorysunglassesmorehip_black
+9eea9595-6656-47ed-b7c7-ab3b41759208	jewelry	CasJewEarring,CasJewFan,CasJewLeft,CasJewLong,CasJewGold	ufacclearringfan_blue
+9f31367c-ed6e-4fd1-8916-826e6d8bd5b5	jewelry	CasJewWatch,CasJewRight,CasClothColBlack	ufaccrbraceletwatch_black
+a1411e92-5a87-4517-807e-bdb91a180546	costume	CasClothColGrey,CasClothColBrown,CasMakeWholeFace	amface_bigfoot_s2
+a18dd96c-942a-4842-973f-050e997d6181	eyes	CasClothColNavy,CasMakeGlitter	uuface_eyeshadowblue
+a1961110-d6f2-4683-8ad2-abf21df2ec09	glasses	CasGlassSun,CasGlassOval,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack,CasGlassLensLabel,CasClothColOrange	afaccessorysunglassesevenmorehip_frameblack_lensbrown
+a25a79ff-9857-4467-8354-648f86e5cf08	costume	CasClothColRed,CasMakeAroundEyes,CasMakeMouth	uuface_glam2
+a31ec246-753d-4a5d-8065-477dba3e219f	eyes	CasClothColRed,CasMakeThinLine,CasMakeGlitter	uuface_eyeshadownpink
+a36ee700-0f39-4c1a-841d-50c211356a4f	jewelry	CasJewEarring,CasJewHoop,CasJewLeft,CasJewSilver	ufacclearringhoopsmall_silver
+a45db67a-d714-4e05-8dbf-6765b35e9abc	glasses	CasGlassSun,CasGlassRect,CasGlassRimless,CasGlassFrameLabel,CasClothColBlack	afaccessorysunglassesnoframe_black_lensDark
+a4b05735-1818-4f6d-9f70-85b6be28e85e	jewelry	CasJewEarring,CasJewShell,CasJewLeft,CasJewLong,CasJewSilver	ufacclearringshell_tanbrown
+a503f95e-d679-480f-808e-0cb679063c13	jewelry	CasJewNose,CasJewRight,CasJewGold	ufaccrnosering_gold
+a6f8b4a3-4ae9-4d94-a844-80c193dcda64	jewelry	CasJewRing,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColPurple	ufaccrbandring_goldring_purple
+a7267730-60be-4dae-8795-b920860763dd	costume	CasClothColRed,CasMakeForehead,CasMakeCheeks,CasMakeMouth,CasMakeSheer	uufaceburns_sun
+a93b7a0e-7144-4671-a63a-70faca74590e	blush	CasMakeShadeDark,CasClothColRed,CasMakeSheer	uuface_makeupcheeksbrown
+a992f21f-253c-4dcc-9e89-c4fa9265a49c	eyes	CasClothColRed,CasMakeThinLine,CasMakeGlitter	uuface_eyeshadownburgundy
+a9c1a2f9-27f0-4b0a-8835-60ff6feb2403	costume	CasClothColBrown,CasMakeWholeFace	amface_bigfoot_s1
+a9d685c6-f838-47d8-8919-7596d6fef508	jewelry	CasJewEarring,CasJewChandelier,CasJewLeft,CasJewLong,CasClothColBrown	ufacclearringchandelier_orange
+aa0b8cd1-aac3-40cc-8f54-1d155c388ecb	costume	CasClothColPurple,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeChin,CasMakeSpots	uuface_flower
+abd8106d-c707-4ff8-817f-50ad6988c917	jewelry	CasJewNose,CasJewLeft,CasJewGold	ufacclnosering_gold
+abe07afb-addd-4fff-a43b-2dec04267661	glasses	CasGlassGoggles,CasGlassFrameLabel,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	afaccgoggle_black
+ac5c3319-d555-44bb-8888-9ed1da20579e	jewelry	CasJewEarring,CasJewFan,CasJewLeft,CasJewLong,CasClothColGrey	ufacclearringfan_black
+acfbddfc-1148-4bff-920d-32435770b5f9	costume	CasClothColBlue,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	uuface_butterfly
+ad0d7b9d-d3bf-401f-a999-5b78cd947dc1	lipstick	CasMakeShadeLight,CasClothColPink,CasMakeSheer	uuface_lip_hintofred
+afb95f17-2ef5-41e2-aa23-cdd8693a3556	jewelry	CasJewRing,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColBlue	ufacclbandring_silverring_blue
+afe83248-78a4-4390-996b-c260d6dcee1b	costume	CasClothColNavy,CasMakeAroundEyes,CasMakeCheeks	uuface_superhero
+b00aa1b5-b92d-4dc4-a30d-da006899d22a	costume	CasClothColWhite,CasClothColPink,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup2
+b020c059-e46b-47d8-980c-f723696da5d7	jewelry	CasJewBracelet,CasJewRight,CasClothColGreen	ufaccrbraceletbangle_jade
+b069eb44-0db2-42c1-a925-9b31ffcd0daa	jewelry	CasJewBracelet,CasJewRight,CasJewWide,CasClothColBrown	ufaccrbraceletcuff_gold
+b1ce1b31-3796-4437-9b09-a0e87e26317b	glasses	CasGlassSun,CasGlassRound,CasGlassThickFrame,CasGlassFrameLabel,CasClothColBlack	ufaccessorysunglassesretro_frame_black
+b1fd7fd0-3ae6-4c98-af94-691576fb13c2	jewelry	CasJewLip,CasJewLeft,CasJewSilver	ufaccllipring_silver
+b226cf79-e3c8-4659-8bd7-17178d418ece	eyes	CasClothColBlack,CasMakeWide	uuface_eyeshadowyellow
+b228cf18-9086-4d12-831d-ec6484b68778	costume	CasClothColGreen,CasMakeWholeFace	affaceplant_green
+b2cec396-9005-455a-b7f7-b9ebc79d6475	jewelry	CasJewNecklace,CasJewBeads,CasJewNeckShort,CasClothColTurquoise,CasClothColBlack,CasClothColRed	ufaccnecklacecbeads_turquoise
+b36718ba-a61c-4156-8d94-63012e5ac8b9	costume	CasClothColYellow,CasMakeWholeFace	affaceplant_wilt
+b3f726ed-4c97-4385-b267-b55c5903b8e9	jewelry	CasJewBracelet,CasJewLeft,CasJewWide,CasJewSilver	ufacclbraceletcuffcpiece_gem
+b47679e5-8e95-490d-bf03-a6ccf0d87091	costume	CasClothColWhite,CasClothColPink,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeChin	uuface_badmakeup3
+b4b82a84-0467-4a04-90bf-fb6e18eb748b	lipstick	CasMakeShadeDark,CasClothColRed,CasMakeGlitter	uuface_lipheathermoon
+b59cab70-6dfc-48c7-8fd8-f2b97eae7ee5	jewelry	CasJewBracelet,CasJewBeads,CasJewRight,CasClothColBrown	ufaccrbraceletcbeads_buffalo
+b5ae5301-061d-4a03-893a-5089cf4eff96	blush	CasMakeShadeDark,CasClothColRed,CasMakeSheer	uuface_makeup2
+b62e5627-df43-4292-82a4-e0e59e355168	jewelry	CasJewEarring,CasJewChandelier,CasJewRight,CasJewLong,CasClothColBlack	ufaccrearringchandelier_green
+b63e77cc-148d-4b99-ad24-2c5247820d85	jewelry	CasJewNecklace,CasJewCharm,CasClothColBlack,CasClothColYellow	ufaccnecklacepaintedcharm_flowers
+b75e1f7e-7c1d-493a-8dba-2a2c864d6a4e	costume	CasClothColPink,CasClothColWhite,CasClothColBlack,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup8
+b773f441-b73d-4e5e-8324-a558114029cf	lipstick	CasMakeShadeLight,CasClothColOrange	uuface_lip_orange
+b9374af8-d1a7-4776-9256-081a3715d800	jewelry	CasJewRing,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColBlue	ufacclbandring_goldring_blue
+b96b13c1-a7c8-468d-9c6b-55bbee4928de	jewelry	CasJewBracelet,CasJewBeads,CasJewLeft,CasJewGold	ufacclbraceletbeaded_brown
+ba71ea8b-b6d0-452c-828f-894b23427a2a	jewelry	CasJewBracelet,CasJewLeft,CasJewWide,CasJewSilver	ufacclbraceletcuff_silver
+bc1c6634-8d1e-4d53-85de-6f5d02b8441b	jewelry	CasJewBracelet,CasJewRight,CasJewSilver	ufaccrbraceletbangle_silver
+bca4a7ca-be91-4ec7-8ae8-c6109db20ff0	jewelry	CasJewRing,CasJewLeft,CasClothColGreen,CasJewStoneLabel,CasClothColGreen	ufacclbandring_jade
+be83c497-9d58-4e6b-a557-f035b70fd8e3	jewelry	CasJewRing,CasJewFlower,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColGreen	ufacclplumeriaring_gold
+bebad8d1-869e-45aa-a168-d9675156f03b	lipstick	CasClothColRed	uuface_lip_faintred
+bec56531-354e-4501-a560-934f6cb6a312	costume	CasClothColBrown,CasClothColRed,CasMakeWholeFace	affacelycan_s4
+bf07951d-3da9-490d-86aa-a3a75aa04c30	jewelry	CasJewRing,CasJewGem,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColYellow	ufacclgemstonering_silver_topaz
+bfc5bb33-335a-493c-86ce-ceffc795ebef	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColBlue	ufaccrearringgemstud_silver_blue
+c00862f4-6e47-441a-b0d8-e595c4a0d0f2	jewelry	CasJewThumbRing,CasJewRight,CasJewGold	ufaccrthumbring_gold
+c0f69855-1e4d-45be-99f9-7fa735c4ea98	costume	CasClothColBrown,CasClothColRed,CasMakeAroundEyes,CasMakeMouth	efface_crumplebottom
+c11b69b5-d644-4de7-ab22-913be16b3e95	jewelry	CasJewWatch,CasJewRight,CasClothColGreen	cfaccrbraceletwatch_yellow
+c1636ce5-e8c6-426a-beb7-94ee30a03138	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColYellow	ufaccrgemstonering_gold_topaz
+c172eaff-bf33-4618-839a-5fa30b875d30	costume	CasClothColWhite,CasClothColPink,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup1
+c2e04593-d9aa-4808-9b98-8d847d53631c	jewelry	CasJewBracelet,CasJewBeads,CasJewLeft,CasClothColGreen,CasClothColBlue	tfacclbraceletbeaded_multi
+c37a23c6-61cd-4270-a49f-2cc1d9e8cbda	eyes	CasClothColWhite,CasMakeWide,CasMakeSheer	uuface_eyeshadowpurpleglitterlight
+c423188a-98de-4fd8-88c3-33f292019d40	jewelry	CasJewEarring,CasJewStud,CasJewLeft,CasJewShort,CasJewSilver	ufacclearringballstud_silver
+c456ed6b-be6d-4366-8d51-d39c33aeb0f3	costume	CasClothColBlack,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeSpots	uuface_aging3
+c46c42bc-e003-425f-ba83-2c3fb1048cf0	jewelry	CasJewWatch,CasJewLeft,CasJewWide,CasJewSilver	umacclbraceletwatch_titanium
+c4cae5a6-97d3-4f69-a6f8-611d689c01fc	costume	CasClothColPink,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup4
+c5702693-eddc-467f-832a-f5746c798bc9	costume	CasClothColGreen,CasMakeForehead,CasMakeChin	uuface_zit_s5
+c5ba4da3-8409-4f50-ba60-be798a74313d	jewelry	CasJewEarring,CasJewHoop,CasJewLeft,CasJewLong,CasJewGold	ufacclearringhooplarge_gold
+c5c5e83a-50f3-464e-b50e-52c4cad3d884	jewelry	CasJewNose,CasJewLeft,CasJewGold	ufacclnosepin_gold
+c85b7f51-5ede-4eee-b18d-58a62519312d	jewelry	CasJewNose,CasJewMiddle,CasJewSilver	ufacccnosering_silver
+c9864628-d24d-40b0-bf44-f15c7b881b37	costume	CasClothColBlue,CasMakeWholeFace	affacevampire_pale
+cb5be5af-bad9-475f-8247-8eb1fb1263cb	costume	CasClothColRed,CasClothColBlack,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	efface_EP7_gypsy
+cb9faf0e-13d2-456e-b968-0b1f30dcf7d0	jewelry	CasJewRing,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColBlue	ufaccrbandring_silverring_blue
+cc884906-b0b7-4981-8443-38655f75d5d4	costume	CasClothColBlack,CasMakeForehead,CasMakeCheeks,CasMakeSpots	uuface_whiskers
+cd8581c1-c885-4199-81fe-32843fd4d18c	blush	CasMakeShadeDark,CasClothColRed,CasMakeSheer	uuface_makeup
+cdd3fe30-cf1e-4687-a601-c37fc8e778c3	glasses	CasGlassSun,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColWhite,CasGlassLensLabel,CasClothColBlue	umaccessorysunglassesdesigner_frame_dksilver
+ce3fc536-9020-40f1-bea9-2951a9d2e4c7	lipstick	CasClothColRed	uuface_lip_sioux
+cff08313-6e8f-47f4-964c-369b0a34caf6	lipstick	CasClothColRed,CasMakeGlitter	uuface_lip_twotone
+d0ec9ced-4340-4899-9cce-dc8bbe80b45c	eyes	CasClothColBlack,CasMakeThinLine,CasMakeGlitter	uuface_eyeshadownsilver
+d334cbfe-6914-4709-a7a9-84f775120af6	costume	CasClothColPink,CasMakeCheeks,CasMakeChin	uufacecheeks_s1_rosie
+d36dffff-81ee-4014-8f0e-5cbfd5338647	glasses	CasGlassSun,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColGrey,CasGlassLensLabel,CasClothColBlue	afaccessorysunglassesmorehip_silver
+d3c1ff11-30a7-4752-a37a-695e85000649	glasses	CasGlassSnorkel,CasClothColGreen,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	cuaccsnorkel_green
+d5860189-1426-4c38-b412-6576aa0e9af4	eyes	CasClothColBlack	uuface_eyeshadowgothswirls
+d6062ed6-6f1a-4b7e-973a-0a129018e147	glasses	CasGlassFangs	affacelycanthropyteeth
+d613139f-54cf-4a13-909e-57753894a68a	jewelry	CasJewBracelet,CasJewLeft,CasJewGold	ufacclbraceletbangle_gold
+d6d91bc2-eb01-44a0-8d26-8b3f85f7209d	costume	CasClothColRed,CasMakeForehead,CasMakeCheeks,CasMakeMouth,CasMakeSheer	uufacesun_burnt
+d709b533-816a-4639-b06c-d3d785846981	glasses	CasGlassGoggles,CasGlassFrameLabel,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	amaccgoggle_brown
+d74e3063-22ca-4e1a-8d90-57f85b32d06c	jewelry	CasJewNecklace,CasJewChain,CasClothColBlack	ufaccnecklacechain_silver
+d7966926-a2a1-4aca-8be3-d995d2318f0f	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColWhite	ufaccrearringgemstud_gold_clear
+d7bf609c-ab70-4c83-ad1e-b939b53b2d06	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColPurple	ufaccrearringgemstud_silver_purple
+d82414ea-4b45-4b32-ad7c-219d980afd3a	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColWhite	ufaccrgemstonering_gold_clear
+d9a0d523-f612-4a3c-90be-2d400572747f	jewelry	CasJewWatch,CasJewRight,CasClothColBlack	ufaccrbraceletwatch_blue
+d9da646b-5c2a-4c32-b662-6e5a43b5a5d8	costume	CasClothColYellow,CasMakeForehead,CasMakeCheeks,CasMakeSpots	amfacewitch_good
+dadf13e9-c848-4e9d-af4f-83fbaa924c6a	jewelry	CasJewLip,CasJewMiddle,CasJewSilver	ufaccclipring_silver
+db549a7e-1a67-433d-809f-27326e36ef0b	glasses	CasGlassSun,CasGlassRect,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasGlassTortoise,CasClothColRed,CasClothColBrown,CasGlassLensLabel,CasClothColBrown	ufaccessorysunglassesdesigner_frame_tortoise
+db9895b9-6dd7-4dce-83ad-3fb47c3c2169	jewelry	CasJewRing,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColYellow	ufaccrbandring_goldring_gold
+dc1686f4-7d13-4f59-8007-ae25c8d35fcb	costume	CasClothColWhite,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth,CasMakeGlitter	affacemakeupclown_clown
+dd05a798-2aca-4378-a2ef-413d3a4c8502	glasses	CasGlassSun,CasGlassOval,CasGlassThinFrame,CasGlassFrameLabel,CasClothColGrey,CasGlassLensLabel,CasClothColBlue	afaccessorysunglassesevenmorehip_framegrey_lensblue
+dd0ddfb2-0264-435d-9ea9-19ff6f53dd0b	jewelry	CasJewRing,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColYellow	ufacclbandring_goldring_gold
+dd1c9bb5-936b-43ca-926c-10c0b758cf54	glasses	CasGlassSun,CasGlassRect,CasGlassRimless,CasGlassFrameLabel,CasClothColGrey,CasGlassLensLabel,CasClothColGreen	afaccessorysunglassesnoframe_silver_lensGreen
+dd361675-4bab-4081-921e-243da40edaa4	costume	CasClothColRed,CasClothColBlack,CasMakeAroundEyes,CasMakeCheeks	uuface_villain
+dd7b07cc-19f1-465f-b2ea-78887e033b20	jewelry	CasJewNecklace,CasJewGem,CasJewSilver	ufaccnecklaceseaglass_toothlong
+de8d0fe8-bba7-4f96-8a75-d4366dccabcf	glasses	CasGlassSnorkel,CasClothColGreen,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	cuaccsnorkel_green
+defb39b8-6e9c-4d01-bfb5-dd76e3f80d81	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColYellow	ufaccrearringgemstud_gold_topaz
+df5d1ea9-137c-41a9-8b58-2566dc527db1	jewelry	CasJewRing,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColGreen	ufaccrbandring_silverring_green
+e02122c4-095e-4896-95f2-d5b111fe3aa9	jewelry	CasJewBracelet,CasJewBeads,CasJewRight,CasClothColBeige,CasClothColBlack	ufaccrbraceletcbeads_tea
+e023fbc8-d431-4cad-b92e-e8b3062a084e	costume	CasClothColYellow,CasMakeForehead,CasMakeCheeks,CasMakeSpots	emfacewitch_good
+e0adf85b-ecf2-4618-b493-82085e3b52d9	costume	CasClothColBlack,CasMakeWholeFace	uuface_fried
+e0e7e3e0-2900-4b28-ab66-3d9e7df97dcd	glasses	CasGlassClear,CasGlassRect,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	afaccessoryeyeglassesthinframe_Black
+e14de8cc-6f3a-4fa2-8809-53ae01de7b91	jewelry	CasJewEarring,CasJewChandelier,CasJewRight,CasJewLong,CasClothColBrown	ufaccrearringchandelier_orange
+e2057070-14cb-4d25-9d47-651fbb31c3e1	jewelry	CasJewRing,CasJewRight,CasJewGold,CasJewStoneLabel,CasClothColBlue	ufaccrbandring_goldring_blue
+e22fee40-a612-4139-95e1-5a32ebac23e4	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColRed	ufacclearringgemstud_silver_red
+e2389ebd-227a-46c1-a04e-d374d990456e	jewelry	CasJewRing,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColBrown	ufacclbandring_silverring_amber
+e2ac4e97-1be8-4e59-a6ca-7761aecf339a	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColPurple	ufacclearringgemstud_gold_purple
+e3b82614-e706-43f4-93ff-d433103eb9aa	glasses	CasGlassSnorkel,CasClothColRed,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	cuaccsnorkel_pink
+e3d11394-6308-4996-aec3-e5a100652936	lipstick	CasMakeShadeLight,CasClothColPink	uuface_lip_brightpink
+e45d70ee-2385-464c-8bd5-2412f5383c00	jewelry	CasJewBrow,CasJewLeft,CasJewSilver	ufacclbrowring_silver
+e521b9c1-36d3-4daf-ba19-7c1a5f173395	costume	CasClothColPink,CasMakeForehead,CasMakeAroundEyes,CasMakeCheeks,CasMakeMouth	uuface_badmakeup5
+e570c647-ddee-41e3-98ba-1a441f6400ea	costume	CasClothColNavy,CasMakeNeck	uuface_hickey_s5
+e5721bb5-f7fa-4caf-88da-24c98bb58a19	eyes	CasClothColBlack,CasMakeSheer	uuface_eyeshadowcoldgraylight
+e5b67a05-6167-40e7-b0df-49a45b06a408	costume	CasClothColGreen,CasMakeWholeFace	emfacewitch_bad
+e60db845-f2ab-4f08-9e1c-3593d917c656	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColRed	ufaccrearringgemstud_silver_red
+e642183e-a16e-47e0-8ec4-49ce6a6f586a	jewelry	CasJewBracelet,CasJewBeads,CasJewRight,CasClothColBlack	ufaccrbraceletcbeads_turquoise
+e6782431-cb6a-4a2b-ab41-c7db90c5648c	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColYellow	ufacclearringgemstud_gold_topaz
+e6ab5eee-6529-4f0d-93a2-b2cd55668801	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewSilver,CasJewStoneLabel,CasClothColGreen	ufacclearringgemstud_silver_green
+e6bea92c-e837-4d10-81a6-bfc4d17a9eb6	jewelry	CasJewEarring,CasJewShell,CasJewRight,CasJewLong,CasJewSilver	ufaccrearringshell_creamsalmon
+e6f2dc38-dafd-4d26-8d62-e35bf5cc5eb3	jewelry	CasJewNose,CasJewRight,CasJewSilver	ufaccrnosering_silver
+e76cd36b-b8c4-4b8b-a481-1d34e86de677	jewelry	CasJewEarring,CasJewChandelier,CasJewLeft,CasJewLong,CasClothColBlack	ufacclearringchandelier_green
+e79d95ae-0196-44c3-bd0d-4465e6ab465f	jewelry	CasJewEarring,CasJewHoop,CasJewRight,CasJewLong,CasJewSilver	ufaccrearringhooplarge_silver
+e9082410-e8fb-4b6f-8afa-978dd2c193e9	glasses	CasGlassMask,CasClothColBrown,CasClothColGrey	umaccmaskwitchdoctor_mask
+ebd9190c-ca59-44b0-a709-2ad05546659e	lipstick	CasClothColBlack	uuface_lip_black
+ec449aeb-dafe-4d05-9db9-3d3ed2b7f15d	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColWhite	ufaccrgemstonering_silver_clear
+ec7dab7e-aa10-4e28-9a02-3c27d1604368	glasses	CasGlassGoggles,CasGlassRound,CasGlassThickFrame,CasGlassFrameLabel,CasClothColBlack	afaccessoryravegoggles_redblue
+ec94c8b5-6a60-46fc-926c-a87d21818c46	jewelry	CasJewChoker,CasClothColGrey,CasClothColBrown	ufaccnecklacechoker_pearl
+ecf95d96-7df0-43c1-91b7-d1c96659e60d	lipstick	CasClothColBeige	uuface_lip_beige
+ee202c48-9a1b-4fb9-99ca-e3ca004b20a9	glasses	CasGlassSun,CasGlassRound,CasGlassThickFrame,CasGlassFrameLabel,CasClothColPink	ufaccessorysunglassesretro_frame_pink
+efcd7165-21ff-42ed-b867-dcff6974da22	glasses	CasGlassClear,CasGlassRect,CasGlassThinFrame,CasGlassFrameLabel,CasGlassTortoise,CasClothColRed,CasClothColBrown	afaccessoryeyeglassesthinframe_tortoiseShell
+efdb4107-fbc2-43b9-95e6-866243fe2126	jewelry	CasJewWatch,CasJewRight,CasClothColGreen,CasJewGold	cfaccrbraceletwatch_green
+f13ee2f9-37bb-4e98-b458-bacc0ff0e22c	blush	CasClothColBeige,CasMakeWholeFace	uuface_makeuppales1base
+f2217bc1-ec54-435e-b35f-a4d9824a30c6	glasses	CasGlassGoggles,CasGlassFrameLabel,CasClothColBlack,CasGlassLensLabel,CasClothColNavy	amaccgoggle_black
+f2780e00-c290-4ba2-a9fd-064823c1f6c4	eyes	CasClothColBlack,CasMakeThinLine,CasMakeSheer	uuface_eyelinerlight
+f282775d-2db8-4e60-b388-1a8a62771c64	costume	CasClothColBlack,CasMakeWholeFace	uuface_fried
+f2ae373e-700b-4180-8df4-c94c15cde619	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewLeft,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColBlue	ufacclearringgemstud_gold_blue
+f3092dc1-a7ff-460c-8c5c-bd9e48069788	jewelry	CasJewRing,CasJewLeft,CasJewGold,CasJewStoneLabel,CasClothColBrown	ufacclbandring_goldring_amber
+f42db545-9140-4b3b-8c9f-86a2972bf646	jewelry	CasJewEarring,CasJewHoop,CasJewRight,CasJewSilver	ufaccrearringhoopsmall_silver
+f46dd9f2-fe27-45a5-be98-2a55fafee5df	jewelry	CasJewThumbRing,CasJewLeft,CasJewGold	ufacclthumbring_gold
+f50c63d8-387a-4e90-9c3d-42d150819530	jewelry	CasJewNose,CasJewRight,CasJewGold	ufaccrnosepin_gold
+f515792b-6a35-442b-b356-9821684961d3	glasses	CasGlassSun,CasGlassRect,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColGrey	umaccessorysunglassesretro_frame_silver
+f5170ed0-158f-4fab-ba4f-670810e8072b	lipstick	CasMakeShadeLight,CasClothColGreen,CasMakeGlitter	uuface_lipgreenice
+f5c4ee21-ce00-4383-bcc3-9871988034bf	lipstick	CasMakeShadeDark,CasClothColBrown	uuface_lip_chestnut
+f7533da7-8114-4437-8044-064627de92a3	costume	CasClothColBlack,CasMakeCheeks,CasMakeChin,CasMakeSheer,CasMakeGlitter	uufaceonlyfiredancer_tatoo
+f799d14f-b4f1-486d-b544-ccf1fa31185e	jewelry	CasJewEarring,CasJewStud,CasJewGem,CasJewRight,CasJewShort,CasJewGold,CasJewStoneLabel,CasClothColGreen	ufaccrearringgemstud_gold_green
+f7bcaabe-fba3-44a3-9dd5-d205c6617187	lipstick	CasClothColBrown,CasMakeGlitter	uuface_lipalwaysamber
+f80da0f8-cfeb-438b-983e-eff56b579db7	jewelry	CasJewRing,CasJewLeft,CasJewSilver,CasJewStoneLabel,CasClothColPurple	ufacclbandring_silverring_purple
+f828d025-277c-4160-9c68-457937fa7e95	jewelry	CasJewRing,CasJewGem,CasJewRight,CasJewSilver,CasJewStoneLabel,CasClothColRed	ufaccrgemstonering_silver_red
+fa2aa20d-18de-4171-9b1b-01c47d83fe57	glasses	CasGlassTinted,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasGlassTortoise,CasClothColRed,CasClothColBrown,CasGlassLensLabel,CasClothColGreen	amaccessoryeyeglassesaviatorframe_tortoiseShell
+fcec443d-fd6c-48f0-87a4-70430ef63ad0	glasses	CasGlassSun,CasGlassOval,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack,CasGlassLensLabel,CasClothColGreen	afaccessorysunglassesevenmorehip_frameblack_lensgreen
+fdc0c86a-984f-4aa0-b149-3393c7468c4c	glasses	CasGlassSun,CasGlassRound,CasGlassThickFrame,CasGlassFrameLabel,CasClothColWhite,CasClothColYellow,CasGlassLensLabel,CasClothColBlack	ufaccessorysunglassesretro_frame_cream
+fe01ea4a-fac0-4b5e-b55c-bdc6559b3942	glasses	CasGlassSun,CasGlassDrop,CasGlassBig,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	umaccessorysunglassesdesigner_frame_black
+fe48e16f-9647-4e84-9130-ef502de2a702	costume	CasClothColYellow,CasMakeForehead,CasMakeCheeks,CasMakeSpots	tmfacewitch_good
+fe9d4ab7-37ac-4799-891d-0391706fa0be	glasses	CasGlassSun,CasGlassOval,CasGlassThinFrame,CasGlassFrameLabel,CasClothColBlack	afaccessorysunglassesevenmorehip_frameblack_lensdark
+ff83e796-07d9-44aa-9b86-3842f476b50d	jewelry	CasJewBracelet,CasJewBeads,CasJewLeft,CasClothColBlack	ufacclbraceletbeaded_black
+ff8780dc-7b20-4db1-80f4-b919cd74d780	jewelry	CasJewBracelet,CasJewShell,CasJewRight,CasClothColBrown	ufaccrbraceletpukashell_tiger
+ffe778d3-ec3b-4826-9a6c-7ebaba47b12f	jewelry	CasJewNecklace,CasJewShell,CasJewNeckShort,CasClothColBrown,CasJewSilver	ufaccnecklacepukashell_white
+ffee080c-ce56-4eb9-a43f-113dcfd41496	jewelry	CasJewNecklace,CasJewCharm,CasClothColTurquoise,CasClothColBrown	ufaccnecklacecarvedcharm_jade

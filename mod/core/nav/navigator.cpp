@@ -17,6 +17,7 @@
 #include "../util/strings.h"
 #include "../util/text.h"
 #include "buffers.h"
+#include "cas_choices.h"
 #include "cues.h"
 #include "manual.h"
 #include "map.h"
@@ -73,6 +74,17 @@ struct State {
     ULONGLONG toolAt = 0;
     std::string toolName, toolBefore;
     bool catalogNamed = false;
+    // Create a Sim (not yet seen live): the grid whose page was turned, the wizard's step shown
+    // last (-1 none) and the line saying a new one, when to read the Sim after a choice, and
+    // when "Done" last warned (a second Enter goes through).
+    Ptr pageGrid = 0;
+    int step = -1;
+    std::string stepLine;
+    ULONGLONG lookAt = 0;
+    Ptr lookGroup = 0;  // the group of that choice
+    std::string lookSlot;  // what it is a choice of (nav/cas_choices.h)
+    Ptr doneWarned = 0;
+    ULONGLONG doneWarnedAt = 0;
 };
 
 using util::AppendSentence;
@@ -83,6 +95,181 @@ const Item* Focused() {
     if (g.group < 0 || g.group >= (int)g.groups.size()) return nullptr;
     const auto& items = g.groups[g.group].items;
     return g.index >= 0 && g.index < (int)items.size() ? &items[g.index] : nullptr;
+}
+
+// ---- Create a Sim's grids and steps --------------------------------------------------------
+// A grid shows a page of thumbnails; its Previous and Next buttons stand beside it, level with it
+// (UI 0xcb980e82 / 0xcb980e84: left and right of the grid, a scroll bar under it).
+// The page buttons by their ids first: the heads' and the face page's 0x4008 / 0x4009, the hair's
+// 0x8cb8c2c3 / 0xacb8c2cf (these sit between the thumbnails' rows, not beside the grid: Left /
+// Right went item by item through the first page only, 2026-12-07). Of the pair, the one further
+// right (else lower) is Next. A disabled one is no page to turn.
+Ptr GridPageButtonById(Ptr parent, int delta) {
+    static const uint32_t kIds[] = {0x4008, 0x4009, 0x8cb8c2c3, 0xacb8c2cf};
+    Ptr found[2] = {0, 0};
+    int n = 0;
+    for (Ptr c : game::Children(parent)) {
+        if (!game::Visible(c) || !game::IsButton(c)) continue;
+        uint32_t id = game::WinId(c);
+        for (uint32_t k : kIds)
+            if (id == k && n < 2) found[n++] = c;
+    }
+    if (n != 2) return 0;
+    RECT a = game::Area(found[0]), b = game::Area(found[1]);
+    bool firstIsNext = a.left != b.left ? a.left > b.left : a.top > b.top;
+    Ptr next = firstIsNext ? found[0] : found[1], previous = firstIsNext ? found[1] : found[0];
+    Ptr want = delta > 0 ? next : previous;
+    return game::Enabled(want) ? want : 0;
+}
+
+bool HasGridPageButtonsIn(Ptr p) {
+    int n = 0;
+    for (Ptr c : game::Children(p)) {
+        uint32_t id = game::WinId(c);
+        if (game::Visible(c) && game::IsButton(c) && (id == 0x4008 || id == 0x4009 || id == 0x8cb8c2c3 || id == 0xacb8c2cf)) n++;
+    }
+    return n == 2;
+}
+
+// The "Make a Selection" list (UI 0xcafe7000: the turn-ons, the turn-off): its traits are buttons
+// in a plain window 0x1006, three by two, with Previous 0x1004 / Next 0x1005 beside it and a scroll
+// bar 0x1008 ("Suivant" was read among the traits, 2026-12-08). Each trait sits in a cell of its
+// own (kThumbnailScriptId 0xcafe7005), so the page window is a few levels up; the buttons are found
+// by their design captions "Previous" / "Next" (the ids alone matched nothing in the game).
+Ptr PageButtonNamed(Ptr parent, const char* caption) {
+    bool next = std::string(caption) == "Next";
+    for (Ptr c : game::Children(parent))
+        if (game::Visible(c) && game::IsButton(c) &&
+            (game::Caption(c) == caption || game::WinId(c) == (next ? 0x1005u : 0x1004u)))
+            return c;
+    return 0;
+}
+
+bool HasScrollbar(Ptr parent) {
+    for (Ptr c : game::Children(parent)) {
+        int v, lo, hi, page;
+        if (game::Visible(c) && game::Scrollbar(c, &v, &lo, &hi, &page)) return true;
+    }
+    return false;
+}
+
+// The window holding w's page: an ancestor (not a button) beside "Previous" / "Next" and a scroll
+// bar, else 0.
+Ptr SelectionCells(Ptr w) {
+    Ptr a = w ? game::Parent(w) : 0;
+    for (int up = 0; a && up < 4; a = game::Parent(a), up++) {
+        Ptr p = game::Parent(a);
+        if (!p || game::IsButton(a)) continue;
+        if ((PageButtonNamed(p, "Next") || PageButtonNamed(p, "Previous")) && HasScrollbar(p)) return a;
+    }
+    return 0;
+}
+
+bool IsWithin(Ptr w, Ptr ancestor) {
+    for (int up = 0; w && up < 7; w = game::Parent(w), up++)
+        if (w == ancestor) return true;
+    return false;
+}
+
+// The page a focused item belongs to: its grid, else a selection list's page.
+Ptr PageOf(const Item* it) {
+    if (!it) return 0;
+    return it->grid ? it->grid : SelectionCells(it->widget);
+}
+
+Ptr GridPageButton(Ptr grid, int delta) {
+    Ptr parent = game::Parent(grid);
+    if (!parent) return 0;
+    if (!game::IsKindOf(grid, "cGZWinGrid") && (PageButtonNamed(parent, "Next") || PageButtonNamed(parent, "Previous"))) {
+        Ptr c = PageButtonNamed(parent, delta > 0 ? "Next" : "Previous");
+        return c && game::Enabled(c) ? c : 0;
+    }
+    Ptr p = parent;
+    for (int up = 0; p && up < 3; p = game::Parent(p), up++)
+        if (HasGridPageButtonsIn(p)) return GridPageButtonById(p, delta);
+    RECT gr = game::Area(grid);
+    Ptr best = 0;
+    for (Ptr c : game::Children(parent)) {
+        if (c == grid || !game::Visible(c) || !game::IsButton(c) || !game::Enabled(c)) continue;
+        RECT r = game::Area(c);
+        if (r.bottom <= gr.top || r.top >= gr.bottom) continue;  // not level with the grid
+        if (delta > 0 ? r.left >= gr.right - 8 : r.right <= gr.left + 8) best = c;
+    }
+    return best;
+}
+
+// "page 2 of 5" from the scroll bar under the grid (its value runs over the first thumbnail shown,
+// a page wide: a hypothesis, logged to check), empty when it does not add up.
+std::string GridPageLine(Ptr grid) {
+    Ptr parent = game::Parent(grid);
+    for (Ptr c : game::Children(parent ? parent : grid)) {
+        int value, lo, hi, page;
+        if (!game::Visible(c) || !game::Scrollbar(c, &value, &lo, &hi, &page)) continue;
+        Log("grid %p page: scroll bar %d of %d..%d, page %d", (void*)grid, value, lo, hi, page);
+        if (page <= 0 || hi <= lo) return "";
+        int pages = (hi - lo + page - 1) / page + 1;
+        int at = (value - lo + page - 1) / page + 1;
+        if (at < 1 || at > pages) return "";
+        return util::Format(S(Str::GridPage), at, pages);
+    }
+    return "";
+}
+
+// The wizard's steps (the container captioned "full wizard": "Paso 2: Cabezas"...): the one shown
+// is the one pressed in (-1 when the wizard is not there).
+int WizardStep(const std::vector<Group>& groups, std::string* label) {
+    for (const Group& gr : groups) {
+        if (gr.key < 0x10000 || game::Caption(gr.key) != "full wizard") continue;
+        for (int i = 0; i < (int)gr.items.size(); i++)
+            if (gr.items[i].widget && gr.items[i].role == Role::Toggle && game::ButtonOn(gr.items[i].widget)) {
+                if (label) *label = gr.items[i].label;
+                return i;
+            }
+    }
+    return -1;
+}
+
+// What is still missing before Create a Sim's "Done" (its button captioned "DONE!"): an empty first
+// name, personality points not given (the "total" bar). Hidden steps are looked at too.
+std::string CasDoneWarnings() {
+    std::string name = "?", warn;
+    int left = -1;
+    std::vector<Ptr> stack = {game::MainWindow()};
+    int visited = 0;
+    while (!stack.empty() && visited < 3000) {
+        Ptr w = stack.back();
+        stack.pop_back();
+        visited++;
+        if (!w) continue;
+        std::string caption = game::Caption(w);
+        if (name == "?" && game::IsTextEdit(w) && (caption == "Enter First Name" || caption.rfind("Enter Pet", 0) == 0)) {
+            name = util::CleanForSpeech(game::TextEditText(w));
+            if (name == util::CleanForSpeech(caption)) name.clear();  // only the prompt
+        }
+        int value, steps;
+        if (left < 0 && caption == "total" && game::StepBar(w, &value, &steps))
+            left = game::Rd<int>(game::Proc(w) + game::addr::stepbar::kValue) / 100;
+        for (Ptr c : game::Children(w)) stack.push_back(c);
+    }
+    if (name.empty()) AppendSentence(warn, S(Str::CasNoFirstName));
+    if (left > 0) AppendSentence(warn, util::Format(S(Str::CasPointsLeftWarning), left));
+    return warn;
+}
+
+// Entering a group of choices: on the one chosen (Create a Sim's grids, age, sex...), else the first
+// control.
+int ChosenOrFirst(const Group& gr) {
+    bool cas = false, asked = false;
+    for (int i = 0; i < (int)gr.items.size(); i++) {
+        const Item& it = gr.items[i];
+        if (it.role != Role::Toggle || !it.widget) continue;
+        if (!it.grid) {
+            if (!asked) cas = world::CreateASimActive(), asked = true;
+            if (!cas) continue;
+        }
+        if (game::ButtonOn(it.widget)) return i;
+    }
+    return FirstControl(gr);
 }
 
 // ---- The focus on screen, for a sighted helper (Ctrl+Shift+V) ---------------------------------
@@ -246,6 +433,9 @@ void AnnounceFocus(bool withGroup) {
     const Group& group = g.groups[g.group];
     // entering a group says its name and size, even of one item (NAVIGATION.md)
     std::string prefix = withGroup ? GroupSummary(group) + ". " : "";
+    // a new step of Create a Sim's wizard is said first ("Paso 3: Cabello y rostro")
+    if (!g.stepLine.empty()) prefix = g.stepLine + ". " + prefix;
+    g.stepLine.clear();
     buffers::SetDetails(DetailLines(*it, group, g.index));
     speech::Say(prefix + Describe(*it));
 }
@@ -301,6 +491,14 @@ void Refresh(ULONGLONG now) {
         buffers::ClearDetails();
     }
     g.groups = Collect(root);
+    cas_choices::Update(g.groups);
+    // Create a Sim's wizard went to another step: said with the next announcement.
+    std::string stepLabel;
+    int step = WizardStep(g.groups, &stepLabel);
+    if (step != g.step) {
+        if (step >= 0) g.stepLine = stepLabel;
+        g.step = step;
+    }
     std::set<Ptr> keys;
     for (const Group& group : g.groups) keys.insert(group.key);
     // The interaction menu closed: the panels it hid are back, no news (the object browser, where
@@ -364,6 +562,11 @@ void Refresh(ULONGLONG now) {
         // a catalog page being turned says its own line once the page shows
         if (!focusKept && it && !IsReadOnly(*it) && !g.pageGroup) AnnounceFocus(true);
     }
+    // a step that changed with nothing else to announce
+    if (!g.stepLine.empty() && !g.announcePending) {
+        speech::Say(g.stepLine);
+        g.stepLine.clear();
+    }
 }
 
 }  // namespace
@@ -420,6 +623,10 @@ struct FindState {
     Ptr beforeWidget = 0, beforeGroup = 0, beforeLast = 0;
     int beforeNumber = 0, beforeIndex = -1, beforeKind = 0;
     std::string beforeLabel;
+    // Create a Sim: the screen's own items (the thumbnails shown) rather than the lot's things.
+    bool screen = false;
+    std::vector<Ptr> matches;  // their widgets, in the screen's order
+    int match = 0;
 };
 FindState g_find;
 
@@ -486,10 +693,19 @@ void Tick() {
                                                                    : std::string(S(Str::LtaAvailable)));
         }
     }
+    if (g.lookAt && now - g.lookAt >= 900) {
+        // The part chosen, its colour and shape together ("couleur des cheveux : Noirs. coiffures :
+        // nattes, long"), from what the screen shows chosen (nav/cas_choices.h).
+        g.lookAt = 0;
+        std::string line = cas_choices::PartLine(g.lookGroup, g.lookSlot);
+        if (line.empty()) LogVerbose("Create a Sim: nothing known to say after the choice");
+        else speech::Say(line);
+    }
     FinishPageTurn(now);
     FinishToolPress(now);
     // A dialog or menu came up, or the lot went away: the typing is the game's again.
-    if (g_find.active && (InputRoot() != game::MainWindow() || !world::LotViewActive())) g_find.active = false;
+    if (g_find.active && (InputRoot() != game::MainWindow() || (!g_find.screen && !world::LotViewActive())))
+        g_find.active = false;
     world::Tick();
     live::Tick();
     placement::Tick();
@@ -530,6 +746,20 @@ Ptr FindButtonById(Ptr w, uint32_t id, int depth) {
 // Past the catalog's last product (or before its first): its next (previous) page, if any.
 bool TurnCatalogPage(int delta, bool toFirst = false) {
     const Group& group = g.groups[g.group];
+    const Item* focused = Focused();
+    if (Ptr page = PageOf(focused)) {
+        // A grid of Create a Sim: its own Previous / Next beside it.
+        Ptr button = GridPageButton(page, delta);
+        if (!button) return false;
+        Log("grid %p: %s page", (void*)page, delta > 0 ? "next" : "previous");
+        g.pageGrid = page;
+        game::Press(button);
+        g.pageGroup = group.key;
+        g.pageDelta = delta;
+        g.pageToFirst = true;
+        g.pageAt = GetTickCount64();
+        return true;
+    }
     if (group.proc != "cTSWinProcCatalog") return false;
     Ptr button = FindButtonById(group.key, delta > 0 ? kCatalogNext : kCatalogPrevious, 0);
     if (!button) return false;
@@ -548,19 +778,35 @@ void FinishPageTurn(ULONGLONG now) {
     Ptr key = g.pageGroup;
     int delta = g.pageDelta;
     bool toFirst = g.pageToFirst;
+    Ptr grid = g.pageGrid;
     g.pageGroup = 0;
+    g.pageGrid = 0;
     g.groups = Collect(g.root);
     for (int gi = 0; gi < (int)g.groups.size(); gi++) {
         if (g.groups[gi].key != key) continue;
         const std::vector<Item>& items = g.groups[gi].items;
+        // A selection list's page is the window holding every cell (its cell alone kept the focus
+        // on the same place from page to page, 2026-12-08).
+        Ptr cells = grid && !game::IsKindOf(grid, "cGZWinGrid") ? game::Parent(grid) : grid;
         int pick = -1;
-        for (int i = 0; i < (int)items.size(); i++)
-            if (items[i].role == Role::Product && (pick < 0 || (delta < 0 && !toFirst))) pick = i;
-        if (pick < 0) return;
+        for (int i = 0; i < (int)items.size(); i++) {
+            bool page = grid ? items[i].grid == grid ||
+                                   (!items[i].grid && items[i].role != Role::Text && IsWithin(items[i].widget, cells))
+                             : items[i].role == Role::Product;
+            if (page && (pick < 0 || (delta < 0 && !toFirst))) pick = i;
+        }
+        if (pick < 0) {
+            Log("page turn: no item of page %p in group %p (%d items)", (void*)grid, (void*)key, (int)items.size());
+            return;
+        }
+        Log("page turn: item %d of %d", pick, (int)items.size());
         SetFocus(gi, pick);
         const Item& it = items[pick];
         buffers::SetDetails(DetailLines(it, g.groups[gi], pick));
-        speech::Say(std::string(S(delta > 0 ? Str::NextPage : Str::PreviousPage)) + ". " + Describe(it));
+        std::string line = S(delta > 0 ? Str::NextPage : Str::PreviousPage);
+        std::string number = grid ? GridPageLine(grid) : "";
+        if (!number.empty()) line = number;
+        speech::Say(line + ". " + Describe(it));
         return;
     }
 }
@@ -586,6 +832,15 @@ void Move(int delta) {
 bool TurnPageKey(int delta) {
     Refresh(GetTickCount64());
     const Item* it = Focused();
+    // A grid of one page (the eye colours): Left / Right go item by item, as in the hair colours
+    // (the player heard "première page" / "dernière page" there on 2026-12-07).
+    Ptr page = PageOf(it);
+    if (page && !GridPageButton(page, 1) && !GridPageButton(page, -1)) return false;
+    if (page) {
+        // Create a Sim's grids: Left / Right turn their pages the same way.
+        if (!TurnCatalogPage(delta > 0 ? 1 : -1, true)) speech::Say(S(delta > 0 ? Str::NoNextPage : Str::NoPreviousPage));
+        return true;
+    }
     if (!it || it->role != Role::Product || g.groups[g.group].proc != "cTSWinProcCatalog") return false;
     if (!TurnCatalogPage(delta > 0 ? 1 : -1, true)) speech::Say(S(delta > 0 ? Str::NoNextPage : Str::NoPreviousPage));
     return true;
@@ -609,7 +864,7 @@ void NextGroup(int delta) {
         return;
     }
     int next = ((g.group < 0 ? 0 : g.group) + delta + n) % n;
-    SetFocus(next, FirstControl(g.groups[next]));
+    SetFocus(next, ChosenOrFirst(g.groups[next]));
     AnnounceFocus(true);
 }
 
@@ -692,6 +947,11 @@ void Activate() {
         else speech::Say(util::Format(S(Str::PlaceCannotPick), it->label.c_str()));
         return;
     }
+    // A face adjustment's slider: a press would jump it under the virtual mouse; Enter says it.
+    if (it->role == Role::Slider && it->slider) {
+        speech::Say(Describe(*it));
+        return;
+    }
     if (!game::Enabled(it->widget)) {
         speech::Say(Describe(*it));
         return;
@@ -712,7 +972,39 @@ void Activate() {
         }
         return;
     }
+    // Create a Sim's "Done": what is still missing is said first; a second Enter goes through.
+    if (game::Caption(it->widget) == "DONE!" && world::CreateASimActive()) {
+        ULONGLONG now = GetTickCount64();
+        bool again = g.doneWarned == it->widget && now - g.doneWarnedAt < 15000;
+        std::string warn = again ? "" : CasDoneWarnings();
+        if (!warn.empty()) {
+            g.doneWarned = it->widget;
+            g.doneWarnedAt = now;
+            Log("Create a Sim done: warned (%s)", warn.c_str());
+            speech::Say(warn + " " + S(Str::CasDoneAgain));
+            return;
+        }
+        g.doneWarned = 0;
+    }
     Log("press %s %p (%s)", game::ClassName(it->widget).c_str(), (void*)it->widget, it->label.c_str());
+    // A choice in Create a Sim (age, sex, skin, a thumbnail; not a step of the wizard): the Sim
+    // is read once the game has changed it.
+    // The body shapes are plain buttons (never "on"): a choice all the same (UI 0xcb980e81).
+    uint32_t pressedId = game::WinId(it->widget);
+    bool bodyShape = pressedId == 0x2c720000 || pressedId == 0x2c720001;
+    // An option that is off reads as a plain button (only the one on is seen to be chosen among
+    // others): "Féminin" beside "Masculin" was no choice, Ctrl+Shift+E kept the old sex for seconds.
+    bool option = false;
+    if (it->role == Role::Button)
+        for (const Item& o : g.groups[g.group].items)
+            if (o.role == Role::Toggle && o.widget && game::Parent(o.widget) == game::Parent(it->widget)) option = true;
+    if ((it->role == Role::Toggle || bodyShape || option) && game::Caption(game::Parent(it->widget)) != "full wizard" &&
+        world::CreateASimActive()) {
+        g.lookAt = GetTickCount64();
+        g.lookGroup = g.groups[g.group].key;
+        g.lookSlot = cas_choices::SlotOf(g.groups[g.group], *it);
+        cas_choices::Pressed(g.groups[g.group], *it);
+    }
     g.textsBefore.clear();
     for (const Group& group : g.groups)
         for (const Item& t : group.items)
@@ -803,8 +1095,58 @@ bool Back() {
 
 namespace {
 
+// Focus a widget of the screen (a match of the screen's search); false when it is gone.
+bool FocusWidget(Ptr w) {
+    for (int gi = 0; gi < (int)g.groups.size(); gi++)
+        for (int ii = 0; ii < (int)g.groups[gi].items.size(); ii++)
+            if (g.groups[gi].items[ii].widget == w) {
+                SetFocus(gi, ii);
+                return true;
+            }
+    return false;
+}
+
+// The screen's search: its match number `at`, said with how many there are.
+void ScreenFindSay(bool withCount) {
+    g.groups = Collect(g.root);
+    int n = (int)g_find.matches.size();
+    if (!n || !FocusWidget(g_find.matches[g_find.match])) {
+        speech::Say(util::Format(S(Str::FindNoMatch), g_find.query.c_str()));
+        return;
+    }
+    buffers::SetDetails(DetailLines(*Focused(), g.groups[g.group], g.index));
+    std::string line = Describe(*Focused());
+    if (withCount)
+        line = (n == 1 ? util::Format(S(Str::FindCountOne), g_find.query.c_str())
+                       : util::Format(S(Str::FindCount), g_find.query.c_str(), n)) + ". " + line;
+    speech::Say(line);
+}
+
+// Create a Sim: the items whose words hold the query (accents and case aside), thumbnails first.
+void ScreenFindShow() {
+    g.groups = Collect(g.root);
+    std::string q = util::FoldForSearch(g_find.query);
+    std::vector<Ptr> thumbs, others;
+    for (const Group& gr : g.groups)
+        for (const Item& it : gr.items) {
+            if (!it.widget || it.role == Role::Text || util::FoldForSearch(it.label).find(q) == std::string::npos) continue;
+            (it.grid ? thumbs : others).push_back(it.widget);
+        }
+    thumbs.insert(thumbs.end(), others.begin(), others.end());
+    g_find.matches = thumbs;
+    g_find.match = 0;
+    g_find.listed = !thumbs.empty();
+    ScreenFindSay(true);
+}
+
 // Back to the list and the focus from before the search.
 void FindRestore() {
+    if (g_find.screen) {
+        g_find.listed = false;
+        g.groups = Collect(g.root);
+        if (!FocusWidget(g_find.beforeWidget)) FocusDefault();
+        return;
+    }
     world::Open(kKindsGroup, g_find.beforeKind);
     world::Open(g_find.beforeLast, world::OpenNumber(g_find.beforeLast));  // PageDown's list as it was
     g_find.listed = false;
@@ -820,6 +1162,10 @@ void FindRestore() {
 
 // The matches for the query, focus on the best: "tel: 2 encontrados. Teléfono ..."
 void FindShow() {
+    if (g_find.screen) {
+        ScreenFindShow();
+        return;
+    }
     int count = world::SetFindQuery(g_find.query);
     if (!count) {
         speech::Say(util::Format(S(Str::FindNoMatch), g_find.query.c_str()));
@@ -846,7 +1192,21 @@ bool FindActive() { return g_find.active; }
 
 void FindBegin() {
     if (!world::LotViewActive()) {
-        speech::Say(S(Str::NotOnLot));
+        if (!world::CreateASimActive()) {
+            speech::Say(S(Str::NotOnLot));
+            return;
+        }
+        // Create a Sim: a thumbnail (or any choice shown) by its words.
+        if (g_find.active) {
+            speech::Say(S(Str::FindPromptScreen));
+            return;
+        }
+        Refresh(GetTickCount64());
+        g_find = FindState{};
+        g_find.active = true;
+        g_find.screen = true;
+        g_find.beforeWidget = g.focusWidget;
+        speech::Say(S(Str::FindPromptScreen));
         return;
     }
     if (placement::Active() || build::Active()) {
@@ -918,6 +1278,12 @@ void FindMove(int delta) {
         speech::Say(S(Str::FindTypeFirst));
         return;
     }
+    if (g_find.screen) {
+        int n = (int)g_find.matches.size();
+        g_find.match = std::clamp(g_find.match + delta, 0, n - 1);
+        ScreenFindSay(false);
+        return;
+    }
     Move(delta);
     map::FollowFocus();
 }
@@ -925,6 +1291,11 @@ void FindMove(int delta) {
 void FindEdge(bool last) {
     if (!g_find.listed) {
         speech::Say(S(Str::FindTypeFirst));
+        return;
+    }
+    if (g_find.screen) {
+        g_find.match = last ? (int)g_find.matches.size() - 1 : 0;
+        ScreenFindSay(false);
         return;
     }
     MoveToEdge(last);
@@ -937,7 +1308,7 @@ void FindConfirm(bool walk) {
         return;
     }
     g_find.active = false;
-    if (walk) world::WalkTo(false);
+    if (walk && !g_find.screen) world::WalkTo(false);
     else Activate();
 }
 
@@ -1024,7 +1395,7 @@ void JumpToGroup(char letter) {
                      (gr.key == kKindsGroup && FirstLetter(S(Str::ThingsByKind)) == letter) ||
                      (gr.key == kRoomsGroup && FirstLetter(S(Str::ThingsByRoom)) == letter);
         if (!match) continue;
-        SetFocus(gi, FirstControl(gr));
+        SetFocus(gi, ChosenOrFirst(gr));
         AnnounceFocus(true);
         return;
     }
@@ -1057,8 +1428,65 @@ void RepeatFocus() {
 
 bool FocusedIsSlider() {
     const Item* it = Focused();
-    return it && it->role == Role::Slider;
+    return it && (it->role == Role::Slider || it->slider);
 }
+
+int PointsLeft(Ptr bar);
+
+namespace {
+
+// A face page slider (an adjustment, -100..100, or a ready-made shape's hidden one, 0..100) set to
+// a value, then said: "plus 30 sur 100", "neutre", "40 pour cent".
+void SetFaceSlider(Ptr s, int target) {
+    int value, lo, hi;
+    if (!game::Slider(s, &value, &lo, &hi)) return;
+    int before = value;
+    game::SetSlider(s, std::clamp(target, lo, hi));
+    game::Slider(s, &value, &lo, &hi);
+    Log("face slider %p: %d -> %d of %d..%d (asked %d)", (void*)s, before, value, lo, hi, target);
+    speech::Say(FaceSliderValue(s));
+}
+
+// Left/Right (delta), Shift (big), Home/End (end 0 / 1; -1 for neither) on the focused slider.
+void AdjustSlider(int delta, bool big, int end) {
+    Refresh(GetTickCount64());
+    const Item* it = Focused();
+    if (!it || (it->role != Role::Slider && !it->slider)) return;
+    int value, lo, hi, page;
+    // A face slider: a step of 10 (an end button's step on a -1.5..1.5 adjustment, a click on a
+    // ready-made shape), 25 with Shift.
+    if (it->slider) {
+        if (!game::Slider(it->slider, &value, &lo, &hi)) return;
+        SetFaceSlider(it->slider, end == 1 ? hi : end == 0 ? lo : value + delta * (big ? 25 : 10));
+        return;
+    }
+    Ptr w = it->widget;
+    // An options slider (a volume): a step of a page (5 of 100), or of 1 on a short one.
+    if (game::Scrollbar(w, &value, &lo, &hi, &page)) {
+        int by = hi - lo > 20 ? std::max(page, 1) : 1;
+        game::SetScrollbar(w, end == 1 ? hi : end == 0 ? lo : value + delta * by);
+        game::Scrollbar(w, &value, &lo, &hi, &page);
+        Log("scrollbar %p: %d of %d..%d", (void*)w, value, lo, hi);
+        speech::Say(util::Format(S(Str::ValueOfMax), value - lo, hi - lo));
+        return;
+    }
+    int step, steps;
+    if (!game::StepBar(w, &step, &steps)) return;
+    int before = step;
+    int left = PointsLeft(w);  // the total bar follows a change a little later: counted here
+    int target = std::clamp(end == 1 ? steps : end == 0 ? 0 : step + delta, 0, steps);
+    if (left >= 0 && target > step + left) target = step + left;  // no more points than are left
+    if (target != step) game::SetStepBar(w, target);
+    game::StepBar(w, &step, &steps);
+    std::string line = util::Format(S(Str::ValueOfMax), step, steps);
+    if (left >= 0) line += ", " + util::Format(S(Str::PointsLeft), left + before - step);
+    Log("slider %p: %d -> %d of %d (asked %d)", (void*)w, before, step, steps, target);
+    speech::Say(line);
+}
+
+}  // namespace
+
+void SliderToEnd(bool end) { AdjustSlider(0, false, end ? 1 : 0); }
 
 // The points still to give on Create a Sim's personality page (its "total" bar), -1 if none.
 int PointsLeft(Ptr bar) {
@@ -1072,34 +1500,7 @@ int PointsLeft(Ptr bar) {
     return -1;
 }
 
-void AdjustFocused(int delta) {
-    Refresh(GetTickCount64());
-    const Item* it = Focused();
-    if (!it || it->role != Role::Slider) return;
-    Ptr w = it->widget;
-    int step, steps;
-    // An options slider (a volume): a step of a page (5 of 100), or of 1 on a short one.
-    int value, lo, hi, page;
-    if (game::Scrollbar(w, &value, &lo, &hi, &page)) {
-        int by = hi - lo > 20 ? std::max(page, 1) : 1;
-        game::SetScrollbar(w, value + delta * by);
-        game::Scrollbar(w, &value, &lo, &hi, &page);
-        Log("scrollbar %p: %d of %d..%d", (void*)w, value, lo, hi);
-        speech::Say(util::Format(S(Str::ValueOfMax), value - lo, hi - lo));
-        return;
-    }
-    if (!game::StepBar(w, &step, &steps)) return;
-    int before = step;
-    int left = PointsLeft(w);  // the total bar follows a change a little later: counted here
-    int target = std::clamp(step + delta, 0, steps);
-    if (left == 0 && target > step) target = step;  // no point left to give
-    if (target != step) game::SetStepBar(w, target);
-    game::StepBar(w, &step, &steps);
-    std::string line = util::Format(S(Str::ValueOfMax), step, steps);
-    if (left >= 0) line += ", " + util::Format(S(Str::PointsLeft), left + before - step);
-    Log("slider %p: %d -> %d of %d (asked %d)", (void*)w, before, step, steps, target);
-    speech::Say(line);
-}
+void AdjustFocused(int delta, bool big) { AdjustSlider(delta, big, -1); }
 
 bool FocusedIsTextField() {
     const Item* it = Focused();

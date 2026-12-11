@@ -1,0 +1,1286 @@
+# Create a Sim face archetypes (0x8C93E35C): key, region, the face told in tokens (tools/cas_face_words.py). Written by tools/cas_archetypes.py.
+# Key	Region	Tokens
+8c93e35c-2c17b74a-0c95d2bf	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesRound:1 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:1 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinSquare:0 A:FwChinReceding:0
+8c93e35c-2c17b74a-0c95d2bf	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-0c95d2bf	eyes	S M:FwEyes A:FwEyesRound:1
+8c93e35c-2c17b74a-0c95d2bf	nose	S M:FwNose A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:1 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-0c95d2bf	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-0c95d2bf	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinReceding:0
+8c93e35c-2c17b74a-0c95d4b8	face	S M:FwFace A:FwFaceLong:0 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyes A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:0 A:FwBrowsLow:0 M:FwNoseBig2 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinLong:1 A:FwChinSquare:1
+8c93e35c-2c17b74a-0c95d4b8	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsArched:0 A:FwBrowsLow:0
+8c93e35c-2c17b74a-0c95d4b8	eyes	S M:FwEyes A:FwEyesRound:0
+8c93e35c-2c17b74a-0c95d4b8	nose	S M:FwNoseBig2 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-0c95d4b8	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-0c95d4b8	jaw	S M:FwChin A:FwChinLong:1 A:FwChinSquare:1
+8c93e35c-2c17b74a-0c95d51a	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall2 A:FwEyesProminent:1 A:FwEyesCloseSet:1 T:FwBrows A:FwBrowsLow:0 M:FwNoseSmall1 A:FwNoseProminent:1 A:FwNoseNarrow:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinBroad:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d51a	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-0c95d51a	eyes	S M:FwEyesSmall2 A:FwEyesProminent:1 A:FwEyesCloseSet:1
+8c93e35c-2c17b74a-0c95d51a	nose	S M:FwNoseSmall1 A:FwNoseProminent:1 A:FwNoseNarrow:1
+8c93e35c-2c17b74a-0c95d51a	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-0c95d51a	jaw	S M:FwChin A:FwChinBroad:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d51c	face	S M:FwFace A:FwFaceOval:1 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksFull:1 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall3 A:FwEyesWideSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseProminent:1 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-0c95d51c	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-0c95d51c	eyes	S M:FwEyesSmall3 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-0c95d51c	nose	S M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseProminent:1 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-0c95d51c	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-0c95d51c	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-0c95d537	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyes A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:1 M:FwNoseBig2 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-0c95d537	brow	S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsArched:1
+8c93e35c-2c17b74a-0c95d537	eyes	S M:FwEyes A:FwEyesRound:0
+8c93e35c-2c17b74a-0c95d537	nose	S M:FwNoseBig2 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-0c95d537	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-0c95d537	jaw	S M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-0c95d555	face	S M:FwFace A:FwFaceOval:1 A:FwFaceFull:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesLarge1 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinSquare:0 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d555	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-0c95d555	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-0c95d555	nose	S M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-0c95d555	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-0c95d555	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d589	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesLarge1 A:FwEyesAlmond:0 M:FwNose A:FwNoseShort:1 A:FwNoseWide:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d589	brow	S M:FwForehead A:FwForeheadSloping:0
+8c93e35c-2c17b74a-0c95d589	eyes	S M:FwEyesLarge1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-0c95d589	nose	S M:FwNose A:FwNoseShort:1 A:FwNoseWide:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-0c95d589	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-0c95d589	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d59c	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesLow:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesAlmond:1 M:FwNoseSmall1 A:FwNoseWide:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinReceding:1 A:FwChinSquare:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-0c95d59c	brow	S M:FwForehead A:FwForeheadSloping:0
+8c93e35c-2c17b74a-0c95d59c	eyes	S M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-0c95d59c	nose	S M:FwNoseSmall1 A:FwNoseWide:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-0c95d59c	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-0c95d59c	jaw	S M:FwChin A:FwChinReceding:1 A:FwChinSquare:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-0c95d5b0	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesLarge1 A:FwEyesDownturned:0 A:FwEyesProminent:0 M:FwNoseSmall1 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinSquare:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-0c95d5b0	brow	S M:FwForehead A:FwForeheadSloping:0
+8c93e35c-2c17b74a-0c95d5b0	eyes	S M:FwEyesLarge1 A:FwEyesDownturned:0 A:FwEyesProminent:0
+8c93e35c-2c17b74a-0c95d5b0	nose	S M:FwNoseSmall1 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-0c95d5b0	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-0c95d5b0	jaw	S M:FwChin A:FwChinSquare:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-0c95d5f8	face	S M:FwFace A:FwFaceSquare:2 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesWideSet:2 A:FwEyesProminent:1 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseWide:2 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-0c95d5f8	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-0c95d5f8	eyes	S M:FwEyes A:FwEyesWideSet:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-0c95d5f8	nose	S M:FwNose A:FwNoseWide:2 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-0c95d5f8	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-0c95d5f8	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-0c95d661	face	S M:FwFace A:FwFaceShort:1 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksFull:0 S M:FwEyesLarge2 A:FwEyesProminent:2 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNose A:FwNoseNarrow:0 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:1 A:FwChinShort:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-0c95d661	brow	S M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-0c95d661	eyes	S M:FwEyesLarge2 A:FwEyesProminent:2 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-0c95d661	nose	S M:FwNose A:FwNoseNarrow:0 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-0c95d661	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-0c95d661	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinShort:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-0c95d6e8	face	S M:FwFace A:FwFaceSquare:1 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsLow:0 A:FwBrowsStraight:0 M:FwNose A:FwNoseFlat:1 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinStrong:2 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-0c95d6e8	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-0c95d6e8	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-0c95d6e8	nose	S M:FwNose A:FwNoseFlat:1 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-0c95d6e8	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-0c95d6e8	jaw	S M:FwChin A:FwChinStrong:2 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-0c95d701	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesProminent:1 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsArched:0 M:FwNoseSmall2 A:FwNoseFlat:0 A:FwNoseWide:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-0c95d701	brow	S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-0c95d701	eyes	S M:FwEyesSmall1 A:FwEyesProminent:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-0c95d701	nose	S M:FwNoseSmall2 A:FwNoseFlat:0 A:FwNoseWide:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-0c95d701	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-0c95d701	jaw	S M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-0c95d712	face	S M:FwFace A:FwFaceHeart:0 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:1 M:FwEyes A:FwEyesCloseSet:0 A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:1 M:FwNoseBig1 A:FwNoseProminent:0 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinSquare:1 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-0c95d712	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsArched:1
+8c93e35c-2c17b74a-0c95d712	eyes	S M:FwEyes A:FwEyesCloseSet:0 A:FwEyesRound:0
+8c93e35c-2c17b74a-0c95d712	nose	S M:FwNoseBig1 A:FwNoseProminent:0 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-0c95d712	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-0c95d712	jaw	S M:FwChin A:FwChinSquare:1 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-0c95d713	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead A:FwForeheadSloping:1 M:FwEyes A:FwEyesDownturned:1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseProminent:1 A:FwNoseShort:0 T:FwTip A:FwTipUpturned:0 M:FwMouth T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinLong:0 A:FwChinSquare:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d713	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-0c95d713	eyes	S M:FwEyes A:FwEyesDownturned:1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-0c95d713	nose	S M:FwNoseBig1 A:FwNoseProminent:1 A:FwNoseShort:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-0c95d713	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-0c95d713	jaw	S M:FwChin A:FwChinLong:0 A:FwChinSquare:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d714	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDeepSet:1 T:FwBrows A:FwBrowsArched:0 A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinStrong:2 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d714	brow	S M:FwBrowsMain A:FwBrowsArched:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-0c95d714	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDeepSet:1
+8c93e35c-2c17b74a-0c95d714	nose	S M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-0c95d714	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-0c95d714	jaw	S M:FwChin A:FwChinStrong:2 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-0c95d717	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwEyesSmall1 A:FwEyesWideSet:0 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsArched:0 A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthWide:0 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinStrong:1 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-0c95d717	brow	S M:FwBrowsMain A:FwBrowsArched:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-0c95d717	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:0 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-0c95d717	nose	S M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-0c95d717	mouth	S M:FwMouth A:FwMouthWide:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-0c95d717	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-0d76dfe3	face	S M:FwFace A:FwFaceShort:2 T:FwCheekbones A:FwCheekbonesFlat:0 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsHigh:0 M:FwNoseBig2 A:FwNoseNarrow:1 A:FwNoseFlat:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1 M:FwChin T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-0d76dfe3	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-0d76dfe3	eyes	S M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-0d76dfe3	nose	S M:FwNoseBig2 A:FwNoseNarrow:1 A:FwNoseFlat:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-0d76dfe3	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-0d76dfe3	jaw	S M:FwChin T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-0db648b8	face	S M:FwFace A:FwFaceHeart:1 A:FwFaceGaunt:2 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesLarge3 A:FwEyesRound:2 A:FwEyesWideSet:2 T:FwBrows A:FwBrowsArched:2 A:FwBrowsHigh:0 M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseNarrow:1 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinShort:1 A:FwChinPointed:0 T:FwJaw A:FwJawNarrow:2
+8c93e35c-2c17b74a-0db648b8	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsArched:2 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-0db648b8	eyes	S M:FwEyesLarge3 A:FwEyesRound:2 A:FwEyesWideSet:2
+8c93e35c-2c17b74a-0db648b8	nose	S M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseNarrow:1 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-0db648b8	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-0db648b8	jaw	S M:FwChin A:FwChinShort:1 A:FwChinPointed:0 T:FwJaw A:FwJawNarrow:2
+8c93e35c-2c17b74a-2c95d48c	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwEyesLarge1 A:FwEyesRound:0 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsArched:0 M:FwNose A:FwNoseLong:1 T:FwBridge A:FwBridgeCurved:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinLong:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d48c	brow	S M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-2c95d48c	eyes	S M:FwEyesLarge1 A:FwEyesRound:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-2c95d48c	nose	S M:FwNose A:FwNoseLong:1 T:FwBridge A:FwBridgeCurved:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-2c95d48c	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-2c95d48c	jaw	S M:FwChin A:FwChinLong:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d4b9	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyes A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsArched:0 A:FwBrowsLow:0 M:FwNoseBig2 A:FwNoseProminent:0 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinLong:1 A:FwChinSquare:0
+8c93e35c-2c17b74a-2c95d4b9	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsArched:0 A:FwBrowsLow:0
+8c93e35c-2c17b74a-2c95d4b9	eyes	S M:FwEyes A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-2c95d4b9	nose	S M:FwNoseBig2 A:FwNoseProminent:0 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-2c95d4b9	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-2c95d4b9	jaw	S M:FwChin A:FwChinLong:1 A:FwChinSquare:0
+8c93e35c-2c17b74a-2c95d4e2	face	S M:FwFace A:FwFaceRound:1 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesProminent:2 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge2 A:FwEyesUpturned:0 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:2 A:FwBrowsStraight:0 M:FwNose A:FwNoseWide:2 A:FwNoseProminent:0 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-2c95d4e2	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:2 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d4e2	eyes	S M:FwEyesLarge2 A:FwEyesUpturned:0 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-2c95d4e2	nose	S M:FwNose A:FwNoseWide:2 A:FwNoseProminent:0 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-2c95d4e2	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-2c95d4e2	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-2c95d4ff	face	S M:FwFace A:FwFaceRound:0 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesWideSet:1 A:FwEyesRound:1 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:2 A:FwChinLong:0
+8c93e35c-2c17b74a-2c95d4ff	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-2c95d4ff	eyes	S M:FwEyesLarge1 A:FwEyesWideSet:1 A:FwEyesRound:1
+8c93e35c-2c17b74a-2c95d4ff	nose	S M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-2c95d4ff	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-2c95d4ff	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinLong:0
+8c93e35c-2c17b74a-2c95d506	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyes A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsLow:0 A:FwBrowsArched:0 M:FwNose A:FwNoseWide:2 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:2 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-2c95d506	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-2c95d506	eyes	S M:FwEyes A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-2c95d506	nose	S M:FwNose A:FwNoseWide:2 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-2c95d506	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:2 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d506	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-2c95d534	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsArched:1 M:FwNoseBig2 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:2 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinSquare:0
+8c93e35c-2c17b74a-2c95d534	brow	S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsArched:1
+8c93e35c-2c17b74a-2c95d534	eyes	S M:FwEyesLarge1 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-2c95d534	nose	S M:FwNoseBig2 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:2 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-2c95d534	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-2c95d534	jaw	S M:FwChin A:FwChinSquare:0
+8c93e35c-2c17b74a-2c95d53b	face	S M:FwFace A:FwFaceOval:1 A:FwFaceGaunt:1 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesHigh:1 S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesUpturned:1 A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNoseBig2 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d53b	brow	S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-2c95d53b	eyes	S M:FwEyes A:FwEyesUpturned:1 A:FwEyesRound:0
+8c93e35c-2c17b74a-2c95d53b	nose	S M:FwNoseBig2 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-2c95d53b	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d53b	jaw	S M:FwChin T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d56c	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesLow:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyes A:FwEyesUpturned:1 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsArched:0 M:FwNose A:FwNoseShort:1 A:FwNoseWide:1 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-2c95d56c	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-2c95d56c	eyes	S M:FwEyes A:FwEyesUpturned:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-2c95d56c	nose	S M:FwNose A:FwNoseShort:1 A:FwNoseWide:1 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-2c95d56c	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-2c95d56c	jaw	S M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-2c95d56e	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesLow:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyes A:FwEyesUpturned:1 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsArched:1 M:FwNose A:FwNoseShort:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-2c95d56e	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsArched:1
+8c93e35c-2c17b74a-2c95d56e	eyes	S M:FwEyes A:FwEyesUpturned:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-2c95d56e	nose	S M:FwNose A:FwNoseShort:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-2c95d56e	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d56e	jaw	S M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-2c95d584	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwEyes A:FwEyesUpturned:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseShort:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinPointed:1 A:FwChinStrong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-2c95d584	brow	S M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-2c95d584	eyes	S M:FwEyes A:FwEyesUpturned:0
+8c93e35c-2c17b74a-2c95d584	nose	S M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseShort:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-2c95d584	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-2c95d584	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinStrong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-2c95d587	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 M:FwEyes A:FwEyesRound:0 M:FwNose A:FwNoseWide:1 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-2c95d587	brow	S M:FwForehead A:FwForeheadDomed:0
+8c93e35c-2c17b74a-2c95d587	eyes	S M:FwEyes A:FwEyesRound:0
+8c93e35c-2c17b74a-2c95d587	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-2c95d587	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-2c95d587	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-2c95d59d	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall2 A:FwEyesWideSet:2 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseFlat:1 A:FwNoseNarrow:1 T:FwTip A:FwTipDrooping:1 M:FwMouth T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinDelicate:1 A:FwChinReceding:1 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-2c95d59d	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d59d	eyes	S M:FwEyesSmall2 A:FwEyesWideSet:2 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-2c95d59d	nose	S M:FwNose A:FwNoseFlat:1 A:FwNoseNarrow:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-2c95d59d	mouth	S M:FwMouth T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-2c95d59d	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinReceding:1 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-2c95d5a1	face	S M:FwFace A:FwFaceHeart:1 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseShort:1 A:FwNoseWide:1 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthWide:0 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinDelicate:1 A:FwChinReceding:1 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-2c95d5a1	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d5a1	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-2c95d5a1	nose	S M:FwNoseSmall1 A:FwNoseShort:1 A:FwNoseWide:1 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-2c95d5a1	mouth	S M:FwMouth A:FwMouthWide:0 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-2c95d5a1	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinReceding:1 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-2c95d5a2	face	S M:FwFace A:FwFaceLong:0 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesWideSet:2 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseNarrow:1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:1 M:FwMouth T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinSquare:1 A:FwChinReceding:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d5a2	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d5a2	eyes	S M:FwEyes A:FwEyesWideSet:2 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-2c95d5a2	nose	S M:FwNose A:FwNoseNarrow:1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-2c95d5a2	mouth	S M:FwMouth T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-2c95d5a2	jaw	S M:FwChin A:FwChinSquare:1 A:FwChinReceding:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d5b5	face	S M:FwFace A:FwFaceLong:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesDownturned:1 A:FwEyesProminent:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall2 A:FwNoseProminent:0 A:FwNoseLong:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinLong:0 A:FwChinSquare:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d5b5	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-2c95d5b5	eyes	S M:FwEyesLarge1 A:FwEyesDownturned:1 A:FwEyesProminent:0
+8c93e35c-2c17b74a-2c95d5b5	nose	S M:FwNoseSmall2 A:FwNoseProminent:0 A:FwNoseLong:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-2c95d5b5	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-2c95d5b5	jaw	S M:FwChin A:FwChinLong:0 A:FwChinSquare:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d5b7	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesFlat:0 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesLarge1 A:FwEyesDownturned:1 A:FwEyesProminent:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall2 A:FwNoseProminent:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d5b7	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-2c95d5b7	eyes	S M:FwEyesLarge1 A:FwEyesDownturned:1 A:FwEyesProminent:0
+8c93e35c-2c17b74a-2c95d5b7	nose	S M:FwNoseSmall2 A:FwNoseProminent:0
+8c93e35c-2c17b74a-2c95d5b7	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d5b7	jaw	S M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-2c95d5e5	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall2 A:FwEyesWideSet:1 T:FwBrows A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseShort:0 A:FwNoseWide:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinPointed:0 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-2c95d5e5	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d5e5	eyes	S M:FwEyesSmall2 A:FwEyesWideSet:1
+8c93e35c-2c17b74a-2c95d5e5	nose	S M:FwNoseSmall1 A:FwNoseShort:0 A:FwNoseWide:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-2c95d5e5	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-2c95d5e5	jaw	S M:FwChin A:FwChinPointed:0 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-2c95d5f7	face	S M:FwFace A:FwFaceSquare:2 A:FwFaceFull:0 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesWideSet:2 A:FwEyesProminent:2 T:FwBrows A:FwBrowsLow:1 M:FwNose A:FwNoseWide:1 A:FwNoseShort:1 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinPointed:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d5f7	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:1
+8c93e35c-2c17b74a-2c95d5f7	eyes	S M:FwEyes A:FwEyesWideSet:2 A:FwEyesProminent:2
+8c93e35c-2c17b74a-2c95d5f7	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseShort:1
+8c93e35c-2c17b74a-2c95d5f7	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-2c95d5f7	jaw	S M:FwChin A:FwChinPointed:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d5fb	face	S M:FwFace A:FwFaceSquare:2 A:FwFaceFull:1 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesProminent:1 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseWide:2 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinBroad:2 A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d5fb	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d5fb	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-2c95d5fb	nose	S M:FwNose A:FwNoseWide:2 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-2c95d5fb	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-2c95d5fb	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d628	face	S M:FwFace A:FwFaceLong:0 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall1 A:FwEyesDeepSet:0 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNoseSmall2 A:FwNoseLong:0 A:FwNoseNarrow:0 M:FwMouth A:FwMouthForward:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-2c95d628	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d628	eyes	S M:FwEyesSmall1 A:FwEyesDeepSet:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-2c95d628	nose	S M:FwNoseSmall2 A:FwNoseLong:0 A:FwNoseNarrow:0
+8c93e35c-2c17b74a-2c95d628	mouth	S M:FwMouth A:FwMouthForward:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-2c95d628	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-2c95d646	face	S M:FwFace A:FwFaceWide:0 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:2 M:FwEyes A:FwEyesDeepSet:0 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsArched:0 M:FwNose A:FwNoseWide:1 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:2 M:FwChin A:FwChinReceding:1 A:FwChinShort:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-2c95d646	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:2 M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-2c95d646	eyes	S M:FwEyes A:FwEyesDeepSet:0 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-2c95d646	nose	S M:FwNose A:FwNoseWide:1 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-2c95d646	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:2
+8c93e35c-2c17b74a-2c95d646	jaw	S M:FwChin A:FwChinReceding:1 A:FwChinShort:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-2c95d65a	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesLow:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge2 A:FwEyesProminent:2 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsArched:0 M:FwNoseSmall1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinDelicate:1 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-2c95d65a	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsArched:0
+8c93e35c-2c17b74a-2c95d65a	eyes	S M:FwEyesLarge2 A:FwEyesProminent:2 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-2c95d65a	nose	S M:FwNoseSmall1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-2c95d65a	mouth	S M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-2c95d65a	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-2c95d67a	face	S M:FwFace A:FwFaceSquare:2 T:FwCheekbones A:FwCheekbonesProminent:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyes A:FwEyesCloseSet:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseWide:1 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinStrong:1 A:FwChinPointed:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d67a	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d67a	eyes	S M:FwEyes A:FwEyesCloseSet:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-2c95d67a	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseWide:1
+8c93e35c-2c17b74a-2c95d67a	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d67a	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinPointed:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d68a	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesDownturned:0 M:FwNose A:FwNoseNarrow:0 A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinPointed:1 A:FwChinShort:0
+8c93e35c-2c17b74a-2c95d68a	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0
+8c93e35c-2c17b74a-2c95d68a	eyes	S M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-2c95d68a	nose	S M:FwNose A:FwNoseNarrow:0 A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-2c95d68a	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d68a	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinShort:0
+8c93e35c-2c17b74a-2c95d68b	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:1 M:FwEyesLarge1 A:FwEyesCloseSet:0 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsLow:1 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0 M:FwMouth T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinStrong:1 A:FwChinShort:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d68b	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsLow:1 A:FwBrowsArched:0
+8c93e35c-2c17b74a-2c95d68b	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:0 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-2c95d68b	nose	S M:FwNoseBig1 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-2c95d68b	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d68b	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinShort:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d68c	face	S M:FwFace A:FwFaceSquare:1 T:FwCheeks A:FwCheeksHollow:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesCloseSet:1 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsLow:1 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseLong:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinStrong:0 A:FwChinPointed:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d68c	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:1 A:FwBrowsArched:0
+8c93e35c-2c17b74a-2c95d68c	eyes	S M:FwEyes A:FwEyesCloseSet:1 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-2c95d68c	nose	S M:FwNoseBig1 A:FwNoseLong:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-2c95d68c	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-2c95d68c	jaw	S M:FwChin A:FwChinStrong:0 A:FwChinPointed:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d68d	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesCloseSet:2 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsLow:0 A:FwBrowsStraight:0 M:FwNose A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinPointed:1 A:FwChinShort:0
+8c93e35c-2c17b74a-2c95d68d	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d68d	eyes	S M:FwEyes A:FwEyesCloseSet:2 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-2c95d68d	nose	S M:FwNose A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-2c95d68d	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-2c95d68d	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinShort:0
+8c93e35c-2c17b74a-2c95d68e	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:2 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesDeepSet:0 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsLow:1 A:FwBrowsArched:0 M:FwNose A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:2 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinShort:1 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d68e	brow	S M:FwForehead A:FwForeheadSloping:2 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:1 A:FwBrowsArched:0
+8c93e35c-2c17b74a-2c95d68e	eyes	S M:FwEyesLarge1 A:FwEyesDeepSet:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-2c95d68e	nose	S M:FwNose A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:2
+8c93e35c-2c17b74a-2c95d68e	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d68e	jaw	S M:FwChin A:FwChinShort:1 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2c95d690	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall2 A:FwEyesCloseSet:1 M:FwNose A:FwNoseWide:0 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinShort:0 A:FwChinPointed:0
+8c93e35c-2c17b74a-2c95d690	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0
+8c93e35c-2c17b74a-2c95d690	eyes	S M:FwEyesSmall2 A:FwEyesCloseSet:1
+8c93e35c-2c17b74a-2c95d690	nose	S M:FwNose A:FwNoseWide:0 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-2c95d690	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-2c95d690	jaw	S M:FwChin A:FwChinShort:0 A:FwChinPointed:0
+8c93e35c-2c17b74a-2c95d6a2	face	S M:FwFace A:FwFaceSquare:0 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesUpturned:1 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsStraight:0 M:FwNoseBig1 A:FwNoseNarrow:0 A:FwNoseLong:0 M:FwMouth T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinReceding:0 A:FwChinDelicate:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-2c95d6a2	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-2c95d6a2	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesUpturned:1
+8c93e35c-2c17b74a-2c95d6a2	nose	S M:FwNoseBig1 A:FwNoseNarrow:0 A:FwNoseLong:0
+8c93e35c-2c17b74a-2c95d6a2	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-2c95d6a2	jaw	S M:FwChin A:FwChinReceding:0 A:FwChinDelicate:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-2c95d6fe	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesAlmond:2 A:FwEyesProminent:1 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall2 A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 M:FwChin T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-2c95d6fe	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-2c95d6fe	eyes	S M:FwEyes A:FwEyesAlmond:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-2c95d6fe	nose	S M:FwNoseSmall2 A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-2c95d6fe	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-2c95d6fe	jaw	S M:FwChin T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-2c95d702	face	S M:FwFace A:FwFaceSquare:0 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesAlmond:2 A:FwEyesProminent:1 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseWide:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinShort:0
+8c93e35c-2c17b74a-2c95d702	brow	S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-2c95d702	eyes	S M:FwEyesSmall1 A:FwEyesAlmond:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-2c95d702	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseWide:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-2c95d702	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-2c95d702	jaw	S M:FwChin A:FwChinShort:0
+8c93e35c-2c17b74a-2db64890	face	S M:FwFace A:FwFaceNarrow:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesLarge2 A:FwEyesUpturned:1 A:FwEyesRound:1 T:FwBrows A:FwBrowsArched:2 M:FwNoseSmall3 A:FwNoseProminent:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinBroad:1 A:FwChinShort:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-2db64890	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsArched:2
+8c93e35c-2c17b74a-2db64890	eyes	S M:FwEyesLarge2 A:FwEyesUpturned:1 A:FwEyesRound:1
+8c93e35c-2c17b74a-2db64890	nose	S M:FwNoseSmall3 A:FwNoseProminent:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-2db64890	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-2db64890	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinShort:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-2db648b5	face	S M:FwFace A:FwFaceHeart:1 A:FwFaceGaunt:2 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesLarge3 A:FwEyesRound:2 A:FwEyesUpturned:2 T:FwBrows A:FwBrowsArched:2 A:FwBrowsHigh:0 M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseNarrow:1 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinShort:1 A:FwChinPointed:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-2db648b5	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsArched:2 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-2db648b5	eyes	S M:FwEyesLarge3 A:FwEyesRound:2 A:FwEyesUpturned:2
+8c93e35c-2c17b74a-2db648b5	nose	S M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseNarrow:1 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-2db648b5	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-2db648b5	jaw	S M:FwChin A:FwChinShort:1 A:FwChinPointed:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-2db648b7	face	S M:FwFace A:FwFaceShort:2 T:FwCheekbones A:FwCheekbonesProminent:2 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge3 A:FwEyesWideSet:2 A:FwEyesProminent:2 T:FwBrows A:FwBrowsArched:2 M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseProminent:2 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:2 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinShort:2 A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-2db648b7	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsArched:2
+8c93e35c-2c17b74a-2db648b7	eyes	S M:FwEyesLarge3 A:FwEyesWideSet:2 A:FwEyesProminent:2
+8c93e35c-2c17b74a-2db648b7	nose	S M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseProminent:2 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-2db648b7	mouth	S M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:2 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-2db648b7	jaw	S M:FwChin A:FwChinShort:2 A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4c95d47a	face	S M:FwFace A:FwFaceOval:1 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwEyes A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsArched:0 M:FwNoseBig2 A:FwNoseLong:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinSquare:0 A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-4c95d47a	brow	S M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-4c95d47a	eyes	S M:FwEyes A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-4c95d47a	nose	S M:FwNoseBig2 A:FwNoseLong:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-4c95d47a	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-4c95d47a	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-4c95d4bb	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:0 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwEyes A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:0 A:FwBrowsLow:0 M:FwNoseBig1 A:FwNoseProminent:0 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinLong:1 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-4c95d4bb	brow	S M:FwBrowsMain A:FwBrowsArched:0 A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d4bb	eyes	S M:FwEyes A:FwEyesRound:0
+8c93e35c-2c17b74a-4c95d4bb	nose	S M:FwNoseBig1 A:FwNoseProminent:0 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-4c95d4bb	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-4c95d4bb	jaw	S M:FwChin A:FwChinLong:1 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-4c95d4e4	face	S M:FwFace A:FwFaceWide:1 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesProminent:2 T:FwCheeks A:FwCheeksFull:2 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:2 M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseProminent:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:2 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-4c95d4e4	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:2
+8c93e35c-2c17b74a-4c95d4e4	eyes	S M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-4c95d4e4	nose	S M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseProminent:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-4c95d4e4	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:2
+8c93e35c-2c17b74a-4c95d4e4	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-4c95d504	face	S M:FwFace A:FwFaceSquare:0 A:FwFaceFull:1 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesRound:1 A:FwEyesWideSet:0 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinPointed:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-4c95d504	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d504	eyes	S M:FwEyes A:FwEyesRound:1 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-4c95d504	nose	S M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-4c95d504	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-4c95d504	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-4c95d505	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyes A:FwEyesRound:1 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsArched:0 M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-4c95d505	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-4c95d505	eyes	S M:FwEyes A:FwEyesRound:1 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-4c95d505	nose	S M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-4c95d505	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-4c95d505	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-4c95d51d	face	S M:FwFace A:FwFaceOval:1 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsLow:0 M:FwNoseSmall2 A:FwNoseNarrow:0 A:FwNoseLong:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinBroad:1 A:FwChinShort:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-4c95d51d	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d51d	eyes	S M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-4c95d51d	nose	S M:FwNoseSmall2 A:FwNoseNarrow:0 A:FwNoseLong:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-4c95d51d	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-4c95d51d	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinShort:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-4c95d535	face	S M:FwFace A:FwFaceLong:0 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadDomed:2 M:FwEyes A:FwEyesUpturned:0 A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNoseBig2 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinDelicate:0
+8c93e35c-2c17b74a-4c95d535	brow	S M:FwForehead A:FwForeheadDomed:2 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d535	eyes	S M:FwEyes A:FwEyesUpturned:0 A:FwEyesRound:0
+8c93e35c-2c17b74a-4c95d535	nose	S M:FwNoseBig2 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-4c95d535	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-4c95d535	jaw	S M:FwChin A:FwChinDelicate:0
+8c93e35c-2c17b74a-4c95d54e	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesLarge2 A:FwEyesProminent:0 T:FwBrows A:FwBrowsStraight:1 M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinBroad:0 A:FwChinLong:0
+8c93e35c-2c17b74a-4c95d54e	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsStraight:1
+8c93e35c-2c17b74a-4c95d54e	eyes	S M:FwEyesLarge2 A:FwEyesProminent:0
+8c93e35c-2c17b74a-4c95d54e	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-4c95d54e	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-4c95d54e	jaw	S M:FwChin A:FwChinBroad:0 A:FwChinLong:0
+8c93e35c-2c17b74a-4c95d551	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheeks A:FwCheeksFull:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwEyesLarge1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsLow:0 A:FwBrowsStraight:0 M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-4c95d551	brow	S M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-4c95d551	eyes	S M:FwEyesLarge1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-4c95d551	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-4c95d551	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-4c95d551	jaw	S M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-4c95d569	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesLow:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge1 A:FwEyesAlmond:1 A:FwEyesUpturned:1 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNose A:FwNoseNarrow:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:1 M:FwMouth T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinReceding:1 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-4c95d569	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d569	eyes	S M:FwEyesLarge1 A:FwEyesAlmond:1 A:FwEyesUpturned:1
+8c93e35c-2c17b74a-4c95d569	nose	S M:FwNose A:FwNoseNarrow:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-4c95d569	mouth	S M:FwMouth T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-4c95d569	jaw	S M:FwChin A:FwChinReceding:1 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-4c95d56d	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:0 A:FwBrowsArched:0 M:FwNose A:FwNoseFlat:1 A:FwNoseShort:1 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinSquare:0 A:FwChinShort:0
+8c93e35c-2c17b74a-4c95d56d	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-4c95d56d	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-4c95d56d	nose	S M:FwNose A:FwNoseFlat:1 A:FwNoseShort:1 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-4c95d56d	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-4c95d56d	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinShort:0
+8c93e35c-2c17b74a-4c95d5e1	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthWide:1 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinLong:1 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-4c95d5e1	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-4c95d5e1	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-4c95d5e1	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-4c95d5e1	mouth	S M:FwMouth A:FwMouthWide:1 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-4c95d5e1	jaw	S M:FwChin A:FwChinLong:1 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-4c95d5e3	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall2 A:FwEyesWideSet:1 T:FwBrows A:FwBrowsStraight:0 M:FwNoseBig1 A:FwNoseShort:1 A:FwNoseWide:0 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:2 M:FwChin A:FwChinBroad:1 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-4c95d5e3	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-4c95d5e3	eyes	S M:FwEyesSmall2 A:FwEyesWideSet:1
+8c93e35c-2c17b74a-4c95d5e3	nose	S M:FwNoseBig1 A:FwNoseShort:1 A:FwNoseWide:0 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-4c95d5e3	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:2
+8c93e35c-2c17b74a-4c95d5e3	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-4c95d5fa	face	S M:FwFace A:FwFaceSquare:2 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwEyesSmall1 A:FwEyesProminent:2 A:FwEyesWideSet:2 T:FwBrows A:FwBrowsLow:0 M:FwNoseBig1 A:FwNoseWide:2 A:FwNoseShort:1 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinPointed:1 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4c95d5fa	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d5fa	eyes	S M:FwEyesSmall1 A:FwEyesProminent:2 A:FwEyesWideSet:2
+8c93e35c-2c17b74a-4c95d5fa	nose	S M:FwNoseBig1 A:FwNoseWide:2 A:FwNoseShort:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-4c95d5fa	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-4c95d5fa	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4c95d624	face	S M:FwFace A:FwFaceLong:0 T:FwCheekbones A:FwCheekbonesHigh:2 T:FwCheeks A:FwCheeksHollow:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesRound:1 A:FwEyesCloseSet:0 M:FwNose A:FwNoseNarrow:0 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinStrong:0 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-4c95d624	brow	S M:FwForehead A:FwForeheadSloping:0
+8c93e35c-2c17b74a-4c95d624	eyes	S M:FwEyes A:FwEyesRound:1 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-4c95d624	nose	S M:FwNose A:FwNoseNarrow:0 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-4c95d624	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-4c95d624	jaw	S M:FwChin A:FwChinStrong:0 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-4c95d62a	face	S M:FwFace A:FwFaceShort:1 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall1 A:FwEyesDeepSet:0 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseLong:0 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-4c95d62a	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-4c95d62a	eyes	S M:FwEyesSmall1 A:FwEyesDeepSet:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-4c95d62a	nose	S M:FwNoseSmall1 A:FwNoseLong:0 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-4c95d62a	mouth	S M:FwMouth T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-4c95d62a	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-4c95d649	face	S M:FwFace A:FwFaceWide:0 T:FwCheeks A:FwCheeksHollow:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsArched:0 M:FwNose A:FwNoseWide:2 A:FwNoseShort:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinShort:0 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-4c95d649	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-4c95d649	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-4c95d649	nose	S M:FwNose A:FwNoseWide:2 A:FwNoseShort:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-4c95d649	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-4c95d649	jaw	S M:FwChin A:FwChinShort:0 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-4c95d65b	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesLarge1 A:FwEyesAlmond:1 A:FwEyesProminent:1 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinReceding:1 A:FwChinDelicate:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-4c95d65b	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-4c95d65b	eyes	S M:FwEyesLarge1 A:FwEyesAlmond:1 A:FwEyesProminent:1
+8c93e35c-2c17b74a-4c95d65b	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-4c95d65b	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-4c95d65b	jaw	S M:FwChin A:FwChinReceding:1 A:FwChinDelicate:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-4c95d673	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesProminent:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsStraight:0 M:FwNose A:FwNoseLong:1 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinStrong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4c95d673	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-4c95d673	eyes	S M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesProminent:0
+8c93e35c-2c17b74a-4c95d673	nose	S M:FwNose A:FwNoseLong:1 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-4c95d673	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-4c95d673	jaw	S M:FwChin A:FwChinStrong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4c95d679	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall2 A:FwEyesAlmond:0 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsStraight:0 M:FwNoseSmall2 A:FwNoseFlat:2 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 M:FwMouth T:FwLips A:FwLipsThin:1 M:FwChin T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-4c95d679	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-4c95d679	eyes	S M:FwEyesSmall2 A:FwEyesAlmond:0 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-4c95d679	nose	S M:FwNoseSmall2 A:FwNoseFlat:2 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-4c95d679	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-4c95d679	jaw	S M:FwChin T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-4c95d6a4	face	S M:FwFace A:FwFaceHeart:1 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesLow:2 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesUpturned:0 A:FwEyesWideSet:0 T:FwBrows A:FwBrowsLow:0 M:FwNoseBig1 A:FwNoseNarrow:0 A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthRecessed:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:1
+8c93e35c-2c17b74a-4c95d6a4	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d6a4	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:0 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-4c95d6a4	nose	S M:FwNoseBig1 A:FwNoseNarrow:0 A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-4c95d6a4	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-4c95d6a4	jaw	S M:FwChin A:FwChinDelicate:1
+8c93e35c-2c17b74a-4c95d6a6	face	S M:FwFace A:FwFaceHeart:1 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:1 T:FwBrows A:FwBrowsLow:0 M:FwNose A:FwNoseNarrow:1 A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthRecessed:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinDelicate:1
+8c93e35c-2c17b74a-4c95d6a6	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d6a6	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:1
+8c93e35c-2c17b74a-4c95d6a6	nose	S M:FwNose A:FwNoseNarrow:1 A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-4c95d6a6	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-4c95d6a6	jaw	S M:FwChin A:FwChinDelicate:1
+8c93e35c-2c17b74a-4c95d6bc	face	S M:FwFace A:FwFaceNarrow:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:1 M:FwEyes A:FwEyesDownturned:0 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinStrong:1 A:FwChinBroad:0
+8c93e35c-2c17b74a-4c95d6bc	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-4c95d6bc	eyes	S M:FwEyes A:FwEyesDownturned:0 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-4c95d6bc	nose	S M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-4c95d6bc	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-4c95d6bc	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinBroad:0
+8c93e35c-2c17b74a-4c95d6d0	face	S M:FwFace A:FwFaceShort:2 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesProminent:2 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsLow:0 M:FwNoseBig1 A:FwNoseProminent:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:0 A:FwChinShort:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-4c95d6d0	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsLow:0
+8c93e35c-2c17b74a-4c95d6d0	eyes	S M:FwEyes A:FwEyesProminent:2 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-4c95d6d0	nose	S M:FwNoseBig1 A:FwNoseProminent:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-4c95d6d0	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-4c95d6d0	jaw	S M:FwChin A:FwChinDelicate:0 A:FwChinShort:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-4c95d6d5	face	S M:FwFace A:FwFaceNarrow:1 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesDownturned:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseProminent:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinShort:0 A:FwChinDelicate:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-4c95d6d5	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-4c95d6d5	eyes	S M:FwEyes A:FwEyesDownturned:0
+8c93e35c-2c17b74a-4c95d6d5	nose	S M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseProminent:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-4c95d6d5	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-4c95d6d5	jaw	S M:FwChin A:FwChinShort:0 A:FwChinDelicate:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-4c95d6e7	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall1 A:FwEyesCloseSet:2 A:FwEyesDownturned:0 M:FwNoseSmall1 A:FwNoseNarrow:1 M:FwMouth A:FwMouthRecessed:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinDelicate:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4c95d6e7	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0
+8c93e35c-2c17b74a-4c95d6e7	eyes	S M:FwEyesSmall1 A:FwEyesCloseSet:2 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-4c95d6e7	nose	S M:FwNoseSmall1 A:FwNoseNarrow:1
+8c93e35c-2c17b74a-4c95d6e7	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-4c95d6e7	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4c95d6ed	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinStrong:1 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-4c95d6ed	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-4c95d6ed	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-4c95d6ed	nose	S M:FwNose A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-4c95d6ed	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-4c95d6ed	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-4c95d6ff	face	S M:FwFace A:FwFaceWide:0 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadDomed:1 M:FwEyesLarge1 A:FwEyesAlmond:2 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsStraight:0 M:FwNose A:FwNoseFlat:0 A:FwNoseWide:0 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinShort:0 A:FwChinSquare:0
+8c93e35c-2c17b74a-4c95d6ff	brow	S M:FwForehead A:FwForeheadDomed:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-4c95d6ff	eyes	S M:FwEyesLarge1 A:FwEyesAlmond:2 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-4c95d6ff	nose	S M:FwNose A:FwNoseFlat:0 A:FwNoseWide:0
+8c93e35c-2c17b74a-4c95d6ff	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-4c95d6ff	jaw	S M:FwChin A:FwChinShort:0 A:FwChinSquare:0
+8c93e35c-2c17b74a-4c95d700	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesAlmond:2 A:FwEyesProminent:1 T:FwBrows A:FwBrowsHigh:1 M:FwNoseSmall1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinSquare:1 A:FwChinShort:0
+8c93e35c-2c17b74a-4c95d700	brow	S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:1
+8c93e35c-2c17b74a-4c95d700	eyes	S M:FwEyesSmall1 A:FwEyesAlmond:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-4c95d700	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-4c95d700	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-4c95d700	jaw	S M:FwChin A:FwChinSquare:1 A:FwChinShort:0
+8c93e35c-2c17b74a-4c95d718	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadSloping:1 M:FwEyesLarge1 A:FwEyesDownturned:1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsArched:0 M:FwNose A:FwNoseShort:1 A:FwNoseProminent:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinStrong:0 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-4c95d718	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-4c95d718	eyes	S M:FwEyesLarge1 A:FwEyesDownturned:1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-4c95d718	nose	S M:FwNose A:FwNoseShort:1 A:FwNoseProminent:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-4c95d718	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-4c95d718	jaw	S M:FwChin A:FwChinStrong:0 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-4db648ba	face	S M:FwFace A:FwFaceShort:2 A:FwFaceGaunt:2 T:FwCheekbones A:FwCheekbonesProminent:2 S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwEyesLarge3 A:FwEyesWideSet:2 A:FwEyesProminent:2 T:FwBrows A:FwBrowsArched:2 M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseProminent:2 M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:2 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinShort:2 A:FwChinStrong:2 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4db648ba	brow	S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwBrowsMain A:FwBrowsArched:2
+8c93e35c-2c17b74a-4db648ba	eyes	S M:FwEyesLarge3 A:FwEyesWideSet:2 A:FwEyesProminent:2
+8c93e35c-2c17b74a-4db648ba	nose	S M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseProminent:2
+8c93e35c-2c17b74a-4db648ba	mouth	S M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:2 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-4db648ba	jaw	S M:FwChin A:FwChinShort:2 A:FwChinStrong:2 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-4db648bb	face	S M:FwFace A:FwFaceShort:2 A:FwFaceGaunt:2 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge3 A:FwEyesProminent:2 A:FwEyesUpturned:2 T:FwBrows A:FwBrowsArched:2 A:FwBrowsLow:0 M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseProminent:1 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinShort:2 A:FwChinPointed:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-4db648bb	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsArched:2 A:FwBrowsLow:0
+8c93e35c-2c17b74a-4db648bb	eyes	S M:FwEyesLarge3 A:FwEyesProminent:2 A:FwEyesUpturned:2
+8c93e35c-2c17b74a-4db648bb	nose	S M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseProminent:1 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-4db648bb	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-4db648bb	jaw	S M:FwChin A:FwChinShort:2 A:FwChinPointed:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-6c95d4ba	face	S M:FwFace A:FwFaceSquare:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesLarge1 A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:1 M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinLong:1 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-6c95d4ba	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsArched:1
+8c93e35c-2c17b74a-6c95d4ba	eyes	S M:FwEyesLarge1 A:FwEyesRound:0
+8c93e35c-2c17b74a-6c95d4ba	nose	S M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0
+8c93e35c-2c17b74a-6c95d4ba	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-6c95d4ba	jaw	S M:FwChin A:FwChinLong:1 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-6c95d4e0	face	S M:FwFace A:FwFaceWide:1 T:FwCheekbones A:FwCheekbonesProminent:2 T:FwCheeks A:FwCheeksFull:2 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:2 M:FwNoseSmall2 A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinPointed:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-6c95d4e0	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:2
+8c93e35c-2c17b74a-6c95d4e0	eyes	S M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-6c95d4e0	nose	S M:FwNoseSmall2 A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-6c95d4e0	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-6c95d4e0	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-6c95d51b	face	S M:FwFace A:FwFaceSquare:0 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsLow:0 M:FwNoseSmall2 A:FwNoseNarrow:0 T:FwTip A:FwTipDrooping:1 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinShort:1 A:FwChinBroad:0
+8c93e35c-2c17b74a-6c95d51b	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-6c95d51b	eyes	S M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-6c95d51b	nose	S M:FwNoseSmall2 A:FwNoseNarrow:0 T:FwTip A:FwTipDrooping:1 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-6c95d51b	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-6c95d51b	jaw	S M:FwChin A:FwChinShort:1 A:FwChinBroad:0
+8c93e35c-2c17b74a-6c95d539	face	S M:FwFace A:FwFaceLong:0 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesRound:0 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsArched:1 M:FwNoseBig3 A:FwNoseWide:0 T:FwBridge A:FwBridgeHollow:2 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-6c95d539	brow	S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsArched:1
+8c93e35c-2c17b74a-6c95d539	eyes	S M:FwEyes A:FwEyesRound:0 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-6c95d539	nose	S M:FwNoseBig3 A:FwNoseWide:0 T:FwBridge A:FwBridgeHollow:2 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-6c95d539	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-6c95d539	jaw	S M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-6c95d54f	face	S M:FwFace A:FwFaceOval:1 A:FwFaceFull:0 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwEyesLarge2 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsLow:1 M:FwNoseBig1 A:FwNoseShort:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinBroad:0 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-6c95d54f	brow	S M:FwBrowsMain A:FwBrowsLow:1
+8c93e35c-2c17b74a-6c95d54f	eyes	S M:FwEyesLarge2 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-6c95d54f	nose	S M:FwNoseBig1 A:FwNoseShort:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-6c95d54f	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-6c95d54f	jaw	S M:FwChin A:FwChinBroad:0 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-6c95d552	face	S M:FwFace A:FwFaceOval:1 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesLow:0 S M:FwEyes A:FwEyesUpturned:0 T:FwBrows A:FwBrowsLow:1 M:FwNoseBig1 A:FwNoseNarrow:0 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinBroad:0 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-6c95d552	brow	S M:FwBrowsMain A:FwBrowsLow:1
+8c93e35c-2c17b74a-6c95d552	eyes	S M:FwEyes A:FwEyesUpturned:0
+8c93e35c-2c17b74a-6c95d552	nose	S M:FwNoseBig1 A:FwNoseNarrow:0 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-6c95d552	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-6c95d552	jaw	S M:FwChin A:FwChinBroad:0 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-6c95d586	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesRound:0 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsArched:0 M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-6c95d586	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-6c95d586	eyes	S M:FwEyesLarge1 A:FwEyesRound:0 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-6c95d586	nose	S M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-6c95d586	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-6c95d586	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-6c95d5b4	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwEyesLarge2 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsArched:0 M:FwNose A:FwNoseWide:0 A:FwNoseProminent:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinStrong:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-6c95d5b4	brow	S M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-6c95d5b4	eyes	S M:FwEyesLarge2 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-6c95d5b4	nose	S M:FwNose A:FwNoseWide:0 A:FwNoseProminent:0
+8c93e35c-2c17b74a-6c95d5b4	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-6c95d5b4	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-6c95d5ca	face	S M:FwFace A:FwFaceRound:1 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge2 A:FwEyesDownturned:0 A:FwEyesCloseSet:0 M:FwNoseBig1 A:FwNoseWide:1 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinPointed:1 A:FwChinStrong:0
+8c93e35c-2c17b74a-6c95d5ca	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0
+8c93e35c-2c17b74a-6c95d5ca	eyes	S M:FwEyesLarge2 A:FwEyesDownturned:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-6c95d5ca	nose	S M:FwNoseBig1 A:FwNoseWide:1 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-6c95d5ca	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-6c95d5ca	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinStrong:0
+8c93e35c-2c17b74a-6c95d5e0	face	S M:FwFace A:FwFaceLong:0 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesProminent:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseWide:0 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-6c95d5e0	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-6c95d5e0	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesProminent:0
+8c93e35c-2c17b74a-6c95d5e0	nose	S M:FwNose A:FwNoseWide:0 A:FwNoseProminent:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-6c95d5e0	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-6c95d5e0	jaw	S M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-6c95d5fc	face	S M:FwFace A:FwFaceSquare:2 A:FwFaceFull:1 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesProminent:1 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsLow:0 M:FwNoseBig1 A:FwNoseWide:2 A:FwNoseShort:1 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinStrong:1 A:FwChinPointed:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-6c95d5fc	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-6c95d5fc	eyes	S M:FwEyes A:FwEyesProminent:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-6c95d5fc	nose	S M:FwNoseBig1 A:FwNoseWide:2 A:FwNoseShort:1 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-6c95d5fc	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-6c95d5fc	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinPointed:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-6c95d5fe	face	S M:FwFace A:FwFaceSquare:2 A:FwFaceFull:1 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesHigh:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesProminent:1 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsLow:1 M:FwNoseBig1 A:FwNoseWide:2 A:FwNoseShort:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinPointed:1 A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-6c95d5fe	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:1
+8c93e35c-2c17b74a-6c95d5fe	eyes	S M:FwEyes A:FwEyesProminent:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-6c95d5fe	nose	S M:FwNoseBig1 A:FwNoseWide:2 A:FwNoseShort:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-6c95d5fe	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-6c95d5fe	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-6c95d626	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesHigh:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesRound:1 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsArched:0 M:FwNose A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinStrong:2 A:FwChinPointed:2 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-6c95d626	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-6c95d626	eyes	S M:FwEyes A:FwEyesRound:1
+8c93e35c-2c17b74a-6c95d626	nose	S M:FwNose A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-6c95d626	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-6c95d626	jaw	S M:FwChin A:FwChinStrong:2 A:FwChinPointed:2 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-6c95d627	face	S M:FwFace A:FwFaceLong:0 T:FwCheekbones A:FwCheekbonesHigh:1 S M:FwForehead A:FwForeheadSloping:1 M:FwEyes A:FwEyesDownturned:0 A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:1 M:FwNoseBig1 A:FwNoseNarrow:0 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:2 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-6c95d627	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsArched:1
+8c93e35c-2c17b74a-6c95d627	eyes	S M:FwEyes A:FwEyesDownturned:0 A:FwEyesRound:0
+8c93e35c-2c17b74a-6c95d627	nose	S M:FwNoseBig1 A:FwNoseNarrow:0 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:2
+8c93e35c-2c17b74a-6c95d627	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-6c95d627	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-6c95d64a	face	S M:FwFace A:FwFaceRound:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:2 M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinReceding:0 A:FwChinShort:0
+8c93e35c-2c17b74a-6c95d64a	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:2 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-6c95d64a	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-6c95d64a	nose	S M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-6c95d64a	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-6c95d64a	jaw	S M:FwChin A:FwChinReceding:0 A:FwChinShort:0
+8c93e35c-2c17b74a-6c95d6a1	face	S M:FwFace A:FwFaceHeart:1 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:0 T:FwBrows A:FwBrowsLow:0 M:FwNoseBig1 A:FwNoseNarrow:1 T:FwTip A:FwTipUpturned:1 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthRecessed:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinDelicate:1
+8c93e35c-2c17b74a-6c95d6a1	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-6c95d6a1	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-6c95d6a1	nose	S M:FwNoseBig1 A:FwNoseNarrow:1 T:FwTip A:FwTipUpturned:1 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-6c95d6a1	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-6c95d6a1	jaw	S M:FwChin A:FwChinDelicate:1
+8c93e35c-2c17b74a-6c95d6a3	face	S M:FwFace A:FwFaceHeart:1 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwForehead A:FwForeheadSloping:1 M:FwEyesSmall1 A:FwEyesUpturned:0 A:FwEyesWideSet:0 T:FwBrows A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:1 A:FwChinShort:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-6c95d6a3	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-6c95d6a3	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:0 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-6c95d6a3	nose	S M:FwNoseBig1 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-6c95d6a3	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-6c95d6a3	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinShort:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-6c95d6ba	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge1 A:FwEyesDownturned:1 A:FwEyesCloseSet:1 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsStraight:0 M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-6c95d6ba	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-6c95d6ba	eyes	S M:FwEyesLarge1 A:FwEyesDownturned:1 A:FwEyesCloseSet:1
+8c93e35c-2c17b74a-6c95d6ba	nose	S M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-6c95d6ba	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-6c95d6ba	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-6c95d6d6	face	S M:FwFace A:FwFaceShort:1 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesProminent:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsStraight:1 M:FwNoseBig1 A:FwNoseProminent:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:1 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-6c95d6d6	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:1
+8c93e35c-2c17b74a-6c95d6d6	eyes	S M:FwEyes A:FwEyesProminent:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-6c95d6d6	nose	S M:FwNoseBig1 A:FwNoseProminent:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-6c95d6d6	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-6c95d6d6	jaw	S M:FwChin A:FwChinDelicate:1 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-6c95d6d7	face	S M:FwFace A:FwFaceNarrow:1 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesDownturned:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseProminent:0 A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinShort:0 A:FwChinDelicate:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-6c95d6d7	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-6c95d6d7	eyes	S M:FwEyes A:FwEyesDownturned:0
+8c93e35c-2c17b74a-6c95d6d7	nose	S M:FwNoseBig1 A:FwNoseProminent:0 A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-6c95d6d7	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-6c95d6d7	jaw	S M:FwChin A:FwChinShort:0 A:FwChinDelicate:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-6d76dfea	face	S M:FwFace A:FwFaceShort:1 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesWideSet:1 A:FwEyesDeepSet:0 M:FwNose A:FwNoseProminent:0 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinShort:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-6d76dfea	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1
+8c93e35c-2c17b74a-6d76dfea	eyes	S M:FwEyes A:FwEyesWideSet:1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-6d76dfea	nose	S M:FwNose A:FwNoseProminent:0 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-6d76dfea	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-6d76dfea	jaw	S M:FwChin A:FwChinShort:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-6db648b4	face	S M:FwFace A:FwFaceShort:2 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesProminent:2 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwEyesLarge3 A:FwEyesWideSet:2 A:FwEyesProminent:2 T:FwBrows A:FwBrowsArched:2 M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseProminent:2 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:2 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinShort:2 A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-6db648b4	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwBrowsMain A:FwBrowsArched:2
+8c93e35c-2c17b74a-6db648b4	eyes	S M:FwEyesLarge3 A:FwEyesWideSet:2 A:FwEyesProminent:2
+8c93e35c-2c17b74a-6db648b4	nose	S M:FwNoseSmall3 A:FwNoseShort:2 A:FwNoseProminent:2 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-6db648b4	mouth	S M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:2 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-6db648b4	jaw	S M:FwChin A:FwChinShort:2 A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-6db64cd6	face	S M:FwFace A:FwFaceOval:1 S M:FwEyes A:FwEyesAverage:1 M:FwNose A:FwNoseStraight:1 M:FwMouth A:FwMouthAverage:1 M:FwChin A:FwChinAverage:1
+8c93e35c-2c17b74a-6db64cd6	brow	-
+8c93e35c-2c17b74a-6db64cd6	eyes	S M:FwEyes A:FwEyesAverage:1
+8c93e35c-2c17b74a-6db64cd6	nose	S M:FwNose A:FwNoseStraight:1
+8c93e35c-2c17b74a-6db64cd6	mouth	S M:FwMouth A:FwMouthAverage:1
+8c93e35c-2c17b74a-6db64cd6	jaw	S M:FwChin A:FwChinAverage:1
+8c93e35c-2c17b74a-8c95d2aa	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesWideSet:0 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-8c95d2aa	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-8c95d2aa	eyes	S M:FwEyesLarge1 A:FwEyesWideSet:0 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-8c95d2aa	nose	S M:FwNose A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-8c95d2aa	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-8c95d2aa	jaw	S M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-8c95d316	face	S M:FwFace A:FwFaceSquare:1 T:FwCheeks A:FwCheeksHollow:2 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesLarge1 A:FwEyesRound:1 M:FwNose A:FwNoseNarrow:2 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinShort:1 A:FwChinDelicate:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-8c95d316	brow	S M:FwForehead A:FwForeheadDomed:0
+8c93e35c-2c17b74a-8c95d316	eyes	S M:FwEyesLarge1 A:FwEyesRound:1
+8c93e35c-2c17b74a-8c95d316	nose	S M:FwNose A:FwNoseNarrow:2 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-8c95d316	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-8c95d316	jaw	S M:FwChin A:FwChinShort:1 A:FwChinDelicate:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-8c95d4a2	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwEyes A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsArched:0 M:FwNoseBig2 A:FwNoseProminent:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinLong:1 A:FwChinSquare:0
+8c93e35c-2c17b74a-8c95d4a2	brow	S M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-8c95d4a2	eyes	S M:FwEyes A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-8c95d4a2	nose	S M:FwNoseBig2 A:FwNoseProminent:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-8c95d4a2	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-8c95d4a2	jaw	S M:FwChin A:FwChinLong:1 A:FwChinSquare:0
+8c93e35c-2c17b74a-8c95d520	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesDownturned:0 M:FwNoseSmall2 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipDrooping:1 M:FwMouth T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinShort:1 A:FwChinPointed:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-8c95d520	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1
+8c93e35c-2c17b74a-8c95d520	eyes	S M:FwEyesSmall2 A:FwEyesCloseSet:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-8c95d520	nose	S M:FwNoseSmall2 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-8c95d520	mouth	S M:FwMouth T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-8c95d520	jaw	S M:FwChin A:FwChinShort:1 A:FwChinPointed:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-8c95d521	face	S M:FwFace A:FwFaceOval:1 A:FwFaceFull:0 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseProminent:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-8c95d521	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-8c95d521	eyes	S M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-8c95d521	nose	S M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseProminent:0
+8c93e35c-2c17b74a-8c95d521	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-8c95d521	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-8c95d582	face	S M:FwFace A:FwFaceLong:0 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyes A:FwEyesRound:0 T:FwBrows A:FwBrowsHigh:0 M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-8c95d582	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-8c95d582	eyes	S M:FwEyes A:FwEyesRound:0
+8c93e35c-2c17b74a-8c95d582	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-8c95d582	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-8c95d582	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-8c95d59b	face	S M:FwFace A:FwFaceHeart:0 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesWideSet:2 A:FwEyesProminent:1 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseFlat:1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinReceding:2 A:FwChinSquare:1 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-8c95d59b	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-8c95d59b	eyes	S M:FwEyes A:FwEyesWideSet:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-8c95d59b	nose	S M:FwNose A:FwNoseFlat:1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-8c95d59b	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-8c95d59b	jaw	S M:FwChin A:FwChinReceding:2 A:FwChinSquare:1 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-8c95d59e	face	S M:FwFace A:FwFaceHeart:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesWideSet:2 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseFlat:1 A:FwNoseShort:1 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinReceding:2 A:FwChinSquare:1 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-8c95d59e	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-8c95d59e	eyes	S M:FwEyes A:FwEyesWideSet:2 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-8c95d59e	nose	S M:FwNose A:FwNoseFlat:1 A:FwNoseShort:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-8c95d59e	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-8c95d59e	jaw	S M:FwChin A:FwChinReceding:2 A:FwChinSquare:1 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-8c95d59f	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesProminent:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNoseBig1 A:FwNoseNarrow:1 A:FwNoseFlat:0 T:FwTip A:FwTipDrooping:0 M:FwMouth T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinSquare:1 A:FwChinReceding:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-8c95d59f	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-8c95d59f	eyes	S M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-8c95d59f	nose	S M:FwNoseBig1 A:FwNoseNarrow:1 A:FwNoseFlat:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-8c95d59f	mouth	S M:FwMouth T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-8c95d59f	jaw	S M:FwChin A:FwChinSquare:1 A:FwChinReceding:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-8c95d5a0	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyes A:FwEyesWideSet:2 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsLow:0 M:FwNose A:FwNoseFlat:1 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinReceding:1 A:FwChinSquare:1 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-8c95d5a0	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsLow:0
+8c93e35c-2c17b74a-8c95d5a0	eyes	S M:FwEyes A:FwEyesWideSet:2 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-8c95d5a0	nose	S M:FwNose A:FwNoseFlat:1 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-8c95d5a0	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-8c95d5a0	jaw	S M:FwChin A:FwChinReceding:1 A:FwChinSquare:1 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-8c95d5b3	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesDownturned:0 A:FwEyesProminent:0 M:FwNoseSmall1 A:FwNoseProminent:1 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-8c95d5b3	brow	S M:FwForehead A:FwForeheadSloping:0
+8c93e35c-2c17b74a-8c95d5b3	eyes	S M:FwEyes A:FwEyesDownturned:0 A:FwEyesProminent:0
+8c93e35c-2c17b74a-8c95d5b3	nose	S M:FwNoseSmall1 A:FwNoseProminent:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-8c95d5b3	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-8c95d5b3	jaw	S M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-8c95d611	face	S M:FwFace A:FwFaceWide:0 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyes A:FwEyesWideSet:2 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseNarrow:2 A:FwNoseProminent:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthWide:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-8c95d611	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-8c95d611	eyes	S M:FwEyes A:FwEyesWideSet:2
+8c93e35c-2c17b74a-8c95d611	nose	S M:FwNose A:FwNoseNarrow:2 A:FwNoseProminent:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-8c95d611	mouth	S M:FwMouth A:FwMouthWide:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-8c95d611	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-8c95d645	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyes A:FwEyesWideSet:2 A:FwEyesRound:1 T:FwBrows A:FwBrowsStraight:0 M:FwNoseBig1 A:FwNoseWide:1 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthWide:0 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinReceding:0 A:FwChinShort:0
+8c93e35c-2c17b74a-8c95d645	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-8c95d645	eyes	S M:FwEyes A:FwEyesWideSet:2 A:FwEyesRound:1
+8c93e35c-2c17b74a-8c95d645	nose	S M:FwNoseBig1 A:FwNoseWide:1 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-8c95d645	mouth	S M:FwMouth A:FwMouthWide:0 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-8c95d645	jaw	S M:FwChin A:FwChinReceding:0 A:FwChinShort:0
+8c93e35c-2c17b74a-8c95d660	face	S M:FwFace A:FwFaceShort:1 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyes A:FwEyesProminent:1 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseShort:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinReceding:1 A:FwChinDelicate:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-8c95d660	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-8c95d660	eyes	S M:FwEyes A:FwEyesProminent:1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-8c95d660	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseShort:0
+8c93e35c-2c17b74a-8c95d660	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-8c95d660	jaw	S M:FwChin A:FwChinReceding:1 A:FwChinDelicate:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-8c95d68f	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesFlat:0 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:2 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesCloseSet:1 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsLow:1 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-8c95d68f	brow	S M:FwForehead A:FwForeheadSloping:2 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:1 A:FwBrowsArched:0
+8c93e35c-2c17b74a-8c95d68f	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:1 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-8c95d68f	nose	S M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-8c95d68f	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-8c95d68f	jaw	S M:FwChin A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-8c95d69f	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:1 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsStraight:1 M:FwNose A:FwNoseNarrow:0 A:FwNoseLong:0 M:FwMouth T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinDelicate:0 A:FwChinReceding:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-8c95d69f	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsStraight:1
+8c93e35c-2c17b74a-8c95d69f	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:1
+8c93e35c-2c17b74a-8c95d69f	nose	S M:FwNose A:FwNoseNarrow:0 A:FwNoseLong:0
+8c93e35c-2c17b74a-8c95d69f	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-8c95d69f	jaw	S M:FwChin A:FwChinDelicate:0 A:FwChinReceding:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-8c95d6bd	face	S M:FwFace A:FwFaceNarrow:0 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge2 A:FwEyesCloseSet:2 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsStraight:2 A:FwBrowsHigh:1 M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinPointed:1 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-8c95d6bd	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsStraight:2 A:FwBrowsHigh:1
+8c93e35c-2c17b74a-8c95d6bd	eyes	S M:FwEyesLarge2 A:FwEyesCloseSet:2 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-8c95d6bd	nose	S M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-8c95d6bd	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-8c95d6bd	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-8c95d6fd	face	S M:FwFace A:FwFaceShort:0 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesAlmond:2 A:FwEyesProminent:1 T:FwBrows A:FwBrowsHigh:1 M:FwNoseSmall1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeCurved:0 T:FwTip A:FwTipDrooping:0 M:FwMouth T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinSquare:0 A:FwChinShort:0
+8c93e35c-2c17b74a-8c95d6fd	brow	S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:1
+8c93e35c-2c17b74a-8c95d6fd	eyes	S M:FwEyesSmall1 A:FwEyesAlmond:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-8c95d6fd	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeCurved:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-8c95d6fd	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-8c95d6fd	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinShort:0
+8c93e35c-2c17b74a-8c95d715	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:1 M:FwEyes A:FwEyesAverage:1 T:FwBrows A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseProminent:1 M:FwMouth T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinSquare:0 A:FwChinShort:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-8c95d715	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-8c95d715	eyes	S M:FwEyes A:FwEyesAverage:1
+8c93e35c-2c17b74a-8c95d715	nose	S M:FwNoseBig1 A:FwNoseProminent:1
+8c93e35c-2c17b74a-8c95d715	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-8c95d715	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinShort:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-8d76dfe6	face	S M:FwFace A:FwFaceShort:2 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsHigh:1 M:FwNoseBig1 A:FwNoseNarrow:1 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinShort:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-8d76dfe6	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsHigh:1
+8c93e35c-2c17b74a-8d76dfe6	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-8d76dfe6	nose	S M:FwNoseBig1 A:FwNoseNarrow:1
+8c93e35c-2c17b74a-8d76dfe6	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-8d76dfe6	jaw	S M:FwChin A:FwChinShort:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-8d76dfe7	face	S M:FwFace A:FwFaceShort:2 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesLarge1 A:FwEyesWideSet:0 M:FwNoseSmall1 A:FwNoseNarrow:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinShort:1 A:FwChinPointed:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-8d76dfe7	brow	S M:FwForehead A:FwForeheadSloping:0
+8c93e35c-2c17b74a-8d76dfe7	eyes	S M:FwEyesLarge1 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-8d76dfe7	nose	S M:FwNoseSmall1 A:FwNoseNarrow:1
+8c93e35c-2c17b74a-8d76dfe7	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-8d76dfe7	jaw	S M:FwChin A:FwChinShort:1 A:FwChinPointed:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-8db648b9	face	S M:FwFace A:FwFaceNarrow:2 A:FwFaceGaunt:2 T:FwCheekbones A:FwCheekbonesProminent:2 T:FwCheeks A:FwCheeksHollow:1 S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwEyesLarge1 A:FwEyesProminent:2 A:FwEyesWideSet:2 T:FwBrows A:FwBrowsArched:2 A:FwBrowsLow:2 M:FwNoseSmall3 A:FwNoseProminent:2 A:FwNoseShort:2 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinShort:2 A:FwChinStrong:2 T:FwJaw A:FwJawNarrow:2
+8c93e35c-2c17b74a-8db648b9	brow	S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwBrowsMain A:FwBrowsArched:2 A:FwBrowsLow:2
+8c93e35c-2c17b74a-8db648b9	eyes	S M:FwEyesLarge1 A:FwEyesProminent:2 A:FwEyesWideSet:2
+8c93e35c-2c17b74a-8db648b9	nose	S M:FwNoseSmall3 A:FwNoseProminent:2 A:FwNoseShort:2 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-8db648b9	mouth	S M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-8db648b9	jaw	S M:FwChin A:FwChinShort:2 A:FwChinStrong:2 T:FwJaw A:FwJawNarrow:2
+8c93e35c-2c17b74a-ac95d2d2	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwEyes A:FwEyesDeepSet:0 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseNarrow:0 A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinSquare:0
+8c93e35c-2c17b74a-ac95d2d2	brow	S M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ac95d2d2	eyes	S M:FwEyes A:FwEyesDeepSet:0 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-ac95d2d2	nose	S M:FwNose A:FwNoseNarrow:0 A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ac95d2d2	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ac95d2d2	jaw	S M:FwChin A:FwChinSquare:0
+8c93e35c-2c17b74a-ac95d306	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwEyesLarge1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinSquare:0
+8c93e35c-2c17b74a-ac95d306	brow	S M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ac95d306	eyes	S M:FwEyesLarge1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-ac95d306	nose	S M:FwNose A:FwNoseLong:0 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-ac95d306	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-ac95d306	jaw	S M:FwChin A:FwChinSquare:0
+8c93e35c-2c17b74a-ac95d320	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwEyesLarge1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinSquare:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d320	brow	S M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ac95d320	eyes	S M:FwEyesLarge1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-ac95d320	nose	S M:FwNose A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ac95d320	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-ac95d320	jaw	S M:FwChin A:FwChinSquare:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d4e7	face	S M:FwFace A:FwFaceRound:1 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesProminent:2 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge1 A:FwEyesUpturned:0 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:2 A:FwBrowsStraight:0 M:FwNose A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ac95d4e7	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsLow:2 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ac95d4e7	eyes	S M:FwEyesLarge1 A:FwEyesUpturned:0 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-ac95d4e7	nose	S M:FwNose A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-ac95d4e7	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-ac95d4e7	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ac95d501	face	S M:FwFace A:FwFaceSquare:0 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall1 A:FwEyesRound:0 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsLow:0 A:FwBrowsArched:0 M:FwNose A:FwNoseWide:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:2 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ac95d501	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ac95d501	eyes	S M:FwEyesSmall1 A:FwEyesRound:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-ac95d501	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-ac95d501	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:2 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-ac95d501	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ac95d51f	face	S M:FwFace A:FwFaceLong:0 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall2 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsLow:1 A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseProminent:1 A:FwNoseNarrow:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:1
+8c93e35c-2c17b74a-ac95d51f	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:1 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ac95d51f	eyes	S M:FwEyesSmall2 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-ac95d51f	nose	S M:FwNoseSmall1 A:FwNoseProminent:1 A:FwNoseNarrow:0
+8c93e35c-2c17b74a-ac95d51f	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-ac95d51f	jaw	S M:FwChin A:FwChinPointed:1
+8c93e35c-2c17b74a-ac95d538	face	S M:FwFace A:FwFaceLong:0 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesFlat:0 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadDomed:2 M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNoseBig2 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d538	brow	S M:FwForehead A:FwForeheadDomed:2 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-ac95d538	eyes	S M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-ac95d538	nose	S M:FwNoseBig2 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ac95d538	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-ac95d538	jaw	S M:FwChin T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d53a	face	S M:FwFace A:FwFaceLong:0 A:FwFaceGaunt:0 T:FwCheeks A:FwCheeksHollow:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadDomed:2 M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNoseBig2 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d53a	brow	S M:FwForehead A:FwForeheadDomed:2 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-ac95d53a	eyes	S M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-ac95d53a	nose	S M:FwNoseBig2 A:FwNoseProminent:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ac95d53a	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-ac95d53a	jaw	S M:FwChin T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d550	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinDelicate:0 A:FwChinLong:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-ac95d550	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ac95d550	eyes	S M:FwEyes A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-ac95d550	nose	S M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:1
+8c93e35c-2c17b74a-ac95d550	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-ac95d550	jaw	S M:FwChin A:FwChinDelicate:0 A:FwChinLong:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-ac95d570	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksFull:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwEyes A:FwEyesAlmond:1 A:FwEyesUpturned:1 T:FwBrows A:FwBrowsLow:0 M:FwNose A:FwNoseShort:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinSquare:0 A:FwChinShort:0
+8c93e35c-2c17b74a-ac95d570	brow	S M:FwBrowsMain A:FwBrowsLow:0
+8c93e35c-2c17b74a-ac95d570	eyes	S M:FwEyes A:FwEyesAlmond:1 A:FwEyesUpturned:1
+8c93e35c-2c17b74a-ac95d570	nose	S M:FwNose A:FwNoseShort:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-ac95d570	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ac95d570	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinShort:0
+8c93e35c-2c17b74a-ac95d5b2	face	S M:FwFace A:FwFaceSquare:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesProminent:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall1 A:FwNoseProminent:1 A:FwNoseLong:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d5b2	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ac95d5b2	eyes	S M:FwEyes A:FwEyesProminent:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-ac95d5b2	nose	S M:FwNoseSmall1 A:FwNoseProminent:1 A:FwNoseLong:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-ac95d5b2	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-ac95d5b2	jaw	S M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d5cb	face	S M:FwFace A:FwFaceWide:0 T:FwCheekbones A:FwCheekbonesHigh:1 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesLarge2 A:FwEyesDownturned:1 M:FwNoseBig1 A:FwNoseNarrow:1 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinLong:1 A:FwChinStrong:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d5cb	brow	S M:FwForehead A:FwForeheadDomed:0
+8c93e35c-2c17b74a-ac95d5cb	eyes	S M:FwEyesLarge2 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-ac95d5cb	nose	S M:FwNoseBig1 A:FwNoseNarrow:1 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-ac95d5cb	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-ac95d5cb	jaw	S M:FwChin A:FwChinLong:1 A:FwChinStrong:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d5f9	face	S M:FwFace A:FwFaceSquare:2 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesHigh:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesWideSet:1 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsLow:1 M:FwNose A:FwNoseWide:2 T:FwBridge A:FwBridgeHollow:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinStrong:1 A:FwChinPointed:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d5f9	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:1
+8c93e35c-2c17b74a-ac95d5f9	eyes	S M:FwEyes A:FwEyesWideSet:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-ac95d5f9	nose	S M:FwNose A:FwNoseWide:2 T:FwBridge A:FwBridgeHollow:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-ac95d5f9	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-ac95d5f9	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinPointed:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d5fd	face	S M:FwFace A:FwFaceSquare:2 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksFull:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesProminent:2 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsHigh:0 M:FwNose A:FwNoseWide:1 A:FwNoseFlat:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d5fd	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ac95d5fd	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesProminent:2
+8c93e35c-2c17b74a-ac95d5fd	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseFlat:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-ac95d5fd	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-ac95d5fd	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d612	face	S M:FwFace A:FwFaceHeart:0 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesUpturned:0 A:FwEyesWideSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseProminent:1 A:FwNoseLong:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ac95d612	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ac95d612	eyes	S M:FwEyesLarge1 A:FwEyesUpturned:0 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-ac95d612	nose	S M:FwNose A:FwNoseProminent:1 A:FwNoseLong:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-ac95d612	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ac95d612	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ac95d648	face	S M:FwFace A:FwFaceWide:1 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:2 M:FwEyesLarge1 A:FwEyesDeepSet:1 T:FwBrows A:FwBrowsArched:1 A:FwBrowsHigh:0 M:FwNose A:FwNoseWide:2 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinReceding:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d648	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:2 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ac95d648	eyes	S M:FwEyesLarge1 A:FwEyesDeepSet:1
+8c93e35c-2c17b74a-ac95d648	nose	S M:FwNose A:FwNoseWide:2 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-ac95d648	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ac95d648	jaw	S M:FwChin A:FwChinReceding:1 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ac95d65d	face	S M:FwFace A:FwFaceHeart:1 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesLow:0 S M:FwEyes A:FwEyesProminent:2 A:FwEyesWideSet:1 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall1 A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:2 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-ac95d65d	brow	S M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ac95d65d	eyes	S M:FwEyes A:FwEyesProminent:2 A:FwEyesWideSet:1
+8c93e35c-2c17b74a-ac95d65d	nose	S M:FwNoseSmall1 A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-ac95d65d	mouth	S M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ac95d65d	jaw	S M:FwChin A:FwChinDelicate:2 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-ac95d65f	face	S M:FwFace A:FwFaceHeart:1 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesLow:0 S M:FwEyesLarge1 A:FwEyesProminent:2 A:FwEyesWideSet:1 T:FwBrows A:FwBrowsHigh:0 M:FwNoseSmall2 A:FwNoseWide:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:2 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-ac95d65f	brow	S M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ac95d65f	eyes	S M:FwEyesLarge1 A:FwEyesProminent:2 A:FwEyesWideSet:1
+8c93e35c-2c17b74a-ac95d65f	nose	S M:FwNoseSmall2 A:FwNoseWide:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-ac95d65f	mouth	S M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ac95d65f	jaw	S M:FwChin A:FwChinDelicate:2 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-ac95d6a0	face	S M:FwFace A:FwFaceHeart:1 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesLow:2 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:0 M:FwNose A:FwNoseNarrow:0 A:FwNoseProminent:0 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinShort:1 A:FwChinDelicate:1
+8c93e35c-2c17b74a-ac95d6a0	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0
+8c93e35c-2c17b74a-ac95d6a0	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-ac95d6a0	nose	S M:FwNose A:FwNoseNarrow:0 A:FwNoseProminent:0
+8c93e35c-2c17b74a-ac95d6a0	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ac95d6a0	jaw	S M:FwChin A:FwChinShort:1 A:FwChinDelicate:1
+8c93e35c-2c17b74a-ac95d6c0	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesSmall1 A:FwEyesCloseSet:2 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsStraight:2 A:FwBrowsHigh:1 M:FwNoseBig2 A:FwNoseNarrow:1 A:FwNoseLong:1 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinPointed:1 A:FwChinStrong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ac95d6c0	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:2 A:FwBrowsHigh:1
+8c93e35c-2c17b74a-ac95d6c0	eyes	S M:FwEyesSmall1 A:FwEyesCloseSet:2 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-ac95d6c0	nose	S M:FwNoseBig2 A:FwNoseNarrow:1 A:FwNoseLong:1 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-ac95d6c0	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-ac95d6c0	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinStrong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ac95d6d1	face	S M:FwFace A:FwFaceShort:1 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesProminent:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsStraight:1 M:FwNoseBig2 A:FwNoseProminent:1 A:FwNoseNarrow:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ac95d6d1	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:1
+8c93e35c-2c17b74a-ac95d6d1	eyes	S M:FwEyes A:FwEyesProminent:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-ac95d6d1	nose	S M:FwNoseBig2 A:FwNoseProminent:1 A:FwNoseNarrow:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ac95d6d1	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ac95d6d1	jaw	S M:FwChin A:FwChinDelicate:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ac95d6ea	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesCloseSet:2 A:FwEyesProminent:0 M:FwNoseSmall1 A:FwNoseNarrow:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthRecessed:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d6ea	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1
+8c93e35c-2c17b74a-ac95d6ea	eyes	S M:FwEyes A:FwEyesCloseSet:2 A:FwEyesProminent:0
+8c93e35c-2c17b74a-ac95d6ea	nose	S M:FwNoseSmall1 A:FwNoseNarrow:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-ac95d6ea	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-ac95d6ea	jaw	S M:FwChin A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d6eb	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseFlat:0 A:FwNoseWide:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinStrong:1 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-ac95d6eb	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ac95d6eb	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-ac95d6eb	nose	S M:FwNose A:FwNoseFlat:0 A:FwNoseWide:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-ac95d6eb	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-ac95d6eb	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinSquare:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-ac95d6ec	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesProminent:0 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesCloseSet:2 A:FwEyesDownturned:1 M:FwNose A:FwNoseNarrow:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinLong:1 A:FwChinDelicate:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d6ec	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1
+8c93e35c-2c17b74a-ac95d6ec	eyes	S M:FwEyes A:FwEyesCloseSet:2 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-ac95d6ec	nose	S M:FwNose A:FwNoseNarrow:0
+8c93e35c-2c17b74a-ac95d6ec	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-ac95d6ec	jaw	S M:FwChin A:FwChinLong:1 A:FwChinDelicate:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d6ee	face	S M:FwFace A:FwFaceSquare:2 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesProminent:1 M:FwNose A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinStrong:0 A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d6ee	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1
+8c93e35c-2c17b74a-ac95d6ee	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-ac95d6ee	nose	S M:FwNose A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-ac95d6ee	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-ac95d6ee	jaw	S M:FwChin A:FwChinStrong:0 A:FwChinLong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ac95d716	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadSloping:1 M:FwEyesLarge1 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsArched:0 M:FwNose A:FwNoseProminent:1 T:FwTip A:FwTipUpturned:0 M:FwMouth T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinLong:0 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-ac95d716	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ac95d716	eyes	S M:FwEyesLarge1 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-ac95d716	nose	S M:FwNose A:FwNoseProminent:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ac95d716	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-ac95d716	jaw	S M:FwChin A:FwChinLong:0 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-ad76dfe4	face	S M:FwFace A:FwFaceShort:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesDeepSet:0 A:FwEyesRound:0 M:FwNoseSmall1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinShort:1 A:FwChinDelicate:0
+8c93e35c-2c17b74a-ad76dfe4	brow	S M:FwForehead A:FwForeheadSloping:0
+8c93e35c-2c17b74a-ad76dfe4	eyes	S M:FwEyes A:FwEyesDeepSet:0 A:FwEyesRound:0
+8c93e35c-2c17b74a-ad76dfe4	nose	S M:FwNoseSmall1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ad76dfe4	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ad76dfe4	jaw	S M:FwChin A:FwChinShort:1 A:FwChinDelicate:0
+8c93e35c-2c17b74a-adb648b6	face	S M:FwFace A:FwFaceShort:2 A:FwFaceGaunt:2 T:FwCheekbones A:FwCheekbonesProminent:2 S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwEyesLarge3 A:FwEyesProminent:2 A:FwEyesWideSet:2 T:FwBrows A:FwBrowsArched:2 A:FwBrowsLow:1 M:FwNoseSmall3 A:FwNoseProminent:2 A:FwNoseShort:2 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinStrong:2 A:FwChinShort:2 T:FwJaw A:FwJawNarrow:2
+8c93e35c-2c17b74a-adb648b6	brow	S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:2 M:FwBrowsMain A:FwBrowsArched:2 A:FwBrowsLow:1
+8c93e35c-2c17b74a-adb648b6	eyes	S M:FwEyesLarge3 A:FwEyesProminent:2 A:FwEyesWideSet:2
+8c93e35c-2c17b74a-adb648b6	nose	S M:FwNoseSmall3 A:FwNoseProminent:2 A:FwNoseShort:2 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-adb648b6	mouth	S M:FwMouth A:FwMouthSmall:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-adb648b6	jaw	S M:FwChin A:FwChinStrong:2 A:FwChinShort:2 T:FwJaw A:FwJawNarrow:2
+8c93e35c-2c17b74a-cc95d4e3	face	S M:FwFace A:FwFaceRound:1 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesProminent:2 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesProminent:2 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:2 M:FwNose A:FwNoseWide:2 A:FwNoseShort:1 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:2 A:FwChinLong:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-cc95d4e3	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:2
+8c93e35c-2c17b74a-cc95d4e3	eyes	S M:FwEyesLarge1 A:FwEyesProminent:2 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-cc95d4e3	nose	S M:FwNose A:FwNoseWide:2 A:FwNoseShort:1 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-cc95d4e3	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-cc95d4e3	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinLong:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-cc95d4e6	face	S M:FwFace A:FwFaceWide:1 A:FwFaceFull:0 T:FwCheekbones A:FwCheekbonesProminent:2 T:FwCheeks A:FwCheeksFull:2 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:2 M:FwNose A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-cc95d4e6	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:2
+8c93e35c-2c17b74a-cc95d4e6	eyes	S M:FwEyesLarge1 A:FwEyesProminent:1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-cc95d4e6	nose	S M:FwNose A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-cc95d4e6	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-cc95d4e6	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-cc95d500	face	S M:FwFace A:FwFaceSquare:0 T:FwCheeks A:FwCheeksFull:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall2 A:FwEyesRound:1 A:FwEyesCloseSet:0 M:FwNose A:FwNoseWide:1 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:2 M:FwMouth A:FwMouthForward:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-cc95d500	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0
+8c93e35c-2c17b74a-cc95d500	eyes	S M:FwEyesSmall2 A:FwEyesRound:1 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-cc95d500	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:2
+8c93e35c-2c17b74a-cc95d500	mouth	S M:FwMouth A:FwMouthForward:2 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-cc95d500	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-cc95d502	face	S M:FwFace A:FwFaceSquare:0 A:FwFaceFull:1 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesRound:1 A:FwEyesWideSet:0 T:FwBrows A:FwBrowsArched:1 A:FwBrowsLow:0 M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-cc95d502	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsArched:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-cc95d502	eyes	S M:FwEyes A:FwEyesRound:1 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-cc95d502	nose	S M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-cc95d502	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-cc95d502	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-cc95d554	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwEyes A:FwEyesUpturned:0 T:FwBrows A:FwBrowsLow:1 M:FwNose A:FwNoseWide:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-cc95d554	brow	S M:FwBrowsMain A:FwBrowsLow:1
+8c93e35c-2c17b74a-cc95d554	eyes	S M:FwEyes A:FwEyesUpturned:0
+8c93e35c-2c17b74a-cc95d554	nose	S M:FwNose A:FwNoseWide:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-cc95d554	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-cc95d554	jaw	S M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-cc95d56a	face	S M:FwFace A:FwFaceShort:0 T:FwCheekbones A:FwCheekbonesLow:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsLow:1 A:FwBrowsArched:1 M:FwNoseSmall1 A:FwNoseShort:2 A:FwNoseFlat:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinSquare:0 A:FwChinShort:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-cc95d56a	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsLow:1 A:FwBrowsArched:1
+8c93e35c-2c17b74a-cc95d56a	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-cc95d56a	nose	S M:FwNoseSmall1 A:FwNoseShort:2 A:FwNoseFlat:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-cc95d56a	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-cc95d56a	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinShort:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-cc95d56b	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesLow:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesSmall2 A:FwEyesUpturned:2 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:0 A:FwBrowsArched:0 M:FwNose A:FwNoseShort:1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinShort:0 A:FwChinSquare:0
+8c93e35c-2c17b74a-cc95d56b	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-cc95d56b	eyes	S M:FwEyesSmall2 A:FwEyesUpturned:2 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-cc95d56b	nose	S M:FwNose A:FwNoseShort:1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-cc95d56b	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-cc95d56b	jaw	S M:FwChin A:FwChinShort:0 A:FwChinSquare:0
+8c93e35c-2c17b74a-cc95d585	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 M:FwEyes A:FwEyesUpturned:0 M:FwNose A:FwNoseWide:1 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-cc95d585	brow	S M:FwForehead A:FwForeheadDomed:0
+8c93e35c-2c17b74a-cc95d585	eyes	S M:FwEyes A:FwEyesUpturned:0
+8c93e35c-2c17b74a-cc95d585	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-cc95d585	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-cc95d585	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-cc95d588	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesHigh:0 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesRound:0 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsLow:0 A:FwBrowsArched:0 M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-cc95d588	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-cc95d588	eyes	S M:FwEyesLarge1 A:FwEyesRound:0 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-cc95d588	nose	S M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-cc95d588	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-cc95d588	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinLong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-cc95d5de	face	S M:FwFace A:FwFaceLong:0 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyes A:FwEyesWideSet:1 A:FwEyesDeepSet:1 T:FwBrows A:FwBrowsStraight:0 M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthWide:1 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinLong:1 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-cc95d5de	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-cc95d5de	eyes	S M:FwEyes A:FwEyesWideSet:1 A:FwEyesDeepSet:1
+8c93e35c-2c17b74a-cc95d5de	nose	S M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-cc95d5de	mouth	S M:FwMouth A:FwMouthWide:1 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-cc95d5de	jaw	S M:FwChin A:FwChinLong:1 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-cc95d5df	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesHigh:2 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesAlmond:1 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsStraight:1 A:FwBrowsLow:0 M:FwNoseBig1 A:FwNoseShort:0 A:FwNoseWide:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthWide:0 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-cc95d5df	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:1 A:FwBrowsLow:0
+8c93e35c-2c17b74a-cc95d5df	eyes	S M:FwEyesSmall1 A:FwEyesAlmond:1 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-cc95d5df	nose	S M:FwNoseBig1 A:FwNoseShort:0 A:FwNoseWide:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-cc95d5df	mouth	S M:FwMouth A:FwMouthWide:0 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-cc95d5df	jaw	S M:FwChin A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-cc95d5e2	face	S M:FwFace A:FwFaceLong:1 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesHigh:2 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesSmall1 A:FwEyesAlmond:1 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsLow:0 M:FwNoseBig1 A:FwNoseWide:0 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinReceding:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-cc95d5e2	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsLow:0
+8c93e35c-2c17b74a-cc95d5e2	eyes	S M:FwEyesSmall1 A:FwEyesAlmond:1 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-cc95d5e2	nose	S M:FwNoseBig1 A:FwNoseWide:0 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-cc95d5e2	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-cc95d5e2	jaw	S M:FwChin A:FwChinReceding:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-cc95d643	face	S M:FwFace A:FwFaceWide:1 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:2 M:FwEyesLarge1 A:FwEyesDeepSet:0 A:FwEyesUpturned:0 T:FwBrows A:FwBrowsArched:2 A:FwBrowsHigh:1 M:FwNose A:FwNoseWide:2 T:FwTip A:FwTipUpturned:2 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:2 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinReceding:1 A:FwChinBroad:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-cc95d643	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:2 M:FwBrowsMain A:FwBrowsArched:2 A:FwBrowsHigh:1
+8c93e35c-2c17b74a-cc95d643	eyes	S M:FwEyesLarge1 A:FwEyesDeepSet:0 A:FwEyesUpturned:0
+8c93e35c-2c17b74a-cc95d643	nose	S M:FwNose A:FwNoseWide:2 T:FwTip A:FwTipUpturned:2 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-cc95d643	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:2 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-cc95d643	jaw	S M:FwChin A:FwChinReceding:1 A:FwChinBroad:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-cc95d647	face	S M:FwFace A:FwFaceWide:0 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyesSmall1 A:FwEyesWideSet:1 T:FwBrows A:FwBrowsArched:0 M:FwNose A:FwNoseWide:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinShort:1 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-cc95d647	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-cc95d647	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:1
+8c93e35c-2c17b74a-cc95d647	nose	S M:FwNose A:FwNoseWide:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-cc95d647	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-cc95d647	jaw	S M:FwChin A:FwChinShort:1 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-cc95d674	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall1 A:FwEyesDeepSet:1 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsStraight:0 M:FwNoseSmall2 A:FwNoseWide:1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-cc95d674	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-cc95d674	eyes	S M:FwEyesSmall1 A:FwEyesDeepSet:1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-cc95d674	nose	S M:FwNoseSmall2 A:FwNoseWide:1 A:FwNoseFlat:1 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-cc95d674	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-cc95d674	jaw	S M:FwChin T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-cc95d676	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall2 A:FwEyesCloseSet:1 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsHigh:0 M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseLong:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-cc95d676	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-cc95d676	eyes	S M:FwEyesSmall2 A:FwEyesCloseSet:1
+8c93e35c-2c17b74a-cc95d676	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseLong:1
+8c93e35c-2c17b74a-cc95d676	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-cc95d676	jaw	S M:FwChin A:FwChinStrong:1 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-cc95d678	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall2 A:FwEyesCloseSet:1 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsHigh:0 M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseWide:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinStrong:1 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-cc95d678	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-cc95d678	eyes	S M:FwEyesSmall2 A:FwEyesCloseSet:1
+8c93e35c-2c17b74a-cc95d678	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseWide:1
+8c93e35c-2c17b74a-cc95d678	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-cc95d678	jaw	S M:FwChin A:FwChinStrong:1 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-cc95d691	face	S M:FwFace A:FwFaceSquare:0 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksHollow:0 S M:FwForehead A:FwForeheadSloping:2 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesLarge2 A:FwEyesCloseSet:1 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsLow:1 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinStrong:1 A:FwChinShort:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-cc95d691	brow	S M:FwForehead A:FwForeheadSloping:2 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsLow:1 A:FwBrowsArched:0
+8c93e35c-2c17b74a-cc95d691	eyes	S M:FwEyesLarge2 A:FwEyesCloseSet:1 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-cc95d691	nose	S M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseFlat:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-cc95d691	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-cc95d691	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinShort:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-cc95d6a5	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:0 M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:1 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsStraight:1 M:FwNose A:FwNoseNarrow:0 A:FwNoseLong:0 M:FwMouth T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinDelicate:0 A:FwChinReceding:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-cc95d6a5	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsStraight:1
+8c93e35c-2c17b74a-cc95d6a5	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:1 A:FwEyesWideSet:1
+8c93e35c-2c17b74a-cc95d6a5	nose	S M:FwNose A:FwNoseNarrow:0 A:FwNoseLong:0
+8c93e35c-2c17b74a-cc95d6a5	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-cc95d6a5	jaw	S M:FwChin A:FwChinDelicate:0 A:FwChinReceding:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-cc95d6b9	face	S M:FwFace A:FwFaceNarrow:1 T:FwCheeks A:FwCheeksHollow:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge2 A:FwEyesDownturned:1 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsStraight:1 A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinStrong:1 A:FwChinBroad:0
+8c93e35c-2c17b74a-cc95d6b9	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:1 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-cc95d6b9	eyes	S M:FwEyesLarge2 A:FwEyesDownturned:1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-cc95d6b9	nose	S M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-cc95d6b9	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-cc95d6b9	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinBroad:0
+8c93e35c-2c17b74a-cc95d6d2	face	S M:FwFace A:FwFaceShort:1 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesDownturned:0 T:FwBrows A:FwBrowsStraight:0 M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseProminent:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinDelicate:0 A:FwChinShort:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-cc95d6d2	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-cc95d6d2	eyes	S M:FwEyes A:FwEyesDownturned:0
+8c93e35c-2c17b74a-cc95d6d2	nose	S M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseProminent:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-cc95d6d2	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-cc95d6d2	jaw	S M:FwChin A:FwChinDelicate:0 A:FwChinShort:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-cc95d6d4	face	S M:FwFace A:FwFaceShort:2 A:FwFaceGaunt:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesProminent:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsStraight:1 M:FwNoseBig1 A:FwNoseProminent:1 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinDelicate:1 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-cc95d6d4	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:1
+8c93e35c-2c17b74a-cc95d6d4	eyes	S M:FwEyes A:FwEyesProminent:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-cc95d6d4	nose	S M:FwNoseBig1 A:FwNoseProminent:1 A:FwNoseLong:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-cc95d6d4	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-cc95d6d4	jaw	S M:FwChin A:FwChinDelicate:1 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-cd76dfe5	face	S M:FwFace A:FwFaceShort:2 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge2 A:FwEyesWideSet:2 A:FwEyesRound:0 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsStraight:1 M:FwNoseBig2 A:FwNoseNarrow:1 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinDelicate:1 A:FwChinShort:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-cd76dfe5	brow	S M:FwForehead A:FwForeheadDomed:1 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsStraight:1
+8c93e35c-2c17b74a-cd76dfe5	eyes	S M:FwEyesLarge2 A:FwEyesWideSet:2 A:FwEyesRound:0
+8c93e35c-2c17b74a-cd76dfe5	nose	S M:FwNoseBig2 A:FwNoseNarrow:1 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-cd76dfe5	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-cd76dfe5	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinShort:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-ec95d240	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesWideSet:1 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseNarrow:0 A:FwNoseFlat:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-ec95d240	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d240	eyes	S M:FwEyesLarge1 A:FwEyesWideSet:1 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-ec95d240	nose	S M:FwNose A:FwNoseNarrow:0 A:FwNoseFlat:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ec95d240	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d240	jaw	S M:FwChin A:FwChinReceding:0
+8c93e35c-2c17b74a-ec95d2e9	face	S M:FwFace A:FwFaceLong:0 T:FwCheeks A:FwCheeksHollow:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadDomed:0 M:FwEyes A:FwEyesRound:0 T:FwBrows A:FwBrowsStraight:0 M:FwNose A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinSquare:1 A:FwChinReceding:0
+8c93e35c-2c17b74a-ec95d2e9	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d2e9	eyes	S M:FwEyes A:FwEyesRound:0
+8c93e35c-2c17b74a-ec95d2e9	nose	S M:FwNose A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ec95d2e9	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d2e9	jaw	S M:FwChin A:FwChinSquare:1 A:FwChinReceding:0
+8c93e35c-2c17b74a-ec95d497	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwForehead A:FwForeheadDomed:0 M:FwEyes A:FwEyesRound:0 T:FwBrows A:FwBrowsLow:0 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseLong:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinLong:1 A:FwChinSquare:0
+8c93e35c-2c17b74a-ec95d497	brow	S M:FwForehead A:FwForeheadDomed:0 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ec95d497	eyes	S M:FwEyes A:FwEyesRound:0
+8c93e35c-2c17b74a-ec95d497	nose	S M:FwNoseBig1 A:FwNoseLong:1 T:FwBridge A:FwBridgeCurved:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ec95d497	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-ec95d497	jaw	S M:FwChin A:FwChinLong:1 A:FwChinSquare:0
+8c93e35c-2c17b74a-ec95d4e1	face	S M:FwFace A:FwFaceWide:1 A:FwFaceFull:1 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesLarge2 A:FwEyesProminent:1 A:FwEyesAlmond:1 T:FwBrows A:FwBrowsLow:2 A:FwBrowsArched:1 M:FwNoseSmall1 A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:2 M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-ec95d4e1	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsLow:2 A:FwBrowsArched:1
+8c93e35c-2c17b74a-ec95d4e1	eyes	S M:FwEyesLarge2 A:FwEyesProminent:1 A:FwEyesAlmond:1
+8c93e35c-2c17b74a-ec95d4e1	nose	S M:FwNoseSmall1 A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-ec95d4e1	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:2
+8c93e35c-2c17b74a-ec95d4e1	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:0 T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-ec95d4e5	face	S M:FwFace A:FwFaceRound:1 T:FwCheeks A:FwCheeksFull:2 T:FwCheekbones A:FwCheekbonesProminent:2 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge1 A:FwEyesUpturned:0 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsLow:2 A:FwBrowsStraight:0 M:FwNose A:FwNoseWide:2 A:FwNoseShort:1 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ec95d4e5	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsLow:2 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d4e5	eyes	S M:FwEyesLarge1 A:FwEyesUpturned:0 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-ec95d4e5	nose	S M:FwNose A:FwNoseWide:2 A:FwNoseShort:1 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-ec95d4e5	mouth	S M:FwMouth A:FwMouthWide:2 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-ec95d4e5	jaw	S M:FwChin A:FwChinBroad:2 A:FwChinLong:1 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ec95d503	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall2 A:FwEyesRound:0 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsLow:0 A:FwBrowsArched:0 M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:2 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:2 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ec95d503	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsLow:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ec95d503	eyes	S M:FwEyesSmall2 A:FwEyesRound:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-ec95d503	nose	S M:FwNoseSmall1 A:FwNoseWide:2 A:FwNoseFlat:0 T:FwBridge A:FwBridgeHollow:2
+8c93e35c-2c17b74a-ec95d503	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:2 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-ec95d503	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ec95d51e	face	S M:FwFace A:FwFaceOval:1 A:FwFaceFull:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall3 A:FwEyesWideSet:0 T:FwBrows A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseProminent:1 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-ec95d51e	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d51e	eyes	S M:FwEyesSmall3 A:FwEyesWideSet:0
+8c93e35c-2c17b74a-ec95d51e	nose	S M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseProminent:1
+8c93e35c-2c17b74a-ec95d51e	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-ec95d51e	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinLong:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-ec95d536	face	S M:FwFace A:FwFaceOval:1 T:FwCheeks A:FwCheeksHollow:1 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesSmall1 A:FwEyesUpturned:0 A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:0 A:FwBrowsHigh:0 M:FwNoseBig3 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:2 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ec95d536	brow	S M:FwForehead A:FwForeheadDomed:2 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsArched:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ec95d536	eyes	S M:FwEyesSmall1 A:FwEyesUpturned:0 A:FwEyesRound:0
+8c93e35c-2c17b74a-ec95d536	nose	S M:FwNoseBig3 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:2 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ec95d536	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d536	jaw	S M:FwChin T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ec95d553	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0 M:FwChin A:FwChinDelicate:0 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ec95d553	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ec95d553	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-ec95d553	nose	S M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-ec95d553	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:0
+8c93e35c-2c17b74a-ec95d553	jaw	S M:FwChin A:FwChinDelicate:0 A:FwChinLong:0 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ec95d56f	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesLow:0 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesAlmond:1 A:FwEyesUpturned:1 T:FwBrows A:FwBrowsLow:1 A:FwBrowsArched:0 M:FwNoseSmall2 A:FwNoseShort:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinSquare:0 A:FwChinShort:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ec95d56f	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsLow:1 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ec95d56f	eyes	S M:FwEyes A:FwEyesAlmond:1 A:FwEyesUpturned:1
+8c93e35c-2c17b74a-ec95d56f	nose	S M:FwNoseSmall2 A:FwNoseShort:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-ec95d56f	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-ec95d56f	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinShort:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ec95d583	face	S M:FwFace A:FwFaceLong:2 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesRound:0 T:FwBrows A:FwBrowsArched:0 A:FwBrowsLow:0 M:FwNoseSmall1 A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ec95d583	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsArched:0 A:FwBrowsLow:0
+8c93e35c-2c17b74a-ec95d583	eyes	S M:FwEyes A:FwEyesRound:0
+8c93e35c-2c17b74a-ec95d583	nose	S M:FwNoseSmall1 A:FwNoseWide:2 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-ec95d583	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-ec95d583	jaw	S M:FwChin A:FwChinPointed:2 A:FwChinStrong:1 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ec95d5b1	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwEyesLarge1 A:FwEyesDownturned:0 A:FwEyesProminent:0 T:FwBrows A:FwBrowsArched:0 M:FwNoseSmall1 A:FwNoseWide:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinStrong:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-ec95d5b1	brow	S M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-ec95d5b1	eyes	S M:FwEyesLarge1 A:FwEyesDownturned:0 A:FwEyesProminent:0
+8c93e35c-2c17b74a-ec95d5b1	nose	S M:FwNoseSmall1 A:FwNoseWide:0
+8c93e35c-2c17b74a-ec95d5b1	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-ec95d5b1	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-ec95d5b6	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge2 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsArched:0 M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0 M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinStrong:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ec95d5b6	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsArched:0
+8c93e35c-2c17b74a-ec95d5b6	eyes	S M:FwEyesLarge2 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-ec95d5b6	nose	S M:FwNose A:FwNoseWide:1 A:FwNoseProminent:0
+8c93e35c-2c17b74a-ec95d5b6	mouth	S M:FwMouth A:FwMouthWide:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d5b6	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinLong:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ec95d5e4	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDeepSet:1 T:FwBrows A:FwBrowsStraight:0 M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthWide:1 T:FwCorners A:FwCornersDownturned:2 M:FwChin A:FwChinLong:1 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ec95d5e4	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:1 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d5e4	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:1 A:FwEyesDeepSet:1
+8c93e35c-2c17b74a-ec95d5e4	nose	S M:FwNoseBig1 A:FwNoseWide:1 T:FwTip A:FwTipDrooping:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-ec95d5e4	mouth	S M:FwMouth A:FwMouthWide:1 T:FwCorners A:FwCornersDownturned:2
+8c93e35c-2c17b74a-ec95d5e4	jaw	S M:FwChin A:FwChinLong:1 A:FwChinReceding:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ec95d623	face	S M:FwFace A:FwFaceLong:0 T:FwCheekbones A:FwCheekbonesHigh:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesRound:0 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinPointed:1 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ec95d623	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ec95d623	eyes	S M:FwEyes A:FwEyesRound:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-ec95d623	nose	S M:FwNoseBig1 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ec95d623	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d623	jaw	S M:FwChin A:FwChinPointed:1 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ec95d625	face	S M:FwFace A:FwFaceLong:1 T:FwCheekbones A:FwCheekbonesHigh:1 T:FwCheeks A:FwCheeksHollow:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesDeepSet:1 A:FwEyesRound:0 T:FwBrows A:FwBrowsStraight:0 M:FwNoseSmall2 A:FwNoseLong:1 A:FwNoseNarrow:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinLong:1 A:FwChinBroad:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ec95d625	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d625	eyes	S M:FwEyes A:FwEyesDeepSet:1 A:FwEyesRound:0
+8c93e35c-2c17b74a-ec95d625	nose	S M:FwNoseSmall2 A:FwNoseLong:1 A:FwNoseNarrow:1
+8c93e35c-2c17b74a-ec95d625	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-ec95d625	jaw	S M:FwChin A:FwChinLong:1 A:FwChinBroad:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ec95d629	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesHigh:1 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesRound:0 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsArched:0 M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinBroad:1 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ec95d629	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ec95d629	eyes	S M:FwEyes A:FwEyesRound:0 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-ec95d629	nose	S M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-ec95d629	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d629	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinStrong:1 T:FwJaw A:FwJawWide:1
+8c93e35c-2c17b74a-ec95d644	face	S M:FwFace A:FwFaceWide:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesRound:1 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsArched:0 M:FwNose A:FwNoseWide:2 A:FwNoseShort:0 T:FwTip A:FwTipUpturned:1 M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1 M:FwChin A:FwChinShort:0 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ec95d644	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsArched:0
+8c93e35c-2c17b74a-ec95d644	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:2 A:FwEyesRound:1
+8c93e35c-2c17b74a-ec95d644	nose	S M:FwNose A:FwNoseWide:2 A:FwNoseShort:0 T:FwTip A:FwTipUpturned:1
+8c93e35c-2c17b74a-ec95d644	mouth	S M:FwMouth A:FwMouthForward:1 T:FwLips A:FwLipsFull:1 T:FwSmile A:FwSmileUpturned:1
+8c93e35c-2c17b74a-ec95d644	jaw	S M:FwChin A:FwChinShort:0 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:0
+8c93e35c-2c17b74a-ec95d65c	face	S M:FwFace A:FwFaceRound:0 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyes A:FwEyesProminent:2 A:FwEyesAlmond:0 M:FwNose A:FwNoseShort:0 A:FwNoseFlat:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthSmall:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinDelicate:1 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-ec95d65c	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0
+8c93e35c-2c17b74a-ec95d65c	eyes	S M:FwEyes A:FwEyesProminent:2 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-ec95d65c	nose	S M:FwNose A:FwNoseShort:0 A:FwNoseFlat:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-ec95d65c	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d65c	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinReceding:0 T:FwJaw A:FwJawNarrow:1
+8c93e35c-2c17b74a-ec95d65e	face	S M:FwFace A:FwFaceHeart:0 T:FwCheekbones A:FwCheekbonesLow:1 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyes A:FwEyesProminent:1 A:FwEyesAlmond:0 T:FwBrows A:FwBrowsHigh:1 M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinDelicate:1 A:FwChinReceding:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-ec95d65e	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:1
+8c93e35c-2c17b74a-ec95d65e	eyes	S M:FwEyes A:FwEyesProminent:1 A:FwEyesAlmond:0
+8c93e35c-2c17b74a-ec95d65e	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseShort:0 T:FwTip A:FwTipDrooping:0
+8c93e35c-2c17b74a-ec95d65e	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-ec95d65e	jaw	S M:FwChin A:FwChinDelicate:1 A:FwChinReceding:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-ec95d675	face	S M:FwFace A:FwFaceSquare:1 T:FwCheeks A:FwCheeksFull:1 T:FwCheekbones A:FwCheekbonesHigh:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall1 A:FwEyesCloseSet:0 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsStraight:0 M:FwNoseSmall2 A:FwNoseFlat:2 A:FwNoseLong:1 T:FwTip A:FwTipUpturned:0 M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinStrong:1 A:FwChinPointed:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ec95d675	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d675	eyes	S M:FwEyesSmall1 A:FwEyesCloseSet:0
+8c93e35c-2c17b74a-ec95d675	nose	S M:FwNoseSmall2 A:FwNoseFlat:2 A:FwNoseLong:1 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ec95d675	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d675	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinPointed:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ec95d677	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesFlat:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall2 A:FwEyesAlmond:0 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeCurved:1 M:FwMouth T:FwLips A:FwLipsThin:1 M:FwChin T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-ec95d677	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d677	eyes	S M:FwEyesSmall2 A:FwEyesAlmond:0 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-ec95d677	nose	S M:FwNoseSmall1 A:FwNoseWide:1 A:FwNoseFlat:1 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-ec95d677	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-ec95d677	jaw	S M:FwChin T:FwJaw A:FwJawSquare:1
+8c93e35c-2c17b74a-ec95d6bb	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesLow:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsStraight:1 A:FwBrowsHigh:0 M:FwNose A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinBroad:1 A:FwChinStrong:1 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ec95d6bb	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsStraight:1 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ec95d6bb	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:2 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-ec95d6bb	nose	S M:FwNose A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-ec95d6bb	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-ec95d6bb	jaw	S M:FwChin A:FwChinBroad:1 A:FwChinStrong:1 T:FwJaw A:FwJawWide:0
+8c93e35c-2c17b74a-ec95d6be	face	S M:FwFace A:FwFaceNarrow:1 T:FwCheekbones A:FwCheekbonesFlat:0 S M:FwForehead A:FwForeheadSloping:1 M:FwEyes A:FwEyesDownturned:0 A:FwEyesDeepSet:0 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:1 M:FwChin A:FwChinStrong:1 A:FwChinBroad:0
+8c93e35c-2c17b74a-ec95d6be	brow	S M:FwForehead A:FwForeheadSloping:1 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ec95d6be	eyes	S M:FwEyes A:FwEyesDownturned:0 A:FwEyesDeepSet:0
+8c93e35c-2c17b74a-ec95d6be	nose	S M:FwNoseBig1 A:FwNoseLong:1 A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0
+8c93e35c-2c17b74a-ec95d6be	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 T:FwCorners A:FwCornersDownturned:1
+8c93e35c-2c17b74a-ec95d6be	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinBroad:0
+8c93e35c-2c17b74a-ec95d6bf	face	S M:FwFace A:FwFaceNarrow:0 T:FwCheekbones A:FwCheekbonesLow:2 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyesLarge1 A:FwEyesCloseSet:1 A:FwEyesDownturned:1 T:FwBrows A:FwBrowsStraight:1 A:FwBrowsHigh:1 M:FwNose A:FwNoseLong:1 M:FwMouth T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinStrong:1 A:FwChinPointed:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-ec95d6bf	brow	S M:FwForehead A:FwForeheadSloping:0 T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwBrowsMain A:FwBrowsStraight:1 A:FwBrowsHigh:1
+8c93e35c-2c17b74a-ec95d6bf	eyes	S M:FwEyesLarge1 A:FwEyesCloseSet:1 A:FwEyesDownturned:1
+8c93e35c-2c17b74a-ec95d6bf	nose	S M:FwNose A:FwNoseLong:1
+8c93e35c-2c17b74a-ec95d6bf	mouth	S M:FwMouth T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d6bf	jaw	S M:FwChin A:FwChinStrong:1 A:FwChinPointed:1 T:FwJaw A:FwJawRounded:0
+8c93e35c-2c17b74a-ec95d6d3	face	S M:FwFace A:FwFaceShort:2 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadSloping:0 M:FwEyes A:FwEyesProminent:2 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsHigh:0 M:FwNose A:FwNoseProminent:2 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:1 M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0 M:FwChin A:FwChinShort:0 A:FwChinDelicate:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-ec95d6d3	brow	S M:FwForehead A:FwForeheadSloping:0 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ec95d6d3	eyes	S M:FwEyes A:FwEyesProminent:2 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-ec95d6d3	nose	S M:FwNose A:FwNoseProminent:2 A:FwNoseLong:0 T:FwBridge A:FwBridgeHollow:1
+8c93e35c-2c17b74a-ec95d6d3	mouth	S M:FwMouth A:FwMouthForward:0 T:FwLips A:FwLipsThin:0
+8c93e35c-2c17b74a-ec95d6d3	jaw	S M:FwChin A:FwChinShort:0 A:FwChinDelicate:0 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-ec95d6e9	face	S M:FwFace A:FwFaceSquare:1 T:FwCheekbones A:FwCheekbonesProminent:1 T:FwCheeks A:FwCheeksFull:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0 M:FwEyes A:FwEyesCloseSet:2 A:FwEyesProminent:0 M:FwNose A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0 M:FwChin A:FwChinLong:0 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ec95d6e9	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeHeavy:0
+8c93e35c-2c17b74a-ec95d6e9	eyes	S M:FwEyes A:FwEyesCloseSet:2 A:FwEyesProminent:0
+8c93e35c-2c17b74a-ec95d6e9	nose	S M:FwNose A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-ec95d6e9	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwSmile A:FwSmileUpturned:0
+8c93e35c-2c17b74a-ec95d6e9	jaw	S M:FwChin A:FwChinLong:0 A:FwChinStrong:0 T:FwJaw A:FwJawSquare:2
+8c93e35c-2c17b74a-ec95d703	face	S M:FwFace A:FwFaceShort:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesSmall2 A:FwEyesAlmond:2 A:FwEyesProminent:1 T:FwBrows A:FwBrowsHigh:1 M:FwNose A:FwNoseFlat:1 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:1 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0 M:FwChin A:FwChinSquare:0 A:FwChinShort:0
+8c93e35c-2c17b74a-ec95d703	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsHigh:1
+8c93e35c-2c17b74a-ec95d703	eyes	S M:FwEyesSmall2 A:FwEyesAlmond:2 A:FwEyesProminent:1
+8c93e35c-2c17b74a-ec95d703	nose	S M:FwNose A:FwNoseFlat:1 A:FwNoseShort:0 T:FwBridge A:FwBridgeCurved:1
+8c93e35c-2c17b74a-ec95d703	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:0 T:FwCorners A:FwCornersDownturned:0
+8c93e35c-2c17b74a-ec95d703	jaw	S M:FwChin A:FwChinSquare:0 A:FwChinShort:0
+8c93e35c-2c17b74a-ec95d704	face	S M:FwFace A:FwFaceOval:1 T:FwCheekbones A:FwCheekbonesProminent:1 S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyes A:FwEyesAlmond:2 A:FwEyesProminent:0 T:FwBrows A:FwBrowsHigh:0 A:FwBrowsStraight:0 M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseWide:1 M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinShort:1
+8c93e35c-2c17b74a-ec95d704	brow	S M:FwForehead A:FwForeheadDomed:0 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:0 A:FwBrowsStraight:0
+8c93e35c-2c17b74a-ec95d704	eyes	S M:FwEyes A:FwEyesAlmond:2 A:FwEyesProminent:0
+8c93e35c-2c17b74a-ec95d704	nose	S M:FwNoseSmall1 A:FwNoseFlat:1 A:FwNoseWide:1
+8c93e35c-2c17b74a-ec95d704	mouth	S M:FwMouth A:FwMouthRecessed:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-ec95d704	jaw	S M:FwChin A:FwChinShort:1
+8c93e35c-2c17b74a-ec95d719	face	S M:FwFace A:FwFaceHeart:0 A:FwFaceFull:0 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwEyesSmall1 A:FwEyesWideSet:0 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsArched:0 A:FwBrowsHigh:0 M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:0 M:FwMouth T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinStrong:1 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-ec95d719	brow	S M:FwBrowsMain A:FwBrowsArched:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ec95d719	eyes	S M:FwEyesSmall1 A:FwEyesWideSet:0 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-ec95d719	nose	S M:FwNoseBig1 A:FwNoseLong:0 A:FwNoseNarrow:0 T:FwBridge A:FwBridgeCurved:0
+8c93e35c-2c17b74a-ec95d719	mouth	S M:FwMouth T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-ec95d719	jaw	S M:FwChin A:FwChinStrong:1 T:FwJaw A:FwJawSquare:0
+8c93e35c-2c17b74a-ed76dfe8	face	S M:FwFace A:FwFaceRound:1 T:FwCheekbones A:FwCheekbonesProminent:0 S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwEyesLarge1 A:FwEyesWideSet:2 A:FwEyesRound:0 T:FwBrows A:FwBrowsStraight:0 A:FwBrowsHigh:0 M:FwNose A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeHollow:0 M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1 M:FwChin A:FwChinShort:1 A:FwChinSquare:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-ed76dfe8	brow	S M:FwForehead T:FwBrowRidge A:FwBrowRidgeSmooth:0 M:FwBrowsMain A:FwBrowsStraight:0 A:FwBrowsHigh:0
+8c93e35c-2c17b74a-ed76dfe8	eyes	S M:FwEyesLarge1 A:FwEyesWideSet:2 A:FwEyesRound:0
+8c93e35c-2c17b74a-ed76dfe8	nose	S M:FwNose A:FwNoseNarrow:0 T:FwTip A:FwTipUpturned:0 T:FwBridge A:FwBridgeHollow:0
+8c93e35c-2c17b74a-ed76dfe8	mouth	S M:FwMouth A:FwMouthSmall:0 T:FwLips A:FwLipsThin:1
+8c93e35c-2c17b74a-ed76dfe8	jaw	S M:FwChin A:FwChinShort:1 A:FwChinSquare:0 T:FwJaw A:FwJawRounded:2
+8c93e35c-2c17b74a-ed76dfe9	face	S M:FwFace A:FwFaceShort:2 A:FwFaceGaunt:0 T:FwCheekbones A:FwCheekbonesFlat:1 S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesDownturned:0 T:FwBrows A:FwBrowsHigh:1 A:FwBrowsStraight:1 M:FwNoseBig1 A:FwNoseNarrow:1 A:FwNoseFlat:1 M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsFull:1 M:FwChin A:FwChinShort:0 A:FwChinPointed:0 T:FwJaw A:FwJawRounded:1
+8c93e35c-2c17b74a-ed76dfe9	brow	S M:FwForehead A:FwForeheadSloping:1 T:FwBrowRidge A:FwBrowRidgeSmooth:1 M:FwBrowsMain A:FwBrowsHigh:1 A:FwBrowsStraight:1
+8c93e35c-2c17b74a-ed76dfe9	eyes	S M:FwEyesSmall2 A:FwEyesWideSet:1 A:FwEyesDownturned:0
+8c93e35c-2c17b74a-ed76dfe9	nose	S M:FwNoseBig1 A:FwNoseNarrow:1 A:FwNoseFlat:1
+8c93e35c-2c17b74a-ed76dfe9	mouth	S M:FwMouth A:FwMouthSmall:1 T:FwLips A:FwLipsFull:1
+8c93e35c-2c17b74a-ed76dfe9	jaw	S M:FwChin A:FwChinShort:0 A:FwChinPointed:0 T:FwJaw A:FwJawRounded:1

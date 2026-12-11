@@ -252,6 +252,47 @@ bool SetScrollbar(Ptr w, int value) {
     return Guarded([&] { set(iface, std::clamp(value, lo, hi), true); });
 }
 
+bool Slider(Ptr w, int* value, int* min, int* max) {
+    if (!IsKindOf(w, "cGZWinSlider")) return false;
+    *min = Rd<int>(w + addr::slider::kMin);
+    *max = Rd<int>(w + addr::slider::kMax);
+    float pos = Rd<float>(w + addr::slider::kPosition);
+    if (*max <= *min || !(pos >= 0.0f && pos <= 1.0f)) return false;
+    // The interface's GetValue (slot 4, 0xa0957fa3).
+    *value = (int)((float)(*max - *min) * pos + 0.5f) + *min;
+    return true;
+}
+
+bool SetSlider(Ptr w, int value) {
+    int v, lo, hi;
+    if (!Slider(w, &v, &lo, &hi)) return false;
+    value = std::clamp(value, lo, hi);
+    if (value == v) return true;
+    // SetValue tells the page at once (0x887113a3), as each step of a drag; then the release a
+    // mouse button up sends (0x887113a4), which the face page settles the change on.
+    Ptr iface = w + addr::slider::kInterface;
+    typedef bool(__thiscall * SetFn)(Ptr, int);
+    typedef uint32_t(__thiscall * IdFn)(Ptr);
+    typedef bool(__thiscall * SendFn)(Ptr, Ptr, int, uint32_t, uint32_t, uint32_t);
+    auto set = Slot<SetFn>(iface, addr::slider::kSlotSetValue);
+    auto id = Slot<IdFn>(w, addr::slider::kSlotGetId);
+    auto send = Slot<SendFn>(w, addr::slider::kSlotSendMessage);
+    if (!set || !id || !send) return false;
+    bool changed = false;
+    if (!Guarded([&] { changed = set(iface, value); })) {
+        Log("slider %p: SetValue crashed", (void*)w);
+        return false;
+    }
+    Ptr target = Rd<Ptr>(w + addr::slider::kTarget);
+    if (changed && target) {
+        uint32_t wid = 0;
+        Guarded([&] { wid = id(w); });
+        if (!Guarded([&] { send(w, target, 3, addr::slider::kMsgReleased, wid, 0); }))
+            Log("slider %p: release message crashed", (void*)w);
+    }
+    return true;
+}
+
 bool PressAt(Ptr w, int x, int y) {
     typedef bool(__thiscall * MouseFn)(Ptr, int, int, uint32_t);
     typedef bool(__thiscall * EnterFn)(Ptr, uint32_t, uint32_t);

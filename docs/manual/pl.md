@@ -53,7 +53,7 @@ Kontrolki po swojej nazwie mówią, czym są, tak jak czytnik ekranu: "Akceptuj,
 "Opcje, przycisk, wybrany", "Nieśmiały – Towarzyski, suwak, 6 z 10".
 
 - **Suwaki** (osobowość w Stwórz Sima): strzałki w lewo i w prawo zmieniają wartość i mówią, ile
-  punktów zostało.
+  punktów zostało. Home i End przesuwają go na końce. Na stronie twarzy w Stwórz Sima i Stwórz zwierzę każda dokładna regulacja to jeden suwak, czytany jako neutralnie albo plus lub minus ze 100 (Shift ze strzałkami w lewo i w prawo robi większe kroki); gotowy kształt mówi, w jakim stopniu jest zastosowany, a strzałki w lewo i w prawo też to zmieniają.
 - **Pola tekstowe** (imiona rodzin i Simów, konsola kodów): przejdź strzałkami na pole i pisz:
   pole dostaje klawiaturę, gdy tylko jest na nim fokus. Każda litera jest powtarzana, a Backspace
   mówi, co usuwa. Strzałki w lewo i w prawo, Home i End przesuwają w polu i mówią znak w tym
@@ -98,8 +98,27 @@ Aby wyprowadzić rodzinę, naciśnij przycisk wyprowadzki w panelu rodzin, potem
 Stwórz rodzinę, Stwórz Sima i Stwórz zwierzę to grupy jak każdy ekran:
 
 - Wpisz nazwisko rodziny i imiona każdego Sima w ich polach tekstowych.
-- Wiek, płeć, skóra, sylwetka oraz siatki głów, fryzur i ubrań ("3 z 6"; rasy zwierząt po
-  nazwie).
+- Wiek, płeć, skóra, sylwetka oraz siatki głów, fryzur, ubrań, makijażu i dodatków ("3 z 6"; rasy zwierząt po
+  nazwie). Każda miniatura jest opisana: głowa kolorem włosów, oczu i skóry ("Czarne włosy, Kolor
+  oczu: Brązowe, Odcień skóry: ciemny, 2 z 12"), fryzury, ubrania i reszta najpierw stylem, a kolor osobno
+  ("warkoczyki przylegające, długie, Rude włosy", "grube, kolor: czarny", "koszulka, krótkie rękawy, kolor: szary"). Słowa
+  pochodzą z własnych nazw gry, więc niektóre mają tylko kolor albo nic.
+  Próbki skóry mówią swój odcień ("Odcień skóry: jasny"). Dwie sylwetki w kroku 1 nazywają się "Sylwetka: szczupły" i "Sylwetka: tęgi". Wybrany przycisk jest nazywany tylko "wybrano".
+- **Strona twarzy**: każda część (brwi, oczy, nos, usta, szczęka, cała twarz) ma grupę gotowych kształtów, odróżnianych numerem, oraz grupę drobnych korekt, każdą z nazwą ("szerokość nosa", "oczy, wyżej lub niżej") i z jej lewym i prawym końcem.
+- **Control+Shift+E** mówi wszystkie dotychczasowe wybory dla tworzonego Sima lub zwierzęcia. Po każdym wyborze, chwilę później, wybrana część jest mówiona w całości, jej kolor i kształt razem (kolor włosów z fryzurą, kolor oczu z kształtem oczu).
+- **Strona włosów** ma trzy osobne grupy: kolor włosów (czarny, brązowy, blond, rudy, własny), fryzury (siatka; każda fryzura jest opisana, a jej kolor mówiony na końcu) i stroje (karty strojów i przycisk ustawiający włosy dla każdego stroju).
+- **Kroki**: przejście do innego kroku Stwórz Sima najpierw mówi jego nazwę ("Krok 3: Włosy i twarz").
+- **Siatki**: Góra i Dół idą miniatura po miniaturze, strzałki w lewo i w prawo przewracają stronę siatki ("strona 2 z 5" i pierwsza miniatura nowej strony). Tab do grupy ląduje na tym, co tam jest wybrane.
+- **Control+F** znajduje wybór pokazany słowami: wpisz kolor lub styl ("czerwony", "kręcone"), strzałki przechodzą przez wyniki, Enter wybiera, Escape wraca. Przeszukiwana jest tylko wyświetlana strona.
+- **Gotowe** ostrzega raz, gdy imię jest puste albo zostały punkty osobowości; kolejny Enter mimo to kończy.
+- **Stwórz zwierzę** działa tak samo. Sierść, kolory, umaszczenie, ozdoby sierści i obroże są
+  opisywane na podstawie nazw ("kudłata sierść, pręgowana", "strzyżenie pudla, biała"), gotowe
+  kształty na podstawie typu ("klapnięte uszy, typ ogara"), a każda korekta na podstawie tego, co
+  robi ("dłuższy pysk", "obwisłe policzki"). Umaszczenie mówi, gdzie leży ("skarpetka, przód
+  lewa", "grzbiet, miękka krawędź, duży rozmiar"), obroża swój wzór i kolor ("kości, kolor:
+  czarny"), uszy i ogony swój kształt ("ogon zwinięty na grzbiecie"). Na stronie sierści warstwy
+  tworzą osobną grupę: Enter na warstwie ją wybiera, potem siatki kolorów i umaszczenia zmieniają
+  tę warstwę, a krycie warstwy jest suwakiem (strzałki w lewo i w prawo).
 - **Osobowość**: strzałki w lewo i w prawo dodają lub odejmują punkt w każdej parze cech ("6 z
   10, pozostało punktów: 4").
 - Aspiracja, znak zodiaku i rzeczy, które Sima pociągają, to przyciski. Każdy znak zodiaku wkłada swój opis do bufora szczegółów, razem ze znakami, z którymi się dogaduje, i tymi, z którymi nie. Każde pole mówi, czy to coś, co Sima pociąga, czy odpycha, a potem cechę w nim albo „puste”.
@@ -142,7 +161,7 @@ Osobowość na stronie Simologia mówi każdą parę cech z jej wartością; Ent
 |---|---|
 | Control+1 do Control+9 | Wybiera od pierwszego do dziewiątego Sima z rodziny. |
 | Control+E | Wybrany Sim w jednym zdaniu: gdzie jest, co robi, pilne potrzeby. Także to, czy jest mu za zimno albo za gorąco. |
-| Control+Shift+E | Jak wygląda Sim: wiek, włosy, skóra, oczy, okulary, ciało i strój, słowami gry. Sim w fokusie wśród rzeczy parceli, w przeciwnym razie wybrany. Szczegóły Sima (Control+Strzałka w górę na nim) też to mówią. |
+| Control+Shift+E | Jak wygląda Sim: wiek, włosy, skóra, oczy, okulary, ciało i strój, słowami gry. Sim w fokusie wśród rzeczy parceli, w przeciwnym razie wybrany; w Stwórz Sima tworzony Sim. Szczegóły Sima (Control+Strzałka w górę na nim) też to mówią. |
 | Control+Shift+A | Co robi teraz ciało Sima, opisane na podstawie animacji, które odtwarza gra: ruchy w bezczynności, reakcje i sposoby robienia rzeczy, które dają grze urok. Sim w fokusie wśród rzeczy parceli, w przeciwnym razie wybrany. |
 | Control+T | Mówi każdą nową godzinę zegara („jest 14:00”) albo przestaje. Przydatne przy największej prędkości. |
 | Control+Shift+F | Kamera śledzi wybranego Sima albo jest swobodna. |
@@ -364,6 +383,6 @@ Klawisze, które je zmieniają, od razu je zapisują.
 
 ## Jeszcze nie gotowe
 
-Tapety, rysowane dachy i teren w trybie budowania; nazywanie pragnień i lęków, o których rozmawiają Simowie; nazwy głów, fryzur i ubrań w Stwórz Sima;
+Tapety, rysowane dachy i teren w trybie budowania; nazywanie pragnień i lęków, o których rozmawiają Simowie;
 własne ekrany dodatków (studia, nocne życie, biznes, pory roku, wakacje, mieszkania, magia) są na
 razie odczytywane tylko przez ogólną nawigację.

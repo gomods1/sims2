@@ -15,6 +15,10 @@ Ptr InputRoot();
 // right (NAVIGATION.md: position never groups nor orders the groups).
 std::vector<Group> Collect(Ptr root);
 
+// A face page slider's value in words: an adjustment's "plus 30 of 100" / "neutral" / "minus 30
+// of 100" (0 is the face as its shape made it), a ready-made shape's "40 percent"; empty if none.
+std::string FaceSliderValue(Ptr slider);
+
 // The entries of an interaction (pie) menu window, in the game's order.
 Group PieGroup(Ptr menu);
 

@@ -511,7 +511,57 @@ lot loaded holds 0 in its own +0x2f4 (its parts point at it) until the lot loads
 - No panel procs: containers keep design-time English captions ('Name / Genetics Step 1', 'Age',
   'Gender', 'full wizard', 'TAE Aspirations', 'Zodiac', 'CAS PUC', 'CreateSim Controls').
 - Heads, hair, clothes: `cGZWinGrid` cells of buttons captioned with resource keys
-  ('ac598eac-7f61f940-1'); no names.
+  ('ac598eac-7f61f940-1': type-group-instance in hex). The game has no names for them; the key's
+  property set says what it is (`game::CasPropertySet`, the Catalog\Skins and Catalog\Bins packages
+  of every pack, binary CPF 0xCBE750E0: u16 version, u32 count, then type, name, value; value types
+  0x0B8BEA18 string, 0xEB61E4F7 uint, 0x0C264712 int, 0xABC78708 float, 0xCBA908E1 bool; some are
+  XML). Types: 0xAC598EAC face templates (the heads grid: `haircolor`, `eyecolor`, `skincolor`),
+  0xEBCF3E27 "skin" sets (`name` "afhairshortgel_black", `outfit` 1 hair 2 face 4 top 8 body 0x10
+  bottom, `hairtone`, `category`, `age`, `gender`), 0x2C1FD8A1 texture overlays (`subtype` 0 beard,
+  1 eyebrows, 2 lipstick, 3 eye colour, 4 costume makeup, 6 blush, 7 eyeshadow), 0x0C1FE246 mesh
+  overlays (5 glasses, 8 jewelry), 0x8C93E35C face archetypes. Hair tones are GUIDs
+  0000000n-0000-...: 1 black, 2 brown, 3 blond, 4 red, 5 grey, 6 other; skin tones 1 light,
+  2 medium, 3 medium dark, 4 dark; eye colours are the overlays' families: 32dee745 dark brown,
+  2d6839c5 dark blue, 0758508c grey, 51c4a750 green, e43f3360 light blue (CAS STR# 0x87 12-16).
+  Internal names: age (a c t y e p b u) and gender (f m u), the part, the style, then "_colour";
+  `tools/cas_words.tsv` lists the sub-words the mod speaks. 0x0C93E3DE face modifiers: `name`
+  ("Eyes Up Down", `tools/cas_modifiers.tsv`), `groupindex` (0 face, 1 brow, 2 eyes, 3 nose,
+  4 mouth, 5 jaw; pets' up to 9), `negativelimit`/`positivelimit` -1.5..1.5, `image0id`/`image1id`
+  (the two ends' pictures). Archetypes' names are codes ("afarchcaus_caus").
+- Face page (UI 0xcb980e82): parts are `GZWinFlatRect`s captioned 'Hair', 'Full Face', 'Eye',
+  'Brow', 'Nose', 'Mouth', with the heading text (captionres 0x7f549c7f) beside an "archetype
+  component" grid (cells UI 0xcb980e51: a button and a hidden `GZWinSlider` "inc. slider") and a
+  "modifier component" grid (cells UI 0xcb980e52: two buttons, a `GZWinSlider`); the eye page adds
+  "eye color overlays component". Step 1 (UI 0xcb980e81): skin swatches captioned with tone ids
+  0000000n-0000-... and tooltip "Skin Tone".
+- Face archetypes (static, verified 2026-12-02; `tools/cas_archetypes.py` describes them into
+  `tools/cas_archetypes.tsv`): an archetype's or modifier's 3IDR (0xAC506764, same group and
+  instance; version 2 refs are type, group, instance, instance_hi) points at a SHPE in
+  `Base\TSData\Res\Sims3D\CASFace.package` (lycans and bigfoot: EP4 / EP6 `TSData\Res\3D`), which
+  names its GMND "afArchCaus_tslocator_gmnd"; the GMDC has the same name with "_gmdc". GMDC v4:
+  elements (u32 vertex count, identity, repetition, block format, set format, byte length, data,
+  u32 + u16 items), then links (u32 + u16 element indices, u32 vertex count, u32 active, three
+  alias lists u32 + u16): each link is one vertex list. 0x5B830781 positions, 0xBB8307AB UVs;
+  x left-right, +y forward, z up. The face is a 464-vertex skin shared by every human age (adults
+  add 57 teeth vertices; the order differs between meshes: match by UV). Modifier meshes
+  ("uuModNoseNarrWide", adult, unisex) are the face at the slider's first-named end; the
+  per-vertex median of all of them is the plain face. Neutral faces (0x6C93B566 "afFace") point
+  at `afFace_tslocator_gmdc` in `Sims03.package` (521 vertices, af 571). Lycan and bigfoot
+  archetype meshes link positions without UVs (463 vertices): no vertex match. The face page's
+  grids: kCAFArchetypeRegionMask "" (whole face), "brow", "eyes;cheekbones", "nose",
+  "mouth;cheek", "jaw"; bins archetypes_0face ... archetypes_5chin.
+- Face templates (the heads grid, static, verified 2026-12-07; `tools/cas_heads.py` writes
+  `nav/cas_heads_data.h`): only in Base, EP1 and EP2 `Catalog\Bins\globalcatbin.bundle.package`
+  (416 human ones), everything in the template's own group. The CPF's `lk<n>` / `ls<n>` /
+  `le<n>_<k>` are part keys (0x10000 | outfit bit: 1 hair, 2 face, 8 body; 0x800000 | bit the
+  CASIE_ naked defaults), counts and indices into the 3IDR: 0xE519C933 nodes and 0xEBCF3E27
+  skins (the catalogue hair style, the template's own face skin instance 1, and 2 when it wears a
+  mesh accessory). **No archetype or modifier refs, no weights: the face is baked** in a GMDC
+  "#0x<group>!age<n>_0_gmdc" (the 464-vertex skin, 521 with teeth; matched by UV like the
+  archetypes; its GMND names the stock face "afFace", which gives age and gender). Other GMNDs are
+  mesh accessories ("amAccessoryEyeglassesThinRims", "amFaceMustacheHandlebar"). The face TXMT
+  (0x49596978) lists the textures composited (skin, eyes, overlays) and "cafOverlay<n>%<family>,":
+  eyebrows first, then eye colour, lipstick, blush, eyeshadow, beard or stubble.
 - Personality: `cTSWinProcStepFillBar` procs ('nice', 'playful', 'active', 'outgoing', 'sloppy
   neat', 'total'): +0x6c value (100 a point), +0x74 max (1000), +0x80 steps (10); the proc's +8
   interface slot 8 is SetValue(value, notify, 0) (what its step message calls); the 'total' bar's
@@ -539,6 +589,39 @@ lot loaded holds 0 in its own +0x2f4 (its parts point at it) until the lot loads
   0xa07c6c61 (and 0xa07c6bb6 for the dialog) reads the pet's person data 199 bitfield: for pair i
   it shows mark 1 when bit 2i is set (the left trait), 3 when bit 2i+1 is set (the right one),
   2 for neither (between). The zodiac button 0x1007 carries the star sign in its tooltip.
+- Face sliders (static analysis 2026-12-07 of the `.text` decrypted from the installed exe's
+  SteamStub header, v3.1: header at the entry point - 0xf0, XOR-chained; AES-256 key +0x58, IV
+  +0x78 (decrypted in ECB), the 16 stolen bytes +0x88 put before `.text`, then CBC. **Not yet seen
+  live.**)
+  - `cGZWinSlider` (vtable 0xa0e5734c; `cIGZWinSlider` iid 0x21325207 at +0xf8, vtable 0xa0e5761c):
+    window +0x100 min, +0x104 max (ints), +0x108 position (float 0..1), +0x12c a re-entry byte
+    (not a proc). Interface slots: 4 GetValue 0xa0957fa3 ((max - min) * pos + 0.5, + min),
+    5 SetValue(int) 0xa0958268 (clamps, redraws, sends {3, 0x887113a3, id, 0} to window +0x5c
+    through window slot 166 -> the target's slot 3, at once), 6/7 Set/GetMin, 8/9 Set/GetMax.
+    Window slot 178 0xa09581da sets the position (float) the same way; slot 157 (mouse up)
+    0xa0957e90 sets it, then sends 0x887113a4 (released).
+  - Fine adjustments (UI 0xcb980e52 "kModifierThumbnailScript", made by 0xa05f805f, called from
+    0xa05f7e59): the cell's caption (and its buttons') is the modifier's key; child 3 the slider,
+    min -100 max 100; children 1 and 2 the end buttons (swapped when the modifier is "Reversed in
+    UI", page +0x329), each with the tooltip of its end's catalog name (0xa074e83d, when it has
+    one). The value maps the adjustment's float through 0xa074c358: each side scaled apart
+    (v / pos-limit * 100, v / neg-limit * -100), so **0 is always the face as shaped**; limits
+    default -1.5 / 1.5 (page +0x298 / +0x29c) unless the modifier gives them. The page's handler
+    0xa05f84f5: 0x887113a3 -> 0xa05f88e7 (+0x328 = 0, reads the slider into +0x2a0..+0x2a8, the
+    adjustment's value into entry +0x18), 0x887113a4 -> +0x328 = 1 and its +0x184 object's slots
+    0x3c(1), 0x48(1). The end buttons (0xa05f85c8, flags 0x10000 / 0x100000) add -0.15 / +0.15
+    to the adjustment and call SetValue (10 of 100 on a -1.5..1.5 one).
+  - Ready-made shapes (UI 0xcb980e51 "kArchetypeThumbnailScript", 0xa05f50ec): child 3 the hidden
+    "inc. slider", 0..100, the shape's weight 0..1 (0xa0624359, linear). A click on the shape
+    (0xa05f5664) aims at its weight + 0.1 (0xa0da74f0) and animates (+0x2f0 = 1); the page's
+    0x887113a3 (handler 0xa05f55b0 -> 0xa05f604e) takes the slider's value as the target
+    (+0x2bc), animating when the cell id has the bits 0x77000000.
+  - The mod (`game::Slider` / `SetSlider`, `nav/collect.cpp` Grid): an adjustment cell is one
+    slider item in place of its end buttons ("Écartement des yeux, glissière, plus 30 sur 100");
+    a shape's button says its weight when above 0 ("40 pour cent") and Left/Right set its slider.
+    SetSlider calls SetValue then sends the release, as a drag does. To check live: the value
+    read matches the screen, the face changes and stays (the release), Shift steps, a shape's
+    hidden slider follows its clicks and moving it reshapes the face; Create a Pet's cells.
 
 ## List boxes
 

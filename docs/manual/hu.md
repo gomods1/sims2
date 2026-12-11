@@ -54,7 +54,7 @@ A vezérlők a nevük után elmondják, mik ők, ahogy egy képernyőolvasó: "E
 "Beállítások, gomb, kiválasztva", "Félénk – Barátságos, csúszka, 6 / 10".
 
 - **Csúszkák** (a személyiség a Sim készítése képernyőn): a Balra és a Jobbra nyíl változtatja az értéket, és
-  elmondja a maradék pontokat.
+  elmondja a maradék pontokat. A Home és az End a végeire viszi. A Sim készítése és a Kisállat készítése arcoldalán minden finomhangolás egy csúszka, amelyet semlegesként vagy plusz, illetve mínusz értékként mond a 100-ból (a Shift a nyilakkal nagyobbat lép); egy kész forma elmondja, mennyire érvényesül, és a Balra és Jobbra nyíl ezt is változtatja.
 - **Szövegmezők** (a családok és a Simek neve, a csalókonzol): lépj a mezőre a nyilakkal, és
   gépelj: a mező megkapja a billentyűzetet, amint rajta van a fókusz. Minden betűt visszamond, a
   Backspace pedig elmondja, mit töröl. A Balra és a Jobbra nyíl, a Home és az End mozog a mezőben,
@@ -100,8 +100,28 @@ A Család készítése, a Sim készítése és a Háziállat készítése ugyano
 képernyő:
 
 - Írd be a család nevét és minden Sim nevét a szövegmezőikbe.
-- Életkor, nem, bőr, alkat, valamint a fejek, frizurák és ruhák rácsai ("3 / 6"; a háziállatok
-  fajtái névvel).
+- Életkor, nem, bőr, alkat, valamint a fejek, frizurák, ruhák, smink és kiegészítők rácsai ("3 / 6"; a háziállatok
+  fajtái névvel). Minden bélyegkép le van írva: a fej a haj, a szem és a bőr színével ("Fekete haj,
+  Szemszín: Barna, Bőrtónus: sötét, 2 / 12"), a frizurák, ruhák és a többi először a stílusukkal, a színük külön
+  ("lapos copfok, hosszú, Vörös haj", "vastag, szín: fekete", "póló, rövid ujjú, szín: szürke"). A szavak a játék saját
+  elnevezéseiből jönnek, ezért néhánynak csak színe van, vagy semmi.
+  A bőrminták megmondják a tónusukat ("Bőrtónus: világos"). Az 1. lépés két testalkata "Alkat: karcsú" és "Alkat: telt". A kiválasztott gomb csak annyit mond: "kiválasztva".
+- **Az arcoldal**: minden résznek (szemöldök, szem, orr, száj, állkapocs, az egész arc) van egy csoportja kész formákból, amelyeket a számuk különböztet meg, és egy csoportja finom beállításokból, mindegyik névvel ("orr szélessége", "szem, feljebb vagy lejjebb") és bal és jobb véggel.
+- **Control+Shift+E** megmondja a készülő Sim vagy háziállat eddigi összes választását. Minden választás után egy pillanattal a kiválasztott részt egészében mondja, a színét és az alakját együtt (a hajszínt a frizurával, a szemszínt a szem alakjával).
+- **A hajoldal** három külön csoportból áll: hajszín (fekete, barna, szőke, vörös, egyéni), frizurák (a rács; minden frizura le van írva, a színét a végén mondja) és ruhák (a ruhalapok és a gomb, amely minden ruhához beállítja a hajat).
+- **Lépések**: a Sim készítése egy másik lépésére lépve először a nevét mondja ("3. lépés: Haj és arc").
+- **Rácsok**: a Fel és a Le bélyegképenként halad, a Balra és a Jobbra nyíl lapozza a rács oldalát ("2. oldal, 5-ből" és az új oldal első bélyegképe). A Tab egy csoportba azon áll meg, ami ott ki van választva.
+- **Control+F** megkeres egy szavakkal mutatott választást: írj be egy színt vagy stílust ("piros", "göndör"), a nyilak végigmennek a találatokon, az Enter választ, az Escape visszavisz. Csak a látható oldalon keres.
+- **Kész** egyszer figyelmeztet, ha a keresztnév üres, vagy maradt személyiségpont; az Enter még egyszer mégis befejezi.
+- **A Háziállat készítése** ugyanígy működik. A szőrzetet, a színeket, a jegyeket, a szőrdíszeket
+  és a nyakörveket a nevük alapján mondja ("bozontos szőr, cirmos", "uszkár nyírás, fehér"), a
+  kész formákat a típusuk alapján ("lógó fül, vizsla típus"), az egyes beállításokat pedig
+  aszerint, hogy mit tesznek ("hosszabb orr", "lógó ajkak"). A jegy megmondja, hol van
+  ("zokni, elöl balra", "hát, lágy szél, nagy méret"), a nyakörv a mintáját és a színét
+  ("csontok, szín: fekete"), a fül és a farok az alakját ("a hátra felkunkorodó farok"). A szőrzet
+  oldalán a rétegek külön csoportot alkotnak: az Enter egy rétegen kiválasztja azt, utána a színek
+  és a jegyek rácsai ezt a réteget változtatják, a réteg átlátszatlansága pedig csúszka (a Balra
+  és a Jobbra nyíl).
 - **Személyiség**: a Balra és a Jobbra nyíl hozzáad vagy elvesz egy pontot minden
   tulajdonságpárból ("6 / 10, 4 pont maradt").
 - A törekvés, a csillagjegy és a vonzerők gombok. Minden csillagjegy a részletek pufferbe teszi a leírását, azokkal a jegyekkel együtt, amelyekkel kijön, és azokkal, amelyekkel nem. Minden hely megmondja, hogy vonzerő vagy taszító, aztán a benne lévő tulajdonságot, vagy hogy „üres”.
@@ -146,7 +166,7 @@ A Simológia oldal Személyiség része minden tulajdonságpárt az értékével
 |---|---|
 | Control+1 – Control+9 | A család első–kilencedik Simjének kiválasztása. |
 | Control+E | A kiválasztott Sim egy sorban: hol van, mit csinál, sürgős szükségletek. Azt is, ha túl hideg vagy túl meleg van neki. |
-| Control+Shift+E | Hogy néz ki egy Sim: kor, haj, bőr, szem, szemüveg, test és ruha, a játék szavaival. A telek dolgai között fókuszban lévő Sim, különben a kiválasztott. A Sim részletei (Control+Fel nyíl rajta) is elmondják. |
+| Control+Shift+E | Hogy néz ki egy Sim: kor, haj, bőr, szem, szemüveg, test és ruha, a játék szavaival. A telek dolgai között fókuszban lévő Sim, különben a kiválasztott; a Sim készítése képernyőn a készülő Sim. A Sim részletei (Control+Fel nyíl rajta) is elmondják. |
 | Control+Shift+A | Mit csinál most egy Sim teste, a játék által lejátszott animációk alapján leírva: az üresjárati mozdulatok, a reakciók és a dolgok elvégzésének módjai, amelyek a játék varázsát adják. A telek dolgai között fókuszban lévő Sim, különben a kiválasztott. |
 | Control+T | Bemondja az óra minden új óráját („14:00 van”), vagy abbahagyja. Hasznos a legnagyobb sebességnél. |
 | Control+Shift+F | A kamera követi a kiválasztott Simet, vagy szabad marad. |
@@ -371,6 +391,5 @@ A mod beállításai a játék mappájában lévő `Sims2Access\Sims2Access.ini`
 
 ## Még nincs kész
 
-Tapéták, rajzolt tetők és terep építés módban; azoknak a vágyaknak és félelmeknek a megnevezése, amelyekről a Simek beszélnek; a Sim készítése fejeinek, frizuráinak és ruháinak
-neve; a kiegészítők saját képernyőit (egyetem, éjszakai élet, vállalkozás, évszakok, nyaralás,
+Tapéták, rajzolt tetők és terep építés módban; azoknak a vágyaknak és félelmeknek a megnevezése, amelyekről a Simek beszélnek; a kiegészítők saját képernyőit (egyetem, éjszakai élet, vállalkozás, évszakok, nyaralás,
 bérlakások, varázslat) egyelőre csak az általános navigáció olvassa.

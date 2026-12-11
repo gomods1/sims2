@@ -37,7 +37,7 @@ Ogni schermata, finestra di dialogo, pannello e modalità funziona allo stesso m
 
 I controlli dicono che cosa sono dopo il loro nome, come fa uno screen reader: "Accetta, pulsante", "Opzioni, pulsante, selezionato", "da Timido a Estroverso, cursore, 6 di 10".
 
-- **Cursori** (la personalità in Crea un Sim): freccia sinistra e freccia destra cambiano il valore e dicono i punti rimasti.
+- **Cursori** (la personalità in Crea un Sim): freccia sinistra e freccia destra cambiano il valore e dicono i punti rimasti. Inizio e Fine lo portano agli estremi. Nella pagina del viso di Crea un Sim e Crea un animale, ogni regolazione fine è un cursore, detto neutro, o più o meno su 100 (Maiusc con freccia sinistra e destra fa passi più grandi); una forma predefinita dice quanto è applicata, e freccia sinistra e destra cambiano anche questo.
 - **Campi di testo** (nomi delle famiglie e dei Sim, la console dei trucchi): vai sul campo con le frecce e scrivi: riceve la tastiera appena la selezione è su di esso. Ogni lettera viene ripetuta, e Backspace dice cosa cancella. Freccia sinistra, freccia destra, Inizio e Fine si spostano nel campo e dicono il carattere che c'è; Canc dice il carattere che toglie.
 - **Elementi di sola lettura** che il gioco spiega al passaggio del mouse (un'abilità, un interesse, un settore lavorativo): Invio legge la spiegazione.
 - **I controlli disattivati** dicono "non disponibile" e non si attivano.
@@ -72,7 +72,21 @@ Per far traslocare una famiglia, premi il pulsante del trasloco nel pannello del
 Crea una famiglia, Crea un Sim e Crea un animale sono gruppi come qualsiasi schermata:
 
 - Scrivi il cognome della famiglia e i nomi di ogni Sim nei loro campi di testo.
-- Età, sesso, carnagione, corporatura e le griglie di teste, acconciature e vestiti ("3 di 6"; le razze degli animali per nome).
+- Età, sesso, carnagione, corporatura e le griglie di teste, acconciature, vestiti, trucco e accessori ("3 di 6";
+  le razze degli animali per nome). Ogni miniatura è descritta: una testa dal colore di capelli,
+  occhi e pelle ("Capelli neri, Colore degli occhi: Marroni, Tono della pelle: scuro, 2 di 12"),
+  acconciature, vestiti e il resto prima dal loro stile e poi dal colore a parte ("trecce aderenti, lunghi, Capelli
+  rossi", "folte, colore: nero", "maglietta, maniche corte, colore: grigio"). Le parole vengono dai nomi che il gioco stesso dà
+  loro, quindi alcune hanno solo un colore o niente.
+  I campioni di pelle dicono il loro tono ("Tono della pelle: chiaro"). Le due corporature del passo 1 si chiamano "Forma fisica: snello" e "Forma fisica: robusto". Un pulsante scelto si dice solo "selezionato".
+- **La pagina del viso**: ogni parte (sopracciglia, occhi, naso, bocca, mascella, tutto il viso) ha un gruppo di forme già pronte, distinte dal numero, e un gruppo di regolazioni fini, ciascuna con il suo nome ("larghezza del naso", "occhi, più in alto o più in basso") e con la sua estremità sinistra e destra.
+- **Control+Maiusc+E** dice tutte le scelte fatte finora per il Sim o l'animale che si sta creando. Dopo ogni scelta, un attimo più tardi, la parte scelta viene detta intera, colore e forma insieme (il colore dei capelli con l'acconciatura, il colore degli occhi con la forma degli occhi).
+- **La pagina dei capelli** ha tre gruppi separati: colore dei capelli (nero, castano, biondo, rosso, personalizzato), acconciature (la griglia; ogni acconciatura è descritta e il suo colore detto alla fine) e abiti (le schede degli abiti e il pulsante che imposta i capelli per ogni abito).
+- **Passi**: andare a un altro passo di Crea un Sim dice prima il suo nome ("Passo 3: Capelli e viso").
+- **Griglie**: Su e Giù vanno miniatura per miniatura, freccia sinistra e freccia destra girano la pagina della griglia ("pagina 2 di 5" e la prima miniatura della nuova pagina). Tab dentro un gruppo arriva su ciò che vi è scelto.
+- **Control+F** trova una scelta mostrata a parole: digita un colore o uno stile ("rosso", "ricci"), le frecce scorrono i risultati, Invio sceglie, Esc torna indietro. Si cerca solo nella pagina mostrata.
+- **Fatto** avvisa una volta quando il nome è vuoto o restano punti della personalità; Invio di nuovo termina comunque.
+- **Crea un animale** funziona allo stesso modo. Mantelli, colori, marcature, accessori per il pelo e collari sono descritti dai loro nomi ("mantello arruffato, tigrato", "taglio da barboncino, bianco"), le forme già pronte dal loro tipo ("orecchie pendenti, tipo segugio") e ogni regolazione da ciò che fa ("muso più lungo", "labbra pendenti"). Una marcatura dice dove si trova ("calzino, anteriore sinistra", "dorso, bordo morbido, dimensione grande"), un collare il suo disegno e il suo colore ("ossa, colore: nero"), le orecchie e le code la loro forma ("coda arricciata sulla schiena"). Nella pagina del mantello gli strati formano un gruppo a parte: Invio su uno strato lo seleziona, poi le griglie dei colori e delle marcature cambiano quello strato, e l'opacità dello strato è un cursore (freccia sinistra e freccia destra).
 - **Personalità**: freccia sinistra e freccia destra aggiungono o tolgono un punto a ogni coppia di tratti ("6 di 10, 4 punti rimasti").
 - L'aspirazione, il segno zodiacale e le attrazioni sono pulsanti. Ogni segno zodiacale mette la sua descrizione nel buffer dei dettagli, con i segni con cui va d'accordo e quelli con cui no. Ogni casella dice se è un'attrazione o la repulsione, poi il tratto che contiene, o "vuoto".
 - **L'albero genealogico** (Relazioni familiari): Invio su un Sim lo prende, Invio su un altro Sim li unisce (il gioco chiede poi che parentela hanno), Invio sullo stesso Sim lo posa.
@@ -111,7 +125,7 @@ La Personalità della pagina Simologia dice ogni coppia di tratti con il suo val
 |---|---|
 | Da Control+1 a Control+9 | Seleziona dal primo al nono Sim della famiglia. |
 | Control+E | Il Sim selezionato in una frase: dove si trova, cosa sta facendo, bisogni urgenti. Anche se ha troppo freddo o troppo caldo. |
-| Control+Maiusc+E | Com'è fatto un Sim: età, capelli, pelle, occhi, occhiali, corpo e abito, con le parole del gioco. Il Sim selezionato tra le cose del lotto, altrimenti quello attivo. Anche i dettagli di un Sim (Control+Freccia su su di lui) lo dicono. |
+| Control+Maiusc+E | Com'è fatto un Sim: età, capelli, pelle, occhi, occhiali, corpo e abito, con le parole del gioco. Il Sim selezionato tra le cose del lotto, altrimenti quello attivo; in Crea un Sim, il Sim che si sta creando. Anche i dettagli di un Sim (Control+Freccia su su di lui) lo dicono. |
 | Control+Maiusc+A | Cosa sta facendo ora il corpo di un Sim, descritto dalle animazioni che il gioco gli fa eseguire: le pause, le reazioni e i modi di fare le cose che danno fascino al gioco. Il Sim selezionato tra le cose del lotto, altrimenti quello attivo. |
 | Control+T | Annuncia ogni nuova ora dell'orologio («sono le 14:00»), o smette. Utile alla velocità massima. |
 | Control+Maiusc+F | La telecamera segue il Sim selezionato, o resta libera. |
@@ -302,4 +316,4 @@ Le impostazioni della mod sono in `Sims2Access\Sims2Access.ini` nella cartella d
 
 ## Non ancora fatto
 
-La carta da parati, i tetti disegnati e il terreno in modalità Costruisci; dare un nome ai desideri e ai timori di cui parlano i Sim; i nomi di teste, acconciature e vestiti in Crea un Sim; le schermate proprie delle espansioni (università, vita notturna, attività commerciali, stagioni, vacanze, appartamenti, magia) per ora sono lette solo dalla navigazione generica.
+La carta da parati, i tetti disegnati e il terreno in modalità Costruisci; dare un nome ai desideri e ai timori di cui parlano i Sim; le schermate proprie delle espansioni (università, vita notturna, attività commerciali, stagioni, vacanze, appartamenti, magia) per ora sono lette solo dalla navigazione generica.

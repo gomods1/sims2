@@ -60,6 +60,9 @@ void SayLayout(int x, int y, int level);
 // Ctrl+Shift+E: "Ana Contreras: Adulto, Mujer, Cabello rubio, ..., Ropa: Cotidiano".
 std::string SimAnimationLine(int objectId);  // "Carlos: bed relax": what its body is doing (the game's animations)
 std::string SimLookLine(int objectId);  // "3 tiles north" from the selected Sim
+// Create a Sim (or a Pet) is up, and the Sim being made there (0 when none is found).
+bool CreateASimActive();
+int CreateASimSimId();
 void Tick();  // says when an object's interaction menu did not open (it has none now)
 
 // A thing's name as the lists say it (a Sim's full name, an object's catalog name).

@@ -43,6 +43,10 @@ struct Item {
     int step = 0, steps = 0;  // Role::Slider
     bool on = false;          // Role::ListRow: selected
     bool buyObject = false;   // Role::Product: an object (placed with nav::placement), not a wall or floor
+    Ptr grid = 0;             // a thumbnail of a cGZWinGrid (Create a Sim): the grid, for its pages
+    std::string choice;       // a thumbnail's words without its position (nav/cas_choices.h)
+    Ptr slider = 0;           // Create a Sim's face page: the cell's cGZWinSlider (an adjustment's,
+                              // or a ready-made shape's hidden one): Left/Right change it
     RECT rect = {};      // main window coordinates
     int number = 0;      // Role::Lot: the lot id
     int family = 0;      // Role::Lot: the family living there (its id), 0 when none

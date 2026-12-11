@@ -273,7 +273,11 @@ Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARG
     railing, door or window (panned and pitched by side), stairs, a Sim or object, a slope, a room
     change, the lot's edge, fits / does not fit. Ctrl+Shift+S off/on (`[mod] cues`, `cue_volume`).
     Read from the world database (`game/lotgrid.cpp`, STRUCTS.md "The lot grid").
-  - Sliders (Create a Sim's personality): Left/Right change them, with the points left.
+  - Sliders (Create a Sim's personality): Left/Right change them, with the points left; Home/End
+    their ends. Create a Sim / Pet's face sliders (`cGZWinSlider`, 2026-12-07, static RE, not
+    seen live; STRUCTS.md "Face sliders"): an adjustment is one slider item, -100..100 said
+    "neutre" / "plus 30 sur 100", Left/Right 10, Shift 25; a ready-made shape says its weight
+    and Left/Right move its hidden "inc. slider" (`game::SetSlider`: SetValue, then the release).
   - Neighborhood: choose a family in the family bin (F1 panel), then Enter on a lot in the lots
     list: the game asks whether to move the family in and at what cost.
   - Build mode (`nav/build.cpp`): Enter on a wall, floor, foundation or pool style starts a cursor;
@@ -290,6 +294,25 @@ Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARG
     `!animkeys <in> <out>`). The descriptions serve both mods: `tools/anim_keys.py` (collect, chunks,
     tchunks, status, merge: merge also writes the Sims 1 mod's `mod/anims`), style in
     `tools/anim_style.md`; work files (game names) only in `extracted/anims`.
+  - Create a Sim's thumbnails (2026-12-02, the player's wish: the Sims 1 mod describes its heads
+    and bodies): each grid button's caption is a resource key, `nav/cas_words.cpp` reads its
+    property set (`game::CasPropertySet`, STRUCTS.md "Create a Sim") and says a head's hair, eye
+    and skin colours in the game's words, an item's style and colours from its internal name cut
+    into the words of `tools/cas_words.tsv` (`python tools/cas_words.py` writes
+    `nav/cas_words_data.h`; `--check`). Tried outside the game on the packages, not yet heard live.
+    The face page's fine adjustments are named from `tools/cas_modifiers.tsv` (same script), each
+    end button with its end; its groups "<part>: ready-made shapes / fine adjustments", the part
+    named by its tab's tooltip (`nav/describe.cpp` FacePartName). Every "... component" window of
+    Create a Sim / Pet is a group of its own (`collect.cpp` GroupOf: the wrapper test, made on the
+    controls shown, had merged the shapes and adjustments with the whole face page until a choice,
+    2026-12-07); a bin's collections are one group (`CollectionsKey`); skin swatches say their tone; Ctrl+Shift+E in Create a Sim reads the Sim
+    being made (`world::CreateASimSimId`, hypothesis). Not seen live (ROADMAP.md).
+    Also (`nav/navigator.cpp`, not seen live): a new wizard step is said first (`WizardStep`: the
+    "full wizard" container's pressed button); Left/Right turn a grid's page through the buttons
+    level with it (`GridPageButton`, "page 2 of 5" from the scroll bar under it, `GridPageLine`,
+    logged); Tab lands on the chosen toggle (`ChosenOrFirst`); the Sim's looks are said 0.9 s after
+    a choice; Ctrl+F searches the choices shown (`g_find.screen`); "DONE!" warns once about an
+    empty first name or personality points left (`CasDoneWarnings`).
   - Ported 2026-11-07 from the Sims 1 mod's tester feedback (keys in `docs/manual/en.md`; the RE in
     STRUCTS.md "Routing slots", "Looks", "Job panel", "Camera"; verified live on the Contreras lot
     unless said): the map's comma / period layers (everything, objects, floors, walls, rooms;

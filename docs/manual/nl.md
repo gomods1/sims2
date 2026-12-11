@@ -37,7 +37,7 @@ Elk scherm, dialoogvenster, paneel en elke modus werkt op dezelfde manier. Je ga
 
 Bedieningselementen zeggen na hun naam wat ze zijn, zoals een schermlezer dat doet: "Accepteren, knop", "Opties, knop, geselecteerd", "Verlegen tot Spontaan, schuifregelaar, 6 van 10".
 
-- **Schuifregelaars** (de persoonlijkheid in Sim creëren): pijl links en pijl rechts veranderen de waarde en noemen de punten die over zijn.
+- **Schuifregelaars** (de persoonlijkheid in Sim creëren): pijl links en pijl rechts veranderen de waarde en noemen de punten die over zijn. Home en End gaan naar de uiteinden. Op de gezichtspagina van Sim creëren en Huisdier creëren is elke fijne aanpassing één schuifregelaar, genoemd als neutraal, of plus of min van 100 (Shift met pijl links en rechts neemt grotere stappen); een kant-en-klare vorm zegt hoeveel ervan wordt toegepast, en pijl links en rechts veranderen dat ook.
 - **Tekstvelden** (namen van families en Sims, de cheatconsole): ga met de pijltjes naar het veld en typ: het krijgt het toetsenbord zodra de focus erop staat. Elke letter wordt herhaald, en Backspace zegt wat hij wist. Pijl links, pijl rechts, Home en End bewegen in het veld en noemen het teken daar; Delete noemt het teken dat hij verwijdert.
 - **Alleen-lezen items** die het spel uitlegt als je eroverheen beweegt (een vaardigheid, een interesse, een beroepsveld): Enter spreekt de uitleg uit.
 - **Uitgeschakelde bedieningselementen** zeggen "niet beschikbaar" en worden niet geactiveerd.
@@ -72,7 +72,20 @@ Om een gezin te laten vertrekken, druk op de verhuisknop in het gezinnenpaneel, 
 Familie creëren, Sim creëren en Huisdier creëren zijn groepen zoals elk scherm:
 
 - Typ de familienaam en de namen van elke Sim in hun tekstvelden.
-- Leeftijd, geslacht, huid, lichaam en de rasters van hoofden, kapsels en kleding ("3 van 6"; huisdierrassen bij naam).
+- Leeftijd, geslacht, huid, lichaam en de rasters van hoofden, kapsels, kleding, make-up en accessoires ("3 van 6";
+  huisdierrassen bij naam). Elke miniatuur wordt beschreven: een hoofd met de kleur van haar,
+  ogen en huid ("Zwart haar, Oogkleur: Bruin, Huidtint: donker, 2 van 12"), kapsels, kleding en
+  de rest met eerst hun stijl en de kleur apart ("cornrows, lang, Rood haar", "dik, kleur: zwart", "T-shirt, korte mouwen, kleur: grijs").
+  De woorden komen uit de eigen namen van het spel, dus enkele hebben alleen een kleur of niets.
+  De huidstalen noemen hun tint ("Huidtint: licht"). De twee lichaamsvormen in stap 1 heten "Conditie: slank" en "Conditie: zwaar". Een gekozen knop wordt alleen "geselecteerd" genoemd.
+- **De gezichtspagina**: elk deel (wenkbrauw, ogen, neus, mond, kaak, het hele gezicht) heeft een groep kant-en-klare vormen, die je aan hun nummer herkent, en een groep fijne aanpassingen, elk met een naam ("neusbreedte", "ogen, hoger of lager") en met zijn linker- en rechtereinde.
+- **Ctrl+Shift+E** zegt alle keuzes die tot nu toe zijn gemaakt voor de Sim of het huisdier dat gemaakt wordt. Na elke keuze wordt even later het gekozen deel in zijn geheel gezegd, kleur en vorm samen (de haarkleur met het kapsel, de oogkleur met de vorm van de ogen).
+- **De haarpagina** heeft drie aparte groepen: haarkleur (zwart, bruin, blond, rood, eigen), kapsels (het raster; elk kapsel wordt beschreven, de kleur aan het eind gezegd) en outfits (de outfittabbladen en de knop die het haar per outfit instelt).
+- **Stappen**: naar een andere stap van Sim creëren gaan zegt eerst de naam ervan ("Stap 3: Haar en gezicht").
+- **Rasters**: Omhoog en Omlaag gaan miniatuur voor miniatuur, pijl links en pijl rechts bladeren de pagina van het raster om ("pagina 2 van 5" en de eerste miniatuur van de nieuwe pagina). Tab naar een groep komt uit op wat daar gekozen is.
+- **Ctrl+F** vindt een keuze die met woorden getoond wordt: typ een kleur of een stijl ("rood", "krullend"), de pijlen gaan door de resultaten, Enter kiest, Escape gaat terug. Alleen de getoonde pagina wordt doorzocht.
+- **Klaar** waarschuwt één keer als de voornaam leeg is of er persoonlijkheidspunten over zijn; nogmaals Enter rondt toch af.
+- **Huisdier creëren** werkt hetzelfde. Vachten, kleuren, tekening, vachtaccessoires en halsbanden worden beschreven met hun naam ("ruige vacht, tijgerstreep", "poedelknipbeurt, wit"), de kant-en-klare vormen met hun type ("hangoren, jachthondtype") en elke aanpassing met wat ze doet ("langere snuit", "hangende lippen"). Een tekening zegt waar ze ligt ("sok, voor links", "rug, zachte rand, grote maat"), een halsband zijn patroon en kleur ("botten, kleur: zwart"), de oren en staarten hun vorm ("staart gekruld over de rug"). Op de vachtpagina vormen de lagen een eigen groep: Enter op een laag selecteert die, daarna veranderen de kleuren- en tekeningroosters die laag, en de dekking van de laag is een schuifregelaar (pijl links en pijl rechts).
 - **Persoonlijkheid**: pijl links en pijl rechts geven of nemen een punt van elk paar eigenschappen ("6 van 10, nog 4 punten").
 - Wens, sterrenbeeld en chemiefactoren zijn knoppen. Elk sterrenbeeld zet zijn beschrijving in de detailsbuffer, met de sterrenbeelden waarmee het goed overweg kan en die waarmee niet. Elk vak zegt of het een aantrekkingsfactor of de afknapper is, dan de eigenschap erin, of "leeg".
 - **De stamboom** (Familierelaties): Enter op een Sim pakt hem op, Enter op een andere Sim verbindt ze (het spel vraagt dan hoe ze verwant zijn), Enter op dezelfde Sim legt hem weer neer.
@@ -111,7 +124,7 @@ De Persoonlijkheid op de pagina Simologie zegt elk paar eigenschappen met zijn w
 |---|---|
 | Ctrl+1 tot Ctrl+9 | De eerste tot negende Sim van het gezin selecteren. |
 | Ctrl+E | De gekozen Sim in één regel: waar, wat hij doet, dringende behoeften. Ook of hij het te koud of te warm heeft. |
-| Ctrl+Shift+E | Hoe een Sim eruitziet: leeftijd, haar, huid, ogen, bril, lichaam en kleding, in de woorden van het spel. De Sim met focus tussen de dingen van het kavel, anders de geselecteerde. De details van een Sim (Ctrl+Pijl omhoog erop) zeggen het ook. |
+| Ctrl+Shift+E | Hoe een Sim eruitziet: leeftijd, haar, huid, ogen, bril, lichaam en kleding, in de woorden van het spel. De Sim met focus tussen de dingen van het kavel, anders de geselecteerde; in Sim creëren de Sim die gemaakt wordt. De details van een Sim (Ctrl+Pijl omhoog erop) zeggen het ook. |
 | Ctrl+Shift+A | Wat het lichaam van een Sim nu doet, beschreven aan de hand van de animaties die het spel afspeelt: het wachten, de reacties en de manieren waarop ze iets doen die de charme van het spel zijn. De Sim met focus tussen de dingen van het perceel, anders de gekozen Sim. |
 | Ctrl+T | Zegt elk nieuw uur van de klok ("het is 14:00"), of stopt. Handig op de hoogste snelheid. |
 | Ctrl+Shift+F | De camera volgt de gekozen Sim, of blijft vrij. |
@@ -302,4 +315,4 @@ De instellingen van de mod staan in `Sims2Access\Sims2Access.ini` in de map van 
 
 ## Nog niet klaar
 
-Behang, getekende daken en terrein in de bouwmodus; de wensen en angsten benoemen waar Sims over praten; namen voor de hoofden, kapsels en kleding in Sim creëren; de eigen schermen van de uitbreidingen (studeren, nachtleven, bedrijven, seizoenen, vakanties, appartementen, magie) worden tot nu toe alleen door de algemene navigatie gelezen.
+Behang, getekende daken en terrein in de bouwmodus; de wensen en angsten benoemen waar Sims over praten; de eigen schermen van de uitbreidingen (studeren, nachtleven, bedrijven, seizoenen, vakanties, appartementen, magie) worden tot nu toe alleen door de algemene navigatie gelezen.

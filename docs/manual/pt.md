@@ -37,7 +37,7 @@ Toda tela, caixa de diálogo, painel e modo funciona do mesmo jeito. O que você
 
 Os controles dizem o que são depois do nome, como faz um leitor de tela: "Aceitar, botão", "Opções, botão, selecionado", "de Tímido a Extrovertido, controle deslizante, 6 de 10".
 
-- **Controles deslizantes** (a personalidade em Criar um Sim): Seta para a esquerda e Seta para a direita mudam o valor e dizem os pontos que restam.
+- **Controles deslizantes** (a personalidade em Criar um Sim): Seta para a esquerda e Seta para a direita mudam o valor e dizem os pontos que restam. Home e End o levam às pontas. Na página do rosto de Criar um Sim e Criar um animal, cada ajuste fino é um controle deslizante, lido como neutro, ou mais ou menos de 100 (Shift com as setas para a esquerda e para a direita dá passos maiores); uma forma pronta diz quanto dela é aplicado, e as setas também mudam isso.
 - **Campos de texto** (nomes de famílias e de Sims, o console de trapaças): vá até o campo com as setas e digite: ele recebe o teclado assim que a seleção está nele. Cada letra é repetida, e Backspace diz o que apaga. Seta para a esquerda, Seta para a direita, Home e End se movem no campo e dizem o caractere que está ali; Delete diz o caractere que remove.
 - **Itens somente leitura** que o jogo explica ao passar o mouse (uma habilidade, um interesse, uma área de carreira): Enter fala a explicação.
 - **Controles desativados** dizem "indisponível" e não são acionados.
@@ -72,7 +72,21 @@ Para mudar uma família para fora, pressione o botão de mudança do painel de f
 Criar uma Família, Criar um Sim e Criar um Animal são grupos como qualquer tela:
 
 - Digite o sobrenome da família e os nomes de cada Sim nos campos de texto.
-- Idade, sexo, pele, corpo e as grades de cabeças, cabelos e roupas ("3 de 6"; as raças dos animais pelo nome).
+- Idade, sexo, pele, corpo e as grades de cabeças, cabelos, roupas, maquiagem e acessórios ("3 de 6";
+  as raças dos animais pelo nome). Cada miniatura é descrita: uma cabeça pela cor do cabelo, dos
+  olhos e da pele ("Cabelo preto, Cor dos olhos: Castanhos, Tom de pele: escuro, 2 de 12"),
+  cabelos, roupas e o resto primeiro pelo estilo e pela cor à parte ("tranças coladas, comprido, Cabelo ruivo",
+  "grosso, cor: preto", "camiseta, mangas curtas, cor: cinza"). As palavras vêm dos nomes que o próprio jogo lhes dá, então
+  algumas têm só uma cor ou nada.
+  As amostras de pele dizem o seu tom ("Tom de pele: claro"). Os dois tipos de corpo do passo 1 chamam-se "Forma: magro" e "Forma: corpulento". Um botão escolhido é dito apenas "selecionado".
+- **A página do rosto**: cada parte (sobrancelha, olhos, nariz, boca, queixo, o rosto todo) tem um grupo de formas prontas, distinguidas pelo número, e um grupo de ajustes finos, cada um com seu nome ("largura do nariz", "olhos, mais alto ou mais baixo") e com a sua extremidade esquerda e direita.
+- **Control+Shift+E** diz todas as escolhas feitas até agora para o Sim ou o animal que está sendo criado. Depois de cada escolha, um instante mais tarde, a parte escolhida é dita inteira, cor e forma juntas (a cor do cabelo com o penteado, a cor dos olhos com o formato dos olhos).
+- **A página do cabelo** tem três grupos separados: cor do cabelo (preto, castanho, louro, ruivo, personalizado), penteados (a grade; cada penteado é descrito e a sua cor dita no fim) e roupas (as abas de roupa e o botão que define o cabelo de cada roupa).
+- **Etapas**: ir para outra etapa de Criar um Sim diz primeiro o nome dela ("Etapa 3: Cabelo e rosto").
+- **Grades**: Cima e Baixo vão miniatura por miniatura, Seta para a esquerda e Seta para a direita viram a página da grade ("página 2 de 5" e a primeira miniatura da nova página). Tab para dentro de um grupo cai no que está escolhido ali.
+- **Control+F** encontra uma escolha mostrada por palavras: digite uma cor ou um estilo ("vermelho", "cacheado"), as setas percorrem os resultados, Enter escolhe, Escape volta. Só a página mostrada é pesquisada.
+- **Concluído** avisa uma vez quando o primeiro nome está vazio ou sobram pontos de personalidade; Enter de novo termina mesmo assim.
+- **Criar um Animal** funciona do mesmo jeito. Pelagens, cores, marcas, acessórios de pelo e coleiras são descritos pelo nome ("pelo desgrenhado, tigrado", "tosa de poodle, branco"), as formas prontas pelo tipo ("orelhas caídas, tipo cão de caça") e cada ajuste pelo que faz ("focinho mais longo", "beiços caídos"). Uma marca diz onde fica ("meia, dianteira esquerda", "costas, borda suave, tamanho grande"), uma coleira seu desenho e sua cor ("ossos, cor: preto"), as orelhas e as caudas sua forma ("cauda enrolada sobre as costas"). Na página da pelagem as camadas formam um grupo à parte: Enter em uma camada a seleciona, depois as grades de cores e de marcas mudam essa camada, e a opacidade da camada é um controle deslizante (Seta para a esquerda e Seta para a direita).
 - **Personalidade**: Seta para a esquerda e Seta para a direita somam ou tiram um ponto de cada par de traços ("6 de 10, restam 4 pontos").
 - Aspiração, signo e atrações são botões. Cada signo põe sua descrição no buffer de detalhes, com os signos com que se dá bem e aqueles com que não se dá. Cada espaço diz se é uma atração ou a repulsa, depois o traço que tem, ou "vazio".
 - **A árvore genealógica** (Relações familiares): Enter em um Sim o pega, Enter em outro Sim os une (o jogo então pergunta qual é o parentesco), Enter no mesmo Sim o solta.
@@ -111,7 +125,7 @@ A Personalidade da página de Simologia diz cada par de traços com o seu valor;
 |---|---|
 | Control+1 a Control+9 | Seleciona do primeiro ao nono Sim da família. |
 | Control+E | O Sim selecionado em uma frase: onde está, o que está fazendo, necessidades urgentes. Também se está com frio ou calor demais. |
-| Control+Shift+E | Como é um Sim: idade, cabelo, pele, olhos, óculos, corpo e roupa, com as palavras do jogo. O Sim em foco entre as coisas do lote, senão o selecionado. Os detalhes de um Sim (Control+Seta para cima nele) também o dizem. |
+| Control+Shift+E | Como é um Sim: idade, cabelo, pele, olhos, óculos, corpo e roupa, com as palavras do jogo. O Sim em foco entre as coisas do lote, senão o selecionado; em Criar um Sim, o Sim que está sendo criado. Os detalhes de um Sim (Control+Seta para cima nele) também o dizem. |
 | Control+Shift+A | O que o corpo de um Sim está fazendo agora, descrito a partir das animações que o jogo executa: as pausas, as reações e os jeitos de fazer as coisas que dão charme ao jogo. O Sim em foco entre as coisas do lote, senão o selecionado. |
 | Control+T | Diz cada nova hora do relógio («são 14:00»), ou deixa de dizer. Útil na velocidade máxima. |
 | Control+Shift+F | A câmera segue o Sim selecionado ou fica livre. |
@@ -302,4 +316,4 @@ As configurações do mod ficam em `Sims2Access\Sims2Access.ini` na pasta do jog
 
 ## Ainda não feito
 
-Papel de parede, telhados desenhados e terreno no modo Construção; nomear os desejos e medos de que os Sims falam; nomes para as cabeças, cabelos e roupas de Criar um Sim; as telas próprias das expansões (universidade, vida noturna, negócios, estações, férias, apartamentos, magia) por enquanto só são lidas pela navegação genérica.
+Papel de parede, telhados desenhados e terreno no modo Construção; nomear os desejos e medos de que os Sims falam; as telas próprias das expansões (universidade, vida noturna, negócios, estações, férias, apartamentos, magia) por enquanto só são lidas pela navegação genérica.

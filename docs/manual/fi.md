@@ -52,7 +52,7 @@ Säätimet kertovat nimensä jälkeen, mitä ne ovat, kuten ruudunlukija: "Hyvä
 "Asetukset, painike, valittu", "Ujo – Ulospäinsuuntautunut, liukusäädin, 6, enintään 10".
 
 - **Liukusäätimet** (Luo simi -näkymän luonne): nuoli vasemmalle ja nuoli oikealle muuttavat
-  arvoa ja kertovat jäljellä olevat pisteet.
+  arvoa ja kertovat jäljellä olevat pisteet. Home ja End vievät sen päihin. Luo simi- ja Luo lemmikki -näkymien kasvosivulla jokainen hienosäätö on yksi liukusäädin, joka luetaan neutraalina tai plus- tai miinuslukuna sadasta (Vaihto nuolten kanssa ottaa suurempia askelia); valmis muoto kertoo, kuinka paljon sitä on käytetty, ja nuolet vasemmalle ja oikealle muuttavat sitäkin.
 - **Tekstikentät** (perheen ja simien nimet, huijauskonsoli): siirry kenttään nuolilla ja
   kirjoita: kenttä saa näppäimistön heti, kun valinta on siinä. Jokainen kirjain toistetaan, ja
   Askelpalautin kertoo, minkä se poistaa. Nuoli vasemmalle, nuoli oikealle, Home ja End liikkuvat
@@ -97,8 +97,28 @@ Muuttaaksesi perheen pois paina perhepaneelin poismuuttopainiketta ja sitten Ent
 Luo perhe, Luo simi ja Luo lemmikki ovat ryhmiä kuten mikä tahansa näkymä:
 
 - Kirjoita perheen nimi ja kunkin simin nimet niiden tekstikenttiin.
-- Ikä, sukupuoli, iho, vartalo sekä päiden, hiusten ja vaatteiden ruudukot ("3, enintään 6";
-  lemmikkien rodut nimeltä).
+- Ikä, sukupuoli, iho, vartalo sekä päiden, hiusten, vaatteiden, meikkien ja asusteiden ruudukot ("3, enintään 6";
+  lemmikkien rodut nimeltä). Jokainen pikkukuva kuvataan: pää hiusten, silmien ja ihon värillä
+  ("Mustat hiukset, Silmien väri: Ruskea, Ihonsävy: tumma, 2, enintään 12"), hiukset, vaatteet ja
+  muu ensin tyylillä ja väri erikseen ("kiinnipunotut letit, pitkä, Punaiset hiukset", "paksu, väri: musta", "T-paita, lyhyet
+  hihat, väri: harmaa"). Sanat tulevat pelin omista nimistä, joten joillakin on vain väri tai ei mitään.
+  Ihonvärinäytteet kertovat sävynsä ("Ihonsävy: vaalea"). Vaiheen 1 kaksi vartalomallia ovat "Vartalotyyppi: hoikka" ja "Vartalotyyppi: tukeva". Valittu painike sanotaan vain "valittu".
+- **Kasvosivu**: jokaisella osalla (kulmakarvat, silmät, nenä, suu, leuka, koko kasvot) on ryhmä valmiita muotoja, jotka erottaa numerosta, ja ryhmä hienosäätöjä, joilla kullakin on nimi ("nenän leveys", "silmät, ylempänä tai alempana") sekä vasen ja oikea pää.
+- **Control+Vaihto+E** kertoo kaikki tähänastiset valinnat luotavalle simille tai lemmikille. Jokaisen valinnan jälkeen hetken päästä valittu osa sanotaan kokonaisena, väri ja muoto yhdessä (hiusten väri kampauksen kanssa, silmien väri silmien muodon kanssa).
+- **Hiussivulla** on kolme erillistä ryhmää: hiusten väri (musta, ruskea, vaalea, punainen, oma), kampaukset (ruudukko; jokainen kampaus kuvataan ja sen väri sanotaan lopuksi) ja asut (asujen välilehdet ja painike, joka asettaa hiukset kullekin asulle).
+- **Vaiheet**: siirtyminen Luo simi -näkymän toiseen vaiheeseen sanoo ensin sen nimen ("Vaihe 3: Hiukset ja kasvot").
+- **Ruudukot**: Ylös ja Alas etenevät pikkukuva kerrallaan, nuoli vasemmalle ja nuoli oikealle kääntävät ruudukon sivua ("sivu 2/5" ja uuden sivun ensimmäinen pikkukuva). Sarkain ryhmään osuu siihen, mikä siellä on valittu.
+- **Control+F** löytää sanoilla näytetyn valinnan: kirjoita väri tai tyyli ("punainen", "kihara"), nuolet käyvät läpi osumat, Enter valitsee, Escape palaa. Vain näkyvä sivu haetaan.
+- **Valmis** varoittaa kerran, kun etunimi on tyhjä tai luonteen pisteitä on jäljellä; uusi Enter lopettaa silti.
+- **Luo lemmikki** toimii samalla tavalla. Turkki, värit, kuviot, turkin koristeet ja kaulapannat
+  kuvataan nimiensä mukaan ("pörröinen turkki, tiikerijuovainen", "villakoiraleikkaus,
+  valkoinen"), valmiit muodot tyyppinsä mukaan ("luppakorvat, ajokoiran tyyppi") ja jokainen säätö
+  sen mukaan, mitä se tekee ("pidempi kuono", "roikkuvat huulet"). Kuvio kertoo, missä se on
+  ("sukka, etuvasen", "selkä, pehmeä reuna, suuri koko"), kaulapanta mallinsa ja värinsä ("luut,
+  väri: musta"), korvat ja hännät muotonsa ("selän yli kiertyvä häntä"). Turkkisivulla kerrokset
+  ovat oma ryhmänsä: Enter kerroksen kohdalla valitsee sen, sitten värien ja kuvioiden ruudukot
+  muuttavat sitä kerrosta, ja kerroksen peittävyys on liukusäädin (nuoli vasemmalle ja nuoli
+  oikealle).
 - **Luonne**: nuoli vasemmalle ja nuoli oikealle lisäävät tai poistavat pisteen kustakin
   ominaisuusparista ("6, enintään 10, 4 pistettä jäljellä").
 - Tavoite, tähtimerkki ja viehätystekijät ovat painikkeita. Jokainen tähtimerkki laittaa kuvauksensa tiedot-puskuriin yhdessä niiden merkkien kanssa, joiden kanssa se tulee toimeen, ja niiden, joiden kanssa ei. Jokainen paikka kertoo, onko se viehätystekijä vai karkote, ja sitten siinä olevan piirteen tai "tyhjä".
@@ -141,7 +161,7 @@ Simologia-sivun Luonne kertoo jokaisen piirreparin arvoineen; Enter yhden kohdal
 |---|---|
 | Control+1–Control+9 | Valitse perheen ensimmäinen–yhdeksäs simi. |
 | Control+E | Valittu simi yhdellä rivillä: missä se on, mitä se tekee, kiireelliset tarpeet. Myös liika kylmä tai kuuma. |
-| Control+Vaihto+E | Miltä Sim näyttää: ikä, hiukset, iho, silmät, silmälasit, vartalo ja vaatteet, pelin sanoin. Tontin asioista kohdistettu Sim, muuten valittu. Simin tiedot (Control+Nuoli ylös sen kohdalla) kertovat sen myös. |
+| Control+Vaihto+E | Miltä Sim näyttää: ikä, hiukset, iho, silmät, silmälasit, vartalo ja vaatteet, pelin sanoin. Tontin asioista kohdistettu Sim, muuten valittu; Luo simi -näkymässä luotava simi. Simin tiedot (Control+Nuoli ylös sen kohdalla) kertovat sen myös. |
 | Control+Vaihto+A | Mitä Simin keho tekee nyt, kuvattuna pelin toistamien animaatioiden perusteella: odotusliikkeet, reaktiot ja tavat tehdä asioita, jotka tekevät pelin viehätyksen. Tontin asioista kohdistettu Sim, muuten valittu. |
 | Control+T | Kertoo kellon jokaisen uuden tunnin ("kello on 14:00"), tai lopettaa. Hyödyllinen suurimmalla nopeudella. |
 | Control+Vaihto+F | Kamera seuraa valittua simiä tai on vapaa. |
@@ -362,6 +382,5 @@ Asetuksia muuttavat näppäimet tallentavat ne heti.
 
 ## Vielä tekemättä
 
-Tapetit, piirretyt katot ja maasto rakennustilassa; niiden toiveiden ja pelkojen nimeäminen, joista simit puhuvat; nimet Luo simi -näkymän päille, hiuksille ja
-vaatteille; laajennusten omat näkymät (yliopisto, yöelämä, yritykset, vuodenajat, lomat,
+Tapetit, piirretyt katot ja maasto rakennustilassa; niiden toiveiden ja pelkojen nimeäminen, joista simit puhuvat; laajennusten omat näkymät (yliopisto, yöelämä, yritykset, vuodenajat, lomat,
 kerrostalot, taikuus) luetaan toistaiseksi vain yleisellä navigoinnilla.

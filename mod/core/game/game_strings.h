@@ -4,6 +4,7 @@
 #pragma once
 
 #include <cstdint>
+#include <map>
 #include <string>
 
 namespace game {
@@ -28,5 +29,12 @@ std::string GameString(const char* file, unsigned instance, int index);
 // newest pack), in the game's language (or English), falling back to English. UTF-8; empty when
 // missing. The first call indexes the package (a fraction of a second).
 std::string ObjectString(uint32_t group, unsigned instance, int index, bool english = false);
+
+// A Create a Sim property set by its resource key (the key a thumbnail's caption holds: clothing,
+// hair, a face template, makeup...), from the Catalog\Skins and Catalog\Bins packages of every pack
+// (the newest pack's wins): property name -> value as text ("name" -> "afhairmeg_blond", "hairtone"
+// -> "00000003-0000-..."). Binary (CPF) and XML sets. Empty when unknown. The first call indexes
+// the packages (their indexes only, about 175 MB of packages).
+std::map<std::string, std::string> CasPropertySet(uint32_t type, uint32_t group, uint32_t instance);
 
 }  // namespace game

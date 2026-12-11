@@ -8,6 +8,7 @@
 #include "../game/mouse.h"
 #include "../game/hooks.h"
 #include "../nav/buffers.h"
+#include "../nav/cas_choices.h"
 #include "../nav/cues.h"
 #include "../nav/manual.h"
 #include "../nav/map.h"
@@ -100,6 +101,8 @@ void SayKeyHelp() {
                                    ? std::string(S(Str::KeysCatalogPages)) + " " + S(Str::KeysCatalogBack) + " " : std::string()) +
                               S(Str::KeysFind) + " " + S(Str::KeysPortalDelete) + " " + S(Str::KeysLotMore) + " " + S(Str::KeysLotNarration) + " " + S(Str::KeysLook) + " " + S(Str::KeysAnimation) + " " + S(Str::KeysMapHint));
     else if (nav::neighborhood::ViewActive()) speech::Say(S(Str::KeysNeighborhood));
+    else if (nav::FindActive()) speech::Say(S(Str::FindPromptScreen));
+    else if (nav::world::CreateASimActive()) speech::Say(std::string(S(Str::KeysScreen)) + " " + S(Str::KeysCreateSim) + " " + S(Str::KeysFaceSliders));
     else speech::Say(S(Str::KeysScreen));
     speech::Say(std::string(S(Str::KeysGroupLetter)) + " " + S(Str::KeysShowFocus) + " " + S(Str::KeysShowFocusThings) + " " + S(Str::KeysManual) + " " + S(Str::KeysToggle) + " " + S(Str::KeysRightClick));
 }
@@ -179,7 +182,7 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
             return false;
         }
         if (!ctrl && nav::FocusedIsSlider()) {
-            nav::AdjustFocused(-1);
+            nav::AdjustFocused(-1, shift);
             return true;
         }
         if (ctrl) nav::buffers::Switch(-1);
@@ -191,7 +194,7 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
             return false;
         }
         if (!ctrl && nav::FocusedIsSlider()) {
-            nav::AdjustFocused(+1);
+            nav::AdjustFocused(+1, shift);
             return true;
         }
         if (ctrl) nav::buffers::Switch(+1);
@@ -201,6 +204,10 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
         if (fieldFocus) {
             nav::NoteCaretKey(false);
             return false;
+        }
+        if (!ctrl && nav::FocusedIsSlider()) {  // a slider's ends
+            nav::SliderToEnd(vk == VK_END);
+            return true;
         }
         nav::MoveToEdge(vk == VK_END);
         return true;
@@ -282,14 +289,31 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
         g_swallowChar = 't';
         nav::live::ToggleHours();
         return true;
-    case 'F':  // Ctrl+F finds a thing, Ctrl+Shift+F the camera's following
-        if (!ctrl || !lot) return false;
+    case 'F':  // Ctrl+F finds a thing (in Create a Sim, a choice shown), Ctrl+Shift+F the camera's following
+        if (!ctrl) return false;
+        if (!lot && (shift || !nav::world::CreateASimActive())) return false;
         g_swallowChar = 'f';
         if (shift) nav::live::ToggleFollow();
         else nav::FindBegin();
         return true;
     case 'E':  // Ctrl+E the selected Sim's state, Ctrl+Shift+E what a Sim looks like
-        if (!ctrl || !lot) return false;
+        if (!ctrl) return false;
+        if (!lot) {
+            // In Create a Sim, Ctrl+Shift+E reads the Sim being made.
+            if (!shift || !nav::world::CreateASimActive()) return false;
+            g_swallowChar = 'e';
+            // The choices made on the screens (nav/cas_choices.h); the newest person on the lot
+            // only when none is known (it gave another Sim in the game on 2026-12-02).
+            std::string line = nav::cas_choices::Summary();
+            if (line.empty()) {
+                int id = nav::world::CreateASimSimId();
+                line = id ? nav::world::SimLookLine(id) : "";
+                if (line.empty()) Log("Ctrl+Shift+E in Create a Sim: no Sim found (person id %d)", id);
+            }
+            speech::Say(line.empty() ? S(Str::NoSimSelected) : line);
+            if (!line.empty()) nav::buffers::SetDetails({line});
+            return true;
+        }
         g_swallowChar = 'e';
         if (!shift) {
             nav::live::SayStatus();

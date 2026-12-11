@@ -63,6 +63,12 @@ bool Scrollbar(Ptr w, int* value, int* min, int* max, int* page);
 // Sets it as a drag does (the game is told: the volume changes).
 bool SetScrollbar(Ptr w, int value);
 
+// A slider (cGZWinSlider: Create a Sim's face adjustments, -100..100 with 0 the face as it is
+// shaped; a ready-made shape's hidden "inc. slider", 0..100): its value, min and max.
+bool Slider(Ptr w, int* value, int* min, int* max);
+// Sets it as a drag and release do (the game is told: the face changes).
+bool SetSlider(Ptr w, int value);
+
 // Text (cGZWinText, cGZWinTextEdit)
 bool IsText(Ptr w);
 bool IsTextEdit(Ptr w);

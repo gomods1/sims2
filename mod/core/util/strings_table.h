@@ -432,7 +432,682 @@
     X(LookBodyFit, "fit")                                                                                              \
     X(LookOutfitNaked, "none")                                                                                         \
     X(LookOutfitMaternity, "maternity")                                                                                \
-    X(KeysLook, "Control+Shift+E says what a Sim looks like: the Sim focused among the lot's things, else the selected one.")\
+    /* Create a Sim's thumbnails: the words of the game's internal names (tools/cas_words.tsv) */                       \
+    X(CasBald, "bald") \
+    X(CasSemiBald, "balding") \
+    X(CasShort, "short") \
+    X(CasLong, "long") \
+    X(CasMediumLength, "medium length") \
+    X(CasSlicked, "slicked back") \
+    X(CasGelled, "gelled") \
+    X(CasCombed, "combed") \
+    X(CasCombOver, "comb-over") \
+    X(CasSpiky, "spiky") \
+    X(CasCenterPart, "center part") \
+    X(CasSidePart, "side part") \
+    X(CasPunk, "punk") \
+    X(CasFlipped, "flipped ends") \
+    X(CasTucked, "tucked") \
+    X(CasUntucked, "untucked") \
+    X(CasHat, "hat") \
+    X(CasCap, "cap") \
+    X(CasBeanie, "knit hat") \
+    X(CasEarmuffs, "earmuffs") \
+    X(CasBucketHat, "bucket hat") \
+    X(CasFedora, "fedora") \
+    X(CasCowboy, "cowboy hat") \
+    X(CasStraw, "straw") \
+    X(CasBeret, "beret") \
+    X(CasHelmet, "helmet") \
+    X(CasWitch, "witch") \
+    X(CasPompadour, "pompadour") \
+    X(CasPuffs, "puffs") \
+    X(CasPigtails, "pigtails") \
+    X(CasBraids, "braids") \
+    X(CasRocker, "rocker") \
+    X(CasMohawk, "mohawk") \
+    X(CasCloseCropped, "close-cropped") \
+    X(CasBun, "bun") \
+    X(CasPonytail, "ponytail") \
+    X(CasHigh, "high") \
+    X(CasLow, "low") \
+    X(CasMop, "mop") \
+    X(CasSimple, "plain") \
+    X(CasFuzzy, "frizzy") \
+    X(CasBarrette, "hair clip") \
+    X(CasCurly, "curly") \
+    X(CasWavy, "wavy") \
+    X(CasFlowing, "flowing") \
+    X(CasStraight, "straight") \
+    X(CasAfro, "afro") \
+    X(CasDreads, "dreadlocks") \
+    X(CasCornrows, "cornrows") \
+    X(CasBobCut, "bob") \
+    X(CasBangs, "bangs") \
+    X(CasUpdo, "updo") \
+    X(CasTwist, "twisted") \
+    X(CasChoppy, "choppy") \
+    X(CasHeadband, "headband") \
+    X(CasBandana, "bandana") \
+    X(CasHood, "hood") \
+    X(CasScarf, "scarf") \
+    X(CasNaked, "nothing") \
+    X(CasSwimwear, "swimwear") \
+    X(CasBikini, "bikini") \
+    X(CasSwimTrunks, "swim trunks") \
+    X(CasPajamas, "pajamas") \
+    X(CasBoxers, "boxers") \
+    X(CasUnderwear, "underwear") \
+    X(CasNightgown, "nightgown") \
+    X(CasRobe, "robe") \
+    X(CasTowel, "towel") \
+    X(CasTShirt, "t-shirt") \
+    X(CasShirt, "shirt") \
+    X(CasPolo, "polo shirt") \
+    X(CasShortSleeve, "short sleeves") \
+    X(CasLongSleeve, "long sleeves") \
+    X(CasSleeveless, "sleeveless") \
+    X(CasCollar, "collar") \
+    X(CasVNeck, "V-neck") \
+    X(CasCrewNeck, "crew neck") \
+    X(CasTurtleneck, "turtleneck") \
+    X(CasTankTop, "tank top") \
+    X(CasHalter, "halter top") \
+    X(CasSweater, "sweater") \
+    X(CasSweatshirt, "sweatshirt") \
+    X(CasVest, "vest") \
+    X(CasJacket, "jacket") \
+    X(CasCoat, "coat") \
+    X(CasOpen, "open") \
+    X(CasClosed, "closed") \
+    X(CasPants, "trousers") \
+    X(CasJeans, "jeans") \
+    X(CasShorts, "shorts") \
+    X(CasSkirt, "skirt") \
+    X(CasDress, "dress") \
+    X(CasGown, "gown") \
+    X(CasSuit, "suit") \
+    X(CasTuxedo, "tuxedo") \
+    X(CasOveralls, "overalls") \
+    X(CasTracksuit, "tracksuit") \
+    X(CasCargo, "cargo") \
+    X(CasBaggy, "baggy") \
+    X(CasTight, "tight") \
+    X(CasFlared, "flared") \
+    X(CasLeggings, "leggings") \
+    X(CasBoots, "boots") \
+    X(CasSneakers, "sneakers") \
+    X(CasSandals, "sandals") \
+    X(CasHeels, "heels") \
+    X(CasUniform, "uniform") \
+    X(CasApron, "apron") \
+    X(CasBlouse, "blouse") \
+    X(CasBelt, "belt") \
+    X(CasTie, "tie") \
+    X(CasPlaid, "plaid") \
+    X(CasStriped, "striped") \
+    X(CasFloral, "floral") \
+    X(CasLeather, "leather") \
+    X(CasTweed, "tweed") \
+    X(CasKimono, "kimono") \
+    X(CasMaternity, "maternity") \
+    X(CasFormal, "formal") \
+    X(CasAthletic, "athletic") \
+    X(CasWaist, "at the waist") \
+    X(CasEarring, "earring") \
+    X(CasStud, "stud") \
+    X(CasHoop, "hoop") \
+    X(CasLarge, "large") \
+    X(CasSmall, "small") \
+    X(CasRing, "ring") \
+    X(CasBracelet, "bracelet") \
+    X(CasWatch, "watch") \
+    X(CasNecklace, "necklace") \
+    X(CasGlasses, "glasses") \
+    X(CasSunglasses, "sunglasses") \
+    X(CasRimless, "rimless") \
+    X(CasFrame, "frame") \
+    X(CasThin, "thin") \
+    X(CasThick, "thick") \
+    X(CasMustache, "mustache") \
+    X(CasBeard, "beard") \
+    X(CasGoatee, "goatee") \
+    X(CasStubble, "stubble") \
+    X(CasSideburns, "sideburns") \
+    X(CasEyebrows, "eyebrows") \
+    X(CasBushy, "bushy") \
+    X(CasLipstick, "lipstick") \
+    X(CasEyeshadow, "eyeshadow") \
+    X(CasEyeliner, "eyeliner") \
+    X(CasMakeup, "makeup") \
+    X(CasBlush, "blush") \
+    X(CasPale, "pale") \
+    X(CasCostume, "costume") \
+    X(CasVampire, "vampire") \
+    X(CasZombie, "zombie") \
+    X(CasWerewolf, "werewolf") \
+    X(CasAlien, "alien") \
+    X(CasPirate, "pirate") \
+    X(CasChef, "chef") \
+    X(CasClassic, "classic") \
+    X(CasCute, "cute") \
+    X(CasLogo, "logo") \
+    X(CasPattern, "patterned") \
+    X(CasCamo, "camouflage") \
+    X(CasDark, "dark") \
+    X(CasLight, "light") \
+    X(CasBlack, "black") \
+    X(CasWhite, "white") \
+    X(CasGrey, "grey") \
+    X(CasBrown, "brown") \
+    X(CasRed, "red") \
+    X(CasBlue, "blue") \
+    X(CasNavy, "navy blue") \
+    X(CasAqua, "turquoise") \
+    X(CasGreen, "green") \
+    X(CasYellow, "yellow") \
+    X(CasOrange, "orange") \
+    X(CasPink, "pink") \
+    X(CasPurple, "purple") \
+    X(CasBeige, "beige") \
+    X(CasGold, "gold") \
+    X(CasSilver, "silver") \
+    X(CasEndLeft, "left end") \
+    X(CasEndRight, "right end") \
+    X(CasColourLabel, "colour") \
+    X(CasBeardFull, "full beard") \
+    X(CasBeardCircle, "moustache and chin beard") \
+    X(CasBeardChin, "chin beard without moustache") \
+    X(CasMoustache, "moustache") \
+    X(CasSideburnsOnly, "sideburns") \
+    X(CasStubbleLight, "light stubble") \
+    X(CasStubbleMedium, "stubble") \
+    X(CasStubbleHeavy, "heavy stubble") \
+    X(CasStubbleMouthOnly, "only around the mouth and on the chin") \
+    X(CasBeardSparse, "sparse, patchy hair") \
+    X(CasBrowThin, "thin eyebrows") \
+    X(CasBrowMedium, "eyebrows of medium thickness") \
+    X(CasBrowThick, "thick eyebrows") \
+    X(CasBrowSoft, "soft, lightly drawn hairs") \
+    X(CasClothSleeveless, "sleeveless") \
+    X(CasClothSleevesShort, "short sleeves") \
+    X(CasClothSleevesElbow, "elbow-length sleeves") \
+    X(CasClothSleevesThreeQuarter, "three-quarter sleeves") \
+    X(CasClothSleevesLong, "long sleeves") \
+    X(CasClothGloves, "gloves") \
+    X(CasClothHighNeck, "neck covered") \
+    X(CasClothLowNeckline, "low neckline") \
+    X(CasClothStraps, "thin straps") \
+    X(CasClothBareShoulders, "bare shoulders") \
+    X(CasClothBareMidriff, "bare midriff") \
+    X(CasClothOpenBack, "open back") \
+    X(CasClothBackBulk, "something bulky at the back (hood, collar, cape or bag)") \
+    X(CasClothTopHips, "falls over the hips") \
+    X(CasClothTopThighs, "falls to mid-thigh") \
+    X(CasClothVeryShort, "very short bottom, high on the thighs") \
+    X(CasClothBareLegs, "bare legs") \
+    X(CasClothShorts, "shorts") \
+    X(CasClothShortsKnee, "knee-length shorts") \
+    X(CasClothTrousersCalf, "calf-length trousers") \
+    X(CasClothTrousersLong, "long trousers") \
+    X(CasClothSkirtMini, "mini skirt") \
+    X(CasClothSkirtAboveKnee, "skirt above the knee") \
+    X(CasClothSkirtKnee, "knee-length skirt") \
+    X(CasClothSkirtCalf, "calf-length skirt") \
+    X(CasClothSkirtLong, "long skirt, to the ankles") \
+    X(CasClothDressMini, "mini dress") \
+    X(CasClothDressAboveKnee, "dress above the knee") \
+    X(CasClothDressKnee, "knee-length dress") \
+    X(CasClothDressCalf, "calf-length dress") \
+    X(CasClothDressLong, "long dress, to the ankles") \
+    X(CasClothOuterThigh, "long top layer down to mid-thigh") \
+    X(CasClothOuterKnee, "long top layer down to the knee") \
+    X(CasClothOuterCalf, "long top layer down to the calf") \
+    X(CasClothOuterAnkle, "long top layer down to the ankles") \
+    X(CasClothLegsCovered, "legs covered underneath") \
+    X(CasClothLongerBack, "longer at the back") \
+    X(CasClothPlain, "plain") \
+    X(CasClothPatterned, "patterned") \
+    X(CasClothStriped, "striped") \
+    X(CasClothTopPart, "top:") \
+    X(CasClothBottomPart, "bottom:") \
+    X(CasClothFront, "front:") \
+    X(CasClothBack, "back:") \
+    X(CasClothColBlack, "black") \
+    X(CasClothColWhite, "white") \
+    X(CasClothColGrey, "grey") \
+    X(CasClothColBrown, "brown") \
+    X(CasClothColBeige, "beige") \
+    X(CasClothColRed, "red") \
+    X(CasClothColOrange, "orange") \
+    X(CasClothColYellow, "yellow") \
+    X(CasClothColGreen, "green") \
+    X(CasClothColTurquoise, "turquoise") \
+    X(CasClothColBlue, "blue") \
+    X(CasClothColNavy, "navy blue") \
+    X(CasClothColPurple, "purple") \
+    X(CasClothColPink, "pink") \
+    X(CasMakeShadeLight, "light %s") \
+    X(CasMakeShadeDark, "dark %s") \
+    X(CasMakeSheer, "sheer touch") \
+    X(CasMakeGlitter, "glitter") \
+    X(CasMakeWholeFace, "whole face") \
+    X(CasMakeForehead, "forehead") \
+    X(CasMakeAroundEyes, "around the eyes") \
+    X(CasMakeCheeks, "cheeks") \
+    X(CasMakeMouth, "mouth") \
+    X(CasMakeChin, "chin and jaw") \
+    X(CasMakeNeck, "neck") \
+    X(CasMakeSpots, "small spots") \
+    X(CasMakeThinLine, "thin line") \
+    X(CasMakeWide, "wide") \
+    X(CasGlassSun, "sunglasses") \
+    X(CasGlassClear, "clear lenses") \
+    X(CasGlassTinted, "tinted lenses") \
+    X(CasGlassGoggles, "goggles") \
+    X(CasGlassSnorkel, "diving mask and snorkel") \
+    X(CasGlassMonocle, "monocle") \
+    X(CasGlassEyePatch, "eye patch") \
+    X(CasGlassMask, "mask") \
+    X(CasGlassFangs, "fangs") \
+    X(CasGlassRound, "round lenses") \
+    X(CasGlassOval, "oval lenses") \
+    X(CasGlassRect, "rectangular lenses") \
+    X(CasGlassDrop, "drop-shaped lenses, aviator style") \
+    X(CasGlassBig, "oversized") \
+    X(CasGlassNarrow, "narrow") \
+    X(CasGlassRimless, "rimless") \
+    X(CasGlassThinFrame, "thin frame") \
+    X(CasGlassThickFrame, "thick frame") \
+    X(CasGlassFrameLabel, "frame:") \
+    X(CasGlassLensLabel, "lenses:") \
+    X(CasGlassTortoise, "tortoiseshell") \
+    X(CasJewEarring, "earring") \
+    X(CasJewBracelet, "bracelet") \
+    X(CasJewWatch, "watch") \
+    X(CasJewNecklace, "necklace") \
+    X(CasJewChoker, "choker") \
+    X(CasJewRing, "ring") \
+    X(CasJewThumbRing, "thumb ring") \
+    X(CasJewNose, "nose piercing") \
+    X(CasJewLip, "lip piercing") \
+    X(CasJewBrow, "eyebrow piercing") \
+    X(CasJewLeft, "on the left") \
+    X(CasJewRight, "on the right") \
+    X(CasJewMiddle, "in the middle") \
+    X(CasJewHoop, "hoop") \
+    X(CasJewStud, "stud") \
+    X(CasJewChandelier, "chandelier") \
+    X(CasJewFan, "fan-shaped") \
+    X(CasJewShell, "shells") \
+    X(CasJewBeads, "beads") \
+    X(CasJewChain, "chain") \
+    X(CasJewCharm, "with a charm") \
+    X(CasJewTooth, "with a tooth") \
+    X(CasJewFlower, "with a flower") \
+    X(CasJewGem, "with a stone") \
+    X(CasJewShort, "close to the lobe") \
+    X(CasJewLong, "hangs below the ear") \
+    X(CasJewNeckShort, "close to the neck") \
+    X(CasJewNeckLong, "down on the chest") \
+    X(CasJewWide, "wide") \
+    X(CasJewGold, "gold-coloured") \
+    X(CasJewSilver, "silver-coloured") \
+    X(CasJewStoneLabel, "stone:") \
+    X(CasBodySlim, "slim") \
+    X(CasBodyLarge, "heavy") \
+    X(GroupFaceShapes, "%s: ready-made shapes") \
+    X(GroupFaceShapesPlain, "ready-made shapes") \
+    X(GroupFaceAdjust, "%s: fine adjustments") \
+    X(GroupFaceAdjustPlain, "fine adjustments") \
+    X(GroupCasHair, "hair styles") \
+    X(GroupHairColour, "hair colour") \
+    X(GroupOutfits, "outfits") \
+    X(GroupFaceParts, "parts of the face") \
+    X(GroupClothesParts, "tops, bottoms or full outfits") \
+    X(GroupCollections, "collections") \
+    X(GroupEyeColour, "eye colour") \
+    X(GroupCoatColour, "coat colour") \
+    X(GroupMarkings, "markings") \
+    /* Create a Sim / Pet: each section its own group, 2026-12-07 */ \
+    X(GroupPetParts, "parts of the pet") \
+    X(GroupCosmeticsParts, "makeup, facial hair, glasses or jewellery") \
+    X(GroupSkinTone, "skin tone") \
+    X(GroupBodyShape, "body shape") \
+    X(GroupPersonalityPages, "this step's pages") \
+    X(CasPageAspiration, "aspirations page") \
+    X(CasPageTurnOns, "turn-ons and turn-offs page") \
+    X(GroupSimTools, "random Sim, saved Sims, biography") \
+    X(GroupPetTools, "random pet, biography") \
+    X(GroupNameField, "name") \
+    X(GroupBiography, "biography") \
+    X(GroupTurnOns, "turn-ons and turn-off") \
+    X(GroupSpecies, "species") \
+    X(GroupCoatType, "coat type") \
+    X(GroupLayerButtons, "layer buttons") \
+    X(GroupLayers, "layers") \
+    X(GroupBodyOptions, "%s: choices") \
+    X(GroupBodyOptionsPlain, "choices") \
+    X(CasArchAverage, "average") \
+    X(CasArchArchedBrows, "arched brows") \
+    X(CasArchBigNose, "big nose") \
+    X(CasArchBroadChin, "broad chin") \
+    X(CasArchCloseSetEyes, "close-set eyes") \
+    X(CasArchConcaveNose, "concave nose bridge") \
+    X(CasArchConvexNose, "convex nose bridge") \
+    X(CasArchDeepSetEyes, "deep-set eyes") \
+    X(CasArchDownturnedEyes, "downturned eyes") \
+    X(CasArchDownturnedMouth, "downturned mouth corners") \
+    X(CasArchDroopingNose, "drooping nose tip") \
+    X(CasArchFlatBrow, "flat brow ridge") \
+    X(CasArchFlatCheekbones, "flat cheekbones") \
+    X(CasArchFlatChin, "flat chin") \
+    X(CasArchFlatNose, "flat nose") \
+    X(CasArchFullCheeks, "full cheeks") \
+    X(CasArchFullFace, "full face") \
+    X(CasArchFullLips, "full lips") \
+    X(CasArchGauntFace, "gaunt face") \
+    X(CasArchHeavyBrow, "heavy brow ridge") \
+    X(CasArchHighBrows, "high brows") \
+    X(CasArchHighCheekbones, "high cheekbones") \
+    X(CasArchHollowCheeks, "hollow cheeks") \
+    X(CasArchJuttingChin, "jutting chin") \
+    X(CasArchLargeEyes, "large eyes") \
+    X(CasArchLongChin, "long chin") \
+    X(CasArchLongFace, "long face") \
+    X(CasArchLongNose, "long nose") \
+    X(CasArchLowBrows, "low brows") \
+    X(CasArchLowCheekbones, "low cheekbones") \
+    X(CasArchNarrowFace, "narrow face") \
+    X(CasArchNarrowJaw, "narrow jaw") \
+    X(CasArchNarrowMouth, "narrow mouth") \
+    X(CasArchNarrowNose, "narrow nose") \
+    X(CasArchPointedChin, "pointed chin") \
+    X(CasArchProminentEyes, "prominent eyes") \
+    X(CasArchProminentForehead, "prominent forehead") \
+    X(CasArchProminentNose, "prominent nose") \
+    X(CasArchProtrudingMouth, "protruding mouth") \
+    X(CasArchRecedingChin, "receding chin") \
+    X(CasArchRecessedMouth, "recessed mouth") \
+    X(CasArchRoundedJaw, "rounded jaw") \
+    X(CasArchShortChin, "short chin") \
+    X(CasArchShortFace, "short face") \
+    X(CasArchShortNose, "short nose") \
+    X(CasArchSlopingForehead, "sloping forehead") \
+    X(CasArchSmallEyes, "small eyes") \
+    X(CasArchSmallNose, "small nose") \
+    X(CasArchSquareJaw, "square jaw") \
+    X(CasArchSquintingEyes, "narrow eye opening") \
+    X(CasArchStraightBrows, "straight brows") \
+    X(CasArchStrongCheekbones, "prominent cheekbones") \
+    X(CasArchTaperedChin, "tapered chin") \
+    X(CasArchThinLips, "thin lips") \
+    X(CasArchUpturnedEyes, "upturned eyes") \
+    X(CasArchUpturnedMouth, "upturned mouth corners") \
+    X(CasArchUpturnedNose, "upturned nose tip") \
+    X(CasArchWideFace, "wide face") \
+    X(CasArchWideJaw, "wide jaw") \
+    X(CasArchWideMouth, "wide mouth") \
+    X(CasArchWideNose, "wide nose") \
+    X(CasArchWideOpenEyes, "wide-open eyes") \
+    X(CasArchWideSetEyes, "wide-set eyes") \
+    X(CasHairChinLength, "chin length") \
+    X(CasHairShoulderLength, "shoulder length") \
+    X(CasHairVeryLong, "very long, down the back") \
+    X(CasHairShortFront, "short at the front") \
+    X(CasHairLongerBack, "longer at the back") \
+    X(CasHairOverEars, "over the ears") \
+    X(CasHairEarsShowing, "ears showing") \
+    X(CasHairTiedBack, "tied at the back") \
+    X(CasHairTiedHigh, "tied up on top") \
+    X(CasHairPiledHigh, "volume on top") \
+    X(CasHairVoluminous, "voluminous") \
+    X(CasHairTwoBunches, "two bunches") \
+    X(CasHairLongStrip, "strip from front to back") \
+    X(CasHairCloseToHead, "close to the head") \
+    X(CasHairWideBrim, "wide brim") \
+    X(CasHairPeakFront, "peak at the front") \
+    X(CasHairTall, "tall") \
+    X(CasHairRibbon, "ribbon") \
+    X(CasHairFeather, "feather") \
+    X(CasHairPompom, "pompom") \
+    X(CasHairFlowers, "flowers") \
+    X(CasHairTwoSideBuns, "two buns on the sides") \
+    X(CasHairSeveralTones, "several shades") \
+    X(CasHairLowBun, "low bun at the nape") \
+    X(CasHairFramesFace, "framing the face") \
+    X(CasHairNapeClear, "bare nape") \
+    X(CasHairAsymmetric, "asymmetric, longer on one side") \
+    X(CasHairClipBack, "hair clip at the back") \
+    X(CasHairClipSide, "hair clip on the side") \
+    X(CasHairClipTop, "hair clip on top") \
+    X(CasHairDreads, "dreadlocks") \
+    X(CasHairBraided, "braided") \
+    X(CasHairFrizzy, "frizzy") \
+    X(CasHairCurly, "curly") \
+    X(CasHairWavy, "wavy") \
+    X(CasHairOpen, "%1$s %2$s hair %3$s") \
+    X(CasHairAnd, " and ") \
+    X(CasHairComma, ", ") \
+    X(CasHairStop, ".") \
+    X(CasHairWearing, "on the head: %1$s") \
+    X(CasHairAdjBlack, "black") \
+    X(CasHairAdjBrown, "brown") \
+    X(CasHairAdjBlond, "blond") \
+    X(CasHairAdjRed, "red") \
+    X(CasHairAdjGrey, "grey") \
+    X(CasHairPShort, "cut short") \
+    X(CasHairPClose, "cropped close to the head") \
+    X(CasHairPChin, "falling to the chin") \
+    X(CasHairPShoulders, "falling to the shoulders") \
+    X(CasHairPLong, "falling down the back") \
+    X(CasHairPVeryLong, "falling far down the back") \
+    X(CasHairPMullet, "short in front and longer at the back") \
+    X(CasHairPPonytail, "pulled back into a ponytail") \
+    X(CasHairPLowBun, "gathered into a low bun at the nape") \
+    X(CasHairPSideBuns, "gathered into two buns on the sides of the head") \
+    X(CasHairPBunches, "tied in two bunches") \
+    X(CasHairPTiedBack, "tied at the back of the head") \
+    X(CasHairPTiedHigh, "gathered up on top of the head") \
+    X(CasHairCFringe, "a fringe covers the forehead") \
+    X(CasHairCFrame, "locks frame the face") \
+    X(CasHairCNape, "the nape is left bare") \
+    X(CasHairCAsym, "the cut is asymmetric, longer on one side") \
+    X(CasHairCOverEars, "the hair covers the ears") \
+    X(CasHairCEarsFree, "the ears stay uncovered") \
+    X(CasHairCPiled, "volume rises on top") \
+    X(CasHairCVolume, "the whole is full and voluminous") \
+    X(CasHairCStrip, "a crest runs from the forehead to the nape") \
+    X(CasHairCTones, "several shades mingle in it") \
+    X(CasHairCDreads, "it is worn in dreadlocks") \
+    X(CasHairCBraided, "it is braided") \
+    X(CasHairCLenShoulders, "the lengths reach the shoulders") \
+    X(CasHairCLenBack, "the lengths fall down the back") \
+    X(CasHairCLenFarBack, "the lengths fall far down the back") \
+    X(CasPetHeadLeft, "head, left side") \
+    X(CasPetHeadRight, "head, right side") \
+    X(CasPetSocks, "socks") \
+    X(CasPetMuzzleTip, "muzzle tip") \
+    X(CasPetInnerEars, "inner ears") \
+    X(CasPetEarTips, "ear tips") \
+    X(CasPetOcicat, "ocicat spots") \
+    X(CasPetTail, "tail") \
+    X(CasFirefighter, "firefighter") \
+    X(CasTailored, "tailored") \
+    X(CasHoundstooth, "houndstooth") \
+    X(CasPoodleSkirt, "poodle skirt") \
+    X(CasPetPoodle, "poodle cut") \
+    X(CasPetFloppy, "floppy") \
+    X(CasPetUpright, "upright") \
+    X(CasPetBrush, "bushy") \
+    X(CasPetSpitz, "curled over the back") \
+    X(CasPetNeon, "neon") \
+    X(CasPetBrightRed, "bright red") \
+    X(CasPetMediumBrown, "medium brown") \
+    X(CasPetStars, "stars") \
+    X(CasPetBrindle, "brindle") \
+    X(CasPetZebra, "zebra stripes") \
+    X(CasPetSpeckles, "speckles") \
+    X(CasPetDalmatian, "dalmatian spots") \
+    X(CasPetWolfType, "wolf type") \
+    X(CasPetTabby, "tabby") \
+    X(CasPetDoberman, "doberman markings") \
+    X(CasPetSpots, "spots") \
+    X(CasPetHead, "head") \
+    X(CasPetBackRump, "back and rump") \
+    X(CasPetWholeBody, "whole body") \
+    X(CasPetHound, "hound type") \
+    X(CasPetMuscular, "muscular, fighting dog type") \
+    X(CasPetSprinterType, "slender, sprinter type") \
+    X(CasPetHeavy, "heavy") \
+    X(CasPetBlocky, "blocky") \
+    X(CasPetPushedIn, "pushed-in face") \
+    X(CasPetTapered, "tapered") \
+    X(CasPetStandard, "standard") \
+    X(CasPetDiagonal, "diagonal stripes") \
+    X(CasPetHearts, "hearts") \
+    X(CasPetBones, "bones") \
+    X(CasPetPaws, "paw prints") \
+    X(CasPetSmooth, "smooth") \
+    X(CasPetCoatFlowing, "flowing coat") \
+    X(CasPetCoatFurry, "furry coat") \
+    X(CasPetCoatSmooth, "smooth coat") \
+    X(CasPetCoatCurly, "curly coat") \
+    X(CasPetCoatShaggy, "shaggy coat") \
+    X(CasModPetHeadBigger, "bigger head") \
+    X(CasModPetHeadSmaller, "smaller head") \
+    X(CasModPetHeadNarrow, "narrower head") \
+    X(CasModPetHeadWide, "wider head") \
+    X(CasModPetSkullBig, "bigger skull") \
+    X(CasModPetSkullSmall, "smaller skull") \
+    X(CasModPetSkullNarrow, "narrower skull") \
+    X(CasModPetSkullWide, "wider skull") \
+    X(CasModPetFaceHigh, "face higher") \
+    X(CasModPetFaceLow, "face lower") \
+    X(CasModPetFaceNarrow, "narrower face") \
+    X(CasModPetFaceWide, "wider face") \
+    X(CasModPetCheeks, "fuller cheeks") \
+    X(CasModPetBrowBack, "brow further back") \
+    X(CasModPetBrowForward, "brow further forward") \
+    X(CasModPetEyesClose, "eyes closer together") \
+    X(CasModPetEyesWide, "eyes further apart") \
+    X(CasModPetEyesIn, "eyes set deeper") \
+    X(CasModPetEyesOut, "eyes set further out") \
+    X(CasModPetEyesLarge, "larger eyes") \
+    X(CasModPetEyesSmall, "smaller eyes") \
+    X(CasModPetOrbitsBack, "eye sockets further back") \
+    X(CasModPetOrbitsForward, "eye sockets further forward") \
+    X(CasModPetOrbitsUp, "eye sockets higher") \
+    X(CasModPetOrbitsDown, "eye sockets lower") \
+    X(CasModPetSnoutLong, "longer snout") \
+    X(CasModPetSnoutFlat, "flatter snout") \
+    X(CasModPetSnoutNarrow, "narrower snout") \
+    X(CasModPetSnoutWide, "wider snout") \
+    X(CasModPetSnoutTall, "taller snout") \
+    X(CasModPetSnoutPushedIn, "pushed-in snout") \
+    X(CasModPetSnoutPointy, "pointier snout") \
+    X(CasModPetNoseBack, "nose further back") \
+    X(CasModPetNoseForward, "nose further forward") \
+    X(CasModPetNoseFlat, "flatter nose") \
+    X(CasModPetNoseNarrow, "narrower nose") \
+    X(CasModPetNoseWide, "wider nose") \
+    X(CasModPetNoseTall, "taller nose") \
+    X(CasModPetNoseBridge, "higher nose bridge") \
+    X(CasModPetJawNarrow, "narrower jaw") \
+    X(CasModPetJawWide, "wider jaw") \
+    X(CasModPetJowlsUp, "jowls lifted") \
+    X(CasModPetJowlsDown, "hanging jowls") \
+    X(CasModPetEarsUpShort, "short pricked ears") \
+    X(CasModPetEarsUpLong, "long pricked ears") \
+    X(CasModPetEarsUpClipped, "clipped pricked ears") \
+    X(CasModPetEarsFlopShort, "short floppy ears") \
+    X(CasModPetEarsFlopLong, "long floppy ears") \
+    X(CasModPetEarsLabrador, "hanging ears, like a labrador") \
+    X(CasModPetEarsShort, "shorter ears") \
+    X(CasModPetEarsLong, "longer ears") \
+    X(CasModPetNeckThick, "thicker neck") \
+    X(CasModPetNeckThin, "thinner neck") \
+    X(CasModPetFrontThick, "heavier front legs") \
+    X(CasModPetFrontThin, "thinner front legs") \
+    X(CasModPetHindThick, "heavier hind legs") \
+    X(CasModPetHindThin, "thinner hind legs") \
+    X(CasModPetMiddleThick, "heavier middle") \
+    X(CasModPetMiddleThin, "thinner middle") \
+    X(CasModPetChestHeavy, "heavier chest") \
+    X(CasModPetChestThin, "thinner chest") \
+    X(CasModPetPawsBig, "bigger paws") \
+    X(CasModPetPawsSmall, "smaller paws") \
+    X(CasModPetRearPawsBig, "bigger hind paws") \
+    X(CasModPetRearPawsSmall, "smaller hind paws") \
+    X(CasModPetSprinter, "slender, like a sprinter") \
+    X(CasModPetWolf, "sturdy, like a wolf") \
+    X(CasModPetTailThickness, "tail thickness") \
+    X(CasModPetTailThick, "thicker tail") \
+    X(CasModPetTailThin, "thinner tail") \
+    X(GridPage, "page %d of %d") \
+    X(CasNoFirstName, "The first name is empty.") \
+    X(CasPointsLeftWarning, "%d personality points are left to give.") \
+    X(CasDoneAgain, "Press Enter again to finish anyway.") \
+    X(FindPromptScreen, "Find: type words of a choice shown, such as a colour or a style. The arrows go through the matches, Enter chooses, Escape goes back. Only the page shown is searched.") \
+    X(KeysCreateSim, "In Create a Sim: Left and Right turn a grid's page; Tab into a group lands on what is chosen; Control+F finds a choice shown by its words; Control+Shift+E says what the Sim looks like, as it does after each choice; Done warns once when the first name or personality points are missing.") \
+    X(CasModCheekSize, "cheek size") \
+    X(CasModCheekboneDepth, "cheekbones, forward or back") \
+    X(CasModCheekboneSize, "cheekbone size") \
+    X(CasModCheekboneHeight, "cheekbones, higher or lower") \
+    X(CasModEarSize, "ear size") \
+    X(CasModFaceFullness, "face, gaunt or full") \
+    X(CasModFaceDepth, "face, drawn in or pushed out") \
+    X(CasModFaceLength, "face, short or long") \
+    X(CasModLowerFaceWidth, "lower face width") \
+    X(CasModUnderChin, "under the chin, up or down") \
+    X(CasModUpperFaceWidth, "upper face width") \
+    X(CasModBrowArch, "brow arch") \
+    X(CasModBrowDepth, "brow, in or out") \
+    X(CasModBrowRidge, "brow ridge shape") \
+    X(CasModBrowTilt, "brow tilt") \
+    X(CasModBrowThickness, "brow thickness") \
+    X(CasModBrowHeight, "brow, higher or lower") \
+    X(CasModForehead, "forehead, in or out") \
+    X(CasModEyeSpacing, "eyes, closer together or farther apart") \
+    X(CasModEyeDepth, "eyes, deep set or not") \
+    X(CasModEyeSize, "eye size") \
+    X(CasModEyeSquint, "eye squint") \
+    X(CasModEyeWidth, "eye width") \
+    X(CasModEyelashSize, "eyelash size") \
+    X(CasModEyeTilt, "eye tilt") \
+    X(CasModEyeHeight, "eyes, higher or lower") \
+    X(CasModRoundEyes, "round eyes") \
+    X(CasModEyeSockets, "eye sockets, higher or lower") \
+    X(CasModBridgeCurve, "nose bridge curve") \
+    X(CasModBridgeDepth, "nose bridge, in or out") \
+    X(CasModBridgeWidth, "nose bridge width") \
+    X(CasModNoseDepth, "nose, in or out") \
+    X(CasModNoseLength, "nose length") \
+    X(CasModNoseSize, "nose size") \
+    X(CasModNoseTipTurn, "nose tip turn") \
+    X(CasModNoseTipHeight, "nose tip, up or down") \
+    X(CasModNoseTurnedUp, "nose, turned up or down") \
+    X(CasModNoseHeight, "nose, higher or lower") \
+    X(CasModNoseWidth, "nose width") \
+    X(CasModNostrilWidth, "nostril width") \
+    X(CasModLipThickness, "lip thickness") \
+    X(CasModLowerLipPinch, "lower lip pinch") \
+    X(CasModLowerLipThickness, "lower lip thickness") \
+    X(CasModMouthCorners, "mouth corners, down or up") \
+    X(CasModMouthCornerDepth, "mouth corners, forward or back") \
+    X(CasModMouthDepth, "mouth, in or out") \
+    X(CasModMouthHeight, "mouth, higher or lower") \
+    X(CasModMouthWidth, "mouth width") \
+    X(CasModUpperLipPinch, "upper lip pinch") \
+    X(CasModUpperLipThickness, "upper lip thickness") \
+    X(CasModChinDepth, "chin, in or out") \
+    X(CasModChinPoint, "chin point") \
+    X(CasModChinHeight, "chin, up or down") \
+    X(CasModJawDepth, "jaw, in or out") \
+    X(CasModJawShape, "jaw, square or angled") \
+    X(CasModJawTaper, "jaw taper") \
+    X(CasModJawWidth, "jaw width") \
+    X(KeysLook, "Control+Shift+E says what a Sim looks like: the Sim focused among the lot's things, else the selected one; in Create a Sim, the Sim being made.")\
     X(KeysAnimation, "Control+Shift+A says what a Sim's body is doing, from the game's animations: the Sim focused among the lot's things, else the selected one.")\
     X(AnimWalking, "walking")                                                                                          \
     X(AnimNone, "%s: no animation running")                                                                            \
@@ -467,7 +1142,204 @@
     X(WantLocked, "locked")                                                                                            \
     X(WantUnlocked, "unlocked")                                                                                        \
     X(KeysButton, "Keys for this screen")                                                                              \
+    /* Create a Pet, 2026-12-07 */                                                                                     \
+    X(GroupCoatLayers, "coat layers") \
+    X(GroupLayerList, "the coat's layers") \
+    X(PetLayer, "layer %d") \
+    X(PetColCream, "cream") \
+    X(PetColGinger, "ginger") \
+    X(PetColSilver, "silver") \
+    X(PetColGolden, "golden") \
+    X(PetColBlueGrey, "blue-grey") \
+    X(PetColDarkGrey, "dark grey") \
+    X(PetColDarkBrown, "dark brown") \
+    X(PetColLightBrown, "light brown") \
+    X(PetColLightGreen, "light green") \
+    X(PetColNeonYellow, "neon yellow") \
+    X(PetColNeonGreen, "neon green") \
+    X(PetColGoofy, "fancy purple and pink") \
+    X(PetColDarkBlue, "dark blue") \
+    X(PetColDarkGreen, "dark green") \
+    X(PetColLightBlue, "light blue") \
+    X(PetColHazel, "hazel, brown and green") \
+    X(PetMarkBack, "back") \
+    X(PetEdgeSharp, "sharp edge") \
+    X(PetEdgeSoft, "soft edge") \
+    X(PetEdgeBlurred, "blurred") \
+    X(PetSizeLarge, "large size") \
+    X(PetSizeMedium, "medium size") \
+    X(PetSizeSmall, "small size") \
+    X(PetVariant1, "version 1") \
+    X(PetVariant2, "version 2") \
+    X(PetVariant3, "version 3") \
+    X(PetMarkBanditMask, "bandit mask around the eyes") \
+    X(PetMarkBelly, "belly") \
+    X(PetMarkBellyChest, "belly and chest") \
+    X(PetMarkBellyLegs, "belly and legs") \
+    X(PetMarkUnderside, "underside") \
+    X(PetMarkBoot, "boot, the lower leg") \
+    X(PetMarkBootPaw, "boot down over the paw") \
+    X(PetMarkSock, "sock") \
+    X(PetMarkPaw, "paw") \
+    X(PetMarkLeg, "whole leg") \
+    X(PetSideFrontLeft, "front left") \
+    X(PetSideFrontRight, "front right") \
+    X(PetSideHindLeft, "back left") \
+    X(PetSideHindRight, "back right") \
+    X(PetSideLeft, "left") \
+    X(PetSideRight, "right") \
+    X(PetMarkChin, "chin") \
+    X(PetMarkEar, "ear") \
+    X(PetMarkEarTip, "ear tip") \
+    X(PetMarkEars, "ears") \
+    X(PetMarkElder, "grey hairs of old age") \
+    X(PetMarkFace, "face") \
+    X(PetMarkGShepherd, "German shepherd markings") \
+    X(PetMarkHeadCap, "cap over the top of the head") \
+    X(PetMarkMuzzle, "muzzle") \
+    X(PetMarkNeck, "neck") \
+    X(PetMarkPanda, "panda markings") \
+    X(PetMarkRottweiler, "rottweiler markings") \
+    X(PetMarkSidePatch, "patch on the side") \
+    X(PetMarkTabbyStripes, "tabby stripes") \
+    X(PetMarkTailTip, "tail tip") \
+    X(PetMarkThroat, "throat") \
+    X(PetMarkTopBlend, "darker top, blended") \
+    X(PetMarkWolf, "wolf markings") \
+    X(PetCollarDots, "polka dots") \
+    X(PetCollarNylon, "nylon") \
+    X(PetCollarSmiley, "smiley faces") \
+    X(PetCollarVertical, "vertical stripes") \
+    X(PetCollarBuckle, "buckle") \
+    X(PetCollarNoBuckle, "no buckle") \
+    X(PetEarsUp, "upright ears") \
+    X(PetEarsFloppy, "floppy ears") \
+    X(PetTailLong, "long tail") \
+    X(PetTailShort, "short tail") \
+    X(PetTailLongBushy, "long bushy tail") \
+    X(PetTailShortBushy, "short bushy tail") \
+    X(PetTailCurled, "tail curled over the back") \
+    X(PetTailCurledBushy, "bushy tail curled over the back") \
+    X(PetTailLongFlowing, "long tail with flowing fur") \
+    X(PetFurAiredale, "Airedale terrier fur") \
+    X(PetFurAkita, "Akita or malamute fur") \
+    X(PetFurBernese, "Bernese mountain dog fur") \
+    X(PetFurChow, "chow-chow fur") \
+    X(PetFurCollie, "collie fur") \
+    X(PetFurRetriever, "golden retriever fur") \
+    X(PetFurShepherd, "German shepherd fur") \
     /* Sim panel, 2026-12-07 */                                                                                        \
     X(JobFriendsMissing, "%s: %d, %d more needed for the next promotion")                                              \
     X(NoBio, "no bio written")                                                                                         \
     X(KeysPlacingFloors, "Alt with Page Up and Page Down: the floor above or below. The arrows follow the floor on their own, out of a house onto the yard and back; the floor is said when it changes.") \
+    /* Create a Sim's face sliders, 2026-12-07 */                                                                      \
+    X(CasSliderNeutral, "neutral")                                                                                     \
+    X(CasSliderPlus, "plus %1$d of %2$d")                                                                              \
+    X(CasSliderMinus, "minus %1$d of %2$d")                                                                            \
+    X(CasShapeAmount, "%d percent")                                                                                    \
+    X(KeysFaceSliders, "On the face page, Left and Right move a fine adjustment's slider, Shift by a bigger step, Home and End to its ends; on a ready-made shape they change how much of it is applied, Enter adds a little as a click does.") \
+    /* Create a Sim's ready-made heads (tools/cas_heads.py) */                                                         \
+    X(CasHeadHairStyle, "hair style")                                                                                  \
+    /* Create a Sim's faces told in sentences (tools/cas_face_words.py) */                                             \
+    X(FwSlightly, "slightly %s") \
+    X(FwVery, "very %s") \
+    X(FwAnd, "%s and %s") \
+    X(FwClauseSep, "; ") \
+    X(FwSentenceEnd, ".") \
+    X(FwFace, "%s face") \
+    X(FwForehead, "%s forehead") \
+    X(FwBrowsMain, "%s eyebrows") \
+    X(FwEyes, "eyes, %s") \
+    X(FwEyesLarge1, "fairly large eyes, %s") \
+    X(FwEyesLarge2, "large eyes, %s") \
+    X(FwEyesLarge3, "very large eyes, %s") \
+    X(FwEyesSmall1, "fairly small eyes, %s") \
+    X(FwEyesSmall2, "small eyes, %s") \
+    X(FwEyesSmall3, "very small eyes, %s") \
+    X(FwNose, "nose, %s") \
+    X(FwNoseBig1, "fairly big nose, %s") \
+    X(FwNoseBig2, "big nose, %s") \
+    X(FwNoseBig3, "very big nose, %s") \
+    X(FwNoseSmall1, "fairly small nose, %s") \
+    X(FwNoseSmall2, "small nose, %s") \
+    X(FwNoseSmall3, "very small nose, %s") \
+    X(FwMouth, "%s mouth") \
+    X(FwChin, "%s chin") \
+    X(FwCheekbones, "with %s cheekbones") \
+    X(FwCheeks, "with %s cheeks") \
+    X(FwBrowRidge, "with %s brow ridge") \
+    X(FwBrows, "under %s eyebrows") \
+    X(FwBridge, "with %s bridge") \
+    X(FwTip, "with %s tip") \
+    X(FwLips, "with %s lips") \
+    X(FwSmile, "with %s smile") \
+    X(FwCorners, "with %s corners") \
+    X(FwJaw, "on %s jaw") \
+    X(FwFaceOval, "oval") \
+    X(FwFaceRound, "round") \
+    X(FwFaceSquare, "square") \
+    X(FwFaceHeart, "heart-shaped") \
+    X(FwFaceLong, "long") \
+    X(FwFaceShort, "short") \
+    X(FwFaceWide, "broad") \
+    X(FwFaceNarrow, "narrow") \
+    X(FwFaceFull, "full") \
+    X(FwFaceGaunt, "gaunt") \
+    X(FwCheekbonesHigh, "high") \
+    X(FwCheekbonesLow, "low") \
+    X(FwCheekbonesProminent, "prominent") \
+    X(FwCheekbonesFlat, "flat") \
+    X(FwCheeksHollow, "hollow") \
+    X(FwCheeksFull, "full") \
+    X(FwForeheadDomed, "domed") \
+    X(FwForeheadSloping, "sloping") \
+    X(FwBrowRidgeHeavy, "heavy") \
+    X(FwBrowRidgeSmooth, "smooth") \
+    X(FwBrowsHigh, "high-set") \
+    X(FwBrowsLow, "low") \
+    X(FwBrowsArched, "arched") \
+    X(FwBrowsStraight, "straight") \
+    X(FwBrowsThin, "thin") \
+    X(FwBrowsThick, "thick") \
+    X(FwEyesAlmond, "almond-shaped") \
+    X(FwEyesRound, "round") \
+    X(FwEyesWideSet, "wide-set") \
+    X(FwEyesCloseSet, "close-set") \
+    X(FwEyesDeepSet, "deep-set") \
+    X(FwEyesProminent, "prominent") \
+    X(FwEyesDownturned, "downturned") \
+    X(FwEyesUpturned, "upturned") \
+    X(FwEyesAverage, "of average size") \
+    X(FwNoseLong, "long") \
+    X(FwNoseShort, "short") \
+    X(FwNoseNarrow, "narrow") \
+    X(FwNoseWide, "wide") \
+    X(FwNoseProminent, "prominent") \
+    X(FwNoseFlat, "flat") \
+    X(FwNoseStraight, "straight") \
+    X(FwBridgeCurved, "curved") \
+    X(FwBridgeHollow, "hollow") \
+    X(FwTipUpturned, "upturned") \
+    X(FwTipDrooping, "drooping") \
+    X(FwMouthWide, "wide") \
+    X(FwMouthSmall, "small") \
+    X(FwMouthForward, "forward-set") \
+    X(FwMouthRecessed, "recessed") \
+    X(FwMouthAverage, "average") \
+    X(FwLipsFull, "full") \
+    X(FwLipsThin, "thin") \
+    X(FwSmileUpturned, "upturned") \
+    X(FwCornersDownturned, "downturned") \
+    X(FwChinPointed, "pointed") \
+    X(FwChinSquare, "square") \
+    X(FwChinDelicate, "delicate") \
+    X(FwChinBroad, "broad") \
+    X(FwChinReceding, "receding") \
+    X(FwChinStrong, "strong") \
+    X(FwChinLong, "long") \
+    X(FwChinShort, "short") \
+    X(FwChinAverage, "average") \
+    X(FwJawSquare, "square") \
+    X(FwJawRounded, "rounded") \
+    X(FwJawWide, "wide") \
+    X(FwJawNarrow, "narrow") \

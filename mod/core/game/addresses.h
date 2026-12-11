@@ -651,6 +651,28 @@ constexpr int kValue = 0xfc, kMin = 0x100, kMax = 0x104, kPage = 0x108;
 constexpr int kSlotSetValue = 6;
 }  // namespace scrollbar
 
+// cGZWinSlider (Create a Sim's face page: slider 3 of each adjustment cell, UI 0xcb980e52, and the
+// hidden "inc. slider" 3 of each ready-made shape, UI 0xcb980e51). The window is the complete
+// object (vtable 0xa0e5734c), its cIGZWinSlider interface (iid 0x21325207) at +0xf8 (vtable
+// 0xa0e5761c): +0x100 minimum, +0x104 maximum (ints), +0x108 the position, a float 0..1. Slot 4
+// (0xa0957fa3) GetValue = (int)((max - min) * position + 0.5) + min; slot 5 (0xa0958268)
+// SetValue(int) -> bool, ret 4: clamps, redraws, and tells the window +0x5c (the page) at once
+// (slot 166, its slot 3) message {3, 0x887113a3, id, 0}, as each drag step does. A mouse release
+// (slot 157, 0xa0957e90) then sends 0x887113a4. The face page (handler 0xa05f84f5) applies the
+// adjustment on 0x887113a3 (0xa05f88e7) and settles it on 0x887113a4 (+0x328, its +0x184 slots
+// 0x3c / 0x48); its end buttons (0xa05f85c8) step the value by 0.15 of the adjustment, through
+// the same SetValue. Static analysis of the decrypted code, 2026-12-07; not yet seen live.
+namespace slider {
+constexpr int kInterface = 0xf8;
+constexpr int kMin = 0x100, kMax = 0x104, kPosition = 0x108;
+constexpr int kSlotSetValue = 5;          // on the interface
+constexpr int kTarget = 0x5c;             // the window its messages go to
+constexpr int kSlotSendMessage = 166;     // window (target, 3, message, data 1, data 2), ret 0x14
+constexpr int kSlotGetId = 78;
+constexpr uint32_t kMsgValue = 0x887113a3;
+constexpr uint32_t kMsgReleased = 0x887113a4;
+}  // namespace slider
+
 namespace stepbar {
 constexpr int kValue = 0x6c;  // int, 0..kMax (a personality point is 100)
 constexpr int kMax = 0x74;    // int (1000)

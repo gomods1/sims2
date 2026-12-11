@@ -37,7 +37,7 @@ Todas las pantallas, diálogos, paneles y modos funcionan igual. Lo que recorres
 
 Los controles dicen qué son después de su nombre, como hace un lector de pantalla: «Aceptar, botón», «Opciones, botón, seleccionado», «de Tímido a Extrovertido, control deslizante, 6 de 10».
 
-- **Controles deslizantes** (la personalidad en Crear un Sim): Izquierda y Derecha cambian el valor y dicen los puntos que quedan.
+- **Controles deslizantes** (la personalidad en Crear un Sim): Izquierda y Derecha cambian el valor y dicen los puntos que quedan. Inicio y Fin lo llevan a sus extremos. En la página de la cara de Crear un Sim y Crear una mascota, cada ajuste fino es un control deslizante, leído como neutro, o más o menos de 100 (Mayús con Izquierda y Derecha da pasos mayores); una forma predefinida dice cuánto se aplica, e Izquierda y Derecha también lo cambian.
 - **Campos de texto** (nombres de familias y de Sims, la consola de trucos): ve al campo con las flechas y escribe: recibe el teclado en cuanto la selección está en él. Cada letra se repite, y Retroceso dice lo que borra. Izquierda, Derecha, Inicio y Fin se mueven por el campo y dicen el carácter que hay ahí; Suprimir dice el carácter que quita.
 - **Elementos de solo lectura** que el juego explica al pasar el ratón (una habilidad, un interés, un sector laboral): Intro dice la explicación.
 - **Los controles desactivados** dicen «no disponible» y no se pulsan.
@@ -72,7 +72,21 @@ Para mudar fuera a una familia, pulsa el botón de mudanza del panel de familias
 Crear una familia, Crear un Sim y Crear una mascota son grupos como cualquier pantalla:
 
 - Escribe el apellido de la familia y los nombres de cada Sim en sus campos de texto.
-- Edad, sexo, piel, cuerpo y las cuadrículas de cabezas, peinados y ropa («3 de 6»; las razas de las mascotas, por su nombre).
+- Edad, sexo, piel, cuerpo y las cuadrículas de cabezas, peinados, ropa, maquillaje y accesorios («3 de 6»;
+  las razas de las mascotas, por su nombre). Cada miniatura se describe: una cabeza, por el color
+  de su cabello, de sus ojos y de su piel («Cabello negro, Color de ojos: Castaño, Tono de piel:
+  oscuro, 2 de 12»); los peinados, la ropa y el resto, primero por su estilo y su color aparte («trenzas
+  africanas, largo, Cabello pelirrojo», «grueso, color: negro», «camiseta, manga corta, color: gris»). Las palabras salen de los
+  nombres que les da el propio juego, así que unas pocas tienen solo un color o nada.
+  Las muestras de piel dicen su tono («Tono de piel: claro»). Las dos complexiones del paso 1 se llaman «Forma física: delgado» y «Forma física: corpulento». Un botón elegido se dice solo «seleccionado».
+- **La página del rostro**: cada parte (ceja, ojos, nariz, boca, mandíbula, todo el rostro) tiene un grupo de formas ya hechas, que se distinguen por su número, y un grupo de ajustes finos, cada uno con su nombre («ancho de la nariz», «ojos, más arriba o más abajo») y con su extremo izquierdo y su extremo derecho.
+- **Control+Mayúsculas+E** dice todas las elecciones hechas hasta ahora para el Sim o la mascota que se está creando. Después de cada elección, un momento más tarde, la parte elegida se dice entera, su color y su forma juntos (el color del cabello con el peinado, el color de ojos con la forma de los ojos).
+- **La página del cabello** tiene tres grupos separados: color del cabello (negro, castaño, rubio, pelirrojo, personalizado), peinados (la cuadrícula; cada peinado se describe y su color se dice al final) y atuendos (las pestañas de atuendo y el botón que fija el cabello de cada atuendo).
+- **Pasos**: al ir a otro paso de Crear un Sim, dice primero su nombre («Paso 3: Pelo y rostro»).
+- **Cuadrículas**: Arriba y Abajo van miniatura por miniatura, Izquierda y Derecha pasan la página de la cuadrícula («página 2 de 5» y la primera miniatura de la página nueva). Tab hacia un grupo cae en lo que está elegido allí.
+- **Control+F** busca una opción mostrada con palabras: escribe un color o un estilo («rojo», «rizado»), las flechas recorren lo que coincide, Intro elige, Escape vuelve. Solo se busca en la página mostrada.
+- **Hecho** avisa una vez cuando el nombre está vacío o quedan puntos de personalidad; otra vez Intro termina de todos modos.
+- **Crear una mascota** funciona igual. El pelaje, los colores, las marcas, los accesorios para el pelo y los collares se describen por su nombre («pelaje desgreñado, atigrado», «corte de caniche, blanco»), las formas ya hechas por su tipo («orejas caídas, tipo sabueso») y cada ajuste por lo que hace («hocico más largo», «belfos colgantes»). Una marca dice dónde está («calcetín, delantera izquierda», «lomo, borde suave, tamaño grande»), un collar su motivo y su color («huesos, color: negro»), las orejas y las colas su forma («cola enroscada sobre el lomo»). En la página del pelaje las capas forman un grupo aparte: Intro sobre una capa la selecciona, luego las cuadrículas de colores y de marcas cambian esa capa, y la opacidad de la capa es un control deslizante (Izquierda y Derecha).
 - **Personalidad**: Izquierda y Derecha añaden o quitan un punto a cada par de rasgos («6 de 10, quedan 4 puntos»).
 - La aspiración, el signo del zodiaco y lo que le atrae son botones. Cada signo del zodiaco pone su descripción en el búfer de detalles, con los signos con los que se lleva bien y con los que no. Cada casilla dice si es de lo que le pone o de lo que le corta, y luego el rasgo que tiene, o "vacío".
 - **El árbol familiar** (Relaciones de familia): Intro sobre un Sim lo selecciona, Intro sobre otro Sim los une (el juego pregunta entonces qué relación tienen), Intro sobre el mismo Sim lo suelta.
@@ -111,7 +125,7 @@ La Personalidad de la página de Simología dice cada par de rasgos con su valor
 |---|---|
 | Control+1 a Control+9 | Selecciona del primer al noveno Sim de la familia. |
 | Control+E | El Sim seleccionado en una frase: dónde está, qué está haciendo, necesidades urgentes. Si tiene frío o calor de más, también. |
-| Control+Mayúsculas+E | Cómo es un Sim: edad, pelo, piel, ojos, gafas, cuerpo y ropa, con las palabras del juego. El Sim enfocado entre las cosas del solar, si no, el seleccionado. Los detalles de un Sim (Control+Flecha arriba sobre él) también lo dicen. |
+| Control+Mayúsculas+E | Cómo es un Sim: edad, pelo, piel, ojos, gafas, cuerpo y ropa, con las palabras del juego. El Sim enfocado entre las cosas del solar, si no, el seleccionado; en Crear un Sim, el Sim que se está creando. Los detalles de un Sim (Control+Flecha arriba sobre él) también lo dicen. |
 | Control+Mayúsculas+A | Qué hace ahora el cuerpo de un Sim, descrito a partir de las animaciones que el juego le pone: los gestos de espera, las reacciones y las maneras de hacer las cosas que dan su encanto al juego. El Sim enfocado entre las cosas del solar, si no, el seleccionado. |
 | Control+T | Dice cada hora nueva del reloj («son las 14:00»), o deja de hacerlo. Útil a la velocidad máxima. |
 | Control+Mayúsculas+F | La cámara sigue al Sim seleccionado, o queda libre. |
@@ -302,4 +316,4 @@ Los ajustes del mod están en `Sims2Access\Sims2Access.ini` en la carpeta del ju
 
 ## Aún sin hacer
 
-El papel pintado, los tejados dibujados a mano y el terreno en el modo Construir; nombrar los deseos y miedos de los que hablan los Sims; los nombres de las cabezas, peinados y ropa de Crear un Sim; las pantallas propias de las expansiones (universidad, vida nocturna, negocios, estaciones, vacaciones, apartamentos, magia) por ahora solo las lee la navegación genérica.
+El papel pintado, los tejados dibujados a mano y el terreno en el modo Construir; nombrar los deseos y miedos de los que hablan los Sims; las pantallas propias de las expansiones (universidad, vida nocturna, negocios, estaciones, vacaciones, apartamentos, magia) por ahora solo las lee la navegación genérica.

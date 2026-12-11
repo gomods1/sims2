@@ -283,8 +283,19 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   ready-made rooms.
 - Buy mode: the reasons of kind 2 ("must be placed on one of these:" and its list) were not heard
   yet; check the list reads well.
-- Create a Sim: names for heads, hair, clothes (no
-  names in the game: perhaps colors and categories), group names without design captions.
+- Create a Sim: thumbnails are described since 2026-12-02 (STRUCTS.md "Create a Sim"); check
+  them in the game: that every grid's captions are resource keys (seen for heads only), the words
+  of hair, clothes, makeup and glasses; names like "meg", "gibs", "mob" (a designer's name for a
+  hair) give only the hair colour. Face page (2026-12-02, not seen live): check that the
+  modifier cells' end buttons are captioned with 0x0C93E3DE keys (else find where the cell keeps
+  its modifier), which end is which, the group names, the skin swatches' tones, and Ctrl+Shift+E
+  (the newest person object as the Sim being made). Still: the modifiers' `GZWinSlider` (RE its
+  value and set-with-notify, then Left/Right like the personality bars), the archetypes' hidden
+  "inc. slider", names for archetypes (only codes such as "caus", "eeas").
+  Navigation added the same day, also not seen live: the step said on changing, grid pages on
+  Left/Right (check the log's "grid ... page: scroll bar" line against the real page count),
+  Tab on the chosen toggle, the looks after a choice, Ctrl+F on the choices shown, the Done
+  warning (first name field captioned "Enter First Name", the "total" bar).
 - Balloons still unnamed: wants and fears (flag 0x2000), and the sheets listed in STRUCTS.md
   "SimAntics" (thoughtPets01, birdbee01, bookgenre-*, novel-plots, the vacation sheets,
   conversation-Arts/Computers/Economy/Mechanics/Sports, TeachMassage).

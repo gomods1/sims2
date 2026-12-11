@@ -52,7 +52,9 @@ bool FocusOnThing();         // the focus is on a thing of the lot
 game::Ptr FocusedWidget();
 bool FocusedIsTextField();
 bool FocusedIsSlider();
-void AdjustFocused(int delta);  // Left/Right on a slider
+// Left/Right on a slider (big: Shift, a bigger step on a face slider); SliderToEnd: Home/End.
+void AdjustFocused(int delta, bool big = false);
+void SliderToEnd(bool end);
 // Left / Right in a catalog of the lot view (buy and build mode): turns the page; false elsewhere.
 bool TurnPageKey(int delta);
 

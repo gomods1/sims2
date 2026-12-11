@@ -31,10 +31,10 @@ screen, the manual, and the details where it applies.
 
 | Key | What it does |
 |---|---|
-| Tab / Shift+Tab | next / previous group (wraps); says the group's name and size, then the item |
+| Tab / Shift+Tab | next / previous group (wraps); says the group's name and size, then the item (in Create a Sim, a group of choices lands on the one chosen) |
 | Up / Down | previous / next item of the group; no wrap (the end item is said again) |
-| Left / Right | the same as Up / Down, except: on a slider, its value; in a text field, the caret; in buy and build mode's catalog (a product focused), the previous / next page, landing on its first product ("última página" at the end) |
-| Home / End | first / last item of the group |
+| Left / Right | the same as Up / Down, except: on a slider, its value (Shift: a bigger step on Create a Sim's face sliders; a ready-made face shape keeps a hidden slider, how much of it is applied, and takes Left / Right too); in a text field, the caret; in buy and build mode's catalog (a product focused), the previous / next page, landing on its first product ("última página" at the end); on a Create a Sim grid's thumbnail, the grid's previous / next page |
+| Home / End | first / last item of the group; on a slider, its ends (a personality bar: as far as the points left allow) |
 | Enter | press; on a kind or a room, open its things; on a thing, its interactions (buy mode: pick it up) |
 | Backspace | back up a level (a kind's or room's things to the kinds or rooms); a text field's is the game's |
 | PageDown / PageUp (lot view, every mode) | next / previous thing of the kind or room chosen last, from anywhere in the lot view; focus goes to it in its group (the game's own floor keys: the control panel's floor buttons still change floor) |
