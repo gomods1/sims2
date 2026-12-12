@@ -230,6 +230,13 @@ void Move(int dx, int dy, bool throughWalls) {
         }
         return;
     }
+    // Out of a house on a foundation onto the yard, the cursor goes down to the terrain (it stayed
+    // at the foundation's level, "sin suelo", with the light of nothing: 2026-12-12), and back up.
+    int level = build::FloorAt(g.x, g.y, g.level);
+    if (level != g.level) {
+        g.level = level;
+        speech::Say(util::Format(S(Str::FloorNumber), g.level));
+    }
     SayHere();
     if (!wall.empty()) speech::Say(wall);  // stopped before it after a few steps (Shift)
 }

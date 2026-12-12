@@ -61,11 +61,11 @@ Ikke alt kan være i én talt linje. Modden har to buffere, som du kan læse lin
 
 Nabolagets første gruppe er **grunde**: hver siger sit navn, sin slags, hvem der bor der (lejligheder med deres lejere) og sin størrelse ("40 gange 30 felter"). Enter på en grund åbner spillets grundpanel.
 
-For at flytte en familie ind skal du vælge familien i familiebeholderen (familiepanelet) og derefter trykke Enter på en grund: spillet spørger, om de skal flytte ind, og hvad det koster.
+For at flytte en familie ind skal du vælge familien i familiebeholderen (panelet Familier) og derefter trykke Enter på en grund: spillet spørger, om de skal flytte ind, og hvad det koster.
 
 Når flere familier bor i den samme lejlighedsbygning, viser Enter på bygningen dem med deres medlemmer og penge; Backspace går tilbage til grundene. Enter på en familie spiller den: modden vælger dens lejlighed i spillets panel og går ind på grunden. Hvis det ikke lykkes, forbliver panelet åbent: vælg familien der og derefter Gå ind på grund.
 
-For at flytte en familie ud, tryk på flytteknappen i familiepanelet, derefter Enter på familiens grund eller på familien i en bygnings liste. Spillet beder om bekræftelse, og du svarer.
+For at flytte en familie ud, tryk på flytteknappen i panelet Familier, derefter Enter på familiens grund eller på familien i en bygnings liste. Spillet beder om bekræftelse, og du svarer.
 
 ## Skab en familie og Sims
 
@@ -74,20 +74,20 @@ Lav familie, Lav en simmer og Lav et kæledyr er grupper som enhver skærm:
 - Skriv familienavnet og hver Sims navne i deres tekstfelter.
 - Alder, køn, hud, krop og gitrene med hoveder, frisurer, tøj, makeup og tilbehør ("3 af 6";
   kæledyrsracer med navn). Hvert miniaturebillede beskrives: et hoved ved farven på hår, øjne og
-  hud ("Sort hår, Øjenfarve: Brun, Hudtone: mørk, 2 af 12"), frisurer, tøj og resten ved deres
+  hud ("Sort hår, Øjenfarve: Brun, Hudfarve: mørk, 2 af 12"), frisurer, tøj og resten ved deres
   stil først og farven for sig ("cornrows, langt, Rødt hår", "tyk, farve: sort", "T-shirt, korte ærmer, farve: grå"). Ordene kommer fra
   spillets egne navne for dem, så nogle få har kun en farve eller intet.
-  Hudfarveprøverne siger deres tone ("Hudtone: lys"). De to kropsformer i trin 1 hedder "Form: slank" og "Form: kraftig". En valgt knap siges kun "valgt".
+  Hudfarveprøverne siger deres tone ("Hudfarve: lys"). De to kropsformer i trin 1 hedder "Form: slank" og "Form: kraftig". En valgt knap siges kun "valgt".
 - **Ansigtssiden**: hver del (bryn, øjne, næse, mund, kæbe, hele ansigtet) har en gruppe færdige former, som kendes på deres nummer, og en gruppe finjusteringer, hver med et navn ("næsebredde", "øjne, højere eller lavere") og sin venstre og højre ende.
 - **Ctrl+Skift+E** siger alle valg, der er truffet indtil nu for den Sim eller det kæledyr, der laves. Efter hvert valg siges den valgte del et øjeblik senere hel, med farve og form sammen (hårfarven med frisuren, øjenfarven med øjnenes form).
-- **Hårsiden** har tre adskilte grupper: hårfarve (sort, brun, blond, rød, brugerdefineret), frisurer (gitteret; hver frisure beskrives, og dens farve siges til sidst) og outfits (outfit-fanerne og knappen, der sætter håret for hvert outfit).
+- **Hårsiden** har tre adskilte grupper: hårfarve (sort, brun, blond, rød, speciel), frisurer (gitteret; hver frisure beskrives, og dens farve siges til sidst) og outfits (outfit-fanerne og knappen, der sætter håret for hvert outfit).
 - **Trin**: når du går til et andet trin i Lav en simmer, siges dets navn først ("Trin 3: Hår og ansigt").
 - **Gitre**: Op og Ned går miniature for miniature, Venstre pil og Højre pil bladrer gitterets side ("side 2 af 5" og den første miniature på den nye side). Tab ind i en gruppe lander på det, der er valgt der.
 - **Ctrl+F** finder et valg, der vises med ord: skriv en farve eller en stil ("rød", "krøllet"), pilene går gennem resultaterne, Enter vælger, Escape går tilbage. Kun den viste side gennemsøges.
-- **Færdig** advarer én gang, når fornavnet er tomt, eller der er point tilbage i personligheden; Enter igen afslutter alligevel.
+- **Acceptér simmer** advarer én gang, når fornavnet er tomt, eller der er point tilbage i personligheden; Enter igen afslutter alligevel.
 - **Lav et kæledyr** fungerer på samme måde. Pels, farver, aftegninger, pelstilbehør og halsbånd beskrives ud fra deres navne ("strithåret pels, tigret", "puddelklip, hvid"), de færdige former ud fra deres type ("hængeører, jagthundtype") og hver finjustering ud fra, hvad den gør ("længere snude", "hængende kæber"). En aftegning siger, hvor den sidder ("sok, foran til venstre", "ryg, blød kant, stor størrelse"), et halsbånd sit mønster og sin farve ("knogler, farve: sort"), ørerne og halerne deres form ("hale krøllet over ryggen"). På pelssiden udgør lagene en gruppe for sig: Enter på et lag vælger det, derefter ændrer farve- og aftegningsgitrene det lag, og lagets dækkeevne er en skyder (Venstre pil og Højre pil).
 - **Personlighed**: Venstre pil og Højre pil giver eller tager et point fra hvert par af træk ("6 af 10, 4 point tilbage").
-- Stræben, stjernetegn og tiltrækning er knapper. Hvert stjernetegn lægger sin beskrivelse i detaljebufferen, med de tegn, det kommer godt ud af det med, og dem, det ikke gør. Hver plads siger, om den er tiltrækning eller frastødning, og så egenskaben i den, eller "tomt".
+- Stræben, stjernetegn og tiltrækning er knapper. Hvert stjernetegn lægger sin beskrivelse i detaljebufferen, med de tegn, det kommer godt ud af det med, og dem, det ikke gør. Hver plads siger, om den hører under "Tænder på" eller "Tænder ikke på", og så egenskaben i den, eller "tomt".
 - **Stamtræet** (Familieforhold): Enter på en Sim samler den op, Enter på en anden Sim forbinder dem (spillet spørger så, hvordan de er i familie), Enter på den samme Sim lægger den ned igen.
 
 ## Grunden: Lev!
@@ -100,25 +100,25 @@ På en grund er skærmen en ring af grupper som enhver anden. Tab går gennem de
 4. Spillets paneler: kontrolpanelet, Sim-panelet (behov, forhold, job, færdigheder, personlighed, interesser...), familien, ønsker og frygt, og ethvert panel du åbner.
 5. **hjælp til modden**.
 
-Sim-panelet siger simmens stræben ("Stræben: 24 procent"). Med universitetsudvidelsen (University) siger indflydelsesmåleren det navn, spillet giver simmens indflydelse, og hvor fuld den er ("Indflydelsesmåleren: Smart kuglestøber, 40 procent"); med hobbyudvidelsen (FreeTime) siger livsmålsmåleren sit niveau, og hvor fuld den er. Enter på en af dem lægger spillets beskrivelse i detaljebufferen. Stræbensknappen nævner også den sekundære stræben (FreeTime); dens ønsker og frygt er i de samme lister som den primæres. Belønningspanelet (Belønninger, så Stræberbelønninger) siger de stræberpoint, der kan bruges, og hver belønning sit navn, sin pris i stræberpoint og om simmen har råd ("har ikke råd"); beskrivelsen er i detaljebufferen.
+Sim-panelet siger simmens stræben ("Stræben: 24 procent"). Med universitetsudvidelsen (University) siger indflydelsesmåleren det navn, spillet giver simmens indflydelse, og hvor fuld den er ("Indflydelsesmåleren: Smart kuglestøber, 40 procent"); med hobbyudvidelsen (FreeTime) siger langtidsstræbermåleren sit niveau, og hvor fuld den er. Enter på en af dem lægger spillets beskrivelse i detaljebufferen. Stræbensknappen nævner også den sekundære stræben (FreeTime); dens ønsker og frygt er i de samme lister som den primæres. Belønningspanelet (Belønninger, så Stræberbelønninger) siger de stræberpoint, der kan bruges, og hver belønning sit navn, sin pris i stræberpoint og om simmen har råd ("har ikke råd"); beskrivelsen er i detaljebufferen.
 
 Stræbensmåleren siger også sin farve, spillets stræbensniveau: platin, guld, mørkegrøn, lysegrøn, rød eller "rød, tæt på at mislykkes", når simmen er tæt på et stræbensnederlag. Skift+Enter på et ønske eller en frygt i panelet med ønsker og frygt låser det, som spillets højreklik (spillet viser en hængelås): det bliver, når dagen skifter, indtil det opfyldes; Skift+Enter igen låser det op. Et låst ønske siger "låst".
 
-Humørmåleren i behovspanelet siger, hvordan simmen har det: godt, neutralt eller dårligt, med hvor fuld den er ("70 procent, godt"). Enter på stræbensmåleren lægger i detaljebufferen det, spillet viser, når man peger på den: navnet på simmens stræbensniveau, livsønsket med sin beskrivelse, og hvad måleren er til. Detaljerne for livsstræbensmåleren begynder også med livsønsket.
+Humørmåleren i behovspanelet siger, hvordan simmen har det: godt, neutralt eller dårligt, med hvor fuld den er ("70 procent, godt"). Enter på stræbensmåleren lægger i detaljebufferen det, spillet viser, når man peger på den: navnet på simmens stræbensniveau, livsønsket med sin beskrivelse, og hvad måleren er til. Detaljerne for langtidsstræbermåleren begynder også med livsønsket.
 
-Karrierebelønninger siger deres karriere, og om simmen har låst dem op ("Kirurgisk dukke, karriere: Medicin, låst"). Med hobbyudvidelsen (FreeTime) åbner knappen for livsmålsfordele fordelene: hver siger sit navn, og om den er ejet, valgt eller låst, med beskrivelsen i detaljebufferen; Enter vælger den eller fravælger den, og Accepter køber det valgte. Inventarsiden viser, hvad simmen bærer på ("Mobiltelefon, 2"); Enter tager det ud for at placere det på grunden, med de samme taster som ved placering i købstilstand. Når en sim tager rester ud af køleskabet, siger hver ret i spillets "Vælg en tallerken", hvad der er på den ("Serveringsskål: Chili con carne").
+Karrierebelønninger siger deres karriere, og om simmen har låst dem op ("Kirurgisk dukke, karriere: Medicin, låst"). Med hobbyudvidelsen (FreeTime) åbner knappen Langtidsstræberfordele fordelene: hver siger sit navn, og om den er ejet, valgt eller låst, med beskrivelsen i detaljebufferen; Enter vælger den eller fravælger den, og Accepter køber det valgte. Inventarsiden viser, hvad simmen bærer på ("Mobiltelefon, 2"); Enter tager det ud for at placere det på grunden, med de samme taster som ved placering i købstilstand. Når en sim tager rester ud af køleskabet, siger hver ret i spillets "Servér en ret", hvad der er på den ("Serveringsskål: Chili con carne").
 
 Siden Forhold siger for hver person det daglige og det livslange forhold og så de ikoner, spillet viser: ven, bedste ven, nære venner for evigt, forelskelse, kærlighed, kommer sammen, forlovet, gift, fjende, familie, kemien, og for kæledyr deres køn og kæledyrsforholdene (herre, med i flokken, min, kæledyrsven).
 
 Siden Minder siger efter hvert mindes navn, om det er et "godt minde" eller et "dårligt minde", hvilket spillet viser med en grøn eller rød baggrund.
 
-Siden Kemi (Natteliv) siger hver egenskab med sin overskrift, hvad der tænder eller slukker. Et kæledyrs personlighedsside siger hvert par egenskaber, som dyret har det: den ene af de to eller ingen af dem ("hverken ... eller ..."). Spillet giver ikke disse par et tal.
+Siden Kemi (Natteliv) siger hver egenskab med sin overskrift, "Tænder på" eller "Tænder ikke på". Et kæledyrs side Dyrologi siger hvert par egenskaber, som dyret har det: den ene af de to eller ingen af dem ("hverken Energisk eller Doven"). Spillet giver ikke disse par et tal.
 
 Spillets indstillinger (knappen Indstillinger på kontrolpanelet) læses på samme måde: hvert valg siger sin indstilling ("Skygger: Høj"), og skyderne, som musikkens lydstyrke, ændres med Venstre pil og Højre pil ("Musik, skyder, 35 af 100"). En radiostations sange er en gruppe for sig; Enter slår en sang til eller fra.
 
-Jobsiden siger simmens arbejdstider; Enter på dem tilføjer, hvornår samkørslen kommer. For at sige et job op, ring til arbejdet på telefonen. Hver færdighed siger sit niveau og, når den næste forfremmelse kræver mere, hvor meget: "Madlavning, 2 af 10, den næste forfremmelse kræver 4". Præstationsbjælken siger, hvor fuld den er ("Præstation, 87 procent"), og familievennerne, hvor mange simmen har, og hvor mange der mangler til den næste forfremmelse ("Familievenner: 4, der mangler 1 til den næste forfremmelse").
+Jobsiden siger simmens arbejdstider; Enter på dem tilføjer, hvornår samkørslen kommer. For at sige et job op, ring til arbejdet på telefonen. Hver færdighed siger sit niveau og, når den næste forfremmelse kræver mere, hvor meget: "Madlavning, 2 af 10, den næste forfremmelse kræver 4". Præstationsbjælken siger, hvor fuld den er ("Jobpræstation, 87 procent"), og familievennerne, hvor mange simmen har, og hvor mange der mangler til den næste forfremmelse ("Familievenner: 4, der mangler 1 til den næste forfremmelse").
 
-Personligheden på siden Simologi siger hvert par af træk med sin værdi; Enter på et par siger beskrivelsen af hvert træk, det venstre først. Omdømme (Lejlighedsliv) siger simmens omdømme med spillets ord ("Omdømme: Respekteret beboer"), og Enter forklarer det. Enter på Sim-biografi læser simmens biografi.
+Personligheden på siden Simologi siger hvert par af træk med sin værdi; Enter på et par siger beskrivelsen af hvert træk, det venstre først. Omdømme (Lejlighedsliv) siger simmens omdømme med spillets ord ("Omdømme: Bedre borger"), og Enter forklarer det. Enter på Simmerbiografi læser simmens biografi.
 
 ### Vælg Sims og kameraet
 
@@ -137,7 +137,7 @@ Zoom og kameraets retning siges, når de ændrer sig (Z og X zoomer), og kontrol
 
 ### Grundens genstande
 
-Alt på grunden er i to grupper: **genstande efter slags** (Simmere, så købetilstandens kategorier: siddemøbler, overflader, apparater..., så andet) og **genstande efter værelse** (den valgte Sims værelse først, så de andre, hver med sin etage). Møbler over flere felter (senge, sofaer, borde) tælles én gang. Enter på en slags eller et værelse viser dens genstande, de nærmeste først, som "Køleskab, køkken, 6 fliser mod nordøst" fra den valgte Sim. Backspace går tilbage til slagsene eller værelserne. Værelsernes navne er moddens gæt ud fra det, der står i dem.
+Alt på grunden er i to grupper: **genstande efter slags** (Simmere, så købetilstandens kategorier: komfort, overflader, apparater..., så andet) og **genstande efter værelse** (den valgte Sims værelse først, så de andre, hver med sin etage). Møbler over flere felter (senge, sofaer, borde) tælles én gang. Enter på en slags eller et værelse viser dens genstande, de nærmeste først, som "Køleskab, køkken, 6 fliser mod nordøst" fra den valgte Sim. Backspace går tilbage til slagsene eller værelserne. Værelsernes navne er moddens gæt ud fra det, der står i dem.
 
 Rum med samme navn siger, hvilken side af grunden de ligger på: "Badeværelse (øst)", "Badeværelse (vest)".
 
@@ -216,7 +216,7 @@ F2 åbner købetilstanden. Katalogets produkter er knapper: hvert produkt siger 
 | Venstre pil, Højre pil | Katalogets forrige eller næste side, fra dens første produkt ("sidste side" til sidst); Pil op og Pil ned går produkt for produkt. |
 | Backspace | Tilbage fra en underkategori (spisestole) til kategorierne. |
 
-Tilstandens kategorier (siddepladser, overflader...) og en kategoris underkategorier er en gruppe for sig, lige efter tilstandens værktøjer; kataloget viser sine produkter først. Backspace går også tilbage fra en underkategori i byggetilstand.
+Tilstandens kategorier (komfort, overflader...) og en kategoris underkategorier er en gruppe for sig, lige efter tilstandens værktøjer; kataloget viser sine produkter først. Backspace går også tilbage fra en underkategori i byggetilstand.
 
 ### Placér en genstand
 
@@ -241,7 +241,7 @@ Pladser i den valgte Sims rum kommer først, derefter de nærmeste. En plads på
 
 En genstand på flere felter siger, hvor meget gulv den fylder ("fylder 2 felter: 2 fra vest til øst, 1 fra nord til syd"). Dens første linje, hver drejning og R siger også, hvilken del af den markøren er på, og hvor resten går hen ("markøren på kanten mod vest, den strækker sig 2 fliser mod øst").
 
-Når den ikke kan stå der, siger linjen hvorfor med spillets egne ord ("Skal stå op ad en væg"), eller hvad den støder mod, og slutter med det, der ville virke: den retning, der passer på samme felt ("passer drejet, vendt mod syd"), ellers det nærmeste felt, hvor den passer ("nærmeste sted det passer 1 flise mod nord, vendt mod syd"). Værelsets lys kommer med værelset, som på grundens kort.
+Når den ikke kan stå der, siger linjen hvorfor med spillets egne ord ("Skal stå mod væg"), eller hvad den støder mod, og slutter med det, der ville virke: den retning, der passer på samme felt ("passer drejet, vendt mod syd"), ellers det nærmeste felt, hvor den passer ("nærmeste sted det passer 1 flise mod nord, vendt mod syd"). Værelsets lys kommer med værelset, som på grundens kort.
 
 Et siddemøbels pladser begynder der hvor noget bruges siddende, som en computer på et skrivebord, og sædet drejes mod det: "vendt mod vest, til at bruge Computer siddende". Efter at en genstand er placeret siger mod'en hvordan den bruges: "til at bruge Computer siddende", "bruges fra Kontorstol", "Sims kan nå den" eller "ingen Sim kan nå den".
 
@@ -259,7 +259,7 @@ Et tryk på et værktøj fører til dets stilarter, i en gruppe med værktøjets
 
 ### Byggemarkøren
 
-Enter på en stil for vægge, hegn, sokler, gulve eller pools starter byggemarkøren ved den valgte Sim. Vægge, hegn og sokler går fra hjørne til hjørne; gulve og pools dækker felter.
+Enter på en stil for vægge, hegn, sokler, gulve eller pools starter byggemarkøren ved den valgte Sim. Vægge, hegn, sokler og pools går fra hjørne til hjørne; gulve dækker felter.
 
 | Tast | Hvad den gør |
 |---|---|
@@ -275,6 +275,8 @@ Enter på en stil for vægge, hegn, sokler, gulve eller pools starter byggemark�
 Markøren følger selv gulvet, som når man placerer: ud af et hus på et fundament ned i haven og tilbage op på fundamentet; niveauet siges, når det skifter.
 
 Når en væg er bygget, meldes det, hvis en Sim fra familien er lukket inde i et værelse uden dør; spillets Ctrl+Z fortryder væggen.
+
+Enter på en vægbeklædning (**Vægbeklædninger**) starter den samme markør, felt for felt. Enter tapetserer alle vægge i værelset under markøren, på værelsets side (udenfor ydervæggene); Ctrl+Enter fjerner tapetet igen. Prisen siges; spillets Ctrl+Z fortryder det.
 
 ### Døre, vinduer, trapper og tage
 
@@ -300,7 +302,7 @@ Disse hører til spillet og virker stadig:
 
 | Tast | Hvad den gør |
 |---|---|
-| F1, F2, F3, F4, F5 | Lev!, Køb, Byg, kamera og indstillinger. |
+| F1, F2, F3, F4, F5 | Lev!, Køb, Byg, Biografi og Indstillinger. |
 | P | Pause. |
 | 1, 2, 3 | Normal, hurtig, hurtigste hastighed. |
 | Mellemrum, N | Vælger den næste Sim. |
@@ -328,4 +330,4 @@ Moddens indstillinger ligger i `Sims2Access\Sims2Access.ini` i spillets mappe, a
 
 ## Ikke færdigt endnu
 
-Tapet, tegnede tage og terræn i byggetilstand; at navngive de ønsker og frygter, Sims taler om; udvidelsernes egne skærme (universitet, natteliv, forretning, årstider, ferie, lejligheder, magi) læses indtil videre kun af den generelle navigation.
+Tegnede tage og terræn i byggetilstand; at navngive de ønsker og frygter, Sims taler om; udvidelsernes egne skærme (universitet, natteliv, forretning, årstider, ferie, lejligheder, magi) læses indtil videre kun af den generelle navigation.

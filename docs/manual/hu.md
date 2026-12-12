@@ -50,11 +50,11 @@ vannak, és néhány elem egy mélyebb **szintet** nyit meg.
 | Control+F1 | Annak a képernyőnek a billentyűi, amelyen vagy. |
 | Control+Shift+F1 | Ez a kézikönyv. |
 
-A vezérlők a nevük után elmondják, mik ők, ahogy egy képernyőolvasó: "Elfogadás, gomb",
-"Beállítások, gomb, kiválasztva", "Félénk – Barátságos, csúszka, 6 / 10".
+A vezérlők a nevük után elmondják, mik ők, ahogy egy képernyőolvasó: "Elfogad, gomb",
+"Beállítások, gomb, kiválasztva", "Zárkózott – Közvetlen, csúszka, 6 / 10".
 
-- **Csúszkák** (a személyiség a Sim készítése képernyőn): a Balra és a Jobbra nyíl változtatja az értéket, és
-  elmondja a maradék pontokat. A Home és az End a végeire viszi. A Sim készítése és a Kisállat készítése arcoldalán minden finomhangolás egy csúszka, amelyet semlegesként vagy plusz, illetve mínusz értékként mond a 100-ból (a Shift a nyilakkal nagyobbat lép); egy kész forma elmondja, mennyire érvényesül, és a Balra és Jobbra nyíl ezt is változtatja.
+- **Csúszkák** (a személyiség a Sim létrehozása képernyőn): a Balra és a Jobbra nyíl változtatja az értéket, és
+  elmondja a maradék pontokat. A Home és az End a végeire viszi. A Sim létrehozása és a Kisállat készítése arcoldalán minden finomhangolás egy csúszka, amelyet semlegesként vagy plusz, illetve mínusz értékként mond a 100-ból (a Shift a nyilakkal nagyobbat lép); egy kész forma elmondja, mennyire érvényesül, és a Balra és Jobbra nyíl ezt is változtatja.
 - **Szövegmezők** (a családok és a Simek neve, a csalókonzol): lépj a mezőre a nyilakkal, és
   gépelj: a mező megkapja a billentyűzetet, amint rajta van a fókusz. Minden betűt visszamond, a
   Backspace pedig elmondja, mit töröl. A Balra és a Jobbra nyíl, a Home és az End mozog a mezőben,
@@ -96,23 +96,23 @@ Család kiköltöztetéséhez nyomd meg a családpanel kiköltöztetés gombját
 
 ## Család és Simek készítése
 
-A Család készítése, a Sim készítése és a Háziállat készítése ugyanolyan csoportok, mint bármelyik
+A Család létrehozása, a Sim létrehozása és a Háziállat készítése ugyanolyan csoportok, mint bármelyik
 képernyő:
 
 - Írd be a család nevét és minden Sim nevét a szövegmezőikbe.
 - Életkor, nem, bőr, alkat, valamint a fejek, frizurák, ruhák, smink és kiegészítők rácsai ("3 / 6"; a háziállatok
   fajtái névvel). Minden bélyegkép le van írva: a fej a haj, a szem és a bőr színével ("Fekete haj,
-  Szemszín: Barna, Bőrtónus: sötét, 2 / 12"), a frizurák, ruhák és a többi először a stílusukkal, a színük külön
+  Szemszín: Barna, Bőrszín: sötét, 2 / 12"), a frizurák, ruhák és a többi először a stílusukkal, a színük külön
   ("lapos copfok, hosszú, Vörös haj", "vastag, szín: fekete", "póló, rövid ujjú, szín: szürke"). A szavak a játék saját
   elnevezéseiből jönnek, ezért néhánynak csak színe van, vagy semmi.
-  A bőrminták megmondják a tónusukat ("Bőrtónus: világos"). Az 1. lépés két testalkata "Alkat: karcsú" és "Alkat: telt". A kiválasztott gomb csak annyit mond: "kiválasztva".
+  A bőrminták megmondják a tónusukat ("Bőrszín: világos"). Az 1. lépés két testalkata "Alkat: karcsú" és "Alkat: telt". A kiválasztott gomb csak annyit mond: "kiválasztva".
 - **Az arcoldal**: minden résznek (szemöldök, szem, orr, száj, állkapocs, az egész arc) van egy csoportja kész formákból, amelyeket a számuk különböztet meg, és egy csoportja finom beállításokból, mindegyik névvel ("orr szélessége", "szem, feljebb vagy lejjebb") és bal és jobb véggel.
 - **Control+Shift+E** megmondja a készülő Sim vagy háziállat eddigi összes választását. Minden választás után egy pillanattal a kiválasztott részt egészében mondja, a színét és az alakját együtt (a hajszínt a frizurával, a szemszínt a szem alakjával).
-- **A hajoldal** három külön csoportból áll: hajszín (fekete, barna, szőke, vörös, egyéni), frizurák (a rács; minden frizura le van írva, a színét a végén mondja) és ruhák (a ruhalapok és a gomb, amely minden ruhához beállítja a hajat).
-- **Lépések**: a Sim készítése egy másik lépésére lépve először a nevét mondja ("3. lépés: Haj és arc").
+- **A hajoldal** három külön csoportból áll: hajszín (fekete, barna, szőke, vörös, egyedi), frizurák (a rács; minden frizura le van írva, a színét a végén mondja) és ruhák (a ruhalapok és a gomb, amely minden ruhához beállítja a hajat).
+- **Lépések**: a Sim létrehozása egy másik lépésére lépve először a nevét mondja ("3. lépés: Haj és arc").
 - **Rácsok**: a Fel és a Le bélyegképenként halad, a Balra és a Jobbra nyíl lapozza a rács oldalát ("2. oldal, 5-ből" és az új oldal első bélyegképe). A Tab egy csoportba azon áll meg, ami ott ki van választva.
 - **Control+F** megkeres egy szavakkal mutatott választást: írj be egy színt vagy stílust ("piros", "göndör"), a nyilak végigmennek a találatokon, az Enter választ, az Escape visszavisz. Csak a látható oldalon keres.
-- **Kész** egyszer figyelmeztet, ha a keresztnév üres, vagy maradt személyiségpont; az Enter még egyszer mégis befejezi.
+- **Sim elfogadása** egyszer figyelmeztet, ha a keresztnév üres, vagy maradt személyiségpont; az Enter még egyszer mégis befejezi.
 - **A Háziállat készítése** ugyanígy működik. A szőrzetet, a színeket, a jegyeket, a szőrdíszeket
   és a nyakörveket a nevük alapján mondja ("bozontos szőr, cirmos", "uszkár nyírás, fehér"), a
   kész formákat a típusuk alapján ("lógó fül, vizsla típus"), az egyes beállításokat pedig
@@ -124,12 +124,12 @@ képernyő:
   és a Jobbra nyíl).
 - **Személyiség**: a Balra és a Jobbra nyíl hozzáad vagy elvesz egy pontot minden
   tulajdonságpárból ("6 / 10, 4 pont maradt").
-- A törekvés, a csillagjegy és a vonzerők gombok. Minden csillagjegy a részletek pufferbe teszi a leírását, azokkal a jegyekkel együtt, amelyekkel kijön, és azokkal, amelyekkel nem. Minden hely megmondja, hogy vonzerő vagy taszító, aztán a benne lévő tulajdonságot, vagy hogy „üres”.
+- Az életcél, a csillagjegy és az érzékeny pontok gombok. Minden csillagjegy a részletek pufferbe teszi a leírását, azokkal a jegyekkel együtt, amelyekkel kijön, és azokkal, amelyekkel nem. Minden hely megmondja a címét, „Amire beindulok” vagy „Ami taszít”, aztán a benne lévő tulajdonságot, vagy hogy „üres”.
 - **A családfa** (Családi kapcsolatok): az Enter egy Simen felveszi, az Enter egy másik Simen
   összeköti őket (a játék ezután megkérdezi, milyen rokonságban vannak), az Enter ugyanazon a
   Simen leteszi.
 
-## A telek: élet mód
+## A telek: élő mód
 
 A telken a képernyő ugyanúgy csoportok köre, mint bármelyik másik. A Tab ebben a sorrendben megy
 végig rajtuk:
@@ -142,19 +142,19 @@ végig rajtuk:
    amelyet megnyitsz.
 5. **a mod súgója**.
 
-A Sim-panel elmondja a Sim törekvését („Törekvés: 24 százalék”). Az egyetemi kiegészítővel (University) a befolyásmérő megmondja, milyen nevet ad a játék a Sim befolyásának, és mennyire van tele („Befolyásszint-mutató: Nyájas irányító, 40 százalék”); a hobbis kiegészítővel (FreeTime) az életcélmérő megmondja a szintjét, és hogy mennyire van tele. Az Enter bármelyiken a részletek pufferbe teszi a játék leírását. A törekvés gombja a másodlagos törekvést is megnevezi (FreeTime); annak vágyai és félelmei ugyanazokban a listákban vannak, mint az elsődlegeséi. A jutalmak panelje (Jutalmak, aztán Törekvésjutalmak) elmondja, mennyi elkölthető törekvéspont van, minden jutalom pedig a nevét, az árát törekvéspontban, és hogy elég-e hozzá a Sim pontja („nincs rá elég”); a leírása a részletek pufferben van.
+A Sim-panel elmondja a Sim törekvését („Törekvés: 24 százalék”). Az egyetemi kiegészítővel (University) a befolyásmérő megmondja, milyen nevet ad a játék a Sim befolyásának, és mennyire van tele („Befolyásszint-mutató: Nyájas irányító, 40 százalék”); a hobbis kiegészítővel (FreeTime) a hosszú távú életcél-kijelző megmondja a szintjét, és hogy mennyire van tele. Az Enter bármelyiken a részletek pufferbe teszi a játék leírását. Az életcél gombja a másodlagos életcélt is megnevezi (FreeTime); annak vágyai és félelmei ugyanazokban a listákban vannak, mint az elsődlegeséi. A jutalmak panelje (Jutalmak, aztán Életcéljutalmak) elmondja, mennyi elkölthető törekvéspont van, minden jutalom pedig a nevét, az árát törekvéspontban, és hogy elég-e hozzá a Sim pontja („nincs rá elég”); a leírása a részletek pufferben van.
 
 A törekvésmérő a színét is megmondja, a játék törekvésszintjét: platina, arany, sötétzöld, világoszöld, piros, vagy „piros, a kudarc szélén”, ha a Simet törekvési kudarc fenyegeti. A Shift+Enter egy vágyon vagy félelmen a vágyak és félelmek paneljén zárolja, mint a játék jobb kattintása (a játék lakatot mutat): napváltáskor megmarad, amíg teljesül; újabb Shift+Enter feloldja. A zárolt vágy azt mondja: „zárolva”.
 
-A szükségletpanel hangulatmérője megmondja, hogyan érzi magát a Sim: jó, semleges vagy rossz, és mennyire van tele ("70 százalék, jó"). Az Enter a törekvésmérőn a részletek pufferébe teszi, amit a játék mutat, ha rámutatunk: a Sim törekvésszintjének nevét, az életre szóló vágyat a leírásával, és hogy mire való a mérő. Az életre szóló törekvés mérőjének részletei is az életre szóló vággyal kezdődnek.
+A szükségletpanel hangulatmutatója megmondja, hogyan érzi magát a Sim: jó, semleges vagy rossz, és mennyire van tele ("70 százalék, jó"). Az Enter a törekvésmérőn a részletek pufferébe teszi, amit a játék mutat, ha rámutatunk: a Sim törekvésszintjének nevét, az életre szóló vágyat a leírásával, és hogy mire való a mérő. A hosszú távú életcél-kijelző részletei is az életre szóló vággyal kezdődnek.
 
-A karrierjutalmak megmondják a karrierjüket, és hogy a Sim feloldotta-e őket („Sebészeti bábu, karrier: Orvoslás, zárolva”). A hobbis kiegészítővel (FreeTime) az életcél-előnyök gombja megnyitja az előnyöket: mindegyik megmondja a nevét, és hogy megszerezted, kiválasztottad vagy zárolva van, a leírása a részletek pufferében van; az Enter kiválasztja vagy visszavonja, az Elfogadás megveszi a kiválasztottakat. A leltár oldala felsorolja, mi van a Simnél („Mobiltelefon, 2”); az Enter kiveszi, hogy letehesd a telken, ugyanazokkal a billentyűkkel, mint a vásárlás módban való elhelyezésnél. Amikor egy Sim maradékot vesz ki a hűtőből, a játék „Válassz tányért” ablakában minden étel megmondja, mi van rajta („Tálalótál: Chili con carne”).
+A karrierjutalmak megmondják a karrierjüket, és hogy a Sim feloldotta-e őket („Sebészeti bábu, karrier: Orvoslás, zárolva”). A hobbis kiegészítővel (FreeTime) a Hosszú távú életcél előnyök gombja megnyitja az előnyöket: mindegyik megmondja a nevét, és hogy megszerezted, kiválasztottad vagy zárolva van, a leírása a részletek pufferében van; az Enter kiválasztja vagy visszavonja, az Elfogad megveszi a kiválasztottakat. Az Eszköztár oldal felsorolja, mi van a Simnél („Mobiltelefon, 2”); az Enter kiveszi, hogy letehesd a telken, ugyanazokkal a billentyűkkel, mint a vásárlás módban való elhelyezésnél. Amikor egy Sim maradékot vesz ki a hűtőből, a játék „Fogás kiválasztása” ablakában minden étel megmondja, mi van rajta („Tálalótál: Chili con carne”).
 
 A Kapcsolatok oldal minden személynél elmondja a napi és az életre szóló kapcsolatot, aztán a játék által mutatott ikonokat: barát, legjobb barát, Mindörökké Legjobb Barátod, rajongás, szerelem, komoly kapcsolat, eljegyezve, házas, ellenség, család, a kémia, háziállatoknál pedig a nemüket és a háziállat-kapcsolatokat (gazdi, falka, jóbarát, állat barát).
 
 Az Emlékek oldal minden emlék neve után megmondja, hogy „jó emlék” vagy „rossz emlék”, amit a játék zöld vagy piros háttérrel mutat.
 
-A Kémia oldal (Éjszakai élet) minden tulajdonságot a címével mond, mi vonz és mi taszít. Egy háziállat személyiségoldala minden tulajdonságpárt úgy mond, ahogy az állatnak van: a kettő egyikét, vagy egyiket sem ("se nem ..., se nem ..."). A játék ezekhez a párokhoz nem ad számot.
+Az Érzékeny pontok oldal (Éjszakai élet) minden tulajdonságot a címével mond: „Amire beindulok” vagy „Ami taszít”. Egy háziállat Állattan oldala minden tulajdonságpárt úgy mond, ahogy az állatnak van: a kettő egyikét, vagy egyiket sem ("se nem Örökmozgó, se nem Lusta"). A játék ezekhez a párokhoz nem ad számot.
 
 A játék beállításait (a vezérlőpult Beállítások gombja) ugyanígy olvassa: minden választás elmondja a beállítását („Árnyékok: Magas”), a csúszkák, például a zene hangereje, a Balra és a Jobbra nyíllal változnak („Zene, csúszka, 35 / 100”). Egy rádióállomás dalai külön csoportot alkotnak; az Enter be- vagy kikapcsol egy dalt.
 
@@ -168,7 +168,7 @@ A Simológia oldal Személyiség része minden tulajdonságpárt az értékével
 |---|---|
 | Control+1 – Control+9 | A család első–kilencedik Simjének kiválasztása. |
 | Control+E | A kiválasztott Sim egy sorban: hol van, mit csinál, sürgős szükségletek. Azt is, ha túl hideg vagy túl meleg van neki. |
-| Control+Shift+E | Hogy néz ki egy Sim: kor, haj, bőr, szem, szemüveg, test és ruha, a játék szavaival. A telek dolgai között fókuszban lévő Sim, különben a kiválasztott; a Sim készítése képernyőn a készülő Sim. A Sim részletei (Control+Fel nyíl rajta) is elmondják. |
+| Control+Shift+E | Hogy néz ki egy Sim: kor, haj, bőr, szem, szemüveg, test és ruha, a játék szavaival. A telek dolgai között fókuszban lévő Sim, különben a kiválasztott; a Sim létrehozása képernyőn a készülő Sim. A Sim részletei (Control+Fel nyíl rajta) is elmondják. |
 | Control+Shift+A | Mit csinál most egy Sim teste, a játék által lejátszott animációk alapján leírva: az üresjárati mozdulatok, a reakciók és a dolgok elvégzésének módjai, amelyek a játék varázsát adják. A telek dolgai között fókuszban lévő Sim, különben a kiválasztott. |
 | Control+T | Bemondja az óra minden új óráját („14:00 van”), vagy abbahagyja. Hasznos a legnagyobb sebességnél. |
 | Control+Shift+F | A kamera követi a kiválasztott Simet, vagy szabad marad. |
@@ -180,7 +180,7 @@ A nagyítást és a kamera irányát elmondja, amikor változnak (Z és X nagyí
 ### A telek tárgyai
 
 A telken minden két csoportban van: **tárgyak fajta szerint** (Simek, aztán a vásárlás mód
-kategóriái: ülőhelyek, felületek, gépek..., aztán egyebek) és **tárgyak szoba szerint** (először a
+kategóriái: kényelem, felületek, háztartási gépek..., aztán egyebek) és **tárgyak szoba szerint** (először a
 kiválasztott Sim szobája, aztán a többi, mindegyik a szintjével). A több mezős bútorok (ágyak,
 kanapék, asztalok) egyszer számítanak. Az Enter egy fajtán vagy szobán felsorolja a tárgyait, a
 legközelebbitől, így: "Hűtőszekrény, konyha, 6 mező, északkeletre" a kiválasztott Simtől. A
@@ -250,7 +250,7 @@ pufferben tartja őket:
 - **Ami egy ételhez hiányzik**: „Carlos gondolja: pult kellene” (sütő, tűzhely, grill, mikrohullámú sütő).
 - **Útvonalak**: "Carlos nem jut oda".
 - **Látogatók az ajtóban**: „Elvira az ajtóban vár, hogy üdvözöljék”; üdvözöld (az interakciós menüjéből), hogy beengedd.
-- **Vágyak és félelmek**: „Carlos teljesített egy vágyat: Menj úszni, 500 törekvéspont”, „Carlos: egy félelem valóra vált: ...”.
+- **Vágyak és félelmek**: „Carlos teljesített egy vágyat: Úszni menni, 500 törekvéspont”, „Carlos: egy félelem valóra vált: ...”.
 - **Hideg és hőség** (Évszakok): „Carlos fázik”, „Carlos megfagy: melegítsd fel vagy vidd be”, „Carlosnak melege van”, „Carlos túlhevül”, és amikor elmúlik. A látó játékosok látják, hogy a Sim reszket vagy izzad.
 - A család **cselekvései**, alacsonyra csökkenő vagy gyorsan nőni, illetve csökkenni kezdő **szükségletek** („Carlos: Éhség gyorsan nő”), **látogatók**, valamint a
   kifizetett vagy kapott pénz. Ha egy cselekvés megszakad és a sorban vár, ezt elmondja: „Carlos abbahagyta ezt: Leülés, emiatt: Pánik; a sorban vár”.
@@ -276,7 +276,7 @@ utolsó termékén (vagy az első elé), lapoz.
 | Balra, Jobbra nyíl | A katalógus előző vagy következő oldala, az első termékétől („utolsó oldal” a végén); a Fel és a Le nyíl termékenként halad. |
 | Backspace | Vissza egy alkategóriából (étkezőszékek) a kategóriákhoz. |
 
-Az üzemmód kategóriái (ülőhelyek, felületek...) és egy kategória alkategóriái külön csoportot alkotnak, közvetlenül az üzemmód eszközei után; a katalógus először a termékeit sorolja. A Backspace építési módban is visszalép az alkategóriából.
+Az üzemmód kategóriái (kényelem, felületek...) és egy kategória alkategóriái külön csoportot alkotnak, közvetlenül az üzemmód eszközei után; a katalógus először a termékeit sorolja. A Backspace építési módban is visszalép az alkategóriából.
 
 ### Egy tárgy elhelyezése
 
@@ -303,7 +303,7 @@ Először a kiválasztott sim szobájának helyei jönnek, aztán a legközelebb
 A több mezős tárgy elmondja, mennyi padlót foglal ("2 mezőt foglal: 2 nyugatról keletre, 1
 északról délre"). Az első sora, minden forgatás és az R azt is elmondja, a tárgy melyik részén áll a kurzor, és merre terjed a többi ("kurzor a szélén: nyugatra, kiterjed: 2 mező, keletre").
 
-Ha nem fér el, a sor elmondja, miért, a játék saját szavaival ("Fal mellé kell tenni"), vagy hogy mibe ütközik, és azzal zárul, ami működne: az irány, amelyben ugyanazon a mezőn elfér ("elforgatva elfér, irány: délre"), különben a legközelebbi mező, ahol elfér ("a legközelebbi hely, ahol elfér: 1 mező, északra, irány: délre"). A szoba fénye a szobával együtt hangzik el, mint a telek térképén.
+Ha nem fér el, a sor elmondja, miért, a játék saját szavaival ("Falhoz kell tenni"), vagy hogy mibe ütközik, és azzal zárul, ami működne: az irány, amelyben ugyanazon a mezőn elfér ("elforgatva elfér, irány: délre"), különben a legközelebbi mező, ahol elfér ("a legközelebbi hely, ahol elfér: 1 mező, északra, irány: délre"). A szoba fénye a szobával együtt hangzik el, mint a telek térképén.
 
 Egy ülőhely helyei ott kezdődnek, ahol valamit ülve használnak, például egy íróasztalon álló számítógépet, és az ülés felé fordul: „nyugat felé, ülve használni ezt: Számítógép”. Egy tárgy elhelyezése után a mod elmondja, hogyan fogják használni: „ülve használni ezt: Számítógép”, „innen használják: Irodai szék”, „a Simek elérik” vagy „egyetlen Sim sem éri el”.
 
@@ -323,8 +323,7 @@ Egy eszköz megnyomása a stílusaihoz visz, az eszközről elnevezett csoportba
 ### Az építési kurzor
 
 Az Enter egy fal-, kerítés-, alap-, padló- vagy medencestíluson elindítja az építési kurzort a
-kiválasztott Simnél. A falak, kerítések és alapok saroktól sarokig mennek; a padlók és a medencék
-mezőket fednek le.
+kiválasztott Simnél. A falak, kerítések, alapok és medencék saroktól sarokig mennek; a padlók mezőket fednek le.
 
 | Billentyű | Mit csinál |
 |---|---|
@@ -341,6 +340,8 @@ A kurzor magától követi a padlót, mint elhelyezéskor: alapzaton álló ház
 
 Egy fal megépítése után a mod bejelenti, ha a család egy Simje ajtó nélküli szobába zárult; a
 játék Control+Z billentyűje visszavonja a falat.
+
+Az Enter egy falburkolaton (**Falburkolat**) ugyanazt a kurzort indítja, mezőnként. Az Enter a kurzor alatti szoba minden falát betapétázza a szoba felől (kint a külső falakat); a Control+Enter leszedi róluk a tapétát. A mod bemondja az árát; a játék Control+Z billentyűje visszavonja.
 
 ### Ajtók, ablakok, lépcsők és tetők
 
@@ -364,7 +365,7 @@ a mezőn, lejtő, szobaváltás, a telek széle, elhelyezéskor pedig az, hogy e
 | Billentyű | Mit csinál |
 |---|---|
 | Control+Shift+C | A játék csalókonzolja: a bemenete egy szövegmező; az Enter rajta megadja neki a billentyűzetet, gépeld be a csalást, az Enter lefuttatja, és amit kiír, azt felolvassa. |
-| Control+Shift+V | Kiemeli a képernyőn a kijelölt vezérlőt egy látó segítő számára. Élet módban, ha a játék ablaka elöl van, a kamera a telek fókuszban lévő dolgára is ránéz, és az egérmutató rámegy. |
+| Control+Shift+V | Kiemeli a képernyőn a kijelölt vezérlőt egy látó segítő számára. Élő módban, ha a játék ablaka elöl van, a kamera a telek fókuszban lévő dolgára is ránéz, és az egérmutató rámegy. |
 | Control+Shift+F12 | Ki- és bekapcsolja a modot. Kikapcsolva a játék úgy fut, mintha a mod nem lenne telepítve: semmi sem hangzik el, és minden billentyű a játékhoz jut. A játék újraindítása visszakapcsolja. |
 
 ## A játék saját billentyűi
@@ -373,7 +374,7 @@ Ezek a játéké, és továbbra is működnek:
 
 | Billentyű | Mit csinál |
 |---|---|
-| F1, F2, F3, F4, F5 | Élet, vásárlás, építés, kamera és beállítások mód. |
+| F1, F2, F3, F4, F5 | Élő, vásárlás, építés, történet mód és beállítások. |
 | P | Szünet. |
 | 1, 2, 3 | Normál, gyors, leggyorsabb sebesség. |
 | Szóköz, N | A következő Sim kiválasztása. |
@@ -404,5 +405,5 @@ A mod beállításai a játék mappájában lévő `Sims2Access\Sims2Access.ini`
 
 ## Még nincs kész
 
-Tapéták, rajzolt tetők és terep építés módban; azoknak a vágyaknak és félelmeknek a megnevezése, amelyekről a Simek beszélnek; a kiegészítők saját képernyőit (egyetem, éjszakai élet, vállalkozás, évszakok, nyaralás,
+Rajzolt tetők és terep építés módban; azoknak a vágyaknak és félelmeknek a megnevezése, amelyekről a Simek beszélnek; a kiegészítők saját képernyőit (egyetem, éjszakai élet, vállalkozás, évszakok, nyaralás,
 bérlakások, varázslat) egyelőre csak az általános navigáció olvassa.

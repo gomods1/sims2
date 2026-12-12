@@ -1447,6 +1447,17 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "er ontbreekt niets en niets is versperd"},
     {Str::HouseToCheck, "%d dingen om na te kijken: Control+pijl omhoog leest ze"},
     {Str::HouseToCheckOne, "1 ding om na te kijken: Control+pijl omhoog leest het"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Enter behangt alle muren van %s"},
+    {Str::PaperNoWalls, "deze kamer heeft geen muren om te behangen"},
+    {Str::PaperDone, "kamer behangen, %d muurkanten"},
+    {Str::PaperStripped, "behang weggehaald, %d muurkanten"},
+    {Str::PaperNoStart, "behang gaat per hele kamer: geen begin nodig"},
+    {Str::KeysPaperCursor,
+     "De pijltjes verplaatsen de cursor één vakje, met Shift vijf; elk vakje noemt zijn kamer. Enter behangt "
+     "alle muren van de kamer bij de cursor, aan de binnenkant; buiten de buitenmuren. Control+Enter haalt het "
+     "behang van de muren van de kamer. R zegt alles, Home gaat terug naar de geselecteerde Sim, Escape verlaat "
+     "de cursor."},
     {Str::FwJawNarrow, "smalle"},
 };
 

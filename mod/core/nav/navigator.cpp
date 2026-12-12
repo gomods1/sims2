@@ -3,6 +3,7 @@
 #include <set>
 
 #include <algorithm>
+#include <cctype>
 
 #include "../game/addresses.h"
 #include "../game/buy.h"
@@ -667,6 +668,17 @@ void Refresh(ULONGLONG now) {
                 AnnounceFocus(true);  // a panel the player was not in: its name and size first
             }
         }
+        // The neighborhood's lots come with its control panel, after the welcome notices: the
+        // focus then sat on the expansions' info buttons it had landed on (2026-12-12).
+        if (keys.count(kLotsGroup) && !g.knownGroups.count(kLotsGroup) &&
+            (g.focusGroupKey == kModHelpGroup || (g.group >= 0 && g.group < (int)g.groups.size() &&
+                                                  g.groups[g.group].proc == "cTSWinProcNeighborhoodName")))
+            for (int gi = 0; gi < (int)g.groups.size(); gi++)
+                if (g.groups[gi].key == kLotsGroup) {
+                    SetFocus(gi, 0);
+                    AnnounceFocus(true);
+                    break;
+                }
         g.knownGroups = keys;
     } else if (!g.announcePending) {
         g.knownGroups = keys;
@@ -1286,13 +1298,24 @@ void ScreenFindSay(bool withCount) {
 void ScreenFindShow() {
     g.groups = Collect(g.root);
     std::string q = util::FoldForSearch(g_find.query);
-    std::vector<Ptr> thumbs, others;
+    // As the lot's search ranks them: a label starting with the text, then a word starting with
+    // it, then one holding it; thumbnails before other controls within each ("anc" gave "Cancelar
+    // familia" before "Anciano", and Enter on it asked to cancel the family, 2026-12-12).
+    std::vector<std::pair<int, Ptr>> found;
     for (const Group& gr : g.groups)
         for (const Item& it : gr.items) {
-            if (!it.widget || it.role == Role::Text || util::FoldForSearch(it.label).find(q) == std::string::npos) continue;
-            (it.grid ? thumbs : others).push_back(it.widget);
+            if (!it.widget || it.role == Role::Text) continue;
+            std::string label = util::FoldForSearch(it.label);
+            size_t at = label.find(q);
+            if (at == std::string::npos) continue;
+            int rank = at == 0 ? 0 : 2;
+            for (size_t p = at; rank == 2 && p != std::string::npos; p = label.find(q, p + 1))
+                if (p > 0 && !isalnum((unsigned char)label[p - 1]) && (unsigned char)label[p - 1] < 0x80) rank = 1;
+            found.push_back({rank * 2 + (it.grid ? 0 : 1), it.widget});
         }
-    thumbs.insert(thumbs.end(), others.begin(), others.end());
+    std::stable_sort(found.begin(), found.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+    std::vector<Ptr> thumbs;
+    for (const auto& f : found) thumbs.push_back(f.second);
     g_find.matches = thumbs;
     g_find.match = 0;
     g_find.listed = !thumbs.empty();
@@ -1597,14 +1620,15 @@ namespace {
 
 // A face page slider (an adjustment, -100..100, or a ready-made shape's hidden one, 0..100) set to
 // a value, then said: "plus 30 sur 100", "neutre", "40 pour cent".
-void SetFaceSlider(Ptr s, int target) {
+void SetFaceSlider(Ptr s, int target, const std::string& label) {
     int value, lo, hi;
     if (!game::Slider(s, &value, &lo, &hi)) return;
     int before = value;
     game::SetSlider(s, std::clamp(target, lo, hi));
     game::Slider(s, &value, &lo, &hi);
+    RememberFaceSlider(label, value);
     Log("face slider %p: %d -> %d of %d..%d (asked %d)", (void*)s, before, value, lo, hi, target);
-    speech::Say(FaceSliderValue(s));
+    speech::Say(FaceSliderValue(s, label));
 }
 
 // Left/Right (delta), Shift (big), Home/End (end 0 / 1; -1 for neither) on the focused slider.
@@ -1617,7 +1641,9 @@ void AdjustSlider(int delta, bool big, int end) {
     // ready-made shape), 25 with Shift.
     if (it->slider) {
         if (!game::Slider(it->slider, &value, &lo, &hi)) return;
-        SetFaceSlider(it->slider, end == 1 ? hi : end == 0 ? lo : value + delta * (big ? 25 : 10));
+        std::string label = it->choice.empty() ? it->label : it->choice;
+        value = FaceSliderReading(it->slider, label, value);
+        SetFaceSlider(it->slider, end == 1 ? hi : end == 0 ? lo : value + delta * (big ? 25 : 10), label);
         return;
     }
     Ptr w = it->widget;

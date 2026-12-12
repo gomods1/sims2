@@ -1447,6 +1447,17 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "es fehlt nichts, nichts ist versperrt"},
     {Str::HouseToCheck, "%d Punkte zu prüfen: Strg+Pfeil nach oben liest sie"},
     {Str::HouseToCheckOne, "1 Punkt zu prüfen: Strg+Pfeil nach oben liest ihn"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Eingabe tapeziert alle Wände von %s"},
+    {Str::PaperNoWalls, "dieser Raum hat keine Wände zum Tapezieren"},
+    {Str::PaperDone, "Raum tapeziert, %d Wandseiten"},
+    {Str::PaperStripped, "Tapete entfernt, %d Wandseiten"},
+    {Str::PaperNoStart, "Tapete gibt es nur für ganze Räume: kein Start nötig"},
+    {Str::KeysPaperCursor,
+     "Die Pfeiltasten bewegen den Cursor um ein Feld, mit Umschalt um fünf; jedes Feld nennt seinen Raum. "
+     "Eingabe tapeziert alle Wände des Raums am Cursor von innen; draußen die Außenwände. Strg+Eingabe entfernt "
+     "die Tapete von den Wänden des Raums. R sagt alles, Pos1 springt zum ausgewählten Sim, Escape verlässt den "
+     "Cursor."},
     {Str::FwJawNarrow, "schmalen"},
 };
 

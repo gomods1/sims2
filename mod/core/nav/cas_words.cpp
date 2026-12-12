@@ -643,8 +643,11 @@ std::string ClothesLine(const std::vector<Str>& ids, const ClothesPhrases& c) {
     for (int i = 0; i < c.count; i++) texColours |= IsClothColour(c.ids[i]);
     std::string out, colours;
     bool afterLabel = false;
+    // a phrase said once per sentence: the name's words and the shape's both gave "sans manches"
+    // ("sin mangas, camisa, sin mangas", heard 2026-12-12)
+    std::set<std::string> said;
     auto add = [&](const std::string& s) {
-        if (s.empty()) return;
+        if (s.empty() || !said.insert(s).second) return;
         if (!out.empty()) out += afterLabel ? " " : ", ";
         out += s;
         afterLabel = false;
@@ -670,6 +673,7 @@ std::string ClothesLine(const std::vector<Str>& ids, const ClothesPhrases& c) {
             if (!out.empty()) out += ". ";
             out += S(id);
             afterLabel = true;
+            said.clear();
             continue;
         }
         add(S(id));

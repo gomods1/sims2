@@ -37,7 +37,7 @@ otevírají hlubší **úroveň**.
 | Klávesa | Co dělá |
 |---|---|
 | Tab, Shift+Tab | Další nebo předchozí skupina. Nejprve zazní název skupiny a počet položek. |
-| Šipka nahoru, šipka dolů (nebo šipka vlevo, šipka vpravo) | Předchozí nebo další položka skupiny. V katalozích režimu nákupu a stavby šipka vlevo a šipka vpravo místo toho otáčejí stránky. |
+| Šipka nahoru, šipka dolů (nebo šipka vlevo, šipka vpravo) | Předchozí nebo další položka skupiny. V katalozích režimu nákupu a výstavby šipka vlevo a šipka vpravo místo toho otáčejí stránky. |
 | Home, End | První nebo poslední položka skupiny. |
 | Enter | Stiskne položku. Na úrovni (druh nebo místnost předmětů pozemku) ji otevře. |
 | Shift+Enter | Klikne na položku pravým tlačítkem jako ve hře: přání nebo obavu zamkne, aby při změně dne nezmizela (její zámek), nebo ji odemkne. |
@@ -50,8 +50,8 @@ otevírají hlubší **úroveň**.
 Ovládací prvky po svém názvu řeknou, co jsou, jako to dělá čtečka obrazovky: "Přijmout,
 tlačítko", "Možnosti, tlačítko, vybráno", "Plachý – Společenský, posuvník, 6 z 10".
 
-- **Posuvníky** (povaha na obrazovce Vytvořit Sima): šipky vlevo a vpravo mění hodnotu a řeknou, kolik bodů
-  zbývá. Home a End jej posunou na konce. Na stránce obličeje ve Vytvořit Sima a Vytvořit zvíře je každá jemná úprava jeden posuvník, čtený jako neutrální nebo plus či minus ze 100 (Shift s šipkami vlevo a vpravo dělá větší kroky); hotový tvar řekne, nakolik je použit, a šipky vlevo a vpravo to také mění.
+- **Posuvníky** (povaha na obrazovce Vytvořit Simíka): šipky vlevo a vpravo mění hodnotu a řeknou, kolik bodů
+  zbývá. Home a End jej posunou na konce. Na stránce obličeje ve Vytvořit Simíka a Vytvořit zvíře je každá jemná úprava jeden posuvník, čtený jako neutrální nebo plus či minus ze 100 (Shift s šipkami vlevo a vpravo dělá větší kroky); hotový tvar řekne, nakolik je použit, a šipky vlevo a vpravo to také mění.
 - **Textová pole** (jména rodin a Simů, konzole cheatů): přejděte šipkami na pole a pište: pole
   dostane klávesnici, jakmile je na něm fokus. Každé písmeno se zopakuje a Backspace řekne, co
   maže. Šipky vlevo a vpravo, Home a End se v poli pohybují a řeknou znak na tom místě; Delete
@@ -86,28 +86,28 @@ První skupina sousedství jsou **parcely**: každá řekne svůj název, druh, 
 Chcete-li nastěhovat rodinu, vyberte ji v zásobníku rodin (panel rodin) a potom stiskněte Enter
 na pozemku: hra se zeptá, zda ji nastěhovat a kolik to stojí.
 
-Když v jednom bytovém domě žije více rodin, Enter na domě je vypíše i s členy a penězi; Backspace se vrátí k pozemkům. Enter na rodině ji hraje: mod vybere její byt v panelu hry a vstoupí na pozemek. Pokud se to nepodaří, panel zůstane otevřený: vyberte tam rodinu a potom Vstoupit na pozemek.
+Když v jednom bytovém domě žije více rodin, Enter na domě je vypíše i s členy a penězi; Backspace se vrátí k pozemkům. Enter na rodině ji hraje: mod vybere její byt v panelu hry a vstoupí na pozemek. Pokud se to nepodaří, panel zůstane otevřený: vyberte tam rodinu a potom Vstoupit na parcelu.
 
 Chcete-li rodinu vystěhovat, stiskněte tlačítko vystěhování v panelu rodin, potom Enter na pozemku rodiny nebo na rodině v seznamu budovy. Hra požádá o potvrzení a odpovíte vy.
 
 ## Vytvoření rodiny a Simů
 
-Vytvořit rodinu, Vytvořit Sima a Vytvořit zvíře jsou skupiny jako kterákoli obrazovka:
+Vytvořit domácnost, Vytvořit Simíka a Vytvořit zvíře jsou skupiny jako kterákoli obrazovka:
 
 - Napište příjmení rodiny a jména každého Sima do jejich textových polí.
 - Věk, pohlaví, pleť, postava a mřížky hlav, účesů, oblečení, make-upu a doplňků ("3 z 6"; plemena zvířat podle
   názvu). Každý náhled je popsán: hlava barvou vlasů, očí a pleti ("Černé vlasy, Barva očí: Hnědé,
-  Odstín pleti: tmavý, 2 z 12"), účesy, oblečení a ostatní nejdřív stylem a barva zvlášť ("přilepené copánky,
+  Barva pokožky: tmavý, 2 z 12"), účesy, oblečení a ostatní nejdřív stylem a barva zvlášť ("přilepené copánky,
   dlouhé, Zrzavé vlasy", "husté, barva: černá", "tričko, krátké rukávy, barva: šedá"). Slova pocházejí z vlastních názvů hry,
   takže některé mají jen barvu nebo nic.
-  Vzorky pleti říkají svůj odstín ("Odstín pleti: světlý"). Dvě postavy v kroku 1 se jmenují "Kondice: štíhlá" a "Kondice: silná". Vybrané tlačítko se říká jen "vybráno".
+  Vzorky pleti říkají svůj odstín ("Barva pokožky: světlý"). Dvě postavy v kroku 1 se jmenují "Kondice: štíhlá" a "Kondice: silná". Vybrané tlačítko se říká jen "vybráno".
 - **Stránka obličeje**: každá část (obočí, oči, nos, ústa, čelist, celý obličej) má skupinu hotových tvarů, rozlišených číslem, a skupinu jemných úprav, každou pojmenovanou ("šířka nosu", "oči, výš nebo níž") s jejím levým a pravým koncem.
 - **Control+Shift+E** řekne všechny dosavadní volby pro Sima nebo zvíře, které se tvoří. Po každé volbě se o chvíli později řekne vybraná část celá, její barva a tvar spolu (barva vlasů s účesem, barva očí s tvarem očí).
-- **Stránka vlasů** má tři oddělené skupiny: barva vlasů (černá, hnědá, blond, zrzavá, vlastní), účesy (mřížka; každý účes je popsán, jeho barva se řekne na konci) a oblečení (karty oblečení a tlačítko, které nastaví vlasy pro každé oblečení).
-- **Kroky**: přechod na jiný krok Vytvořit Sima nejdřív řekne jeho název ("Krok 3: Vlasy a obličej").
+- **Stránka vlasů** má tři oddělené skupiny: barva vlasů (černé, hnědé, blond, zrzavé, vlastní), účesy (mřížka; každý účes je popsán, jeho barva se řekne na konci) a oblečení (karty oblečení a tlačítko, které nastaví vlasy pro každé oblečení).
+- **Kroky**: přechod na jiný krok Vytvořit Simíka nejdřív řekne jeho název ("Krok 3: Vlasy a tvář").
 - **Mřížky**: Nahoru a Dolů jdou miniaturu po miniatuře, šipky vlevo a vpravo otáčejí stránky mřížky ("stránka 2 z 5" a první miniatura nové stránky). Tab do skupiny skočí na to, co je tam vybráno.
 - **Control+F** najde volbu zobrazenou slovy: napište barvu nebo styl ("červená", "kudrnaté"), šipky procházejí nálezy, Enter vybere, Escape se vrátí. Hledá se jen na zobrazené stránce.
-- **Hotovo** jednou upozorní, když je prázdné křestní jméno nebo zbývají body povahy; další Enter přesto dokončí.
+- **Potvrdit Simíka** jednou upozorní, když je prázdné křestní jméno nebo zbývají body povahy; další Enter přesto dokončí.
 - **Vytvořit zvíře** funguje stejně. Srst, barvy, znaky, doplňky do srsti a obojky se popisují
   podle svých názvů ("huňatá srst, žíhaná", "pudlí střih, bílá"), hotové tvary podle svého typu
   ("svěšené uši, typ honič") a každá úprava podle toho, co dělá ("delší čenich", "visící tváře").
@@ -117,11 +117,11 @@ Vytvořit rodinu, Vytvořit Sima a Vytvořit zvíře jsou skupiny jako kterákol
   znaků mění tuto vrstvu a průhlednost vrstvy je posuvník (šipky vlevo a vpravo).
 - **Povaha**: šipky vlevo a vpravo přidají nebo uberou bod z každé dvojice vlastností ("6 z 10,
   zbývá bodů: 4").
-- Aspirace, znamení zvěrokruhu a to, co Sima přitahuje, jsou tlačítka. Každé znamení dá svůj popis do paměti podrobností spolu se znameními, se kterými si rozumí, a těmi, se kterými ne. Každé políčko řekne, zda Sima přitahuje, nebo odpuzuje, a pak vlastnost, která v něm je, nebo „prázdné“.
+- Aspirace, znamení zvěrokruhu a preference jsou tlačítka. Každé znamení dá svůj popis do paměti podrobností spolu se znameními, se kterými si rozumí, a těmi, se kterými ne. Každé políčko řekne, zda patří pod „Co mě vzrušuje“, nebo „Co mě odrazuje“, a pak vlastnost, která v něm je, nebo „prázdné“.
 - **Rodokmen** (Rodinné vztahy): Enter na Simovi ho zvedne, Enter na jiném Simovi je propojí (hra
   se pak zeptá, jak jsou příbuzní), Enter na stejném Simovi ho pustí.
 
-## Pozemek: režim života
+## Pozemek: živý režim
 
 Na pozemku je obrazovka kruh skupin jako kterákoli jiná. Tab je prochází v tomto pořadí:
 
@@ -132,25 +132,25 @@ Na pozemku je obrazovka kruh skupin jako kterákoli jiná. Tab je prochází v t
    zájmy...), rodina, přání a obavy a každý panel, který otevřete.
 5. **nápověda modu**.
 
-Panel simíka řekne Simovu aspiraci („Aspirace: 24 procent“). S rozšířením o univerzitě (University) řekne ukazatel vlivu jméno, které hra dává Simovu vlivu, a jak je plný („Ukazatel vlivu: Uhlazený tahač za nitky, 40 procent“); s rozšířením o koníčcích (FreeTime) řekne ukazatel celoživotní aspirace svou úroveň a jak je plný. Enter na kterémkoli z nich dá popis ze hry do paměti podrobností. Tlačítko aspirace jmenuje i vedlejší aspiraci (FreeTime); její přání a obavy jsou ve stejných seznamech jako přání a obavy hlavní aspirace. Panel odměn (Odměny, potom Odměny za aspiraci) řekne aspirační body, které lze utratit, a každá odměna svůj název, cenu v aspiračních bodech a to, zda na ni Sim má („nemáš dost“); její popis je v paměti podrobností.
+Panel simíka řekne Simovu aspiraci („Aspirace: 24 procent“). S rozšířením o univerzitě (University) řekne ukazatel vlivu jméno, které hra dává Simovu vlivu, a jak je plný („Ukazatel vlivu: Uhlazený tahač za nitky, 40 procent“); s rozšířením o koníčcích (FreeTime) řekne ukazatel celoživotní aspirace svou úroveň a jak je plný. Enter na kterémkoli z nich dá popis ze hry do paměti podrobností. Tlačítko aspirace jmenuje i vedlejší aspiraci (FreeTime); její přání a obavy jsou ve stejných seznamech jako přání a obavy hlavní aspirace. Panel ocenění (Ocenění, potom Ocenění za aspiraci) řekne aspirační body, které lze utratit, a každá odměna svůj název, cenu v aspiračních bodech a to, zda na ni Sim má („nemáš dost“); její popis je v paměti podrobností.
 
 Ukazatel aspirace řekne i svou barvu, úroveň aspirace ve hře: platinová, zlatá, tmavě zelená, světle zelená, červená, nebo „červená, blízko selhání“, když Simovi hrozí selhání aspirace. Shift+Enter na přání nebo obavě v panelu přání a obav ho zamkne jako pravé tlačítko ve hře (hra ukáže zámek): při změně dne nezmizí, dokud se nesplní; další Shift+Enter ho odemkne. Zamčené přání řekne „zamčeno“.
 
 Ukazatel nálady na panelu potřeb řekne, jak se Sim cítí: dobrá, neutrální nebo špatná nálada, s tím, jak je plný ("70 procent, dobrá"). Enter na ukazateli aspirace vloží do bufferu podrobností to, co hra ukáže po najetí na něj: název úrovně aspirace Sima, celoživotní přání s jeho popisem a k čemu ukazatel slouží. Podrobnosti ukazatele celoživotní aspirace také začínají celoživotním přáním.
 
-Odměny za kariéru říkají svou kariéru a zda je Sim odemkl („Chirurgická figurína, kariéra: Medicína, zamčeno“). S rozšířením o koníčcích (FreeTime) otevře tlačítko výhod celoživotní aspirace výhody: každá řekne svůj název a zda je získaná, vybraná nebo zamčená, popis je ve vyrovnávací paměti podrobností; Enter ji vybere nebo zruší výběr a Přijmout koupí vybrané. Stránka inventáře vypíše, co Sim nosí („Mobilní telefon, 2“); Enter předmět vyndá, abys ho položil na pozemek, stejnými klávesami jako při umisťování v režimu nákupu. Když Sim vyndá z lednice zbytky, každý pokrm v herní nabídce „Vyber talíř“ řekne, co na něm je („Servírovací mísa: Chili con carne“).
+Odměny v kariéře říkají svou kariéru a zda je Sim odemkl („Chirurgická figurína, kariéra: Medicína, zamčeno“). S rozšířením o koníčcích (FreeTime) otevře tlačítko výhod celoživotní aspirace výhody: každá řekne svůj název a zda je získaná, vybraná nebo zamčená, popis je ve vyrovnávací paměti podrobností; Enter ji vybere nebo zruší výběr a Přijmout koupí vybrané. Stránka inventáře vypíše, co Sim nosí („Mobilní telefon, 2“); Enter předmět vyndá, abys ho položil na pozemek, stejnými klávesami jako při umisťování v režimu nákupu. Když Sim vyndá z lednice zbytky, každý pokrm v herní nabídce „Vyberte jídlo“ řekne, co na něm je („Servírovací mísa: Chili con carne“).
 
 Stránka Vztahy řekne u každé osoby denní a celoživotní vztah a pak ikony, které hra ukazuje: přítel, nejlepší přítel, nejlepší přítel navždy, zamilovanost, láska, chození spolu, zasnoubení, manželé, nepřítel, rodina, chemie, a u zvířat jejich pohlaví a zvířecí vztahy (páníček, smečka, můj Simík, zvířecí kamarád).
 
 Stránka Vzpomínky po názvu každé vzpomínky řekne, zda je to „dobrá vzpomínka“, nebo „špatná vzpomínka“, což hra ukazuje zeleným nebo červeným pozadím.
 
-Stránka Chemie (Noční život) řekne každou vlastnost s jejím nadpisem, co přitahuje a co odpuzuje. Stránka povahy zvířete řekne každou dvojici vlastností tak, jak ji zvíře má: jednu ze dvou, nebo žádnou ("ani ..., ani ..."). Hra těmto dvojicím nedává číslo.
+Stránka Chemie (Noční život) řekne každou vlastnost s jejím nadpisem, „Co mě vzrušuje“ nebo „Co mě odrazuje“. Stránka Mazlíčkologie zvířete řekne každou dvojici vlastností tak, jak ji zvíře má: jednu ze dvou, nebo žádnou ("ani Aktivní, ani Líný"). Hra těmto dvojicím nedává číslo.
 
 Možnosti hry (tlačítko Možnosti na ovládacím panelu) se čtou stejně: každá volba řekne své nastavení („Stíny: Vysoké“) a posuvníky, například hlasitost hudby, se mění šipkami vlevo a vpravo („Hudba, posuvník, 35 ze 100“). Skladby rozhlasové stanice jsou samostatná skupina; Enter skladbu zapne nebo vypne.
 
 Stránka zaměstnání říká pracovní dobu Simíka; Enter na ní přidá, kdy přijede společné auto. Chcete-li dát výpověď, zavolejte do práce telefonem. Každá dovednost řekne svou úroveň a, když další povýšení potřebuje víc, kolik: „Vaření, 2 z 10, další povýšení potřebuje 4“. Ukazatel pracovního výkonu řekne, jak je plný („Pracovní výkon, 87 procent“), a rodinní přátelé, kolik jich Simík má a kolik ještě chybí do dalšího povýšení („Rodinní přátelé: 4, do dalšího povýšení chybí ještě 1“).
 
-Osobnost na stránce Simologie řekne každou dvojici vlastností s její hodnotou; Enter na jedné řekne popis obou vlastností, levou první. Reputace (Život v bytě) řekne reputaci Simíka slovy hry („Reputace: Respektovaný resident“) a Enter ji vysvětlí. Enter na Životopisu Simíka přečte Simíkův životopis.
+Osobnost na stránce Simologie řekne každou dvojici vlastností s její hodnotou; Enter na jedné řekne popis obou vlastností, levou první. Reputace (Život v bytě) řekne reputaci Simíka slovy hry („Reputace: Respektovaný resident“) a Enter ji vysvětlí. Enter na Biografii Simíka přečte Simíkův životopis.
 
 ### Výběr Simů a kamera
 
@@ -158,7 +158,7 @@ Osobnost na stránce Simologie řekne každou dvojici vlastností s její hodnot
 |---|---|
 | Control+1 až Control+9 | Vybere prvního až devátého Sima rodiny. |
 | Control+E | Vybraný Sim na jednom řádku: kde je, co dělá, naléhavé potřeby. Také příliš velkou zimu nebo horko. |
-| Control+Shift+E | Jak Sim vypadá: věk, vlasy, pleť, oči, brýle, postava a oblečení, slovy hry. Sim zaměřený mezi věcmi pozemku, jinak vybraný; ve Vytvořit Sima Sim, který se tvoří. Podrobnosti Sima (Control+Šipka nahoru na něm) to řeknou také. |
+| Control+Shift+E | Jak Sim vypadá: věk, vlasy, pleť, oči, brýle, postava a oblečení, slovy hry. Sim zaměřený mezi věcmi pozemku, jinak vybraný; ve Vytvořit Simíka Sim, který se tvoří. Podrobnosti Sima (Control+Šipka nahoru na něm) to řeknou také. |
 | Control+Shift+A | Co teď dělá tělo simíka, popsané podle animací, které hra přehrává: pohyby v nečinnosti, reakce a způsoby, jak dělá věci, které dávají hře kouzlo. Sim zaměřený mezi věcmi pozemku, jinak vybraný. |
 | Control+T | Ohlásí každou novou hodinu na hodinách („je 14:00“), nebo přestane. Hodí se při nejvyšší rychlosti. |
 | Control+Shift+F | Kamera sleduje vybraného Sima, nebo je volná. |
@@ -170,7 +170,7 @@ Přiblížení a směr kamery se řeknou, když se změní (Z a X přibližují)
 ### Předměty pozemku
 
 Vše na pozemku je ve dvou skupinách: **předměty podle druhu** (Simíci, potom kategorie režimu
-nákupu: sezení, povrchy, spotřebiče..., potom ostatní) a **předměty podle místnosti** (nejprve
+nákupu: pohodlí, povrchy, spotřebiče..., potom ostatní) a **předměty podle místnosti** (nejprve
 místnost vybraného Sima, potom ostatní, každá se svým podlažím). Nábytek přes více polí (postele,
 pohovky, stoly) se počítá jednou. Enter na druhu nebo místnosti vypíše jeho předměty, nejbližší
 první, jako "Lednička, kuchyně, 6 polí na severovýchod" od vybraného Sima. Backspace se vrátí k
@@ -178,8 +178,8 @@ druhům nebo místnostem. Názvy místností jsou odhady modu podle toho, co v n
 
 Místnosti se stejným názvem říkají, na které straně pozemku jsou: „Koupelna (východ)“, „Koupelna (západ)“.
 
-Nemusíte tam chodit Tabem: klávesy Page procházejí předměty odkudkoli na pozemku, v režimu
-života, nákupu i stavby.
+Nemusíte tam chodit Tabem: klávesy Page procházejí předměty odkudkoli na pozemku, v živém
+režimu, režimu nákupu i výstavby.
 
 | Klávesa | Co dělá |
 |---|---|
@@ -190,7 +190,7 @@ Nemusíte tam chodit Tabem: klávesy Page procházejí předměty odkudkoli na p
 | Control+Enter | Vybraný Sim dojde k předmětu. |
 | Control+Shift+Enter | Doběhne tam. |
 | Control+F | Najít předmět: napište část názvu („tel" najde telefon, na diakritice nezáleží). Nahoru a Dolů procházejí nálezy, Enter s ním něco udělá, Control+Enter tam dojde, Delete odstraní dveře nebo okno, Escape se vrátí, kde jste byli. |
-| Delete | Na dveřích nebo okně, v režimu nákupu nebo rukou v režimu stavby: zvedne je a prodá s náhradou. |
+| Delete | Na dveřích nebo okně, v režimu nákupu nebo rukou v režimu výstavby: zvedne je a prodá s náhradou. |
 
 Simíci, kteří mají na pozemku práci, ji řeknou: „Ravi Pérez, pošťák“, číšník, kuchař, zahradník, služebná. Miska zvířete řekne, zda je v ní jídlo. Taxík a další auta u obrubníku, mezi nimi auto, které Sima vyzvedne na výlet, jsou mezi ostatními předměty, dokud čekají.
 
@@ -236,7 +236,7 @@ Hra mnoho věcí ukazuje jen obrázky. Mod je říká, když se dějí, a uklád
 - **Co chybí k jídlu**: „Carlos myslí: je potřeba kuchyňská linka“ (trouba, sporák, gril, mikrovlnka).
 - **Cesty**: "Carlos se tam nedostane".
 - **Návštěvy u dveří**: „Elvira stojí u dveří a čeká na přivítání“; pozdravte ji (její nabídka interakcí), abyste ji pustili dovnitř.
-- **Přání a obavy**: „Carlos splnil přání: Jít si zaplavat, 500 aspiračních bodů“, „Carlos: obava se naplnila: ...“.
+- **Přání a obavy**: „Carlos splnil přání: Jít plavat, 500 aspiračních bodů“, „Carlos: obava se naplnila: ...“.
 - **Zima a horko** (Roční období): „Carlosovi je zima“, „Carlos mrzne: zahřejte ho nebo ho vezměte dovnitř“, „Carlosovi je horko“, „Carlos se přehřívá“ a kdy to přejde. Vidící hráči vidí, jak se Sim třese nebo potí.
 - **Akce** rodiny, klesající **potřeby** a ty, které začnou rychle stoupat nebo klesat („Carlos: Hlad stoupá rychle“), **návštěvy** a zaplacené nebo přijaté peníze. Když se akce přeruší a čeká ve frontě, řekne se to: „Carlos přerušil Posadit se kvůli Panika; čeká to ve frontě“.
 - **Nábytek, který opouští pozemek** (zloděj, exekutor), s jeho hodnotou.
@@ -261,7 +261,7 @@ první) otočí stránku.
 | Šipka vlevo, šipka vpravo | Předchozí nebo další stránka katalogu, od jejího prvního výrobku (na konci „poslední stránka“); šipky nahoru a dolů jdou po jednotlivých výrobcích. |
 | Backspace | Zpět z podkategorie (jídelní židle) ke kategoriím. |
 
-Kategorie režimu (sezení, povrchy...) a podkategorie kategorie tvoří vlastní skupinu hned za nástroji režimu; katalog uvádí nejprve své produkty. Backspace se vrací z podkategorie i v režimu stavby.
+Kategorie režimu (pohodlí, povrchy...) a podkategorie kategorie tvoří vlastní skupinu hned za nástroji režimu; katalog uvádí nejprve své produkty. Backspace se vrací z podkategorie i v režimu výstavby.
 
 ### Umístění předmětu
 
@@ -288,7 +288,7 @@ Nejprve přijdou místa v místnosti vybraného simíka, pak ta nejbližší. M�
 Předmět na více polích řekne, kolik podlahy zabírá ("zabírá polí: 2, 2 ze západu na východ, 1 ze
 severu na jih"). Jeho první řádek, každé otočení a R také řeknou, na které jeho části je kurzor a kam sahá zbytek ("kurzor na okraji: západ, sahá 2 polí na východ").
 
-Když se nevejde, řádek řekne proč, slovy hry ("Musí stát u zdi"), nebo do čeho naráží, a skončí tím, co by šlo: natočením, ve kterém se vejde na stejné pole ("vejde se po otočení, natočeno na jih"), jinak nejbližším polem, kam se vejde ("nejbližší místo, kam se vejde: 1 pole na sever, natočeno na jih"). Světlo místnosti přijde s místností, stejně jako na mapě pozemku.
+Když se nevejde, řádek řekne proč, slovy hry ("Musí být u stěny"), nebo do čeho naráží, a skončí tím, co by šlo: natočením, ve kterém se vejde na stejné pole ("vejde se po otočení, natočeno na jih"), jinak nejbližším polem, kam se vejde ("nejbližší místo, kam se vejde: 1 pole na sever, natočeno na jih"). Světlo místnosti přijde s místností, stejně jako na mapě pozemku.
 
 Místa sedadla začínají tam, kde se něco používá vsedě, třeba počítač na psacím stole, a sedadlo se k tomu otočí: „směrem na západ, k používání Počítač vsedě“. Po umístění předmětu mod řekne, jak se bude používat: „k používání Počítač vsedě“, „používá se z Kancelářská židle“, „Simíci se k tomu dostanou“ nebo „žádný Sim se k tomu nedostane“.
 
@@ -299,16 +299,16 @@ Pokud po Enteru zůstane předmět v ruce, nic se neumístilo: mod to řekne ("�
 V režimu nákupu přejděte klávesou Page Down na předmět pozemku a stiskněte Enter: zvedne se a
 stejné klávesy ho umístí jinam. Delete ho prodá. Jeho místa začínají nejblíž tomu, kde stál.
 
-## Režim stavby
+## Režim výstavby
 
-F3 otevře režim stavby. Jeho nástroje a styly jsou tlačítka.
+F3 otevře režim výstavby. Jeho nástroje a styly jsou tlačítka.
 
 Stisk nástroje přejde na jeho styly, ve skupině pojmenované podle nástroje; Tab se vrátí k nástrojům.
 
 ### Kurzor stavby
 
 Enter na stylu zdi, plotu, základů, podlahy nebo bazénu spustí kurzor stavby u vybraného Sima.
-Zdi, ploty a základy vedou od rohu k rohu; podlahy a bazény pokrývají pole.
+Zdi, ploty, základy a bazény vedou od rohu k rohu; podlahy pokrývají pole.
 
 | Klávesa | Co dělá |
 |---|---|
@@ -326,12 +326,14 @@ Kurzor sám sleduje podlahu jako při umísťování: z domu na základech dolů
 Po postavení zdi mod ohlásí Sima z rodiny zavřeného v místnosti bez dveří; Control+Z hry zeď
 vrátí.
 
+Enter na úpravě stěn (**Úprava stěn**) spustí stejný kurzor po polích. Enter vytapetuje všechny stěny místnosti pod kurzorem ze strany místnosti (venku vnější stěny); Control+Enter tapetu zase sundá. Cena se řekne; Control+Z hry to vrátí.
+
 ### Dveře, okna, schody a střechy
 
 Dveře, okna a schody se umísťují jako nábytek, z míst, kam se vejdou: místo dveří řekne, na které
 zdi jsou a do které místnosti vedou. Střechy: tlačítka automatické střechy na stránce střech.
 
-Po umístění dveří mod řekne, zda jimi Simíci projdou, nebo co překáží. Chcete-li je později změnit, najděte je v **dveře, okna a schody** nebo pomocí Control+F: Enter je zvedne k přesunu, v režimu nákupu nebo rukou v režimu stavby, a Delete je odstraní.
+Po umístění dveří mod řekne, zda jimi Simíci projdou, nebo co překáží. Chcete-li je později změnit, najděte je v **dveře, okna a schody** nebo pomocí Control+F: Enter je zvedne k přesunu, v režimu nákupu nebo rukou v režimu výstavby, a Delete je odstraní.
 
 ## Zvukové signály
 
@@ -347,7 +349,7 @@ zapne.
 | Klávesa | Co dělá |
 |---|---|
 | Control+Shift+C | Konzole cheatů hry: její vstup je textové pole; Enter na něm mu dá klávesnici, napište cheat, Enter ho spustí a to, co konzole vypíše, se přečte. |
-| Control+Shift+V | Zvýrazní vybraný ovládací prvek na obrazovce pro vidícího pomocníka. V režimu Život, když je okno hry vpředu, se kamera také podívá na věc pozemku, která má fokus, a ukazatel myši na ni přejde. |
+| Control+Shift+V | Zvýrazní vybraný ovládací prvek na obrazovce pro vidícího pomocníka. V živém režimu, když je okno hry vpředu, se kamera také podívá na věc pozemku, která má fokus, a ukazatel myši na ni přejde. |
 | Control+Shift+F12 | Vypne mod a znovu ho zapne. Když je vypnutý, hra běží, jako by mod nebyl nainstalovaný: nic se nečte a všechny klávesy jdou do hry. Po novém spuštění hry je zase zapnutý. |
 
 ## Vlastní klávesy hry
@@ -356,12 +358,12 @@ Tyto klávesy patří hře a dál fungují:
 
 | Klávesa | Co dělá |
 |---|---|
-| F1, F2, F3, F4, F5 | Režim života, nákupu, stavby, kamery a možností. |
+| F1, F2, F3, F4, F5 | Živý režim, režim nákupu, režim výstavby, Album a Možnosti. |
 | P | Pauza. |
 | 1, 2, 3 | Normální, rychlá, nejrychlejší rychlost. |
 | Mezerník, N | Vybere dalšího Sima. |
 | Z, X | Přiblíží a oddálí. |
-| Control+Z | Zpět v režimu nákupu a stavby. |
+| Control+Z | Zpět v režimu nákupu a výstavby. |
 
 ## Nastavení
 
@@ -386,5 +388,5 @@ Klávesy, které je mění, je hned uloží.
 
 ## Zatím nehotové
 
-Tapety, kreslené střechy a terén v režimu stavby; pojmenování přání a obav, o kterých Simové mluví; vlastní obrazovky rozšíření (univerzita, noční život, podnikání, roční období, dovolená, byty,
+Kreslené střechy a terén v režimu výstavby; pojmenování přání a obav, o kterých Simové mluví; vlastní obrazovky rozšíření (univerzita, noční život, podnikání, roční období, dovolená, byty,
 magie) zatím čte jen obecná navigace.

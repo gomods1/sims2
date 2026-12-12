@@ -41,9 +41,10 @@ struct State {
 State g;
 
 // The dragged tools: walls, fences and rooms, foundations and decks go from corner to corner;
-// floors and pools cover tiles.
-enum class Kind { None, Corners, Tiles };
+// floors and pools cover tiles; wallpaper goes on the walls of the room under a tile.
+enum class Kind { None, Corners, Tiles, Paper };
 Kind KindOf(game::Ptr tool) {
+    if (game::IsPaperTool(tool)) return Kind::Paper;
     if (game::IsKindOf(tool, "cTSUserToolWall") || game::IsKindOf(tool, "cTSUserToolDeckFoundation"))
         return Kind::Corners;
     if (game::IsKindOf(tool, "cTSUserToolFloorPattern") || game::IsKindOf(tool, "cTSUserToolCurvedPool"))
@@ -69,7 +70,8 @@ long long FundsValue(const std::string& text) {
 // when the cursor has just entered it ("leaving X, entering Y"; always with `full`), the walls,
 // doors and windows; the coordinates last. Then the corner's sounds (nav/cues.h).
 void SayCorner(bool full = false) {
-    bool tiles = KindOf(game::CurrentTool()) == Kind::Tiles;
+    Kind kind = KindOf(game::CurrentTool());
+    bool tiles = kind == Kind::Tiles || kind == Kind::Paper;
     std::vector<std::string> parts;
     for (const game::LotObject& o : world::ThingsAt(g.x, g.y, g.level)) parts.push_back(world::DisplayName(o));
     int room = game::RoomAt(g.x + 0.5f, g.y + 0.5f, g.level);
@@ -81,6 +83,7 @@ void SayCorner(bool full = false) {
             parts.push_back(name);
         std::string light = name.empty() ? "" : world::RoomLight(g.x, g.y, g.level);
         if (!light.empty()) parts.push_back(light);
+        if (kind == Kind::Paper && !name.empty()) parts.push_back(util::Format(S(Str::PaperPlan), name.c_str()));
         g.lastRoom = room;
         g.lastRoomLevel = g.level;
         g.lastRoomName = name;
@@ -120,7 +123,18 @@ int FollowFloor(int x, int y, int level, bool tiles) {
         at1 |= game::FloorPatternAt(1, t.first, t.second) != 0;
     }
     if (!any) return level;
-    if (level == 1 && !at1 && !at0) return 0;  // off the foundation, onto the yard
+    if (level == 1 && !at1) {
+        // Off the foundation, onto the yard, paved or not (a paved yard kept the map at the
+        // foundation's level, 2026-12-12); not over a house's ground floor, where level 1 is the
+        // second storey being built (the ground under it is indoors: a light room of its own).
+        bool indoorsBelow = false;
+        for (const auto& t : around)
+            if (t.first >= 0 && t.second >= 0 && t.first < w && t.second < h &&
+                game::FloorPatternAt(0, t.first, t.second) != 0 &&
+                game::RoomOfType(t.first + 0.5f, t.second + 0.5f, 0, 0) > 0)
+                indoorsBelow = true;
+        if (!indoorsBelow) return 0;
+    }
     if (level == 0 && !at0 && at1) {           // onto a foundation's floor, all of it around
         for (const auto& t : around)
             if (t.first >= 0 && t.second >= 0 && t.first < w && t.second < h && !game::FloorPatternAt(1, t.first, t.second))
@@ -142,12 +156,47 @@ void MoveBy(int dx, int dy) {
     }
     g.x = x;
     g.y = y;
-    int level = FollowFloor(x, y, g.level, KindOf(game::CurrentTool()) == Kind::Tiles);
+    Kind kind = KindOf(game::CurrentTool());
+    int level = FollowFloor(x, y, g.level, kind == Kind::Tiles || kind == Kind::Paper);
     if (level != g.level) {
         g.level = level;
         speech::Say(util::Format(S(Str::FloorNumber), g.level));
     }
     SayCorner();
+}
+
+// Enter with the wallpaper tool: every wall face inside the room under the cursor (outdoors, the
+// outside walls' faces), papered with the style chosen, or stripped back to the wall's own with
+// Ctrl, in one drag of the game's tool (the Sims 1 mod's way: a room at a time).
+void PaperRoom(bool strip) {
+    game::Ptr tool = game::CurrentTool();
+    int room = game::RoomAt(g.x + 0.5f, g.y + 0.5f, g.level);
+    int w = 80, h = 80;
+    game::LotSize(&w, &h);
+    static const int kDx[] = {-1, 0, 1, 0}, kDy[] = {0, 1, 0, -1};  // side 0 -x, 1 +y, 2 +x, 3 -y
+    std::vector<game::WallFace> faces;
+    for (int tx = 0; tx < w; tx++)
+        for (int ty = 0; ty < h; ty++) {
+            if (game::RoomAt(tx + 0.5f, ty + 0.5f, g.level) != room) continue;
+            for (int d = 0; d < 4; d++)
+                if (game::WallBetween(g.level, tx, ty, tx + kDx[d], ty + kDy[d])) faces.push_back({tx, ty, g.level, d});
+        }
+    std::string name = world::RoomNameAt(g.x + 0.5f, g.y + 0.5f, g.level);
+    if (faces.empty()) {
+        speech::Say(S(Str::PaperNoWalls));
+        return;
+    }
+    g.fundsBefore = live::FundsText();
+    int count = 0, price = 0;
+    game::PaperFaces(tool, faces, strip, &count, &price);
+    Log("wallpaper %s: room %d (%s), %d faces, %d taken", strip ? "off" : "on", room, name.c_str(), (int)faces.size(), count);
+    if (count <= 0) {
+        speech::Say(S(Str::BuildNothing));
+        return;
+    }
+    speech::Say(util::Format(S(strip ? Str::PaperStripped : Str::PaperDone), count));
+    g.waiting = true;  // the cost, once the funds show it
+    g.draggedAt = GetTickCount64();
 }
 
 void Drag(bool remove) {
@@ -203,7 +252,11 @@ void CheckShutIn() {
 
 }  // namespace
 
+int FloorAt(int x, int y, int level) { return FollowFloor(x, y, level, true); }
+
 bool Active() { return g.active; }
+
+bool PaperCursor() { return g.active && KindOf(game::CurrentTool()) == Kind::Paper; }
 
 void CheckShutInNow() { CheckShutIn(); }
 
@@ -251,13 +304,18 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
         SayCorner(true);
         return true;
     case VK_SPACE:
+        if (KindOf(game::CurrentTool()) == Kind::Paper) {
+            speech::Say(S(Str::PaperNoStart));
+            return true;
+        }
         g.marked = true;
         g.markX = g.x;
         g.markY = g.y;
         speech::Say(util::Format(S(Str::BuildMarked), g.x, g.y));
         return true;
     case VK_RETURN:
-        Drag(ctrl);
+        if (KindOf(game::CurrentTool()) == Kind::Paper) PaperRoom(ctrl);
+        else Drag(ctrl);
         return true;
     case VK_HOME: {
         game::LotObject sim;
@@ -308,16 +366,22 @@ void Tick() {
         game::SetPickOverride(true, (atEnd ? g.x : g.markX) + centre, (atEnd ? g.y : g.markY) + centre, g.level);
         if (g.dragCtrl) game::SetSyntheticModifier(VK_CONTROL, true);
         int message = step == 2 ? 4 : step == 5 ? 5 : 3;
-        game::ToolMessage(tool, step == 1 ? 0 : 1, message, 1280 + step, 640);
+        int picks = game::PickCount();
+        bool sent = game::ToolMessage(tool, step == 1 ? 0 : 1, message, 1280 + step, 640);
+        LogVerbose("build drag step %d: message %d %s, %d picks", step, message, sent ? "sent" : "failed", game::PickCount() - picks);
         if (step == 5) {
             if (g.dragCtrl) game::SetSyntheticModifier(VK_CONTROL, false);
             game::SetPickOverride(false);
             g.dragStep = 0;
             g.waiting = true;
             g.draggedAt = GetTickCount64();
-            // The next wall usually starts where this one ended.
-            g.markX = g.x;
-            g.markY = g.y;
+            // The next wall usually starts where this one ended; a floor's or a pool's rectangle
+            // keeps its mark, so Ctrl+Enter takes away what Enter just laid (it took the
+            // cursor's tile only).
+            if (KindOf(tool) != Kind::Tiles) {
+                g.markX = g.x;
+                g.markY = g.y;
+            }
         }
         return;
     }

@@ -722,7 +722,8 @@ bool SimLook(int objectId, SimLooks* out) {
         return (int)v;
     };
     SimLooks l;
-    l.human = data(addr::person::kDataSpecies) == 0;
+    l.species = data(addr::person::kDataSpecies);
+    l.human = l.species == 0;
     l.ageDays = data(addr::person::kDataAge);
     l.youngAdult = data(addr::person::kDataYoungAdult) != 0;
     l.gender = data(addr::person::kDataGender);
@@ -927,6 +928,19 @@ bool LightAt(float x, float y, int level, float* light) {
     typedef float(__thiscall * LightFn)(Ptr, Spot*);
     float v = -1;
     if (!Guarded([&] { v = Slot<LightFn>(lm, addr::light::kSlotLightAt)(lm, &spot); })) return false;
+    if (!(v >= 0 && v < 100)) return false;
+    *light = v;
+    return true;
+}
+
+bool LightOfRoom(int lightRoom, float* light) {
+    Ptr sg = Rd<Ptr>(Va(addr::light::kSceneGraph));
+    if (!sg) sg = Rd<Ptr>(Va(addr::light::kSceneGraphCached));
+    Ptr lm = sg ? Rd<Ptr>(sg + addr::light::kLightingManager) : 0;
+    if (!lm || Rd<Ptr>(lm) != Va(addr::light::kLightingManagerVtable)) return false;
+    typedef float(__thiscall * RoomFn)(Ptr, short);
+    float v = -1;
+    if (!Guarded([&] { v = Slot<RoomFn>(lm, addr::light::kSlotLightRoom)(lm, (short)lightRoom); })) return false;
     if (!(v >= 0 && v < 100)) return false;
     *light = v;
     return true;

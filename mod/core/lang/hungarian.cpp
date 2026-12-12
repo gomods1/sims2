@@ -1440,6 +1440,17 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "semmi sem hiányzik, semmi sincs elzárva"},
     {Str::HouseToCheck, "%d ellenőrizendő dolog: a Ctrl+Fel felolvassa"},
     {Str::HouseToCheckOne, "1 ellenőrizendő dolog: a Ctrl+Fel felolvassa"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Az Enter betapétázza %s minden falát"},
+    {Str::PaperNoWalls, "ennek a szobának nincs tapétázható fala"},
+    {Str::PaperDone, "szoba betapétázva, %d faloldal"},
+    {Str::PaperStripped, "tapéta leszedve, %d faloldal"},
+    {Str::PaperNoStart, "a tapéta egész szobákra kerül: nem kell kezdőpont"},
+    {Str::KeysPaperCursor,
+     "Tapéta: a nyilak egy mezővel mozgatják a kurzort, Shifttel öttel; minden mező bemondja a szobáját. Az "
+     "Enter betapétázza a kurzor alatti szoba minden falát, a szoba felől; kint a külső falakat. A Ctrl+Enter "
+     "leszedi a tapétát a szoba falairól. R mindent elmond, Home vissza a kiválasztott Simhez, Escape kilép a "
+     "kurzorból."},
     {Str::FwJawNarrow, "keskeny"},
 };
 

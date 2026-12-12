@@ -106,7 +106,7 @@ int __fastcall BalloonDetour(Ptr thread, void* edx, Ptr frame, const uint8_t* op
         if (b.flags & 1) b.effect = (b.flags & 8) ? ReadTemp(thread, 0) : *(int16_t*)(o + 8);
         // The icon, in the handler's order: 0x1000 other; 0x4 an object's thumbnail (0x100 the
         // running object, 0x400 a GUID in Temps 4/5, else the object id in the icon variable);
-        // 0x20 a sheet cell; 0x10 a Sim (neighbor id).
+        // 0x20 a sheet cell; 0x10 a Sim (neighbor id); 0x2000 one of a Sim's wants or fears.
         if (b.flags & 0x1000) {
         } else if (b.flags & 0x4) {
             if (b.flags & 0x100)
@@ -123,6 +123,11 @@ int __fastcall BalloonDetour(Ptr thread, void* edx, Ptr frame, const uint8_t* op
             } else {
                 b.iconObject = true;
             }
+        } else if (b.flags & 0x2000) {
+            b.iconWish = true;
+            b.iconValue = ReadVariable(thread, o[0x10], *(uint16_t*)(o + 0x11));
+            b.wishFear = ReadTemp(thread, 4) != 0;
+            b.wishIndex = ReadTemp(thread, 5);
         }
         std::lock_guard<std::mutex> hold(g_lock);
         if (g_count < 32) g_balloons[g_count++] = b;

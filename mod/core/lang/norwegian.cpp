@@ -1438,6 +1438,16 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "ingenting mangler, ingenting er sperret"},
     {Str::HouseToCheck, "%d ting å sjekke: Kontroll+Pil opp leser dem"},
     {Str::HouseToCheckOne, "1 ting å sjekke: Kontroll+Pil opp leser den"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Enter tapetserer alle vegger i %s"},
+    {Str::PaperNoWalls, "dette rommet har ingen vegger å tapetsere"},
+    {Str::PaperDone, "rom tapetsert, %d veggsider"},
+    {Str::PaperStripped, "tapet fjernet, %d veggsider"},
+    {Str::PaperNoStart, "tapet settes på hele rom: ingen start trengs"},
+    {Str::KeysPaperCursor,
+     "Piltastene flytter markøren én rute, med Skift fem; hver rute sier sitt rom. Enter tapetserer alle vegger "
+     "i rommet ved markøren, innenfra; utendørs ytterveggene. Kontroll+Enter fjerner tapetet fra rommets vegger. "
+     "R sier alt, Home går tilbake til den valgte simmen, Escape forlater markøren."},
     {Str::FwJawNarrow, "smal"},
 };
 

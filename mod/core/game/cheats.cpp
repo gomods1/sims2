@@ -13,6 +13,7 @@
 #include "objects.h"
 #include "neighborhood.h"
 #include "../nav/anim_names.h"
+#include "../nav/balloons.h"
 
 #include <cstdio>
 #include <cstring>
@@ -232,6 +233,16 @@ void DevCommand(const std::string& line) {
             Log("  +%03x: %08x %s", i * 4, (unsigned)v, ClassName(v).c_str());
         }
     }
+    else if (!strcmp(name, "sheets")) {
+        nav::balloons::LogSheetNames();
+    }
+    else if (!strcmp(name, "paperface")) {
+        // !paperface x y level side [strip]: the wallpaper tool papers that one face (side 0 -x,
+        // 1 +y, 2 +x, 3 -y of the tile), as the build cursor's Enter does for a room
+        int count = 0, price = 0;
+        bool ok = PaperFaces(CurrentTool(), {WallFace{a, b, c, d}}, e != 0, &count, &price);
+        Log("paperface %d,%d L%d side %d: %s, %d taken, price %d", a, b, c, d, ok ? "ok" : "failed", count, price);
+    }
     else if (!strcmp(name, "probe")) {
         // !probe x y level: the lot grid's reads at a tile
         int id = FloorPatternAt(c, a, b);
@@ -243,6 +254,10 @@ void DevCommand(const std::string& line) {
         Log("probe %d,%d level %d: room %d (light room %d), floor %d \"%s\" (%s) surface %d, water %d, heights %.2f %.2f %.2f %.2f", a, b, c,
             RoomAt(a + 0.5f, b + 0.5f, c), RoomOfType(a + 0.5f, b + 0.5f, c, 0), id, FloorPatternName(id).c_str(), FloorName(c, a, b).c_str(), (int)SurfaceAt(c, a, b), WaterOnTile(a, b) ? 1 : 0,
             h[0], h[1], h[2], h[3]);
+        float at = -1, ofRoom = -1;
+        LightAt(a + 0.5f, b + 0.5f, c, &at);
+        LightOfRoom(RoomOfType(a + 0.5f, b + 0.5f, c, 0), &ofRoom);
+        Log("  light map %.3f, light room's %.3f", at, ofRoom);
         const int dx[] = {0, 1, 0, -1}, dy[] = {-1, 0, 1, 0};
         const char* side[] = {"north", "east", "south", "west"};
         for (int s = 0; s < 4; s++) {

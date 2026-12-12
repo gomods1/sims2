@@ -35,7 +35,7 @@ Toda tela, caixa de diálogo, painel e modo funciona do mesmo jeito. O que você
 | Control+F1 | As teclas da tela em que você está. |
 | Control+Shift+F1 | Este manual. |
 
-Os controles dizem o que são depois do nome, como faz um leitor de tela: "Aceitar, botão", "Opções, botão, selecionado", "de Tímido a Extrovertido, controle deslizante, 6 de 10".
+Os controles dizem o que são depois do nome, como faz um leitor de tela: "Aceitar, botão", "Opções, botão, selecionado", "de Tímido a Sociável, controle deslizante, 6 de 10".
 
 - **Controles deslizantes** (a personalidade em Criar um Sim): Seta para a esquerda e Seta para a direita mudam o valor e dizem os pontos que restam. Home e End o levam às pontas. Na página do rosto de Criar um Sim e Criar um animal, cada ajuste fino é um controle deslizante, lido como neutro, ou mais ou menos de 100 (Shift com as setas para a esquerda e para a direita dá passos maiores); uma forma pronta diz quanto dela é aplicado, e as setas também mudam isso.
 - **Campos de texto** (nomes de famílias e de Sims, o console de trapaças): vá até o campo com as setas e digite: ele recebe o teclado assim que a seleção está nele. Cada letra é repetida, e Backspace diz o que apaga. Seta para a esquerda, Seta para a direita, Home e End se movem no campo e dizem o caractere que está ali; Delete diz o caractere que remove.
@@ -74,22 +74,22 @@ Criar uma Família, Criar um Sim e Criar um Animal são grupos como qualquer tel
 - Digite o sobrenome da família e os nomes de cada Sim nos campos de texto.
 - Idade, sexo, pele, corpo e as grades de cabeças, cabelos, roupas, maquiagem e acessórios ("3 de 6";
   as raças dos animais pelo nome). Cada miniatura é descrita: uma cabeça pela cor do cabelo, dos
-  olhos e da pele ("Cabelo preto, Cor dos olhos: Castanhos, Tom de pele: escuro, 2 de 12"),
+  olhos e da pele ("Cabelo Negro, Cor dos olhos: Castanho, Cor de Pele: escuro, 2 de 12"),
   cabelos, roupas e o resto primeiro pelo estilo e pela cor à parte ("tranças coladas, comprido, Cabelo ruivo",
   "grosso, cor: preto", "camiseta, mangas curtas, cor: cinza"). As palavras vêm dos nomes que o próprio jogo lhes dá, então
   algumas têm só uma cor ou nada.
-  As amostras de pele dizem o seu tom ("Tom de pele: claro"). Os dois tipos de corpo do passo 1 chamam-se "Forma: magro" e "Forma: corpulento". Um botão escolhido é dito apenas "selecionado".
+  As amostras de pele dizem o seu tom ("Cor de Pele: claro"). Os dois tipos de corpo do passo 1 chamam-se "Forma Física: magro" e "Forma Física: corpulento". Um botão escolhido é dito apenas "selecionado".
 - **A página do rosto**: cada parte (sobrancelha, olhos, nariz, boca, queixo, o rosto todo) tem um grupo de formas prontas, distinguidas pelo número, e um grupo de ajustes finos, cada um com seu nome ("largura do nariz", "olhos, mais alto ou mais baixo") e com a sua extremidade esquerda e direita.
 - **Control+Shift+E** diz todas as escolhas feitas até agora para o Sim ou o animal que está sendo criado. Depois de cada escolha, um instante mais tarde, a parte escolhida é dita inteira, cor e forma juntas (a cor do cabelo com o penteado, a cor dos olhos com o formato dos olhos).
-- **A página do cabelo** tem três grupos separados: cor do cabelo (preto, castanho, louro, ruivo, personalizado), penteados (a grade; cada penteado é descrito e a sua cor dita no fim) e roupas (as abas de roupa e o botão que define o cabelo de cada roupa).
-- **Etapas**: ir para outra etapa de Criar um Sim diz primeiro o nome dela ("Etapa 3: Cabelo e rosto").
+- **A página do cabelo** tem três grupos separados: cor do cabelo (preto, castanho, loiro, ruivo, personalizado), penteados (a grade; cada penteado é descrito e a sua cor dita no fim) e roupas (as abas de roupa e o botão que define o cabelo de cada roupa).
+- **Passos**: ir para outro passo de Criar um Sim diz primeiro o nome dele ("Passo 3: Cabelo & Rosto").
 - **Grades**: Cima e Baixo vão miniatura por miniatura, Seta para a esquerda e Seta para a direita viram a página da grade ("página 2 de 5" e a primeira miniatura da nova página). Tab para dentro de um grupo cai no que está escolhido ali.
 - **Control+F** encontra uma escolha mostrada por palavras: digite uma cor ou um estilo ("vermelho", "cacheado"), as setas percorrem os resultados, Enter escolhe, Escape volta. Só a página mostrada é pesquisada.
-- **Concluído** avisa uma vez quando o primeiro nome está vazio ou sobram pontos de personalidade; Enter de novo termina mesmo assim.
+- **Aceitar Sim** avisa uma vez quando o primeiro nome está vazio ou sobram pontos de personalidade; Enter de novo termina mesmo assim.
 - **Criar um Animal** funciona do mesmo jeito. Pelagens, cores, marcas, acessórios de pelo e coleiras são descritos pelo nome ("pelo desgrenhado, tigrado", "tosa de poodle, branco"), as formas prontas pelo tipo ("orelhas caídas, tipo cão de caça") e cada ajuste pelo que faz ("focinho mais longo", "beiços caídos"). Uma marca diz onde fica ("meia, dianteira esquerda", "costas, borda suave, tamanho grande"), uma coleira seu desenho e sua cor ("ossos, cor: preto"), as orelhas e as caudas sua forma ("cauda enrolada sobre as costas"). Na página da pelagem as camadas formam um grupo à parte: Enter em uma camada a seleciona, depois as grades de cores e de marcas mudam essa camada, e a opacidade da camada é um controle deslizante (Seta para a esquerda e Seta para a direita).
 - **Personalidade**: Seta para a esquerda e Seta para a direita somam ou tiram um ponto de cada par de traços ("6 de 10, restam 4 pontos").
-- Aspiração, signo e atrações são botões. Cada signo põe sua descrição no buffer de detalhes, com os signos com que se dá bem e aqueles com que não se dá. Cada espaço diz se é uma atração ou a repulsa, depois o traço que tem, ou "vazio".
-- **A árvore genealógica** (Relações familiares): Enter em um Sim o pega, Enter em outro Sim os une (o jogo então pergunta qual é o parentesco), Enter no mesmo Sim o solta.
+- Aspiração, signo e "É Legal/Não é Legal" são botões. Cada signo põe sua descrição no buffer de detalhes, com os signos com que se dá bem e aqueles com que não se dá. Cada espaço diz primeiro o cabeçalho, "É Legal" ou "Não é Legal", depois o traço que tem, ou "vazio".
+- **A árvore genealógica** (Relacionamentos Familiares): Enter em um Sim o pega, Enter em outro Sim os une (o jogo então pergunta qual é o parentesco), Enter no mesmo Sim o solta.
 
 ## O lote: o modo Simulação
 
@@ -101,21 +101,21 @@ Em um lote a tela é um anel de grupos como qualquer outra. Tab percorre os grup
 4. Os painéis do jogo: o painel de controle, o painel do Sim (necessidades, relacionamentos, emprego, habilidades, personalidade, interesses...), a família, os desejos e medos, e qualquer painel que você abrir.
 5. **ajuda do mod**.
 
-O painel do Sim diz a aspiração do Sim ("Aspiração: 24 por cento"). Com a expansão universitária (University), o medidor de influência diz o nome que o jogo dá à influência do Sim e quão cheio ele está ("O Medidor de Influência: Manipulador de Leve, 40 por cento"); com a expansão dos passatempos (FreeTime), o medidor da aspiração de vida diz o seu nível e quão cheio está. Enter em qualquer um dos dois põe a descrição do jogo no buffer de detalhes. O botão de aspiração também diz a aspiração secundária (FreeTime); os desejos e medos dela ficam nas mesmas listas que os da principal. O painel de recompensas (Recompensas, depois Recompensas de aspiração) diz os pontos de aspiração para gastar, e cada recompensa seu nome, seu preço em pontos de aspiração e se o Sim tem o suficiente ("sem dinheiro suficiente"); a descrição dela fica no buffer de detalhes.
+O painel do Sim diz a aspiração do Sim ("Aspiração: 24 por cento"). Com a expansão universitária (University), o medidor de influência diz o nome que o jogo dá à influência do Sim e quão cheio ele está ("O Medidor de Influência: Manipulador de Leve, 40 por cento"); com a expansão dos passatempos (FreeTime), o medidor de aspiração vitalícia diz o seu nível e quão cheio está. Enter em qualquer um dos dois põe a descrição do jogo no buffer de detalhes. O botão de aspiração também diz a aspiração secundária (FreeTime); os desejos e medos dela ficam nas mesmas listas que os da principal. O painel de recompensas (Recompensas e Inventário, depois Recompensas de Aspirações) diz os pontos de aspiração para gastar, e cada recompensa seu nome, seu preço em pontos de aspiração e se o Sim tem o suficiente ("sem dinheiro suficiente"); a descrição dela fica no buffer de detalhes.
 
 O medidor de aspiração diz também a sua cor, o nível de aspiração do jogo: platina, ouro, verde-escuro, verde-claro, vermelho, ou "vermelho, prestes a falhar" quando o Sim está perto de um fracasso de aspiração. Shift+Enter num desejo ou medo do painel de desejos e medos bloqueia-o, como o clique direito do jogo (o jogo mostra um cadeado): fica quando o dia muda até se realizar; Shift+Enter de novo desbloqueia. Um desejo bloqueado diz "bloqueado".
 
-O medidor de humor do painel das necessidades diz como o Sim se sente: bom, neutro ou mau, com o quanto está cheio ("70 por cento, bom"). Enter sobre o medidor de aspiração põe no buffer de detalhes o que o jogo mostra ao apontá-lo: o nome do nível de aspiração do Sim, o desejo de toda a vida com a sua descrição e para que serve o medidor. Os detalhes do medidor de aspiração de vida também começam pelo desejo de toda a vida.
+O medidor de humor do painel das necessidades diz como o Sim se sente: bom, neutro ou mau, com o quanto está cheio ("70 por cento, bom"). Enter sobre o medidor de aspiração põe no buffer de detalhes o que o jogo mostra ao apontá-lo: o nome do nível de aspiração do Sim, o desejo de toda a vida com a sua descrição e para que serve o medidor. Os detalhes do medidor de aspiração vitalícia também começam pelo desejo de toda a vida.
 
-As recompensas de carreira dizem a sua carreira e se o Sim já as desbloqueou ("Manequim cirúrgico, carreira: Medicina, bloqueada"). Com a expansão dos passatempos (FreeTime), o botão dos benefícios das aspirações de vida abre os benefícios: cada um diz o seu nome e se está obtido, escolhido ou bloqueado, com a descrição no buffer de detalhes; Enter escolhe-o ou retira-o, e Aceitar compra o que está escolhido. A página do inventário lista o que o Sim leva consigo ("Telemóvel, 2"); Enter tira-o para o colocar no lote, com as mesmas teclas que ao colocar no modo Comprar. Quando um Sim tira restos do frigorífico, cada prato do "Seleciona um prato" do jogo diz o que tem ("Taça de servir: Chili com carne").
+As premiações de carreira dizem a sua carreira e se o Sim já as desbloqueou ("Manequim cirúrgico, carreira: Medicina, bloqueada"). Com a expansão dos passatempos (FreeTime), o botão Benefícios de Aspiração Vitalícia das recompensas de aspirações abre os benefícios: cada um diz o seu nome e se está obtido, escolhido ou bloqueado, com a descrição no buffer de detalhes; Enter escolhe-o ou retira-o, e Aceitar compra o que está escolhido. A página do inventário lista o que o Sim leva consigo ("Telemóvel, 2"); Enter tira-o para o colocar no lote, com as mesmas teclas que ao colocar no modo Comprar. Quando um Sim tira restos do frigorífico, cada prato do "Escolha um Prato" do jogo diz o que tem ("Taça de servir: Chili com carne").
 
 A página Relacionamentos diz de cada pessoa o relacionamento diário e o de toda a vida e depois os ícones que o jogo mostra: amizade, amizade especial, amizade verdadeira, paixão, amor, namorar firme, noivado, casados, inimizade, família, a química, e com os animais o sexo deles e as relações de animal (mestre, matilha, meu, bicho amigo).
 
-A página Memórias diz, depois do nome de cada memória, se é uma "boa lembrança" ou uma "má lembrança", o que o jogo mostra com um fundo verde ou vermelho.
+A página Lembranças diz, depois do nome de cada lembrança, se é uma "boa lembrança" ou uma "má lembrança", o que o jogo mostra com um fundo verde ou vermelho.
 
-A página Química (Vida Noturna) diz cada traço com o seu cabeçalho, o que atrai ou repele. A página de personalidade de um animal diz cada par de traços como o animal o tem: um dos dois, ou nenhum ("nem ... nem ..."). O jogo não dá número a estes pares.
+A página Química (Vida Noturna) diz cada traço com o seu cabeçalho, "É Legal" ou "Não é Legal". A página Animologia de um animal diz cada par de traços como o animal o tem: um dos dois, ou nenhum ("nem Hiperativo nem Preguiçoso"). O jogo não dá número a estes pares.
 
-As opções do jogo (o botão Opções do painel de controle) são lidas da mesma forma: cada escolha diz sua configuração ("Sombras: Alta") e os controles deslizantes, como o volume da música, mudam com Seta para a esquerda e Seta para a direita ("Música, controle deslizante, 35 de 100"). As músicas de uma estação de rádio são um grupo próprio; Enter liga ou desliga uma música.
+As opções do jogo (o botão Opções do painel de controle) são lidas da mesma forma: cada escolha diz sua configuração ("Sombras: Alto") e os controles deslizantes, como o volume da música, mudam com Seta para a esquerda e Seta para a direita ("Música, controle deslizante, 35 de 100"). As músicas de uma estação de rádio são um grupo próprio; Enter liga ou desliga uma música.
 
 A página do emprego diz o horário do Sim; Enter sobre ele acrescenta quando chega a carona. Para deixar um emprego, ligue para o trabalho pelo telefone. Cada habilidade diz o seu nível e, quando a próxima promoção pede mais, quanto: «Culinária, 2 de 10, a próxima promoção pede 4». A barra de desempenho diz o quanto está cheia («Desempenho no Emprego, 87 por cento»), e os amigos da família quantos o Sim tem e quantos faltam para a próxima promoção («Amigos da Família: 4, faltam 1 para a próxima promoção»).
 
@@ -138,9 +138,9 @@ O zoom e a direção da câmera são ditos quando mudam (Z e X aproximam e afast
 
 ### Os objetos do lote
 
-Tudo o que há no lote está em dois grupos: **objetos por tipo** (os Sims, depois as categorias do modo Compra: assentos, superfícies, eletrodomésticos..., depois outros) e **objetos por cômodo** (primeiro o cômodo do Sim selecionado, depois os outros, cada um com seu andar). Móveis de vários quadrados (camas, sofás, mesas) contam uma vez só. Enter em um tipo ou cômodo lista seus objetos, os mais próximos primeiro, como "Geladeira, cozinha, a 6 quadrados ao nordeste" a partir do Sim selecionado. Backspace volta aos tipos ou cômodos. Os nomes dos cômodos são deduzidos pelo mod a partir do que há neles.
+Tudo o que há no lote está em dois grupos: **objetos por tipo** (os Sims, depois as categorias do modo Compra: conforto, superfícies, utensílios..., depois outros) e **objetos por cômodo** (primeiro o cômodo do Sim selecionado, depois os outros, cada um com seu andar). Móveis de vários quadrados (camas, sofás, mesas) contam uma vez só. Enter em um tipo ou cômodo lista seus objetos, os mais próximos primeiro, como "Geladeira, cozinha, a 6 quadrados ao nordeste" a partir do Sim selecionado. Backspace volta aos tipos ou cômodos. Os nomes dos cômodos são deduzidos pelo mod a partir do que há neles.
 
-Cômodos com o mesmo nome dizem de que lado do lote estão: "Banheiro (leste)", "Banheiro (oeste)".
+Cômodos com o mesmo nome dizem de que lado do lote estão: "Banheiros (leste)", "Banheiros (oeste)".
 
 Você não precisa ir até lá com Tab: as teclas Page percorrem os objetos de qualquer ponto do lote, nos modos Simulação, Compra e Construção.
 
@@ -217,7 +217,7 @@ F2 abre o modo Compra. Os produtos do catálogo são botões: cada produto diz s
 | Seta para a esquerda, Seta para a direita | A página anterior ou seguinte do catálogo, a partir do seu primeiro produto ("última página" no fim); Seta para cima e Seta para baixo vão produto a produto. |
 | Backspace | Volta de uma subcategoria (cadeiras de jantar) para as categorias. |
 
-As categorias do modo (assentos, superfícies...) e as subcategorias de uma categoria formam um grupo próprio, logo depois das ferramentas do modo; o catálogo lista primeiro os produtos. Backspace volta de uma subcategoria também no modo construção.
+As categorias do modo (conforto, superfícies...) e as subcategorias de uma categoria formam um grupo próprio, logo depois das ferramentas do modo; o catálogo lista primeiro os produtos. Backspace volta de uma subcategoria também no modo construção.
 
 ### Posicionar um objeto
 
@@ -242,7 +242,7 @@ Os lugares no cômodo do Sim selecionado vêm primeiro, depois os mais próximos
 
 Um objeto de vários quadrados diz quanto piso ocupa ("ocupa 2 quadrados: 2 de oeste a leste, 1 de norte a sul"). A primeira linha, cada giro e R também dizem em que parte dele o cursor está e para onde vai o resto ("cursor na sua borda oeste, ele se estende 2 quadrados a leste").
 
-Quando não cabe, a linha diz por que nas palavras do próprio jogo ("Deve ficar encostado na parede"), ou no que esbarra, e termina com o que daria certo: a direção que cabe no mesmo quadrado ("cabe se girado, virado para o sul"), senão o quadrado mais próximo onde cabe ("lugar mais próximo onde cabe a 1 quadrado ao norte, virado para o sul"). A luz do cômodo vem com o cômodo, como no mapa do lote.
+Quando não cabe, a linha diz por que nas palavras do próprio jogo ("Deve estar contra a parede"), ou no que esbarra, e termina com o que daria certo: a direção que cabe no mesmo quadrado ("cabe se girado, virado para o sul"), senão o quadrado mais próximo onde cabe ("lugar mais próximo onde cabe a 1 quadrado ao norte, virado para o sul"). A luz do cômodo vem com o cômodo, como no mapa do lote.
 
 Os lugares de um assento começam onde algo se usa sentado, como um computador numa secretária, e o assento é virado para ele: «virado a oeste, para usar Computador sentado». Depois de colocar um objeto, o mod diz como vai ser usado: «para usar Computador sentado», «usa-se a partir de Cadeira de escritório», «os Sims conseguem chegar» ou «nenhum Sim consegue chegar».
 
@@ -260,7 +260,7 @@ Pressionar uma ferramenta leva aos seus estilos, em um grupo com o nome da ferra
 
 ### O cursor de construção
 
-Enter em um estilo de parede, cerca, fundação, piso ou piscina inicia o cursor de construção no Sim selecionado. Paredes, cercas e fundações vão de canto a canto; pisos e piscinas cobrem quadrados.
+Enter em um estilo de parede, cerca, fundação, piso ou piscina inicia o cursor de construção no Sim selecionado. Paredes, cercas, fundações e piscinas vão de canto a canto; pisos cobrem quadrados.
 
 | Tecla | O que faz |
 |---|---|
@@ -276,6 +276,8 @@ Enter em um estilo de parede, cerca, fundação, piso ou piscina inicia o cursor
 O cursor segue o piso sozinho, como ao posicionar: de uma casa sobre fundação desce para o quintal e volta a subir para a fundação; o nível é dito quando muda.
 
 Depois que uma parede é construída, um Sim da família preso em um cômodo sem porta é anunciado; o Control+Z do jogo desfaz a parede.
+
+Enter em um revestimento (**Revestimentos de Parede**) inicia o mesmo cursor, por quadrado. Enter reveste todas as paredes do cômodo sob o cursor, do lado do cômodo (do lado de fora, as paredes externas); Control+Enter tira o revestimento delas. O custo é dito; o Control+Z do jogo desfaz.
 
 ### Portas, janelas, escadas e telhados
 
@@ -301,7 +303,7 @@ Elas são do jogo e continuam funcionando:
 
 | Tecla | O que faz |
 |---|---|
-| F1, F2, F3, F4, F5 | Modo Simulação, Compra, Construção, Câmera e Opções. |
+| F1, F2, F3, F4, F5 | Modo Simulação, Compra, Construção, História e Opções. |
 | P | Pausa. |
 | 1, 2, 3 | Velocidade normal, rápida, mais rápida. |
 | Espaço, N | Seleciona o próximo Sim. |
@@ -329,4 +331,4 @@ As configurações do mod ficam em `Sims2Access\Sims2Access.ini` na pasta do jog
 
 ## Ainda não feito
 
-Papel de parede, telhados desenhados e terreno no modo Construção; nomear os desejos e medos de que os Sims falam; as telas próprias das expansões (universidade, vida noturna, negócios, estações, férias, apartamentos, magia) por enquanto só são lidas pela navegação genérica.
+Telhados desenhados e terreno no modo Construção; nomear os desejos e medos de que os Sims falam; as telas próprias das expansões (universidade, vida noturna, negócios, estações, férias, apartamentos, magia) por enquanto só são lidas pela navegação genérica.

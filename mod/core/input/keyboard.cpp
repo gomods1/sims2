@@ -95,6 +95,7 @@ void SayKeyHelp() {
     bool lot = !nav::TextEntryActive() && nav::world::LotViewActive();
     if (lot && nav::placement::Active())
         speech::Say(std::string(S(Str::KeysPlacement)) + " " + S(Str::KeysPlacingWalls) + " " + S(Str::KeysPlacingFloors) + " " + S(Str::KeysPlacingThings) + " " + S(Str::KeysCuesHint));
+    else if (lot && nav::build::PaperCursor()) speech::Say(std::string(S(Str::KeysPaperCursor)) + " " + S(Str::KeysCuesHint));
     else if (lot && nav::build::Active()) speech::Say(std::string(S(Str::KeysBuild)) + " " + S(Str::KeysCuesHint));
     else if (lot && nav::map::Active()) speech::Say(std::string(S(Str::KeysMap)) + " " + S(Str::KeysMapMore));
     else if (lot && nav::FindActive()) speech::Say(S(Str::FindPrompt));

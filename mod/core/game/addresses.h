@@ -259,6 +259,7 @@ constexpr uintptr_t kSceneGraph = 0xa10cc458, kSceneGraphCached = 0xa10cc29c;
 constexpr int kLightingManager = 0xa4;
 constexpr uintptr_t kLightingManagerVtable = 0xa0db5e90;
 constexpr int kSlotLightAt = 34;
+constexpr int kSlotLightRoom = 35;  // thiscall float (short light room): its lights averaged; 0 the time of day's
 constexpr int kGlobalsEnvironment = 0x50;
 constexpr int kEnvDark = 0x18, kEnvLit = 0x1c;
 }  // namespace light
@@ -295,6 +296,21 @@ constexpr uint32_t kPick = 0xa078d6c3;          // cTSUserToolBase slot 31: this
 constexpr uint32_t kPickAtLevel = 0xa078d6f0;    // slot 32: thiscall (sx, sy, int level, float out[3]) -> bool;
                                                  // used instead of slot 31 once a pick is stored
 constexpr uint32_t kObjectVerdict = 0xa067f31a;  // cTSUserToolObject slot 86: thiscall (bool fits)
+// cTSUserToolBase slot 36 (0xa078d6b2): the tile under the cursor for the floor and pool tools
+// moves, thiscall (sx, sy, float out[3] {x, y, int level}) -> int (1 a tile, 2 another kind of
+// pick, 0 none), ret 0xc; straight to the picker's slot 31, past slots 31 and 32 (the floor tool's
+// move handler 0xa068546e uses it unless a drag holds the level: floors went down at the mouse's
+// spot, 2026-12-12).
+constexpr uint32_t kTilePick = 0xa078d6b2;
+// cTSUserToolBase slot 34 (0xa078db93): the wall side under the cursor, thiscall (sx, sy, WallSide*
+// out, int* kind) -> bool, ret 0x10; the wallpaper tool's pick (static analysis 2026-12-12,
+// STRUCTS.md "Build mode: wallpaper"). kind 0x12d is a pool's side.
+constexpr uint32_t kWallPick = 0xa078db93;
+constexpr int kSlotPaperMode = 11;        // cTSUserToolWallpaper: thiscall (u16 code) 1 paint, 2 strip,
+                                          // 3 the room's run, 4 strip the run (Ctrl / Shift)
+constexpr int kPaperPreview = 0x50;       // the preview (cTSUserToolUndoableWallpaper): +0x58 its sides,
+constexpr int kPreviewSides = 0x58;       // slot 13 its price
+constexpr int kSlotPreviewPrice = 13;
 constexpr int kSlotDispatch = 8;             // thiscall (int buttons, int message, int pos[2], bool handled):
                                              // the message dispatcher 0xa078dc91 (buttons: 1 left,
                                              // checked against the tool's +0x20 on a down)

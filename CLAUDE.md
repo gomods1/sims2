@@ -141,6 +141,15 @@ Ctrl+Shift+E there with the first name; the neighborhood's panels named and its 
 a lot panel reused for the next lot read again; the lot's options panel taking the focus.
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
+Third pass on 2026-12-12 (the roadmap's open items; ROADMAP.md): **wallpaper by keyboard** (the
+build cursor on a wall covering, Enter papers the room under it, Ctrl+Enter strips; the tool's wall
+pick slot 34 hooked, `game::PaperFaces`, dev `!paperface`); **floors had always gone down where
+the mouse was** (the floor tool picks through slot 36, hooked now: check a build tool's result
+with `!probe`, not by its price); the map's and build cursor's floor following onto a paved yard;
+outdoors says its light (the tile's light map); placing names doors it runs into; the house
+overview leaves out objects off the lot (a sold object stays for its undo); a picked-up fridge
+(tool GUID 0) is held; the neighborhood's apartment rows; balloon sheets named from the objects'
+TTAs (`ObjectString(..., tta)`, dev `!sheets`).
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:
 `STRUCTS.md`.
 
@@ -305,12 +314,15 @@ Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARG
     and Left/Right move its hidden "inc. slider" (`game::SetSlider`: SetValue, then the release).
   - Neighborhood: choose a family in the family bin (F1 panel), then Enter on a lot in the lots
     list: the game asks whether to move the family in and at what cost.
-  - Build mode (`nav/build.cpp`): Enter on a wall, floor, foundation or pool style starts a cursor;
+  - Build mode (`nav/build.cpp`): Enter on a wall, floor, foundation, pool or wall covering style starts a cursor;
     arrows move it (Shift five), PageUp/PageDown change level (0 terrain, 1 a foundation's floor),
     Space marks the start, Enter builds from the mark to the cursor, Ctrl+Enter removes; the cost is
     said. The mod drags the game's own tool, one mouse message per tick. After a wall is built, a
     family Sim indoors in a room without a door is announced ("cuidado: Baño no tiene puerta y Carmen
-    está dentro..."; dev command `!shutin` runs the check).
+    está dentro..."; dev command `!shutin` runs the check). With a wall covering the cursor is on
+    tiles: Enter papers every wall of the room under it on the room's side, Ctrl+Enter strips them
+    (`PaperRoom`; verified 2026-12-12). Floors' and pools' marks stay after Enter, so Ctrl+Enter
+    takes back what was laid.
   - Ctrl+Enter: walk the selected Sim to the thing last focused (Ctrl+Shift+Enter runs).
   - Ctrl+Shift+A (2026-11-25, a tester's wish): what a Sim's body is doing, each running animation
     described in the player's language (`mod/anims/<tag>.tsv`, key TAB text, deployed to

@@ -553,12 +553,16 @@ void SayLayout(int x, int y, int level) {
 
 std::string RoomLight(int x, int y, int level) {
     int room = game::RoomAt(x + 0.5f, y + 0.5f, level);
-    // Outdoors (room 0) the light map reads near 0 at midday (read live 2026-11-10: 0.07 over the
-    // Contreras garden at 13:01; it is the rooms' map, daylight is the sun's): left out.
-    if (room <= 0) return "";
-    // A fenced yard is a room under the open air (light room 0, read live 2026-12-12): no light
-    // of its own either (it said "luz 100 %").
-    if (game::RoomOfType(x + 0.5f, y + 0.5f, level, 0) == 0) return "";
+    // Under the open air (room 0, or a fenced yard: light room 0) the light is the tile's own,
+    // daylight with the lamps around (read live 2026-12-12: 1.04 at 13:35, 0.37 at 23:00, 0.67 in a
+    // shade; 2026-11-10 had read 0.07 at midday, not seen again), scored as the rooms are.
+    if (room <= 0 || game::RoomOfType(x + 0.5f, y + 0.5f, level, 0) == 0) {
+        float v = 0, dark = 0, lit = 0;
+        if (!game::LightAt(x + 0.5f, y + 0.5f, level, &v)) return "";
+        game::LightThresholds(&dark, &lit);
+        float share = std::clamp((v - dark) / (lit - dark), 0.0f, 1.0f);
+        return util::Format(S(Str::LightLevel), (int)(share * 100 + 0.5f));
+    }
     // the room's tiles from this one (four ways, a room's own), the light averaged over them;
     // kept 3 s for the same room (the arrows cross it tile by tile)
     static int cachedRoom = -2, cachedLevel = 0;
@@ -725,6 +729,17 @@ std::string LookWords(int objectId) {
     else if (l.ageDays <= 50) age = game::GameString("CAS.package", 0x85, 5);         // adult
     else age = game::GameString("CAS.package", 0x85, 6);                              // elder
     if (l.human) add(age);
+    if (!l.human) {
+        // A pet: its kind and life stage in Create a Pet's words (CAS STR# 0x97: 0 large dog,
+        // 1 small dog, 2 cat; 80 puppy, 84 kitten, 82 adult, 81 elder; 69 male, 70 female). Pets
+        // had only a person's sex word ("Hombre"), 2026-11-07.
+        if (l.species >= 1 && l.species <= 3) add(game::GameString("CAS.package", 0x97, l.species - 1));
+        if (l.ageDays <= 18) add(game::GameString("CAS.package", 0x97, l.species == 3 ? 84 : 80));
+        else if (l.ageDays <= 50) add(game::GameString("CAS.package", 0x97, 82));
+        else add(game::GameString("CAS.package", 0x97, 81));
+        add(game::GameString("CAS.package", 0x97, l.gender == 1 ? 70 : 69));  // "Hembra" / "Macho"
+        return JoinWords(parts);
+    }
     add(game::GameString("CAS.package", 0x85, l.gender == 1 ? 1 : 0));
     if (!l.human) return parts.empty() ? "" : JoinWords(parts);
     // Hair: the turn-ons' phrases (UIText STR# 0xe1: 14 blond ... 19 grey).

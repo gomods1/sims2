@@ -945,7 +945,7 @@ struct Walker {
                 it.label = title;
                 it.choice = title;
                 it.detail = rest;
-                it.value = FaceSliderValue(s);
+                it.value = FaceSliderValue(s, title);
                 Add(groupKey, it);
                 continue;
             }
@@ -1680,10 +1680,9 @@ struct Walker {
             // A meter's label is dimmed by the game when its value is low (a pet's interests,
             // all 0): the value says it; a tester heard "no disponible" after each.
             // The neighborhood's lot panel dims its value label (0xd004 for a lot for sale, 0xa008
-            // for a family's): "Valor neto: 18.829 simoleones, no disponible" was read. (An
-            // apartment building's unit rows keep it: without it the value became a heading over
-            // the unit's buttons.)
-            bool lotValue = false;
+            // for a family's, 0x000dN20 for an apartment unit's family): "Valor neto: 18.829
+            // simoleones, no disponible" was read.
+            bool lotValue = (game::WinId(k) & 0xfff0ffu) == 0x000d0020 && game::ProcClass(parent) == "cTSWinProcFamilyDetails";
             if (game::WinId(k) == 0xd004 || game::WinId(k) == 0xa008)
                 for (Ptr p = game::Parent(k), i = 0; p && i < 6; p = game::Parent(p), i++)
                     lotValue |= game::IsKindOf(game::Proc(p), "cTSWinProcLotInfoDialog");
@@ -1695,6 +1694,31 @@ struct Walker {
             std::string title, rest;
             SplitTip(game::Tooltip(k), &title, &rest);
             std::string caption = util::CleanForSpeech(game::Caption(k));
+            // An apartment building's lot panel: an empty member slot of a unit's row says nothing,
+            // and the button over each row ("choose family button", 0x000dN22) is that unit: its
+            // row's family and value ("Aldasoro, Valor neto: 58.297 simoleones", "Apartamento
+            // libre"). Both took the building's price range above them as their name (2026-12-12).
+            if (title.empty() && game::ProcClass(parent) == "cTSWinProcFamilyDetails") return;
+            if (title.empty() && caption == "choose family button" && game::ProcClass(parent) != "cTSWinProcFamilyDetails") {
+                uint32_t row = game::WinId(k) & ~0xffu;
+                for (Ptr s : game::Children(parent)) {
+                    if (game::WinId(s) != row || game::ProcClass(s) != "cTSWinProcFamilyDetails") continue;
+                    for (Ptr c : game::Children(s)) {
+                        if (!game::Visible(c)) continue;  // a free unit's value label is hidden ("$10,000")
+                        uint32_t cid = game::WinId(c);
+                        std::string text = util::CleanForSpeech(game::Caption(c));
+                        if (cid == (row | 0x21) && !text.empty()) title = text;
+                        else if (cid == (row | 0x20) && !text.empty()) {
+                            std::string tip = util::CleanForSpeech(game::Tooltip(c));
+                            rest = tip.empty() ? text : util::Format(S(Str::LabelValue), tip.c_str(), text.c_str());
+                        }
+                    }
+                }
+                if (!title.empty() && !rest.empty()) title += ", " + rest;
+                // free units have the same words: their place in the building tells them apart
+                else if (!title.empty()) title += " " + std::to_string((row >> 8) & 0xff);
+                rest.clear();
+            }
             // No tooltip and a caption that is not drawn: the caption is a design-time name
             // ("influence popup / button"), unless a text beside the button shows it.
             if (title.empty() && !game::CaptionShown(k) && !SiblingShows(k, caption)) caption.clear();
@@ -1726,7 +1750,12 @@ struct Walker {
                           : Role::Button;
             // A value drawn on a disabled button (the clock, the funds) is text to read (the line
             // came before the role's and was overwritten: the clock said "botón, no disponible").
-            if (game::CaptionShown(k) && !game::Enabled(k)) it.role = Role::Text;
+            // (Not an empty caption: the family bin's delete button, "Borrar", was read as a text
+            // each time the bin opened.)
+            if (game::CaptionShown(k) && !caption.empty() && !game::Enabled(k)) it.role = Role::Text;
+            // An apartment unit's members are portraits the game dims ("Benja Aldasoro, botón,
+            // no disponible"): names to read.
+            if (!game::Enabled(k) && game::ProcClass(parent) == "cTSWinProcFamilyDetails") it.role = Role::Text;
             // A disabled button on a page of the Sim or pet panel only shows something: the star
             // sign, "Forma física" over its bar. It is text, with the meter it covers ("Forma
             // física: 7 de 10"); a tester heard a pet's page as "no disponible" over and over.
@@ -1893,9 +1922,25 @@ Ptr InputRoot() {
 
 // The interaction menu: its entries (cPieMenuItemWinProc windows, ids 1000 + n in the game's
 // order), each named by its text.
-std::string FaceSliderValue(Ptr slider) {
+// The value the mod last gave each face adjustment, by its name: the game keeps a set 45 as 44
+// once it rebuilds the adjustments (its own rounding; read 2026-12-12), and the next step counted
+// from 44. A reading one off from it is the value set.
+static std::map<std::string, int> g_faceSet;
+
+void RememberFaceSlider(const std::string& label, int value) {
+    if (!label.empty()) g_faceSet[label] = value;
+}
+
+int FaceSliderReading(Ptr slider, const std::string& label, int value) {
+    auto it = label.empty() ? g_faceSet.end() : g_faceSet.find(label);
+    if (it != g_faceSet.end() && std::abs(it->second - value) == 1) return it->second;
+    return value;
+}
+
+std::string FaceSliderValue(Ptr slider, const std::string& label) {
     int value, lo, hi;
     if (!slider || !game::Slider(slider, &value, &lo, &hi)) return "";
+    value = FaceSliderReading(slider, label, value);
     if (lo >= 0) return util::Format(S(Str::CasShapeAmount), (value - lo) * 100 / (hi - lo));
     if (value == 0) return S(Str::CasSliderNeutral);
     return util::Format(S(value > 0 ? Str::CasSliderPlus : Str::CasSliderMinus), value > 0 ? value : -value,

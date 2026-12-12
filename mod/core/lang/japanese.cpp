@@ -1401,6 +1401,15 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "不足も通れない場所もありません"},
     {Str::HouseToCheck, "確認すること%d件：コントロール+上矢印で読みます"},
     {Str::HouseToCheckOne, "確認すること1件：コントロール+上矢印で読みます"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Enterで%sのすべての壁に壁紙を貼ります"},
+    {Str::PaperNoWalls, "この部屋には壁紙を貼る壁がありません"},
+    {Str::PaperDone, "部屋に壁紙を貼りました、壁面%d"},
+    {Str::PaperStripped, "壁紙をはがしました、壁面%d"},
+    {Str::PaperNoStart, "壁紙は部屋単位で貼ります：開始点は不要です"},
+    {Str::KeysPaperCursor,
+     "矢印キーでカーソルを1マス、Shiftと一緒なら5マス動かします。各マスは部屋を読みます。Enterでカーソルの部屋のすべての壁の内側に壁紙を貼ります。屋外なら外壁です。コントロール+Enterで部屋の壁紙をはがし"
+     "ます。Rはすべて読み、Homeで選択中のシムに戻り、Escapeでカーソルを終わります。"},
     {Str::FwJawNarrow, "細い"},
 };
 

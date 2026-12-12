@@ -107,6 +107,18 @@ int CheckSpot(Ptr tool, float x, float y, int level);
 // Drags a ground tool (walls, fences, rooms, floors) from one spot to another as the mouse does:
 // down at the first, a move to the second, up. With ctrl the game sees Ctrl held (removal).
 bool DragTool(Ptr tool, float x0, float y0, float x1, float y1, int level, bool ctrl);
+
+// A wall's face seen from a tile: the wall on its side `side` (0 -x, 1 +y, 2 +x, 3 -y), the face
+// on this tile's side.
+struct WallFace {
+    int x = 0, y = 0, level = 0, side = 0;
+};
+// The wallpaper tool papers (or strips back to the wall's own) these faces in one drag, as a mouse
+// held across them would: the tool's wall pick answers with each face in turn. `count` gets the
+// faces the tool took (0: already that paper, or no paper goes there), `price` the cost.
+bool PaperFaces(Ptr tool, const std::vector<WallFace>& faces, bool strip, int* count, int* price);
+bool IsPaperTool(Ptr tool);
+int PickCount();  // how many ground picks the tools have asked for (logs)
 // One mouse message to a user tool's dispatcher (3 move, 4 down, 5 up; buttons 1 = left), at a
 // screen position (the ground pick decides where it lands while the override is on).
 bool ToolMessage(Ptr tool, int buttons, int message, int x, int y);

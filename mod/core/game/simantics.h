@@ -19,6 +19,11 @@ struct Balloon {
     bool iconObject = false;    // the icon is a thumbnail of the Sim with neighbor id iconValue
     int iconThing = 0;          // the icon is a thumbnail of this lot object (object id)...
     uint32_t iconGuid = 0;      // ...or of this object definition
+    // A want or fear the Sim talks about (flag 0x2000, "Social - What Do You Want/Fear"): the
+    // icon variable is the Sim whose list it is, Temp 4 0 wants / else fears, Temp 5 the index.
+    bool iconWish = false;
+    bool wishFear = false;
+    int wishIndex = -1;
     uint32_t group = 0;         // the running tree's resource group (its own string tables)
     // Where the game looks a sheet's name up (0xa0581a11): the tree's object file's own group,
     // then its semi-global's, then the global one. 0 when not read (no sheet, or a call failed).

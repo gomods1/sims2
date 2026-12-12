@@ -1439,6 +1439,16 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "mitään ei puutu eikä mikään ole tukossa"},
     {Str::HouseToCheck, "%d tarkistettavaa asiaa: Control+nuoli ylös lukee ne"},
     {Str::HouseToCheckOne, "1 tarkistettava asia: Control+nuoli ylös lukee sen"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Enter tapetoi kaikki seinät: %s"},
+    {Str::PaperNoWalls, "tässä huoneessa ei ole tapetoitavia seiniä"},
+    {Str::PaperDone, "huone tapetoitu, %d seinän puolta"},
+    {Str::PaperStripped, "tapetti poistettu, %d seinän puolta"},
+    {Str::PaperNoStart, "tapetti laitetaan kokonaisiin huoneisiin: alkua ei tarvita"},
+    {Str::KeysPaperCursor,
+     "Nuolet siirtävät kohdistinta yhden ruudun, Vaihdon kanssa viisi; jokainen ruutu kertoo huoneensa. Enter "
+     "tapetoi kohdistimen huoneen kaikki seinät sisältä; ulkona ulkoseinät. Control+Enter poistaa tapetin "
+     "huoneen seiniltä. R kertoo kaiken, Home palaa valittuun simiin, Escape poistuu kohdistimesta."},
     {Str::FwJawNarrow, "kapeat"},
 };
 

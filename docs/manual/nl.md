@@ -61,11 +61,11 @@ Niet alles past in één gesproken regel. De mod houdt twee buffers bij die je r
 
 De eerste groep van de buurt is **kavels**: elk kavel noemt zijn naam, zijn soort, wie er woont (appartementen met hun huurders) en zijn grootte ("40 bij 30 vakken"). Enter op een kavel opent het kavelpaneel van het spel.
 
-Om een familie te laten intrekken, kies je de familie in het familiedepot (het familiepaneel) en druk je daarna op Enter op een kavel: het spel vraagt of ze er moeten intrekken en wat het kost.
+Om een familie te laten intrekken, kies je de familie in het familiedepot (het paneel Families) en druk je daarna op Enter op een kavel: het spel vraagt of ze er moeten intrekken en wat het kost.
 
-Wonen er meerdere gezinnen in één appartementengebouw, dan toont Enter op het gebouw ze, met hun leden en hun geld; Backspace gaat terug naar de kavels. Enter op een gezin speelt het: de mod kiest zijn appartement in het paneel van het spel en betreedt de kavel. Lukt dat niet, dan blijft het paneel open: kies daar het gezin en dan Kavel betreden.
+Wonen er meerdere gezinnen in één appartementengebouw, dan toont Enter op het gebouw ze, met hun leden en hun geld; Backspace gaat terug naar de kavels. Enter op een gezin speelt het: de mod kiest zijn appartement in het paneel van het spel en betreedt de kavel. Lukt dat niet, dan blijft het paneel open: kies daar het gezin en dan Naar kavel gaan.
 
-Om een gezin te laten vertrekken, druk op de verhuisknop in het gezinnenpaneel, dan Enter op de kavel van het gezin of op het gezin in de lijst van een gebouw. Het spel vraagt om bevestiging, en jij antwoordt.
+Om een gezin te laten vertrekken, druk op de verhuisknop in het paneel Families, dan Enter op de kavel van het gezin of op het gezin in de lijst van een gebouw. Het spel vraagt om bevestiging, en jij antwoordt.
 
 ## Een familie en Sims maken
 
@@ -74,20 +74,20 @@ Familie creëren, Sim creëren en Huisdier creëren zijn groepen zoals elk scher
 - Typ de familienaam en de namen van elke Sim in hun tekstvelden.
 - Leeftijd, geslacht, huid, lichaam en de rasters van hoofden, kapsels, kleding, make-up en accessoires ("3 van 6";
   huisdierrassen bij naam). Elke miniatuur wordt beschreven: een hoofd met de kleur van haar,
-  ogen en huid ("Zwart haar, Oogkleur: Bruin, Huidtint: donker, 2 van 12"), kapsels, kleding en
+  ogen en huid ("Zwart haar, Oogkleur: Bruin, Huidskleur: donker, 2 van 12"), kapsels, kleding en
   de rest met eerst hun stijl en de kleur apart ("cornrows, lang, Rood haar", "dik, kleur: zwart", "T-shirt, korte mouwen, kleur: grijs").
   De woorden komen uit de eigen namen van het spel, dus enkele hebben alleen een kleur of niets.
-  De huidstalen noemen hun tint ("Huidtint: licht"). De twee lichaamsvormen in stap 1 heten "Conditie: slank" en "Conditie: zwaar". Een gekozen knop wordt alleen "geselecteerd" genoemd.
+  De huidstalen noemen hun tint ("Huidskleur: licht"). De twee lichaamsvormen in stap 1 heten "Conditie: slank" en "Conditie: zwaar". Een gekozen knop wordt alleen "geselecteerd" genoemd.
 - **De gezichtspagina**: elk deel (wenkbrauw, ogen, neus, mond, kaak, het hele gezicht) heeft een groep kant-en-klare vormen, die je aan hun nummer herkent, en een groep fijne aanpassingen, elk met een naam ("neusbreedte", "ogen, hoger of lager") en met zijn linker- en rechtereinde.
 - **Ctrl+Shift+E** zegt alle keuzes die tot nu toe zijn gemaakt voor de Sim of het huisdier dat gemaakt wordt. Na elke keuze wordt even later het gekozen deel in zijn geheel gezegd, kleur en vorm samen (de haarkleur met het kapsel, de oogkleur met de vorm van de ogen).
-- **De haarpagina** heeft drie aparte groepen: haarkleur (zwart, bruin, blond, rood, eigen), kapsels (het raster; elk kapsel wordt beschreven, de kleur aan het eind gezegd) en outfits (de outfittabbladen en de knop die het haar per outfit instelt).
-- **Stappen**: naar een andere stap van Sim creëren gaan zegt eerst de naam ervan ("Stap 3: Haar en gezicht").
+- **De haarpagina** heeft drie aparte groepen: haarkleur (zwart, bruin, blond, rood, aangepast), kapsels (het raster; elk kapsel wordt beschreven, de kleur aan het eind gezegd) en outfits (de outfittabbladen en de knop die het haar per outfit instelt).
+- **Stappen**: naar een andere stap van Sim creëren gaan zegt eerst de naam ervan ("Stap 3: haar & gezicht").
 - **Rasters**: Omhoog en Omlaag gaan miniatuur voor miniatuur, pijl links en pijl rechts bladeren de pagina van het raster om ("pagina 2 van 5" en de eerste miniatuur van de nieuwe pagina). Tab naar een groep komt uit op wat daar gekozen is.
 - **Ctrl+F** vindt een keuze die met woorden getoond wordt: typ een kleur of een stijl ("rood", "krullend"), de pijlen gaan door de resultaten, Enter kiest, Escape gaat terug. Alleen de getoonde pagina wordt doorzocht.
-- **Klaar** waarschuwt één keer als de voornaam leeg is of er persoonlijkheidspunten over zijn; nogmaals Enter rondt toch af.
+- **Sim accepteren** waarschuwt één keer als de voornaam leeg is of er persoonlijkheidspunten over zijn; nogmaals Enter rondt toch af.
 - **Huisdier creëren** werkt hetzelfde. Vachten, kleuren, tekening, vachtaccessoires en halsbanden worden beschreven met hun naam ("ruige vacht, tijgerstreep", "poedelknipbeurt, wit"), de kant-en-klare vormen met hun type ("hangoren, jachthondtype") en elke aanpassing met wat ze doet ("langere snuit", "hangende lippen"). Een tekening zegt waar ze ligt ("sok, voor links", "rug, zachte rand, grote maat"), een halsband zijn patroon en kleur ("botten, kleur: zwart"), de oren en staarten hun vorm ("staart gekruld over de rug"). Op de vachtpagina vormen de lagen een eigen groep: Enter op een laag selecteert die, daarna veranderen de kleuren- en tekeningroosters die laag, en de dekking van de laag is een schuifregelaar (pijl links en pijl rechts).
 - **Persoonlijkheid**: pijl links en pijl rechts geven of nemen een punt van elk paar eigenschappen ("6 van 10, nog 4 punten").
-- Wens, sterrenbeeld en chemiefactoren zijn knoppen. Elk sterrenbeeld zet zijn beschrijving in de detailsbuffer, met de sterrenbeelden waarmee het goed overweg kan en die waarmee niet. Elk vak zegt of het een aantrekkingsfactor of de afknapper is, dan de eigenschap erin, of "leeg".
+- Wens, sterrenbeeld en chemiefactoren zijn knoppen. Elk sterrenbeeld zet zijn beschrijving in de detailsbuffer, met de sterrenbeelden waarmee het goed overweg kan en die waarmee niet. Elk vak zegt of het bij "Mijn verleidelijkheden" of bij "Mijn afknapper" hoort, dan de eigenschap erin, of "leeg".
 - **De stamboom** (Familierelaties): Enter op een Sim pakt hem op, Enter op een andere Sim verbindt ze (het spel vraagt dan hoe ze verwant zijn), Enter op dezelfde Sim legt hem weer neer.
 
 ## Het kavel: de modus Leven
@@ -100,25 +100,25 @@ Op een kavel is het scherm een ring van groepen zoals elk ander. Tab gaat er in 
 4. De panelen van het spel: het bedieningspaneel, het Sim-paneel (behoeften, relaties, baan, vaardigheden, persoonlijkheid, interesses...), het gezin, wensen en angsten, en elk paneel dat je opent.
 5. **mod-hulp**.
 
-Het Sim-paneel noemt de wens van de Sim ("Wens: 24 procent"). Met de studentenuitbreiding (University) noemt de invloedmeter de naam die het spel aan de invloed van de Sim geeft en hoe vol hij is ("De Invloedmeter: Prima prater, 40 procent"); met de hobby-uitbreiding (FreeTime) noemt de levensambitiemeter zijn niveau en hoe vol hij is. Enter op een van beide zet de beschrijving van het spel in de detailsbuffer. De wensknop noemt ook de tweede levenswens (FreeTime); de wensen en angsten daarvan staan in dezelfde lijsten als die van de eerste. Het beloningenpaneel (Bevorderdingen, dan Wensvervullers) noemt de wenspunten die je kunt uitgeven, en elke beloning zijn naam, zijn prijs in wenspunten en of de Sim genoeg heeft ("te duur"); de beschrijving staat in de detailsbuffer.
+Het Sim-paneel noemt de wens van de Sim ("Wens: 24 procent"). Met de studentenuitbreiding (University) noemt de invloedmeter de naam die het spel aan de invloed van de Sim geeft en hoe vol hij is ("De Invloedmeter: Prima prater, 40 procent"); met de hobby-uitbreiding (FreeTime) noemt de primaire wensmeter zijn niveau en hoe vol hij is. Enter op een van beide zet de beschrijving van het spel in de detailsbuffer. De wensknop noemt ook de tweede levenswens (FreeTime); de wensen en angsten daarvan staan in dezelfde lijsten als die van de eerste. Het beloningenpaneel (Bevorderdingen, dan Wensvervullers) noemt de wenspunten die je kunt uitgeven, en elke beloning zijn naam, zijn prijs in wenspunten en of de Sim genoeg heeft ("te duur"); de beschrijving staat in de detailsbuffer.
 
 De wensmeter noemt ook zijn kleur, het wensniveau van het spel: platina, goud, donkergroen, lichtgroen, rood, of "rood, bijna mislukt" als de Sim dicht bij een mislukte levenswens is. Shift+Enter op een wens of angst in het paneel met wensen en angsten vergrendelt hem, zoals de rechterklik van het spel (het spel toont een hangslot): hij blijft als de dag verandert tot hij uitkomt; nog een keer Shift+Enter ontgrendelt hem. Een vergrendelde wens zegt "vergrendeld".
 
-De stemmingsmeter in het behoeftepaneel zegt hoe de Sim zich voelt: goed, neutraal of slecht, met hoe vol hij is ("70 procent, goed"). Enter op de wensmeter zet in de detailbuffer wat het spel toont als je ernaar wijst: de naam van het wensniveau van de Sim, de levenswens met zijn beschrijving en waar de meter voor dient. De details van de levenswensmeter beginnen ook met de levenswens.
+De humeurmeter in het behoeftepaneel zegt hoe de Sim zich voelt: goed, neutraal of slecht, met hoe vol hij is ("70 procent, goed"). Enter op de wensmeter zet in de detailbuffer wat het spel toont als je ernaar wijst: de naam van het wensniveau van de Sim, de levenswens met zijn beschrijving en waar de meter voor dient. De details van de primaire wensmeter beginnen ook met de levenswens.
 
-Carrièrebeloningen noemen hun carrière en of de Sim ze heeft vrijgespeeld ("Oefenpop, carrière: Geneeskunde, vergrendeld"). Met de hobby-uitbreiding (FreeTime) opent de knop voor de levensambitievoordelen de voordelen: elk noemt zijn naam en of het in bezit, gekozen of vergrendeld is, met de beschrijving in de detailbuffer; Enter kiest het of haalt het weg, en Accepteren koopt wat gekozen is. De inventarispagina somt op wat de Sim bij zich heeft ("Mobiele telefoon, 2"); Enter haalt het eruit om het op het perceel te plaatsen, met dezelfde toetsen als bij plaatsen in de koopmodus. Als een Sim restjes uit de koelkast pakt, zegt elk gerecht in het "Kies een bord" van het spel wat erop ligt ("Serveerschaal: Chili con carne").
+Carrièrebeloningen noemen hun carrière en of de Sim ze heeft vrijgespeeld ("Oefenpop, carrière: Geneeskunde, vergrendeld"). Met de hobby-uitbreiding (FreeTime) opent de knop Wensbonussen de voordelen: elk noemt zijn naam en of het in bezit, gekozen of vergrendeld is, met de beschrijving in de detailbuffer; Enter kiest het of haalt het weg, en Accepteren koopt wat gekozen is. De inventarispagina somt op wat de Sim bij zich heeft ("Mobiele telefoon, 2"); Enter haalt het eruit om het op het perceel te plaatsen, met dezelfde toetsen als bij plaatsen in de koopmodus. Als een Sim restjes uit de koelkast pakt, zegt elk gerecht in het "Kies een gerecht" van het spel wat erop ligt ("Serveerschaal: Chili con carne").
 
 De pagina Relaties zegt van elke persoon de dagelijkse en de levenslange relatie en dan de pictogrammen die het spel toont: vriend(in), beste vriend(in), eeuwige beste vriend, verliefd, liefde, verkering, verloofd, getrouwd, vijand, familie, de chemie, en bij huisdieren hun geslacht en de huisdierrelaties (baasje, troep, van mij, huisdierenvriend(in)).
 
 De pagina Herinneringen zegt na de naam van elke herinnering of het een "goede herinnering" of een "slechte herinnering" is, wat het spel met een groene of rode achtergrond toont.
 
-De pagina Chemie (Nightlife) zegt elke eigenschap met haar kop, wat aantrekt of afstoot. De persoonlijkheidspagina van een huisdier zegt elk paar eigenschappen zoals het dier het heeft: een van de twee, of geen van beide ("niet ... en niet ..."). Het spel geeft deze paren geen getal.
+De pagina Chemie (Nightlife) zegt elke eigenschap met haar kop, "Mijn verleidelijkheden" of "Mijn afknapper". De pagina Huisdierologie van een huisdier zegt elk paar eigenschappen zoals het dier het heeft: een van de twee, of geen van beide ("niet Hyper en niet Lui"). Het spel geeft deze paren geen getal.
 
 De opties van het spel (de knop Opties op het bedieningspaneel) worden net zo gelezen: elke keuze noemt haar instelling ("Schaduwen: Hoog") en de schuifregelaars, zoals het volume van de muziek, veranderen met pijl links en pijl rechts ("Muziek, schuifregelaar, 35 van 100"). De nummers van een radiozender zijn een eigen groep; Enter zet een nummer aan of uit.
 
-De baanpagina noemt de werktijden van de Sim; Enter daarop voegt toe wanneer de carpool komt. Om een baan op te zeggen, bel je via de telefoon naar je werk. Elke vaardigheid zegt haar niveau en, als de volgende promotie meer vraagt, hoeveel: "Koken, 2 van 10, de volgende promotie vraagt 4". De prestatiebalk zegt hoe vol hij is ("Prestaties, 87 procent"), en de vrienden van de familie hoeveel de Sim er heeft en hoeveel er nog nodig zijn voor de volgende promotie ("Vrienden van de familie: 4, nog 1 nodig voor de volgende promotie").
+De baanpagina noemt de werktijden van de Sim; Enter daarop voegt toe wanneer de carpool komt. Om een baan op te zeggen, bel je via de telefoon naar je werk. Elke vaardigheid zegt haar niveau en, als de volgende promotie meer vraagt, hoeveel: "Koken, 2 van 10, de volgende promotie vraagt 4". De prestatiebalk zegt hoe vol hij is ("Werkprestatie, 87 procent"), en de vrienden van de familie hoeveel de Sim er heeft en hoeveel er nog nodig zijn voor de volgende promotie ("Vrienden: 4, nog 1 nodig voor de volgende promotie").
 
-De Persoonlijkheid op de pagina Simologie zegt elk paar eigenschappen met zijn waarde; Enter op een paar zegt de beschrijving van elke eigenschap, de linker eerst. Reputatie (Apartment Life) zegt de reputatie van de Sim in de woorden van het spel ("Reputatie: Gerespecteerde bewoner"), en Enter legt die uit. Enter op Sim-biografie leest de biografie van de Sim.
+De Persoonlijkheid op de pagina Simologie zegt elk paar eigenschappen met zijn waarde; Enter op een paar zegt de beschrijving van elke eigenschap, de linker eerst. Reputatie (Apartment Life) zegt de reputatie van de Sim in de woorden van het spel ("Reputatie: Bovenstebeste buur"), en Enter legt die uit. Enter op Simbiografie leest de biografie van de Sim.
 
 ### Sims selecteren en de camera
 
@@ -137,7 +137,7 @@ De zoom en de kijkrichting van de camera worden gezegd als ze veranderen (Z en X
 
 ### De objecten op het kavel
 
-Alles op het kavel staat in twee groepen: **objecten per soort** (Sims, dan de categorieën van de koopmodus: zitmeubels, oppervlakken, huishoudelijke apparatuur..., dan overige) en **objecten per kamer** (eerst de kamer van de gekozen Sim, dan de andere, elk met zijn verdieping). Meubels van meerdere vakken (bedden, banken, tafels) tellen één keer. Enter op een soort of een kamer toont de objecten ervan, dichtstbijzijnde eerst, als "Koelkast, keuken, 6 tegels naar het noordoosten" vanaf de gekozen Sim. Backspace gaat terug naar de soorten of kamers. De namen van de kamers raadt de mod aan de hand van wat erin staat.
+Alles op het kavel staat in twee groepen: **objecten per soort** (Sims, dan de categorieën van de koopmodus: comfort, oppervlakken, huishoudelijke apparatuur..., dan overige) en **objecten per kamer** (eerst de kamer van de gekozen Sim, dan de andere, elk met zijn verdieping). Meubels van meerdere vakken (bedden, banken, tafels) tellen één keer. Enter op een soort of een kamer toont de objecten ervan, dichtstbijzijnde eerst, als "Koelkast, keuken, 6 tegels naar het noordoosten" vanaf de gekozen Sim. Backspace gaat terug naar de soorten of kamers. De namen van de kamers raadt de mod aan de hand van wat erin staat.
 
 Kamers met dezelfde naam zeggen aan welke kant van het perceel ze liggen: "Badkamer (oost)", "Badkamer (west)".
 
@@ -216,7 +216,7 @@ F2 opent de koopmodus. De producten van de catalogus zijn knoppen: elk product n
 | Pijl links, pijl rechts | De vorige of volgende pagina van de catalogus, vanaf het eerste product ("laatste pagina" aan het eind); pijl omhoog en pijl omlaag gaan product voor product. |
 | Backspace | Terug van een subcategorie (eetkamerstoelen) naar de categorieën. |
 
-De categorieën van de modus (zitmeubels, oppervlakken...) en de subcategorieën van een categorie vormen een eigen groep, direct na de gereedschappen van de modus; de catalogus noemt eerst zijn producten. Backspace gaat ook in bouwmodus terug uit een subcategorie.
+De categorieën van de modus (comfort, oppervlakken...) en de subcategorieën van een categorie vormen een eigen groep, direct na de gereedschappen van de modus; de catalogus noemt eerst zijn producten. Backspace gaat ook in bouwmodus terug uit een subcategorie.
 
 ### Een object plaatsen
 
@@ -241,7 +241,7 @@ Plekken in de kamer van de geselecteerde Sim komen eerst, daarna de dichtstbijzi
 
 Een object van meerdere vakken zegt hoeveel vloer het beslaat ("beslaat 2 vakken: 2 van west naar oost, 1 van noord naar zuid"). De eerste regel, elke draai en R zeggen ook op welk deel ervan de cursor staat en waar de rest naartoe gaat ("cursor op de rand in het westen, het loopt door 2 tegels naar het oosten").
 
-Als het niet past, zegt de regel waarom in de eigen woorden van het spel ("Moet tegen een muur staan"), of waar het tegenaan botst, en eindigt met wat wel zou gaan: de richting die op hetzelfde vak past ("past gedraaid, richting zuiden"), anders het dichtstbijzijnde vak waar het past ("dichtstbijzijnde plek waar het past 1 tegel naar het noorden, richting zuiden"). Het licht van de kamer komt met de kamer, zoals op de plattegrond van het kavel.
+Als het niet past, zegt de regel waarom in de eigen woorden van het spel ("Moet tegen een muur worden geplaatst"), of waar het tegenaan botst, en eindigt met wat wel zou gaan: de richting die op hetzelfde vak past ("past gedraaid, richting zuiden"), anders het dichtstbijzijnde vak waar het past ("dichtstbijzijnde plek waar het past 1 tegel naar het noorden, richting zuiden"). Het licht van de kamer komt met de kamer, zoals op de plattegrond van het kavel.
 
 De plekken van een zitmeubel beginnen waar iets zittend gebruikt wordt, zoals een computer op een bureau, en het zitmeubel wordt ernaartoe gedraaid: "naar het westen, om Computer zittend te gebruiken". Na het plaatsen zegt de mod hoe het gebruikt wordt: "om Computer zittend te gebruiken", "gebruikt vanaf Bureaustoel", "Sims kunnen erbij" of "geen Sim kan erbij".
 
@@ -259,7 +259,7 @@ Op een gereedschap drukken brengt je naar de stijlen ervan, in een groep met de 
 
 ### De bouwcursor
 
-Enter op een stijl van muur, hek, fundering, vloer of zwembad start de bouwcursor bij de gekozen Sim. Muren, hekken en funderingen gaan van hoek tot hoek; vloeren en zwembaden bedekken vakken.
+Enter op een stijl van muur, hek, fundering, vloer of zwembad start de bouwcursor bij de gekozen Sim. Muren, hekken, funderingen en zwembaden gaan van hoek tot hoek; vloeren bedekken vakken.
 
 | Toets | Wat hij doet |
 |---|---|
@@ -275,6 +275,8 @@ Enter op een stijl van muur, hek, fundering, vloer of zwembad start de bouwcurso
 De cursor volgt zelf de vloer, net als bij plaatsen: uit een huis op een fundering naar beneden de tuin in, en weer omhoog op de fundering; het niveau wordt gezegd als het verandert.
 
 Nadat een muur is gebouwd, wordt een Sim van het gezin gemeld die opgesloten zit in een kamer zonder deur; Ctrl+Z van het spel maakt de muur ongedaan.
+
+Enter op een muurbedekking (**Muurbedekking**) start dezelfde cursor, per vak. Enter behangt alle muren van de kamer onder de cursor, aan de kant van de kamer (buiten de buitenmuren); Ctrl+Enter haalt het behang er weer af. De kosten worden genoemd; Ctrl+Z van het spel maakt het ongedaan.
 
 ### Deuren, ramen, trappen en daken
 
@@ -300,7 +302,7 @@ Deze zijn van het spel en werken nog steeds:
 
 | Toets | Wat hij doet |
 |---|---|
-| F1, F2, F3, F4, F5 | Modus Leven, Kopen, Bouwen, Camera en Opties. |
+| F1, F2, F3, F4, F5 | Modus Leven, Kopen, Bouwen, Fotoalbum en Opties. |
 | P | Pauze. |
 | 1, 2, 3 | Normale, snelle, snelste snelheid. |
 | Spatie, N | De volgende Sim selecteren. |
@@ -328,4 +330,4 @@ De instellingen van de mod staan in `Sims2Access\Sims2Access.ini` in de map van 
 
 ## Nog niet klaar
 
-Behang, getekende daken en terrein in de bouwmodus; de wensen en angsten benoemen waar Sims over praten; de eigen schermen van de uitbreidingen (studeren, nachtleven, bedrijven, seizoenen, vakanties, appartementen, magie) worden tot nu toe alleen door de algemene navigatie gelezen.
+Getekende daken en terrein in de bouwmodus; de wensen en angsten benoemen waar Sims over praten; de eigen schermen van de uitbreidingen (studeren, nachtleven, bedrijven, seizoenen, vakanties, appartementen, magie) worden tot nu toe alleen door de algemene navigatie gelezen.

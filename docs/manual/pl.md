@@ -39,7 +39,7 @@ a niektóre elementy otwierają głębszy **poziom**.
 | Klawisz | Co robi |
 |---|---|
 | Tab, Shift+Tab | Następna lub poprzednia grupa. Najpierw padają nazwa grupy i liczba elementów. |
-| Strzałka w górę, strzałka w dół (lub strzałka w lewo, strzałka w prawo) | Poprzedni lub następny element grupy. W katalogach trybu kupowania i budowania strzałka w lewo i strzałka w prawo zamiast tego przewracają stronę. |
+| Strzałka w górę, strzałka w dół (lub strzałka w lewo, strzałka w prawo) | Poprzedni lub następny element grupy. W katalogach trybu kupowania i budowy strzałka w lewo i strzałka w prawo zamiast tego przewracają stronę. |
 | Home, End | Pierwszy lub ostatni element grupy. |
 | Enter | Aktywuje element. Na poziomie (rodzaj lub pokój obiektów na parceli) otwiera go. |
 | Shift+Enter | Klika prawym przyciskiem na elemencie, jak prawy przycisk w grze: pragnienie lub lęk blokuje, by zostało po zmianie dnia (jego kłódka), albo odblokowuje. |
@@ -49,8 +49,8 @@ a niektóre elementy otwierają głębszy **poziom**.
 | Control+F1 | Klawisze ekranu, na którym jesteś. |
 | Control+Shift+F1 | Ta instrukcja. |
 
-Kontrolki po swojej nazwie mówią, czym są, tak jak czytnik ekranu: "Akceptuj, przycisk",
-"Opcje, przycisk, wybrany", "Nieśmiały – Towarzyski, suwak, 6 z 10".
+Kontrolki po swojej nazwie mówią, czym są, tak jak czytnik ekranu: "Potwierdź, przycisk",
+"Opcje, przycisk, wybrany", "Nieśmiały/a – Otwarty/a, suwak, 6 z 10".
 
 - **Suwaki** (osobowość w Stwórz Sima): strzałki w lewo i w prawo zmieniają wartość i mówią, ile
   punktów zostało. Home i End przesuwają go na końce. Na stronie twarzy w Stwórz Sima i Stwórz zwierzę każda dokładna regulacja to jeden suwak, czytany jako neutralnie albo plus lub minus ze 100 (Shift ze strzałkami w lewo i w prawo robi większe kroki); gotowy kształt mówi, w jakim stopniu jest zastosowany, a strzałki w lewo i w prawo też to zmieniają.
@@ -89,7 +89,7 @@ Pierwsza grupa okolicy to **parcele**: każda mówi swoją nazwę, rodzaj, kto n
 Aby wprowadzić rodzinę, wybierz ją w pojemniku rodzin (panel rodzin), a potem naciśnij Enter na
 parceli: gra zapyta, czy ją wprowadzić i ile to kosztuje.
 
-Gdy w jednym budynku mieszkalnym mieszka kilka rodzin, Enter na budynku wylicza je wraz z członkami i pieniędzmi; Backspace wraca do parcel. Enter na rodzinie nią gra: mod wybiera jej mieszkanie w panelu gry i wchodzi na parcelę. Jeśli się nie uda, panel zostaje otwarty: wybierz tam rodzinę, a potem Wejdź na parcelę.
+Gdy w jednym budynku mieszkalnym mieszka kilka rodzin, Enter na budynku wylicza je wraz z członkami i pieniędzmi; Backspace wraca do parcel. Enter na rodzinie nią gra: mod wybiera jej mieszkanie w panelu gry i wchodzi na parcelę. Jeśli się nie uda, panel zostaje otwarty: wybierz tam rodzinę, a potem Wejdź do parceli.
 
 Aby wyprowadzić rodzinę, naciśnij przycisk wyprowadzki w panelu rodzin, potem Enter na parceli rodziny lub na rodzinie na liście budynku. Gra prosi o potwierdzenie, a ty odpowiadasz.
 
@@ -100,17 +100,17 @@ Stwórz rodzinę, Stwórz Sima i Stwórz zwierzę to grupy jak każdy ekran:
 - Wpisz nazwisko rodziny i imiona każdego Sima w ich polach tekstowych.
 - Wiek, płeć, skóra, sylwetka oraz siatki głów, fryzur, ubrań, makijażu i dodatków ("3 z 6"; rasy zwierząt po
   nazwie). Każda miniatura jest opisana: głowa kolorem włosów, oczu i skóry ("Czarne włosy, Kolor
-  oczu: Brązowe, Odcień skóry: ciemny, 2 z 12"), fryzury, ubrania i reszta najpierw stylem, a kolor osobno
+  oczu: Brązowe, Kolor skóry: ciemny, 2 z 12"), fryzury, ubrania i reszta najpierw stylem, a kolor osobno
   ("warkoczyki przylegające, długie, Rude włosy", "grube, kolor: czarny", "koszulka, krótkie rękawy, kolor: szary"). Słowa
   pochodzą z własnych nazw gry, więc niektóre mają tylko kolor albo nic.
-  Próbki skóry mówią swój odcień ("Odcień skóry: jasny"). Dwie sylwetki w kroku 1 nazywają się "Sylwetka: szczupły" i "Sylwetka: tęgi". Wybrany przycisk jest nazywany tylko "wybrano".
+  Próbki skóry mówią swój odcień ("Kolor skóry: jasny"). Dwie sylwetki w kroku 1 nazywają się "Sylwetka: szczupły" i "Sylwetka: tęgi". Wybrany przycisk jest nazywany tylko "wybrano".
 - **Strona twarzy**: każda część (brwi, oczy, nos, usta, szczęka, cała twarz) ma grupę gotowych kształtów, odróżnianych numerem, oraz grupę drobnych korekt, każdą z nazwą ("szerokość nosa", "oczy, wyżej lub niżej") i z jej lewym i prawym końcem.
 - **Control+Shift+E** mówi wszystkie dotychczasowe wybory dla tworzonego Sima lub zwierzęcia. Po każdym wyborze, chwilę później, wybrana część jest mówiona w całości, jej kolor i kształt razem (kolor włosów z fryzurą, kolor oczu z kształtem oczu).
-- **Strona włosów** ma trzy osobne grupy: kolor włosów (czarny, brązowy, blond, rudy, własny), fryzury (siatka; każda fryzura jest opisana, a jej kolor mówiony na końcu) i stroje (karty strojów i przycisk ustawiający włosy dla każdego stroju).
-- **Kroki**: przejście do innego kroku Stwórz Sima najpierw mówi jego nazwę ("Krok 3: Włosy i twarz").
+- **Strona włosów** ma trzy osobne grupy: kolor włosów (czarne, brązowe, blond, rude, własne), fryzury (siatka; każda fryzura jest opisana, a jej kolor mówiony na końcu) i stroje (karty strojów i przycisk ustawiający włosy dla każdego stroju).
+- **Kroki**: przejście do innego kroku Stwórz Sima najpierw mówi jego nazwę ("Krok 3: Fryzura i twarz").
 - **Siatki**: Góra i Dół idą miniatura po miniaturze, strzałki w lewo i w prawo przewracają stronę siatki ("strona 2 z 5" i pierwsza miniatura nowej strony). Tab do grupy ląduje na tym, co tam jest wybrane.
 - **Control+F** znajduje wybór pokazany słowami: wpisz kolor lub styl ("czerwony", "kręcone"), strzałki przechodzą przez wyniki, Enter wybiera, Escape wraca. Przeszukiwana jest tylko wyświetlana strona.
-- **Gotowe** ostrzega raz, gdy imię jest puste albo zostały punkty osobowości; kolejny Enter mimo to kończy.
+- **Akceptuj Sima** ostrzega raz, gdy imię jest puste albo zostały punkty osobowości; kolejny Enter mimo to kończy.
 - **Stwórz zwierzę** działa tak samo. Sierść, kolory, umaszczenie, ozdoby sierści i obroże są
   opisywane na podstawie nazw ("kudłata sierść, pręgowana", "strzyżenie pudla, biała"), gotowe
   kształty na podstawie typu ("klapnięte uszy, typ ogara"), a każda korekta na podstawie tego, co
@@ -121,8 +121,8 @@ Stwórz rodzinę, Stwórz Sima i Stwórz zwierzę to grupy jak każdy ekran:
   tę warstwę, a krycie warstwy jest suwakiem (strzałki w lewo i w prawo).
 - **Osobowość**: strzałki w lewo i w prawo dodają lub odejmują punkt w każdej parze cech ("6 z
   10, pozostało punktów: 4").
-- Aspiracja, znak zodiaku i rzeczy, które Sima pociągają, to przyciski. Każdy znak zodiaku wkłada swój opis do bufora szczegółów, razem ze znakami, z którymi się dogaduje, i tymi, z którymi nie. Każde pole mówi, czy to coś, co Sima pociąga, czy odpycha, a potem cechę w nim albo „puste”.
-- **Drzewo genealogiczne** (Relacje rodzinne): Enter na Simie podnosi go, Enter na innym Simie
+- Aspiracja, znak zodiaku i pola „Co kręci/odrzuca” to przyciski. Każdy znak zodiaku wkłada swój opis do bufora szczegółów, razem ze znakami, z którymi się dogaduje, i tymi, z którymi nie. Każde pole mówi, czy należy do „Co mnie kręci”, czy do „Co mnie odrzuca”, a potem cechę w nim albo „puste”.
+- **Drzewo genealogiczne** (Związki rodzinne): Enter na Simie podnosi go, Enter na innym Simie
   łączy ich (gra pyta wtedy, jak są spokrewnieni), Enter na tym samym Simie odkłada go.
 
 ## Parcela: tryb życia
@@ -137,21 +137,21 @@ kolejności:
    zainteresowania...), rodzina, pragnienia i lęki oraz każdy panel, który otworzysz.
 5. **pomoc moda**.
 
-Panel Sima mówi aspirację Sima („Aspiracja: 24 procent”). Z dodatkiem o studiach (University) wskaźnik reputacji mówi nazwę, jaką gra nadaje wpływom Sima, i jak bardzo jest wypełniony („Wskaźnik reputacji: Elokwentny manipulator, 40 procent”); z dodatkiem o hobby (FreeTime) miernik aspiracji życiowej mówi swój poziom i jak bardzo jest wypełniony. Enter na którymkolwiek z nich wkłada opis z gry do bufora szczegółów. Przycisk aspiracji podaje też drugą aspirację (FreeTime); jej pragnienia i lęki są na tych samych listach co pragnienia i lęki głównej. Panel nagród (Nagrody, potem Nagrody aspiracji) mówi, ile punktów aspiracji można wydać, a każda nagroda swoją nazwę, cenę w punktach aspiracji i to, czy Simowi ich wystarczy („za mało pieniędzy”); jej opis jest w buforze szczegółów.
+Panel Sima mówi aspirację Sima („Aspiracja: 24 procent”). Z dodatkiem o studiach (University) wskaźnik reputacji mówi nazwę, jaką gra nadaje wpływom Sima, i jak bardzo jest wypełniony („Wskaźnik reputacji: Elokwentny manipulator, 40 procent”); z dodatkiem o hobby (FreeTime) wskaźnik aspiracji życiowej mówi swój poziom i jak bardzo jest wypełniony. Enter na którymkolwiek z nich wkłada opis z gry do bufora szczegółów. Przycisk aspiracji podaje też drugą aspirację (FreeTime); jej pragnienia i lęki są na tych samych listach co pragnienia i lęki głównej. Panel nagród (Nagrody, potem Nagrody aspiracji) mówi, ile punktów aspiracji można wydać, a każda nagroda swoją nazwę, cenę w punktach aspiracji i to, czy Simowi ich wystarczy („za mało pieniędzy”); jej opis jest w buforze szczegółów.
 
 Miernik aspiracji mówi też swój kolor, poziom aspiracji w grze: platynowy, złoty, ciemnozielony, jasnozielony, czerwony albo „czerwony, bliski porażki”, gdy Simowi grozi porażka aspiracji. Shift+Enter na pragnieniu lub lęku w panelu pragnień i lęków blokuje je, jak prawy przycisk w grze (gra pokazuje kłódkę): zostaje po zmianie dnia, aż się spełni; ponowny Shift+Enter je odblokowuje. Zablokowane pragnienie mówi „zablokowane”.
 
-Miernik nastroju w panelu potrzeb mówi, jak czuje się Sim: dobry, neutralny lub zły nastrój, z poziomem wypełnienia ("70 procent, dobry"). Enter na mierniku aspiracji wkłada do bufora szczegółów to, co gra pokazuje po wskazaniu go: nazwę poziomu aspiracji Sima, pragnienie życia z jego opisem i do czego służy miernik. Szczegóły miernika aspiracji życiowej też zaczynają się od pragnienia życia.
+Wskaźnik nastroju w panelu potrzeb mówi, jak czuje się Sim: dobry, neutralny lub zły nastrój, z poziomem wypełnienia ("70 procent, dobry"). Enter na mierniku aspiracji wkłada do bufora szczegółów to, co gra pokazuje po wskazaniu go: nazwę poziomu aspiracji Sima, pragnienie życia z jego opisem i do czego służy miernik. Szczegóły wskaźnika aspiracji życiowej też zaczynają się od pragnienia życia.
 
-Nagrody za karierę mówią, do jakiej kariery należą i czy Sim je odblokował („Manekin chirurgiczny, kariera: Medycyna, zablokowana”). Z dodatkiem o hobby (FreeTime) przycisk korzyści z aspiracji życiowych otwiera korzyści: każda mówi swoją nazwę oraz czy jest posiadana, wybrana czy zablokowana, a jej opis jest w buforze szczegółów; Enter ją wybiera lub odznacza, a Akceptuj kupuje to, co wybrane. Strona ekwipunku wymienia, co Sim nosi przy sobie („Telefon komórkowy, 2”); Enter wyjmuje przedmiot, by postawić go na parceli, tymi samymi klawiszami co przy stawianiu w trybie kupowania. Gdy Sim wyjmuje resztki z lodówki, każde danie w oknie gry „Wybierz talerz” mówi, co na nim jest („Półmisek: Chili con carne”).
+Osiągnięcia zawodowe mówią, do jakiej kariery należą i czy Sim je odblokował („Manekin chirurgiczny, kariera: Medycyna, zablokowana”). Z dodatkiem o hobby (FreeTime) przycisk Korzyści z aspiracji życiowej otwiera korzyści: każda mówi swoją nazwę oraz czy jest posiadana, wybrana czy zablokowana, a jej opis jest w buforze szczegółów; Enter ją wybiera lub odznacza, a Potwierdź kupuje to, co wybrane. Strona wyposażenia wymienia, co Sim nosi przy sobie („Telefon komórkowy, 2”); Enter wyjmuje przedmiot, by postawić go na parceli, tymi samymi klawiszami co przy stawianiu w trybie kupowania. Gdy Sim wyjmuje resztki z lodówki, każde danie w oknie gry „Wybierz potrawę” mówi, co na nim jest („Półmisek: Chili con carne”).
 
 Strona Związki mówi przy każdej osobie dzienną i trwałą relację, a potem ikony, które pokazuje gra: przyjaciel, najlepszy przyjaciel, najlepsi przyjaciele na zawsze, zauroczenie, miłość, stała sympatia, zaręczony(a), małżeństwo, wróg, rodzina, chemia, a przy zwierzętach ich płeć i relacje zwierząt (opiekun, stado, mój, zwierzęcy przyjaciel).
 
 Strona Wspomnienia mówi po nazwie każdego wspomnienia, czy to „dobre wspomnienie”, czy „złe wspomnienie”, co gra pokazuje zielonym lub czerwonym tłem.
 
-Strona Chemia (Nocne życie) mówi każdą cechę z jej nagłówkiem, co pociąga, a co odpycha. Strona osobowości zwierzęcia mówi każdą parę cech tak, jak ma ją zwierzę: jedną z dwóch albo żadną ("ani ..., ani ..."). Gra nie daje tym parom liczby.
+Strona Chemia (Nocne życie) mówi każdą cechę z jej nagłówkiem, „Co mnie kręci” albo „Co mnie odrzuca”. Strona Zwierzakologia zwierzęcia mówi każdą parę cech tak, jak ma ją zwierzę: jedną z dwóch albo żadną ("ani Żywiołowy, ani Leniwy"). Gra nie daje tym parom liczby.
 
-Opcje gry (przycisk Opcje w panelu sterowania) są czytane tak samo: każdy wybór mówi swoje ustawienie („Cienie: Wysokie”), a suwaki, takie jak głośność muzyki, zmienia się strzałkami w lewo i w prawo („Muzyka, suwak, 35 z 100”). Utwory stacji radiowej są osobną grupą; Enter włącza lub wyłącza utwór.
+Opcje gry (przycisk Opcje w panelu sterowania) są czytane tak samo: każdy wybór mówi swoje ustawienie („Poziom zacienienia: Wysoki”), a suwaki, takie jak głośność muzyki, zmienia się strzałkami w lewo i w prawo („Muzyka, suwak, 35 z 100”). Utwory stacji radiowej są osobną grupą; Enter włącza lub wyłącza utwór.
 
 Strona pracy podaje godziny pracy Sima; Enter na nich dodaje, kiedy przyjeżdża wspólny transport. Aby rzucić pracę, zadzwoń do pracy przez telefon. Każda umiejętność mówi swój poziom i, gdy następny awans wymaga więcej, ile: „Gotowanie, 2 z 10, następny awans wymaga 4”. Pasek oceny pracy mówi, jak bardzo jest pełny („Ocena pracy, 87 procent”), a przyjaciele rodziny, ilu ich Sim ma i ilu brakuje do następnego awansu („Przyjaciele rodziny: 4, do następnego awansu brakuje 1”).
 
@@ -175,7 +175,7 @@ Przybliżenie i kierunek kamery są mówione, gdy się zmieniają (Z i X przybli
 ### Obiekty na parceli
 
 Wszystko na parceli jest w dwóch grupach: **obiekty według rodzaju** (Simowie, potem kategorie trybu
-kupowania: siedziska, powierzchnie, urządzenia..., potem inne) i **obiekty według pokoju** (najpierw
+kupowania: komfort, blaty, urządzenia domowe..., potem inne) i **obiekty według pokoju** (najpierw
 pokój wybranego Sima, potem pozostałe, każdy ze swoją kondygnacją). Meble zajmujące kilka pól
 (łóżka, sofy, stoły) liczą się raz. Enter na rodzaju lub pokoju wymienia jego obiekty, od
 najbliższych, na przykład "Lodówka, kuchnia, w kierunku północnego wschodu, pól: 6" od wybranego
@@ -185,7 +185,7 @@ tego, co w nich jest.
 Pomieszczenia o tej samej nazwie mówią, po której stronie parceli są: „Łazienka (wschód)”, „Łazienka (zachód)”.
 
 Nie musisz tam przechodzić Tabem: klawisze Page przeglądają obiekty z każdego miejsca parceli, w
-trybie życia, kupowania i budowania.
+trybie życia, kupowania i budowy.
 
 | Klawisz | Co robi |
 |---|---|
@@ -196,7 +196,7 @@ trybie życia, kupowania i budowania.
 | Control+Enter | Wybrany Sim idzie do obiektu. |
 | Control+Shift+Enter | Biegnie tam. |
 | Control+F | Znajdź coś: wpisz część nazwy („tel" znajdzie telefon, akcenty nie mają znaczenia). Góra i Dół przechodzą przez wyniki, Enter działa na nim, Control+Enter idzie tam, Delete usuwa drzwi lub okno, Escape wraca tam, gdzie byłeś. |
-| Delete | Na drzwiach lub oknie, w trybie kupowania lub ręką trybu budowania: podnosi je i sprzedaje ze zwrotem. |
+| Delete | Na drzwiach lub oknie, w trybie kupowania lub ręką trybu budowy: podnosi je i sprzedaje ze zwrotem. |
 
 Simowie, którzy mają pracę na parceli, mówią ją: „Ravi Pérez, listonosz”, kelner, szef kuchni, ogrodnik, pokojówka. Miska zwierzęcia mówi, czy jest w niej jedzenie. Taksówka i inne samochody przy krawężniku, w tym samochód, który zabiera Sima na wyjście, są wśród innych obiektów, dopóki czekają.
 
@@ -244,7 +244,7 @@ zdarzeń:
 - **Czego brakuje do posiłku**: „Carlos myśli: potrzebny jest blat” (piekarnik, kuchenka, grill, mikrofalówka).
 - **Trasy**: "Carlos nie może tam dojść".
 - **Goście przy drzwiach**: „Elvira stoi przy drzwiach i czeka na powitanie”; przywitaj ją (jej menu działań), aby ją wpuścić.
-- **Pragnienia i lęki**: „Carlos spełnił pragnienie: Idź popływać, 500 punktów aspiracji”, „Carlos: spełnił się lęk: ...”.
+- **Pragnienia i lęki**: „Carlos spełnił pragnienie: Iść popływać, 500 punktów aspiracji”, „Carlos: spełnił się lęk: ...”.
 - **Zimno i upał** (Cztery pory roku): „Carlos marznie”, „Carlos zamarza: ogrzej albo zabierz do środka”, „Carlosowi jest gorąco”, „Carlos się przegrzewa”, i kiedy to mija. Widzący gracze widzą, jak Sim drży albo się poci.
 - **Działania** rodziny, spadające **potrzeby** i te, które zaczynają szybko rosnąć lub spadać („Carlos: Głód rośnie szybko”), **goście** oraz zapłacone lub otrzymane pieniądze. Gdy czynność zostaje przerwana i czeka w kolejce, jest to mówione: „Carlos przerwał Usiądź dla Panika; czeka w kolejce”.
 - **Meble znikające z parceli** (włamywacz, komornik), z ich wartością.
@@ -269,7 +269,7 @@ pierwszy) przewraca stronę.
 | Strzałka w lewo, strzałka w prawo | Poprzednia lub następna strona katalogu, od jej pierwszego produktu („ostatnia strona” na końcu); strzałki w górę i w dół idą produkt po produkcie. |
 | Backspace | Powrót z podkategorii (krzesła do jadalni) do kategorii. |
 
-Kategorie trybu (siedziska, powierzchnie...) i podkategorie kategorii są osobną grupą, zaraz po narzędziach trybu; katalog wymienia najpierw swoje produkty. Backspace wraca z podkategorii także w trybie budowania.
+Kategorie trybu (komfort, blaty...) i podkategorie kategorii są osobną grupą, zaraz po narzędziach trybu; katalog wymienia najpierw swoje produkty. Backspace wraca z podkategorii także w trybie budowy.
 
 ### Ustawianie obiektu
 
@@ -296,7 +296,7 @@ Najpierw są miejsca w pomieszczeniu wybranego Sima, potem najbliższe. Miejsce 
 Obiekt zajmujący kilka pól mówi, ile podłogi zajmuje ("zajmuje pól: 2, 2 z zachodu na wschód, 1
 z północy na południe"). Jego pierwszy wiersz, każdy obrót i R mówią też, na której części obiektu jest kursor i dokąd sięga reszta ("kursor na krawędzi od zachodu, sięga w kierunku wschodu, pól: 2").
 
-Gdy się nie mieści, wiersz mówi dlaczego, słowami gry ("Musi stać przy ścianie"), albo na co trafia, i kończy się tym, co by zadziałało: kierunkiem, w którym mieści się na tym samym polu ("zmieści się po obróceniu, skierowany w stronę południa"), a w innym razie najbliższym polem, gdzie się mieści ("najbliższe miejsce, gdzie się zmieści: w kierunku północy, 1 pole, skierowany w stronę południa"). Światło pokoju jest podawane razem z pokojem, jak na mapie parceli.
+Gdy się nie mieści, wiersz mówi dlaczego, słowami gry ("Musi dotykać ściany"), albo na co trafia, i kończy się tym, co by zadziałało: kierunkiem, w którym mieści się na tym samym polu ("zmieści się po obróceniu, skierowany w stronę południa"), a w innym razie najbliższym polem, gdzie się mieści ("najbliższe miejsce, gdzie się zmieści: w kierunku północy, 1 pole, skierowany w stronę południa"). Światło pokoju jest podawane razem z pokojem, jak na mapie parceli.
 
 Miejsca siedziska zaczynają się tam, gdzie czegoś używa się na siedząco, jak komputera na biurku, a siedzisko jest obrócone w jego stronę: „zwrócony na zachód, aby używać Komputer na siedząco”. Po postawieniu obiektu mod mówi, jak będzie używany: „aby używać Komputer na siedząco”, „używany z Krzesło biurowe”, „Simowie mogą do tego dojść” lub „żaden Sim nie może do tego dojść”.
 
@@ -307,17 +307,16 @@ Jeśli po Enterze przedmiot zostaje w ręce, nic nie zostało postawione: mod to
 W trybie kupowania przejdź Page Down do obiektu na parceli i naciśnij Enter: zostaje podniesiony,
 a te same klawisze ustawiają go gdzie indziej. Delete go sprzedaje. Jego miejsca zaczynają się od najbliższych temu, gdzie stał.
 
-## Tryb budowania
+## Tryb budowy
 
-F3 otwiera tryb budowania. Jego narzędzia i style to przyciski.
+F3 otwiera tryb budowy. Jego narzędzia i style to przyciski.
 
 Naciśnięcie narzędzia przenosi do jego stylów, w grupie nazwanej jak narzędzie; Tab wraca do narzędzi.
 
 ### Kursor budowy
 
 Enter na stylu ściany, płotu, fundamentu, podłogi lub basenu uruchamia kursor budowy przy
-wybranym Simie. Ściany, płoty i fundamenty biegną od narożnika do narożnika; podłogi i baseny
-pokrywają pola.
+wybranym Simie. Ściany, płoty, fundamenty i baseny biegną od narożnika do narożnika; podłogi pokrywają pola.
 
 | Klawisz | Co robi |
 |---|---|
@@ -335,13 +334,15 @@ Kursor sam podąża za podłogą, jak przy stawianiu: z domu na fundamencie scho
 Po zbudowaniu ściany mod ogłasza, jeśli Sim z rodziny został zamknięty w pokoju bez drzwi;
 Control+Z gry cofa ścianę.
 
+Enter na pokryciu ściany (**Pokrycie ścian**) uruchamia ten sam kursor, po polach. Enter tapetuje wszystkie ściany pokoju pod kursorem od strony pokoju (na zewnątrz ściany zewnętrzne); Control+Enter zdejmuje z nich tapetę. Mod podaje koszt; Control+Z gry to cofa.
+
 ### Drzwi, okna, schody i dachy
 
 Drzwi, okna i schody ustawia się jak meble, w miejscach, w których się mieszczą: miejsce drzwi
 mówi, na której ścianie są i do którego pokoju prowadzą. Dachy: przyciski automatycznego dachu
 na stronie dachów.
 
-Po postawieniu drzwi mod mówi, czy Simowie mogą przez nie przejść lub co przeszkadza. Aby je później zmienić, znajdź je w **drzwi, okna i schody** lub przez Control+F: Enter podnosi je, by przenieść, w trybie kupowania lub ręką trybu budowania, a Delete je usuwa.
+Po postawieniu drzwi mod mówi, czy Simowie mogą przez nie przejść lub co przeszkadza. Aby je później zmienić, znajdź je w **drzwi, okna i schody** lub przez Control+F: Enter podnosi je, by przenieść, w trybie kupowania lub ręką trybu budowy, a Delete je usuwa.
 
 ## Sygnały dźwiękowe
 
@@ -366,12 +367,12 @@ Te klawisze należą do gry i nadal działają:
 
 | Klawisz | Co robi |
 |---|---|
-| F1, F2, F3, F4, F5 | Tryb życia, kupowania, budowania, kamery i opcji. |
+| F1, F2, F3, F4, F5 | Tryb życia, kupowania, budowy, biografii i opcji. |
 | P | Pauza. |
 | 1, 2, 3 | Prędkość normalna, szybka, najszybsza. |
 | Spacja, N | Wybiera następnego Sima. |
 | Z, X | Przybliża i oddala. |
-| Control+Z | Cofa w trybie kupowania i budowania. |
+| Control+Z | Cofa w trybie kupowania i budowy. |
 
 ## Ustawienia
 
@@ -396,6 +397,6 @@ Klawisze, które je zmieniają, od razu je zapisują.
 
 ## Jeszcze nie gotowe
 
-Tapety, rysowane dachy i teren w trybie budowania; nazywanie pragnień i lęków, o których rozmawiają Simowie;
+Rysowane dachy i teren w trybie budowy; nazywanie pragnień i lęków, o których rozmawiają Simowie;
 własne ekrany dodatków (studia, nocne życie, biznes, pory roku, wakacje, mieszkania, magia) są na
 razie odczytywane tylko przez ogólną nawigację.

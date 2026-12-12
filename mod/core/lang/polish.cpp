@@ -1440,6 +1440,16 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "niczego nie brakuje, nic nie jest zablokowane"},
     {Str::HouseToCheck, "rzeczy do sprawdzenia: %d; Control+strzałka w górę je czyta"},
     {Str::HouseToCheckOne, "1 rzecz do sprawdzenia; Control+strzałka w górę ją czyta"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Enter tapetuje wszystkie ściany: %s"},
+    {Str::PaperNoWalls, "ten pokój nie ma ścian do wytapetowania"},
+    {Str::PaperDone, "pokój wytapetowany, boki ścian: %d"},
+    {Str::PaperStripped, "tapeta zdjęta, boki ścian: %d"},
+    {Str::PaperNoStart, "tapety kładzie się na całe pokoje: początek nie jest potrzebny"},
+    {Str::KeysPaperCursor,
+     "Strzałki przesuwają kursor o jedno pole, z Shiftem o pięć; każde pole podaje swój pokój. Enter tapetuje "
+     "wszystkie ściany pokoju kursora od środka; na zewnątrz ściany zewnętrzne. Control+Enter zdejmuje tapetę ze "
+     "ścian pokoju. R mówi wszystko, Home wraca do wybranego Sima, Escape opuszcza kursor."},
     {Str::FwJawNarrow, "wąska"},
 };
 

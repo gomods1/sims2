@@ -294,9 +294,6 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     went on at level 1 over the yard ("nothing changed" for a wall there); now "piso 0" and on.
   - The live panel's news (mood, influence, aspiration) were said twice when the panel came back:
     the same news within 2 s is said once.
-  - Not done: a door's collision does not name the door (the things at a tile skip doors and
-    windows; the line says "puerta al este"); the floors tool's removal after building removes only
-    the cursor's tile (the mark is cleared after building).
 - 2026-12-12, second pass (Create a Sim, Sims' and houses' descriptions; checked live on the
   Contreras lot, Cala Belladonna and Create a Family unless said):
   - **The house overview** (Ctrl+Shift+L on the lot, any mode; ported from the Sims 1 mod's build
@@ -307,10 +304,9 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     rooms with no window or lamp. Indoors is a room in a light room of its own (light room 0 is the
     open air: fenced yards are outdoors); the ground under a foundation is left out. Read on the
     Contreras lot in 16 ms: "2 pisos, 10 habitaciones, 288 casillas dentro; 1019 fuera", nothing
-    missing, one thing to check: an upstairs dining room without window or lamp. A lot that lacks
-    an essential, or a bed, was not tried.
-    Rooms under a roof are no longer named "Exterior" (an upstairs study was), a fenced yard no
-    longer says "luz 100 %" (not heard after the change: the game was closed).
+    missing, one thing to check: an upstairs dining room without window or lamp. A lot short of
+    beds was not tried (a missing fridge was, the next day's pass).
+    Rooms under a roof are no longer named "Exterior" (an upstairs study was).
   - Create a Sim: the ages in their row's order (Infante ... Anciano: the row's buttons stand on
     one line but at different heights); the chosen hair colour, sex, body shape and a pet's age
     say "seleccionado" (each hair colour sits in a frame of its own; the hover flag 0x2000 had
@@ -333,33 +329,58 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     is replaced while it is up: the focus fell to "Modo Vivir").
   - A "label: value" piece is a sentence of its own ("Fondos: 287.628 simoleones cámara: ..." was
     one phrase).
-  - Not done: an apartment building's unit rows say "Valor neto ..., no disponible" and their
-    buttons the unit's rent ("2.517 simoleones a 2.833 simoleones 1"); the family bin and lot
-    catalog read "Borrar" (their delete target) when they open; Create a Sim's clothes repeat
-    words ("sin mangas, camisa, sin mangas"); a face slider reads one less after the game
-    rebuilds it (53 then 52).
+- 2026-12-12, third pass (the roadmap's open items; checked live on the Contreras lot, Cala
+  Belladonna and Create a Family unless said):
+  - **Wallpaper by keyboard**: Enter on a wall covering starts the build cursor on tiles; Enter
+    papers every wall of the room under it on the room's side, Ctrl+Enter strips them (the Sims 1
+    mod's way). The tool's wall pick (slot 34) is hooked and answers each face in one drag of the
+    game's tool (`game::PaperFaces`, STRUCTS.md "Build mode: wallpaper"). Heard: the living room,
+    38 sides for 266 simoleones, stripped for 190; one face asked from each side of a wall showed
+    the paper went on the room's side.
+  - **Floors went down where the mouse was**, not at the cursor (earlier checks heard only the
+    price): the floor tool picks through slot 36, now hooked. A 2 by 2 floor on the yard went on
+    its four tiles (`!probe`), Ctrl+Enter after Enter took the same rectangle back (the mark stays
+    for floors and pools). Pools (the foundation tool, by corners) were right: a 3 by 3 pool dug
+    on its nine tiles. The manual says pools go from corner to corner.
+  - The map's cursor follows the floor as placing's does: out of a house on a foundation down onto
+    the yard ("piso 0"), paved or not, and back up; the build cursor's rule too (a paved yard kept
+    both at the foundation's level).
+  - Outdoors says its light: the tile's own light map, daylight with the lamps (1.04 at 13:35,
+    0.37 at 23:00): "Exterior (este), luz 100 %" at midday, 0 % at night; fenced yards too.
+  - Placing names a door it runs into ("choca con Puerta con cristal "Q-Idadín""); buy mode's
+    "must be placed on one of these" reads well ("Debe colocarse en uno de estos lugares: sobre una
+    mesa de comedor o escritorio, sobre una mesa auxiliar").
+  - The house overview counted a sold fridge (the game keeps it, off the lot, for its undo): objects
+    off the lot are left out; "falta: una nevera" heard. Picking up the fridge said "no se puede
+    coger" while the hand held it (the tool's GUID field stays 0 for it: the object's own GUID now)
+    and the next Delete went to the game, which sold it.
+  - Heard: Delete with build mode's hand ("Puerta de nogal quitada"), the camera's facing when the
+    game's comma and period turn it ("cámara mirando al este"), the build cursor's lines and cues.
+  - The neighborhood: an apartment building's rows say the family and its value ("Aldasoro, Valor
+    neto: 58.297 simoleones"; free units "Apartamento libre 2"), the members as names; the family
+    bin's "Borrar" is no longer read when it opens and is the last item, "no disponible" (the lot
+    catalog's not tried); after the welcome notices the focus lands on the lots.
+  - Create a Sim: the empty name warning on "Aceptar Sim", the caret keys in the name field, Ctrl+F
+    ranks the choices (starts, a word starts, contains; thumbnails first), grid pages ("página 2
+    de 7"), the clothes' words said once each (it had said "sin mangas, camisa, sin mangas"), a face adjustment
+    kept at the value set (the game reads 44 after setting 45), the star sign's details ("Se lleva
+    bien con Aries, Libra...").
+  - Not seen live: wants and fears in balloons (the effect's Temp 4 / 5 and the want simulator,
+    `WishName` in `nav/balloons.cpp`), the balloon sheets named this pass (pets' food, Free Time's
+    book genres, Bon Voyage's destinations, Apartment Life's stories and complaints, from the
+    objects' own STR# and TTAs; `!sheets` logs the names), pets' looks (species, age, sex from
+    Create a Pet's words).
 
 ## Next
 
-- The 2026-12-07 tester feedback, still open: the game crashed for a tester putting a computer on
-  a desk; not reproduced on the Contreras lot (Espectrus, +K-Chapas, ZX Comodoro, Ultrapera on
-  Oficinitta, Currado, FREDRIK, Mi primer castillo, Secretaria rodante, Burocrático and two tables;
-  PageDown spots, arrows, Ctrl+Shift+PageDown, turning on the desk, moving the desk with the
-  computer on it): the tester's save is to come. (Leftovers: done the same day, see STRUCTS.md "Leftovers"; the
-  pairing of cells with stored dishes of the same name by order was not seen with two of a kind.) The reputation names in the other languages come from the game; only
-  Spanish was heard.
-- Check in the game what the 2026-11-10 changes could not try (above). Placing: once, after six
-  Ctrl+Shift+PageDown turns and the game's period key, a chair said "mirando al norte" and went
-  down facing south (not reproduced in single sequences; the placed line now says the real
-  facing). The held object's own direction variable follows the game's turning keys but not the
-  mod's rotation writes: find the game's call that applies a rotation (the , and . handler) and
-  use it instead of writing +0xa0. A tester was stood up downtown because the car that picks a
-  Sim up was missing from the lists (probably an older build: the taxi was listed since
-  2026-11-08); ask which car it is if it happens again.
-- Wants and fears that Sims talk about (balloon flag 0x2000, STRUCTS.md "SimAntics"): read Temp 4
-  and 5 in the effects hook and name the want through the want simulator.
-- The rooms' light outdoors (daylight: lighting manager slot 35, room 0); light rooms are another
-  partition than the mod's rooms (type 0).
+- The 2026-12-07 tester feedback, still open: the leftovers' pairing of cells with stored dishes
+  of the same name by order was not seen with two of a kind (STRUCTS.md "Leftovers"); the
+  reputation names in the other languages come from the game, only Spanish was heard.
+- A tester was stood up downtown because the car that picks a Sim up was missing from the lists
+  (probably an older build: the taxi was listed since 2026-11-08); ask which car it is if it
+  happens again.
+- Wants and fears that Sims talk about (balloon flag 0x2000): named since 2026-12-12 from the
+  effect's Temp 4 / 5 through the want simulator; hear one in the game.
 - The 2026-11-08 tester feedback, still open: eating out (a restaurant lot: the host, waiter and chef are now named;
   the destination dialog does not say a lot's kind); build mode "needs a lot of love". Not seen
   live: a "counter is needed" thought (the sheet lookup is the game's, the cells from the
@@ -371,7 +392,8 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   career's top: try a Sim below it), an interrupted action ("X stopped A for B; it waits in the
   queue"), a visitor's conversation with the family under Ctrl+Shift+N (the balloon's stack
   object), the pointer moving with Ctrl+Shift+V (the game must be in front). Pets: Ctrl+Shift+E
-  says only the gender (no outfit data).
+  says the species, age and sex since 2026-12-12 (person data 186 in SimPE's order: hear it on a
+  pet).
 - Not ported from the Sims 1 commit: "Enter on N alike" (the Sims 2 lists never merge identical
   things: each is its own item already); the travel map's filters (no equivalent: the Sims 2
   taxi's "Where would you like to go?" dialog, UI script `a99d8a11_cafe0090`, is a list box, a text
@@ -380,41 +402,29 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   Sims 2 mod has no relationship watch yet: it speaks the game's headlines instead).
 
 - Check in the game what the 2026-11-02 port could not try: an action with another Sim (no visitor
-  was on the lot: "Carlos: Saludar, con Elvira"), the facing said when the camera turns (the
-  panel's Rotar buttons do nothing to a press: find out how to turn it by keyboard), the door
-  check's two warnings (it only ever said usable), Delete with build mode's hand.
+  was on the lot: "Carlos: Saludar, con Elvira"), the door check's two warnings (it only ever said
+  usable). The panel's Rotar buttons do nothing to a press; the game's comma and period turn the
+  camera.
 
-- Check in the game what the port built but could not try on the Contreras lot: the build
-  cursor's line and cues while building, text fields (focus taking the keyboard, caret keys) in
-  Create a Sim, Enter on a skill or interest (its description), slopes (the lot is flat: the
+- Check in the game what the port built but could not try on the Contreras lot: Enter on a skill
+  or interest (its description), slopes (the lot is flat: the
   terrain height call returns 0 everywhere) and ponds (the game's water test said no on a pool;
   pools are found by their floor), walls whose layers read `00000100` (one edge upstairs, left out).
-- The manuals' game names (Create a Pet, turn-ons, mode names, trait pairs) were written by the
-  translators without the game's own texts in some languages: check them against the packages'
-  STR# tables.
 
-- Build mode: wallpaper (the tool picks walls from the screen: `STRUCTS.md`), drawn roofs, terrain
+- Build mode: drawn roofs, terrain
   (with it the Sims 1 mod's grass under the cursor);
   checks before building walls (done after: a Sim shut in is announced; still: objects cut off);
   ready-made rooms.
-- Buy mode: the reasons of kind 2 ("must be placed on one of these:" and its list) were not heard
-  yet; check the list reads well.
-- Create a Sim: thumbnails are described since 2026-12-02 (STRUCTS.md "Create a Sim"); check
-  them in the game: that every grid's captions are resource keys (seen for heads only), the words
-  of hair, clothes, makeup and glasses; names like "meg", "gibs", "mob" (a designer's name for a
-  hair) give only the hair colour. Face page (2026-12-02, not seen live): check that the
-  modifier cells' end buttons are captioned with 0x0C93E3DE keys (else find where the cell keeps
-  its modifier), which end is which, the group names, the skin swatches' tones, and Ctrl+Shift+E
-  (the newest person object as the Sim being made). Still: the modifiers' `GZWinSlider` (RE its
-  value and set-with-notify, then Left/Right like the personality bars), the archetypes' hidden
-  "inc. slider", names for archetypes (only codes such as "caus", "eeas").
-  Navigation added the same day, also not seen live: the step said on changing, grid pages on
-  Left/Right (check the log's "grid ... page: scroll bar" line against the real page count),
-  Tab on the chosen toggle, the looks after a choice, Ctrl+F on the choices shown, the Done
-  warning (first name field captioned "Enter First Name", the "total" bar).
-- Balloons still unnamed: wants and fears (flag 0x2000), and the sheets listed in STRUCTS.md
-  "SimAntics" (thoughtPets01, birdbee01, bookgenre-*, novel-plots, the vacation sheets,
-  conversation-Arts/Computers/Economy/Mechanics/Sports, TeachMassage).
+- Create a Sim, still to hear (heads, clothes, the face page's groups and fine adjustments, the
+  steps, grid pages, Ctrl+F and the Done warning were heard by 2026-12-12): the words of hair,
+  makeup and glasses; names like "meg", "gibs", "mob" (a designer's name for a hair) give only
+  the hair colour; the skin swatches' tones; Tab on the chosen toggle; the looks said after a
+  choice; the archetypes' hidden "inc. slider" and names for archetypes (only codes such as
+  "caus", "eeas"); Create a Pet's cells.
+- Balloons still unnamed: birdbee01 ("The Talk"), novel-plots (44 pictures, no game names),
+  TeachMassage, Bon Voyage's thoughts-ocean (Watch Waves), thoughtPets01's other cells. Named
+  2026-12-12 but not yet seen in a balloon: thoughtPets01's food, the book genres, the
+  destinations, the stories, the complaints (`!sheets`).
 - Expansion content, checked one by one through the generic navigation, dedicated readers where
   it falls short: university (dorms, classes), nightlife (dates, cars), business, seasons,
   vacations, apartments, magic.

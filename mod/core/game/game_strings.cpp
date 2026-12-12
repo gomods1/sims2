@@ -16,6 +16,7 @@ namespace {
 
 constexpr uint32_t kTypeDir = 0xE86B1EEF;
 constexpr uint32_t kTypeStr = 0x53545223;  // STR#
+constexpr uint32_t kTypeTtas = 0x54544173;  // TTAs: an object's interaction names (the STR# format)
 
 std::vector<uint8_t> ReadFileBytes(const std::wstring& path) {
     std::vector<uint8_t> out;
@@ -180,6 +181,7 @@ struct ObjectPackage {
         bool compressed;
     };
     std::map<uint64_t, Where> strs;  // (group << 32 | instance) -> where
+    std::map<uint64_t, Where> ttas;  // the same for the TTAs
 
     bool ReadAt(uint32_t off, void* out, uint32_t n) {
         LARGE_INTEGER at;
@@ -203,29 +205,33 @@ struct ObjectPackage {
         uint32_t esz = minor == 2 ? 24 : 20;
         std::vector<uint8_t> idx((size_t)count * esz);
         if (!ReadAt(index, idx.data(), (uint32_t)idx.size())) return false;
-        std::map<uint64_t, bool> compressed;
+        std::map<uint64_t, bool> compressed, compressedTtas;
         for (uint32_t k = 0; k < count; k++) {
             size_t p = (size_t)k * esz;
             uint32_t type = U32(idx, p), group = U32(idx, p + 4), inst = U32(idx, p + 8);
             uint32_t off = U32(idx, p + esz - 8), size = U32(idx, p + esz - 4);
             if (type == kTypeStr) strs[(uint64_t)group << 32 | inst] = {off, size, false};
+            if (type == kTypeTtas) ttas[(uint64_t)group << 32 | inst] = {off, size, false};
             if (type == kTypeDir) {
                 std::vector<uint8_t> dir(size);
                 if (!ReadAt(off, dir.data(), size)) continue;
                 uint32_t step = minor == 2 ? 20 : 16;
                 for (uint32_t q = 0; q + step <= size; q += step)
                     if (U32(dir, q) == kTypeStr) compressed[(uint64_t)U32(dir, q + 4) << 32 | U32(dir, q + 8)] = true;
+                    else if (U32(dir, q) == kTypeTtas) compressedTtas[(uint64_t)U32(dir, q + 4) << 32 | U32(dir, q + 8)] = true;
             }
         }
         for (auto& [key, where] : strs) where.compressed = compressed.count(key) != 0;
+        for (auto& [key, where] : ttas) where.compressed = compressedTtas.count(key) != 0;
         Log("objects package %ls: %d string tables", pack, (int)strs.size());
         return true;
     }
 
-    std::vector<uint8_t> Str(uint32_t group, uint32_t instance) {
+    std::vector<uint8_t> Str(uint32_t group, uint32_t instance, bool tta = false) {
         if (!Open()) return {};
-        auto it = strs.find((uint64_t)group << 32 | instance);
-        if (it == strs.end() || it->second.size > 4 * 1024 * 1024) return {};
+        const auto& table = tta ? ttas : strs;
+        auto it = table.find((uint64_t)group << 32 | instance);
+        if (it == table.end() || it->second.size > 4 * 1024 * 1024) return {};
         std::vector<uint8_t> raw(it->second.size);
         if (!ReadAt(it->second.off, raw.data(), it->second.size)) return {};
         if (it->second.compressed && raw.size() > 9 && raw[4] == 0x10 && raw[5] == 0xFB) {
@@ -343,14 +349,14 @@ std::string FloorCatalogName(uint32_t guid) {
     return n;
 }
 
-std::string ObjectString(uint32_t group, unsigned instance, int index, bool english) {
+std::string ObjectString(uint32_t group, unsigned instance, int index, bool english, bool tta) {
     int language = english ? 1 : StringLanguageCode();
-    std::string key = std::to_string(group) + "/" + std::to_string(instance) + "/" + std::to_string(language);
+    std::string key = std::to_string(group) + "/" + std::to_string(instance) + "/" + std::to_string(language) + (tta ? "/t" : "");
     auto it = g_objectCache.find(key);
     if (it == g_objectCache.end()) {
         std::vector<uint8_t> str;
         for (ObjectPackage& pkg : g_objects) {
-            str = pkg.Str(group, instance);
+            str = pkg.Str(group, instance, tta);
             if (!str.empty()) break;
         }
         it = g_objectCache.emplace(key, ParseStr(str, language)).first;

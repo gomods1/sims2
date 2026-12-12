@@ -88,6 +88,17 @@ caption "First Name" (UI 0xcb980e81, 0xfeed8005).
   move a family), `cTSWinProcFamilyCatalog` (the family bin), `cTSWinProcNeighborhoodUCPSubPanelTools`
   and `cTSWinProcLotCatalog` (lots and houses, decorations), `cTSWinProcOptionsPanel` (also the
   lot's; the lot's "Opciones" button stays, the lot's live groups hide while it is up).
+- An apartment building's lot panel (read live 2026-12-12, Tecnoterraza): the flat rect
+  'Apartment Info' holds a row per unit, window id 0x000dN00 (`cTSWinProcFamilyDetails`; N the
+  unit): 0xdN21 the family's name, 0xdN20 a label whose tooltip is "Valor neto" and caption the
+  value (hidden on a free unit, with a stale "$10,000"), 0xdN01-08 the member buttons (disabled,
+  empty ones without a caption), 0xdN11.. their thumbnails; 0xdN22, the 'choose family button',
+  covers the row and is what the player presses. 0xd0007 is the building's name, 0xd0008 its rents
+  ("2.517 § a 2.833 §"). The mod reads a row's button as "name, Valor neto: value" (a free unit
+  "Apartamento libre N"), the members as texts.
+- The family bin's delete button: `cGZWinBtn` id 0xc, tooltip "Borrar", in the flat rect 0x100a;
+  disabled until a family is chosen (its caption is drawn, so a disabled one had been read as a
+  text: the mod reads a disabled shown caption as text only when it is not empty).
 
 ## Lot
 
@@ -478,6 +489,11 @@ both). Internal names (`LotObject.name`, English): "Toilet - Cheap", "Fridge - C
   rooms' light, a roofed room never named "Exterior"). The ground under a foundation is a room of
   its own for the game (walled in by the foundation, no floor): the house overview leaves out a
   ground room all under an upper floor with no door and nothing in it.
+- Outdoors (room 0, or light room 0) the light map at the tile carries the daylight with the lamps
+  around it (read live 2026-12-12 at world level 0: 1.04 at 13:35, 0.37 at 23:00, 0.67 in a palm's
+  shade; at level 1 over a yard, where nothing is built, it reads 0). Slot 35 for light room 0
+  read 0.264 at 13:35 and 0.077 at 23:00 (dark either way against the Room thresholds): the mod
+  scores the open air's tiles by their light map (`world::RoomLight`).
 
 ## Rewards catalogs (static analysis 2026-11-10, not yet seen live)
 
@@ -681,6 +697,12 @@ both). Internal names (`LotObject.name`, English): "Toilet - Cheap", "Fridge - C
     SetSlider calls SetValue then sends the release, as a drag does. To check live: the value
     read matches the screen, the face changes and stays (the release), Shift steps, a shape's
     hidden slider follows its clicks and moving it reshapes the face; Create a Pet's cells.
+  - Seen live 2026-12-12 (an adult's forehead): the slider reads one less after the game rebuilds
+    the page (set 45, read 44): the mod keeps the last value it set for that adjustment and reads
+    it while the slider is within one of it (`RememberFaceSlider` / `FaceSliderReading`).
+- Create a Pet's words (CAS.package STR# 0x97, Spanish): 0 large dog, 1 small dog, 2 cat, 69 male,
+  70 female, 80 puppy, 81 elder, 82 adult, 84 kitten; `world::LookWords` names a pet by species
+  (person data 186: 1 large dog, 2 small dog, 3 cat, SimPE's order, not yet seen live), age and sex.
 
 ## List boxes
 
@@ -690,15 +712,30 @@ both). Internal names (`LotObject.name`, English): "Toilet - Cheap", "Fridge - C
   (cut with "..."), +0x24 the whole text (std::strings behind cRZString vtables), +0x44 a data
   object (`cTSLotInfo` in the travel dialog). A press on a row selects it, scrolled out of view too.
 
-## Build mode: wallpaper (lead, not done)
+## Build mode: wallpaper and the floor tool's pick (static analysis, then used live on the Contreras lot, 2026-12-12)
 
-- `cTSUserToolWallpaper` overrides the mouse handlers (slot 42 0xa0693104, slot 45 0xa069324e);
-  its hover update 0xa06932db picks the wall under the cursor with 0xa0692cb7 / 0xa0692e80, which
-  call the static wall picks 0xa079c660 / 0xa079c6ba (screen position at tool +0x54, result at
-  tool +0x60) through the scene manager (0xa0212e61, slots 0x9c, 0xc8-0xd0), not the tool picks
-  the mod overrides (slots 31/32). A keyboard wallpaper needs either that pick overridden or the
-  virtual mouse moved to the wall's screen position. (A test click at the screen centre painted
-  one wall by chance.)
+- The wall side under the cursor: `cTSUserToolBase` slot 34 (0xa078db93, thiscall `(sx, sy,
+  WallSide* out, int* kind) -> bool`, ret 0x10; it forwards to the picker at +4), `WallSide =
+  {float x0, y0; int level0; float x1, y1; int level1}`: the side's two corners, whole numbers. The
+  face painted is the one on the right of start -> end: tile (x, y)'s -x side is (x, y) -> (x, y+1),
+  +y (x, y+1) -> (x+1, y+1), +x (x+1, y+1) -> (x+1, y), -y (x+1, y) -> (x, y). Checked live: the
+  living room papered from its tiles, then one face asked from each side of a wall: the room's
+  face had the paper already (0 taken), the next room's did not (1 taken). `kind` 0x12d is a
+  pool's side (tool +0x91). The level is the world level (1 for a house on a foundation).
+- `cTSUserToolWallpaper`: +0x50 the preview (`cTSUserToolUndoableWallpaper`: +0x58 how many sides
+  it would change, 0 for a side already that paper; slot 13 its price), +0x5c the pick is valid,
+  +0x60 the WallSide. Slot 11 (thiscall `(u16 code)`, ret 4) the mode: 1 one side, 2 one side
+  back to the wall's own (Ctrl), 3 the room's run (Shift), 4 the run back (Ctrl+Shift).
+- `game::PaperFaces` (the build cursor's Enter, a room at a time): mode, then the dispatcher's move
+  (0, 3), down (1, 4), a held move (1, 3) for each further face, up (1, 5) paints them all, slot
+  44 commits if affordable; the pick hook answers each face in turn. 38 faces: 266 simoleones
+  painted, 190 back stripped. Dev `!paperface x y level side [strip]`.
+- **The floor tool's moves pick through slot 36** (0xa078d6b2, thiscall `(sx, sy, float out[3]
+  {x, y, int level}) -> int` 1 a tile, 2 another kind, 0 none; ret 0xc; straight to the picker's
+  +0x7c), past slots 31 and 32: its move handler (slot 42, 0xa068546e) uses slot 32 only while a
+  drag holds the level. Before the mod hooked it, every floor went down where the mouse was
+  (the price was right, the place not). The pool tool is `cTSUserToolDeckFoundation` (corners,
+  slots 31 / 32).
 
 ## Animations (static analysis and read live on the Contreras lot, 2026-11-25)
 

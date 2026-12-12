@@ -10,6 +10,7 @@
 
 #include "../game/addresses.h"
 #include "../game/buy.h"
+#include "../game/rtti.h"
 #include "../game/cheats.h"
 #include "../game/lotgrid.h"
 #include "../game/mouse.h"
@@ -266,6 +267,17 @@ std::string NamesOn(const std::vector<std::pair<int, int>>& tiles, int level, in
             if (o.id == heldId) continue;
             // What a thing faces stands on the floor: not a ceiling lamp above the tile.
             if (faced && o.name.find("Ceiling") != std::string::npos) continue;
+            std::string n = world::DisplayName(o);
+            if (!n.empty() && std::find(names.begin(), names.end(), n) == names.end()) names.push_back(n);
+        }
+    // A door's way through: its parts stand on the tile in front and the one behind, which the
+    // game keeps clear (the lists leave doors out of a tile's things; the line named nothing).
+    if (!faced)
+        for (const game::PlacedPart& p : game::PlacedParts()) {
+            if (p.type != 8 || p.level != level || p.lead == heldId || p.id == heldId) continue;
+            if (std::find(tiles.begin(), tiles.end(), std::make_pair(p.tileX, p.tileY)) == tiles.end()) continue;
+            game::LotObject o;
+            if (!game::ReadLotObject(p.lead ? p.lead : p.id, &o)) continue;
             std::string n = world::DisplayName(o);
             if (!n.empty() && std::find(names.begin(), names.end(), n) == names.end()) names.push_back(n);
         }
@@ -1284,11 +1296,14 @@ void Tick() {
     }
     if (g.pickingUp) {
         if (now - g.pickAt < 400) return;
-        game::ClearObjectPick();
-        g.pickingUp = false;
         game::HeldObject held;
         bool holding = game::ReadHeldObject(game::CurrentTool(), &held) && held.holding && held.guid == g.pickGuid;
-        Log("pick up: tool %p holding guid %08x", (void*)game::CurrentTool(), held.guid);
+        // A big object can take longer to come into the hand (a fridge: "cannot be picked up",
+        // then the hand held it and the next Delete went to the game, which sold it; 2026-12-12).
+        if (!holding && now - g.pickAt < 1500) return;
+        game::ClearObjectPick();
+        g.pickingUp = false;
+        Log("pick up: tool %p (%s) holding %d guid %08x after %llu ms", (void*)game::CurrentTool(), game::ClassName(game::CurrentTool()).c_str(), held.holding, held.guid, now - g.pickAt);
         if (!holding) {
             std::string name = g.name;
             bool removing = g.removing;

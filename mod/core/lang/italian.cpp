@@ -1437,6 +1437,16 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "non manca niente e niente è bloccato"},
     {Str::HouseToCheck, "%d cose da controllare: Control+freccia su le legge"},
     {Str::HouseToCheckOne, "1 cosa da controllare: Control+freccia su la legge"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Invio tappezza tutti i muri di %s"},
+    {Str::PaperNoWalls, "questa stanza non ha muri da tappezzare"},
+    {Str::PaperDone, "stanza tappezzata, %d lati di muro"},
+    {Str::PaperStripped, "carta da parati tolta, %d lati di muro"},
+    {Str::PaperNoStart, "la carta da parati va su stanze intere: non serve un inizio"},
+    {Str::KeysPaperCursor,
+     "Le frecce spostano il cursore di una casella, con Maiusc di cinque; ogni casella dice la sua stanza. Invio "
+     "tappezza tutti i muri della stanza del cursore, dall'interno; all'esterno, i muri esterni. Control+Invio "
+     "toglie la carta dai muri della stanza. R dice tutto, Home torna al Sim selezionato, Esc esce dal cursore."},
     {Str::FwJawNarrow, "stretta"},
 };
 

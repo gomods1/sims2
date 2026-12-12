@@ -1439,6 +1439,16 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "intet mangler, intet er spærret"},
     {Str::HouseToCheck, "%d ting at se på: Kontrol+Pil op læser dem"},
     {Str::HouseToCheckOne, "1 ting at se på: Kontrol+Pil op læser den"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Enter tapetserer alle vægge i %s"},
+    {Str::PaperNoWalls, "dette rum har ingen vægge at tapetsere"},
+    {Str::PaperDone, "rum tapetseret, %d vægsider"},
+    {Str::PaperStripped, "tapet fjernet, %d vægsider"},
+    {Str::PaperNoStart, "tapet sættes på hele rum: ingen start er nødvendig"},
+    {Str::KeysPaperCursor,
+     "Piletasterne flytter markøren ét felt, med Skift fem; hvert felt siger sit rum. Enter tapetserer alle "
+     "vægge i rummet ved markøren, indefra; udenfor ydervæggene. Kontrol+Enter fjerner tapetet fra rummets "
+     "vægge. R siger det hele, Home går tilbage til den valgte Sim, Escape forlader markøren."},
     {Str::FwJawNarrow, "smal"},
 };
 

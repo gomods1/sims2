@@ -35,7 +35,7 @@ Ogni schermata, finestra di dialogo, pannello e modalità funziona allo stesso m
 | Control+F1 | I tasti della schermata in cui ti trovi. |
 | Control+Maiusc+F1 | Questo manuale. |
 
-I controlli dicono che cosa sono dopo il loro nome, come fa uno screen reader: "Accetta, pulsante", "Opzioni, pulsante, selezionato", "da Timido a Estroverso, cursore, 6 di 10".
+I controlli dicono che cosa sono dopo il loro nome, come fa uno screen reader: "Accetta, pulsante", "Opzioni, pulsante, selezionato", "da Timida a Estroversa, cursore, 6 di 10".
 
 - **Cursori** (la personalità in Crea un Sim): freccia sinistra e freccia destra cambiano il valore e dicono i punti rimasti. Inizio e Fine lo portano agli estremi. Nella pagina del viso di Crea un Sim e Crea un animale, ogni regolazione fine è un cursore, detto neutro, o più o meno su 100 (Maiusc con freccia sinistra e destra fa passi più grandi); una forma predefinita dice quanto è applicata, e freccia sinistra e destra cambiano anche questo.
 - **Campi di testo** (nomi delle famiglie e dei Sim, la console dei trucchi): vai sul campo con le frecce e scrivi: riceve la tastiera appena la selezione è su di esso. Ogni lettera viene ripetuta, e Backspace dice cosa cancella. Freccia sinistra, freccia destra, Inizio e Fine si spostano nel campo e dicono il carattere che c'è; Canc dice il carattere che toglie.
@@ -74,22 +74,22 @@ Crea una famiglia, Crea un Sim e Crea un animale sono gruppi come qualsiasi sche
 - Scrivi il cognome della famiglia e i nomi di ogni Sim nei loro campi di testo.
 - Età, sesso, carnagione, corporatura e le griglie di teste, acconciature, vestiti, trucco e accessori ("3 di 6";
   le razze degli animali per nome). Ogni miniatura è descritta: una testa dal colore di capelli,
-  occhi e pelle ("Capelli neri, Colore degli occhi: Marroni, Tono della pelle: scuro, 2 di 12"),
+  occhi e pelle ("Capelli neri, Colore degli occhi: Castani, Colore della pelle: scuro, 2 di 12"),
   acconciature, vestiti e il resto prima dal loro stile e poi dal colore a parte ("trecce aderenti, lunghi, Capelli
   rossi", "folte, colore: nero", "maglietta, maniche corte, colore: grigio"). Le parole vengono dai nomi che il gioco stesso dà
   loro, quindi alcune hanno solo un colore o niente.
-  I campioni di pelle dicono il loro tono ("Tono della pelle: chiaro"). Le due corporature del passo 1 si chiamano "Forma fisica: snello" e "Forma fisica: robusto". Un pulsante scelto si dice solo "selezionato".
+  I campioni di pelle dicono il loro tono ("Colore della pelle: chiaro"). Le due corporature della fase 1 si chiamano "Forma fisica: snello" e "Forma fisica: robusto". Un pulsante scelto si dice solo "selezionato".
 - **La pagina del viso**: ogni parte (sopracciglia, occhi, naso, bocca, mascella, tutto il viso) ha un gruppo di forme già pronte, distinte dal numero, e un gruppo di regolazioni fini, ciascuna con il suo nome ("larghezza del naso", "occhi, più in alto o più in basso") e con la sua estremità sinistra e destra.
 - **Control+Maiusc+E** dice tutte le scelte fatte finora per il Sim o l'animale che si sta creando. Dopo ogni scelta, un attimo più tardi, la parte scelta viene detta intera, colore e forma insieme (il colore dei capelli con l'acconciatura, il colore degli occhi con la forma degli occhi).
-- **La pagina dei capelli** ha tre gruppi separati: colore dei capelli (nero, castano, biondo, rosso, personalizzato), acconciature (la griglia; ogni acconciatura è descritta e il suo colore detto alla fine) e abiti (le schede degli abiti e il pulsante che imposta i capelli per ogni abito).
-- **Passi**: andare a un altro passo di Crea un Sim dice prima il suo nome ("Passo 3: Capelli e viso").
+- **La pagina dei capelli** ha tre gruppi separati: colore dei capelli (neri, castani, biondi, rossi, altro), acconciature (la griglia; ogni acconciatura è descritta e il suo colore detto alla fine) e abiti (le schede degli abiti e il pulsante che imposta i capelli per ogni abito).
+- **Fasi**: andare a un'altra fase di Crea un Sim dice prima il suo nome ("Fase 3: capelli e viso").
 - **Griglie**: Su e Giù vanno miniatura per miniatura, freccia sinistra e freccia destra girano la pagina della griglia ("pagina 2 di 5" e la prima miniatura della nuova pagina). Tab dentro un gruppo arriva su ciò che vi è scelto.
 - **Control+F** trova una scelta mostrata a parole: digita un colore o uno stile ("rosso", "ricci"), le frecce scorrono i risultati, Invio sceglie, Esc torna indietro. Si cerca solo nella pagina mostrata.
-- **Fatto** avvisa una volta quando il nome è vuoto o restano punti della personalità; Invio di nuovo termina comunque.
+- **Accetta il Sim** avvisa una volta quando il nome è vuoto o restano punti della personalità; Invio di nuovo termina comunque.
 - **Crea un animale** funziona allo stesso modo. Mantelli, colori, marcature, accessori per il pelo e collari sono descritti dai loro nomi ("mantello arruffato, tigrato", "taglio da barboncino, bianco"), le forme già pronte dal loro tipo ("orecchie pendenti, tipo segugio") e ogni regolazione da ciò che fa ("muso più lungo", "labbra pendenti"). Una marcatura dice dove si trova ("calzino, anteriore sinistra", "dorso, bordo morbido, dimensione grande"), un collare il suo disegno e il suo colore ("ossa, colore: nero"), le orecchie e le code la loro forma ("coda arricciata sulla schiena"). Nella pagina del mantello gli strati formano un gruppo a parte: Invio su uno strato lo seleziona, poi le griglie dei colori e delle marcature cambiano quello strato, e l'opacità dello strato è un cursore (freccia sinistra e freccia destra).
 - **Personalità**: freccia sinistra e freccia destra aggiungono o tolgono un punto a ogni coppia di tratti ("6 di 10, 4 punti rimasti").
-- L'aspirazione, il segno zodiacale e le attrazioni sono pulsanti. Ogni segno zodiacale mette la sua descrizione nel buffer dei dettagli, con i segni con cui va d'accordo e quelli con cui no. Ogni casella dice se è un'attrazione o la repulsione, poi il tratto che contiene, o "vuoto".
-- **L'albero genealogico** (Relazioni familiari): Invio su un Sim lo prende, Invio su un altro Sim li unisce (il gioco chiede poi che parentela hanno), Invio sullo stesso Sim lo posa.
+- L'aspirazione, il segno zodiacale e i gusti sono pulsanti. Ogni segno zodiacale mette la sua descrizione nel buffer dei dettagli, con i segni con cui va d'accordo e quelli con cui no. Ogni casella dice se è "Stimolante" o "Deprimente", poi il tratto che contiene, o "vuoto".
+- **L'albero genealogico** (Relazioni di famiglia): Invio su un Sim lo prende, Invio su un altro Sim li unisce (il gioco chiede poi che parentela hanno), Invio sullo stesso Sim lo posa.
 
 ## Il lotto: la modalità Vivi
 
@@ -101,25 +101,25 @@ In un lotto la schermata è un anello di gruppi come qualsiasi altra. Tab li sco
 4. I pannelli del gioco: il pannello di controllo, il pannello del Sim (bisogni, relazioni, lavoro, abilità, personalità, interessi...), la famiglia, i desideri e le paure, e qualsiasi pannello tu apra.
 5. **aiuto della mod**.
 
-Il pannello del Sim dice l'aspirazione del Sim («Aspirazione: 24 per cento»). Con l'espansione universitaria (University), l'indicatore di influenza dice il nome che il gioco dà all'influenza del Sim e quanto è pieno («Indicatore di influenza: Meritevole motivatore, 40 per cento»); con l'espansione degli hobby (FreeTime), l'indicatore dell'aspirazione di vita dice il suo livello e quanto è pieno. Invio su uno dei due mette la descrizione del gioco nel buffer dei dettagli. Il pulsante dell'aspirazione nomina anche l'aspirazione secondaria (FreeTime); i suoi desideri e le sue paure sono nelle stesse liste di quelli della principale. Il pannello dei premi (Premi e Inventario, poi Premi per le aspirazioni) dice i punti di aspirazione da spendere, e ogni premio il suo nome, il suo prezzo in punti di aspirazione e se il Sim ne ha abbastanza («denaro insufficiente»); la sua descrizione è nel buffer dei dettagli.
+Il pannello del Sim dice l'aspirazione del Sim («Aspirazione: 24 per cento»). Con l'espansione universitaria (University), l'indicatore di influenza dice il nome che il gioco dà all'influenza del Sim e quanto è pieno («Indicatore di influenza: Meritevole motivatore, 40 per cento»); con l'espansione degli hobby (FreeTime), l'indicatore di aspirazione vitalizia dice il suo livello e quanto è pieno. Invio su uno dei due mette la descrizione del gioco nel buffer dei dettagli. Il pulsante dell'aspirazione nomina anche l'aspirazione secondaria (FreeTime); i suoi desideri e le sue paure sono nelle stesse liste di quelli della principale. Il pannello dei premi (Premi e Inventario, poi Premi per le aspirazioni) dice i punti di aspirazione da spendere, e ogni premio il suo nome, il suo prezzo in punti di aspirazione e se il Sim ne ha abbastanza («denaro insufficiente»); la sua descrizione è nel buffer dei dettagli.
 
 Il misuratore dell'aspirazione dice anche il suo colore, il livello di aspirazione del gioco: platino, oro, verde scuro, verde chiaro, rosso, o "rosso, sul punto di fallire" quando il Sim è vicino a un fallimento dell'aspirazione. Maiusc+Invio su un desiderio o una paura nel pannello di desideri e paure lo blocca, come il clic destro del gioco (il gioco mostra un lucchetto): resta al cambio del giorno finché non si avvera; di nuovo Maiusc+Invio lo sblocca. Un desiderio bloccato dice "bloccato".
 
-Il misuratore dell'umore nel pannello dei bisogni dice come si sente il Sim: buono, neutro o cattivo, con quanto è pieno ("70 per cento, buono"). Invio sul misuratore dell'aspirazione mette nel buffer dei dettagli ciò che il gioco mostra puntandolo: il nome del livello di aspirazione del Sim, il desiderio di una vita con la sua descrizione e a cosa serve il misuratore. Anche i dettagli del misuratore dell'aspirazione di una vita iniziano con il desiderio di una vita.
+L'indicatore di umore nel pannello dei bisogni dice come si sente il Sim: buono, neutro o cattivo, con quanto è pieno ("70 per cento, buono"). Invio sul misuratore dell'aspirazione mette nel buffer dei dettagli ciò che il gioco mostra puntandolo: il nome del livello di aspirazione del Sim, il desiderio della vita con la sua descrizione e a cosa serve il misuratore. Anche i dettagli dell'indicatore di aspirazione vitalizia iniziano con il desiderio della vita.
 
-Le ricompense di carriera dicono la loro carriera e se il Sim le ha sbloccate ("Manichino chirurgico, carriera: Medicina, bloccata"). Con l'espansione degli hobby (FreeTime), il pulsante dei benefici delle aspirazioni di vita apre i benefici: ognuno dice il suo nome e se è ottenuto, scelto o bloccato, con la descrizione nel buffer dei dettagli; Invio lo sceglie o lo toglie, e Accetta compra ciò che è scelto. La pagina dell'inventario elenca ciò che il Sim porta con sé ("Telefono cellulare, 2"); Invio lo tira fuori per posizionarlo sul lotto, con gli stessi tasti del posizionamento in modalità Compra. Quando un Sim prende gli avanzi dal frigorifero, ogni piatto del "Seleziona un piatto" del gioco dice cosa contiene ("Zuppiera: Chili con carne").
+I premi per la carriera dicono la loro carriera e se il Sim li ha sbloccati ("Manichino chirurgico, carriera: Medicina, bloccata"). Con l'espansione degli hobby (FreeTime), il pulsante Vantaggi dell'aspirazione vitalizia dei premi per le aspirazioni apre i vantaggi: ognuno dice il suo nome e se è ottenuto, scelto o bloccato, con la descrizione nel buffer dei dettagli; Invio lo sceglie o lo toglie, e Accetta compra ciò che è scelto. La pagina dell'inventario elenca ciò che il Sim porta con sé ("Telefono cellulare, 2"); Invio lo tira fuori per posizionarlo sul lotto, con gli stessi tasti del posizionamento in modalità Compra. Quando un Sim prende gli avanzi dal frigorifero, ogni piatto del "Seleziona un piatto" del gioco dice cosa contiene ("Zuppiera: Chili con carne").
 
 La pagina Socialità (le relazioni) dice per ogni persona la relazione giornaliera e quella di tutta la vita, poi le icone che il gioco mostra: amico/a, migliore amico/a, amicizia eterna, infatuazione, amore, coppia fissa, fidanzato/a, coniuge, nemico/a, famiglia, l'alchimia, e con gli animali il loro sesso e le relazioni degli animali (padrone, branco, mio, amico di zampa).
 
 La pagina Ricordi dice dopo il nome di ogni ricordo se è un "bel ricordo" o un "brutto ricordo", che il gioco mostra con uno sfondo verde o rosso.
 
-La pagina Chimica (Nightlife) dice ogni tratto con la sua intestazione, ciò che attrae o respinge. La pagina della personalità di un animale dice ogni coppia di tratti come l'animale la ha: uno dei due, o nessuno ("né ... né ..."). Il gioco non dà un numero a queste coppie.
+La pagina Alchimia (Nightlife) dice ogni tratto con la sua intestazione, "Stimolante" o "Deprimente". La pagina Animalogia di un animale dice ogni coppia di tratti come l'animale la ha: uno dei due, o nessuno ("né Frenetica né Pigra"). Il gioco non dà un numero a queste coppie.
 
 Le opzioni del gioco (il pulsante Opzioni del pannello di controllo) si leggono allo stesso modo: ogni scelta dice la sua impostazione («Ombre: Alto») e i cursori, come il volume della musica, cambiano con freccia sinistra e freccia destra («Musica, cursore, 35 su 100»). I brani di una stazione radio sono un gruppo a parte; Invio attiva o disattiva un brano.
 
 La pagina del lavoro dice gli orari del Sim; Invio su di essi aggiunge quando arriva l'auto di servizio. Per lasciare un lavoro, chiama il lavoro al telefono. Ogni abilità dice il suo livello e, quando la prossima promozione chiede di più, quanto: «Cucina, 2 su 10, la prossima promozione chiede 4». La barra del rendimento dice quanto è piena («Rendimento, 87 per cento»), e gli amici di famiglia quanti ne ha il Sim e quanti altri ne servono per la prossima promozione («Amici di famiglia: 4, ne servono altri 1 per la prossima promozione»).
 
-La Personalità della pagina Simologia dice ogni coppia di tratti con il suo valore; Invio su una dice la descrizione di ogni tratto, prima quello di sinistra. Reputazione (Apartment Life) dice la reputazione del Sim con le parole del gioco («Reputazione: Residente rispettato»), e Invio la spiega. Invio su Biografia del Sim legge la biografia del Sim.
+La Personalità della pagina Simologia dice ogni coppia di tratti con il suo valore; Invio su una dice la descrizione di ogni tratto, prima quello di sinistra. Reputazione (Apartment Life) dice la reputazione del Sim con le parole del gioco («Reputazione: Residente rispettabile»), e Invio la spiega. Invio su Biografia del Sim legge la biografia del Sim.
 
 ### Selezionare i Sim e la telecamera
 
@@ -138,7 +138,7 @@ Lo zoom e la direzione della telecamera vengono detti quando cambiano (Z e X zoo
 
 ### Gli oggetti del lotto
 
-Tutto ciò che c'è nel lotto sta in due gruppi: **oggetti per tipo** (i Sim, poi le categorie della modalità Compra: sedute, superfici, elettrodomestici..., poi altro) e **oggetti per stanza** (prima la stanza del Sim selezionato, poi le altre, ognuna con il suo livello). I mobili di più caselle (letti, divani, tavoli) contano una volta sola. Invio su un tipo o una stanza elenca i suoi oggetti, prima i più vicini, come "Frigorifero, cucina, a 6 caselle a nord-est" dal Sim selezionato. Backspace torna ai tipi o alle stanze. I nomi delle stanze sono dedotti dalla mod in base a ciò che contengono.
+Tutto ciò che c'è nel lotto sta in due gruppi: **oggetti per tipo** (i Sim, poi le categorie della modalità Compra: comfort, superfici, elettrodomestici..., poi altro) e **oggetti per stanza** (prima la stanza del Sim selezionato, poi le altre, ognuna con il suo livello). I mobili di più caselle (letti, divani, tavoli) contano una volta sola. Invio su un tipo o una stanza elenca i suoi oggetti, prima i più vicini, come "Frigorifero, cucina, a 6 caselle a nord-est" dal Sim selezionato. Backspace torna ai tipi o alle stanze. I nomi delle stanze sono dedotti dalla mod in base a ciò che contengono.
 
 Le stanze con lo stesso nome dicono da che lato del lotto si trovano: «Bagno (est)», «Bagno (ovest)».
 
@@ -217,7 +217,7 @@ F2 apre la modalità Compra. I prodotti del catalogo sono pulsanti: ogni prodott
 | Freccia sinistra, freccia destra | La pagina precedente o successiva del catalogo, dal suo primo prodotto ("ultima pagina" alla fine); freccia su e freccia giù vanno di prodotto in prodotto. |
 | Backspace | Torna da una sottocategoria (sedie da pranzo) alle categorie. |
 
-Le categorie della modalità (sedute, superfici...) e le sottocategorie di una categoria sono un gruppo a sé, subito dopo gli strumenti della modalità; il catalogo elenca prima i suoi prodotti. Backspace torna indietro da una sottocategoria anche in modalità costruzione.
+Le categorie della modalità (comfort, superfici...) e le sottocategorie di una categoria sono un gruppo a sé, subito dopo gli strumenti della modalità; il catalogo elenca prima i suoi prodotti. Backspace torna indietro da una sottocategoria anche in modalità costruzione.
 
 ### Posizionare un oggetto
 
@@ -242,7 +242,7 @@ I posti nella stanza del Sim selezionato vengono prima, poi i più vicini. Un po
 
 Un oggetto di più caselle dice quanto pavimento occupa ("occupa 2 caselle: 2 da ovest a est, 1 da nord a sud"). La sua prima riga, ogni rotazione e R dicono anche su quale parte dell'oggetto si trova il cursore e dove va il resto ("cursore sul suo lato ovest, si estende per 2 caselle a est").
 
-Quando non ci sta, la riga dice perché con le parole del gioco ("Deve essere contro un muro"), o contro cosa urta, e finisce con ciò che funzionerebbe: l'orientamento che ci sta sulla stessa casella ("ci sta se ruotato, rivolto a sud"), altrimenti la casella più vicina dove ci sta ("posto più vicino a 1 casella a nord, rivolto a sud"). La luce della stanza arriva con la stanza, come nella mappa del lotto.
+Quando non ci sta, la riga dice perché con le parole del gioco ("Si deve trovare a ridosso di un muro"), o contro cosa urta, e finisce con ciò che funzionerebbe: l'orientamento che ci sta sulla stessa casella ("ci sta se ruotato, rivolto a sud"), altrimenti la casella più vicina dove ci sta ("posto più vicino a 1 casella a nord, rivolto a sud"). La luce della stanza arriva con la stanza, come nella mappa del lotto.
 
 I posti di una seduta iniziano dove qualcosa si usa da seduti, come un computer su una scrivania, e la seduta viene girata verso di esso: «rivolto a ovest, per usare Computer da seduti». Dopo aver posizionato un oggetto il mod dice come verrà usato: «per usare Computer da seduti», «si usa da Sedia da ufficio», «i Sim possono raggiungerlo» o «nessun Sim può raggiungerlo».
 
@@ -260,7 +260,7 @@ Premere uno strumento porta ai suoi stili, in un gruppo con il nome dello strume
 
 ### Il cursore di costruzione
 
-Invio su uno stile di muro, recinto, fondamenta, pavimento o piscina avvia il cursore di costruzione sul Sim selezionato. Muri, recinti e fondamenta vanno da angolo ad angolo; pavimenti e piscine coprono caselle.
+Invio su uno stile di muro, recinto, fondamenta, pavimento o piscina avvia il cursore di costruzione sul Sim selezionato. Muri, recinti, fondamenta e piscine vanno da angolo ad angolo; i pavimenti coprono caselle.
 
 | Tasto | Cosa fa |
 |---|---|
@@ -276,6 +276,8 @@ Invio su uno stile di muro, recinto, fondamenta, pavimento o piscina avvia il cu
 Il cursore segue il pavimento da solo, come quando si colloca: da una casa sulle fondamenta scende in giardino e risale sulle fondamenta; il livello viene detto quando cambia.
 
 Dopo la costruzione di un muro, viene annunciato un Sim della famiglia chiuso in una stanza senza porta; il Control+Z del gioco annulla il muro.
+
+Invio su un rivestimento (**Rivestimenti murari**) avvia lo stesso cursore, a caselle. Invio tappezza tutti i muri della stanza sotto il cursore, dal lato della stanza (all'esterno, i muri esterni); Control+Invio toglie la carta da parati. Il costo viene detto; il Control+Z del gioco lo annulla.
 
 ### Porte, finestre, scale e tetti
 
@@ -301,7 +303,7 @@ Sono del gioco, e funzionano ancora:
 
 | Tasto | Cosa fa |
 |---|---|
-| F1, F2, F3, F4, F5 | Modalità Vivi, Compra, Costruisci, Telecamera e Opzioni. |
+| F1, F2, F3, F4, F5 | Modalità Vivi, Compra, Costruisci, Storia e Opzioni. |
 | P | Pausa. |
 | 1, 2, 3 | Velocità normale, alta, massima. |
 | Spazio, N | Seleziona il Sim successivo. |
@@ -329,4 +331,4 @@ Le impostazioni della mod sono in `Sims2Access\Sims2Access.ini` nella cartella d
 
 ## Non ancora fatto
 
-La carta da parati, i tetti disegnati e il terreno in modalità Costruisci; dare un nome ai desideri e ai timori di cui parlano i Sim; le schermate proprie delle espansioni (università, vita notturna, attività commerciali, stagioni, vacanze, appartamenti, magia) per ora sono lette solo dalla navigazione generica.
+I tetti disegnati e il terreno in modalità Costruisci; dare un nome ai desideri e ai timori di cui parlano i Sim; le schermate proprie delle espansioni (università, vita notturna, attività commerciali, stagioni, vacanze, appartamenti, magia) per ora sono lette solo dalla navigazione generica.

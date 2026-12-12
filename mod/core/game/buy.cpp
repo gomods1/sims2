@@ -17,6 +17,7 @@ bool g_override = false;
 float g_x = 0, g_y = 0;
 int g_level = 0;
 Ptr g_tool = 0;
+int g_picks = 0;  // the ground picks the tools asked for (a drag's log)
 int g_verdict = -1;
 uint32_t g_verdicts = 0;
 
@@ -24,6 +25,7 @@ uint32_t g_verdicts = 0;
 typedef char(__fastcall* PickFn)(Ptr self, void* edx, int sx, int sy, float* out, int flag);
 PickFn g_pick = nullptr;
 char __fastcall PickDetour(Ptr self, void* edx, int sx, int sy, float* out, int flag) {
+    g_picks++;
     if (g_override && out) {
         out[0] = g_x;
         out[1] = g_y;
@@ -35,11 +37,50 @@ char __fastcall PickDetour(Ptr self, void* edx, int sx, int sy, float* out, int 
     return g_pick(self, edx, sx, sy, out, flag);
 }
 
+// cTSUserToolBase slot 34: the wall side under the cursor (the wallpaper tool). The side runs
+// between two corners; the face painted is the one on the right of start -> end.
+struct WallSideRaw {
+    float x0, y0;
+    int level0;
+    float x1, y1;
+    int level1;
+};
+bool g_wallOn = false;
+WallSideRaw g_wall = {};
+int g_wallPicks = 0;
+typedef char(__fastcall* WallPickFn)(Ptr self, void* edx, int sx, int sy, WallSideRaw* out, int* kind);
+WallPickFn g_wallPick = nullptr;
+char __fastcall WallPickDetour(Ptr self, void* edx, int sx, int sy, WallSideRaw* out, int* kind) {
+    if (g_wallOn && out) {
+        *out = g_wall;
+        if (kind) *kind = 0;
+        g_wallPicks++;
+        return 1;
+    }
+    return g_wallPick(self, edx, sx, sy, out, kind);
+}
+
+// cTSUserToolBase::slot36 (thiscall: screen x, y, float out[3]) -> int: the floor and pool tools
+// pick, past slot 31 (addresses.h kTilePick).
+typedef int(__fastcall* TilePickFn)(Ptr self, void* edx, int sx, int sy, float* out);
+TilePickFn g_tilePick = nullptr;
+int __fastcall TilePickDetour(Ptr self, void* edx, int sx, int sy, float* out) {
+    g_picks++;
+    if (g_override && out) {
+        out[0] = g_x;
+        out[1] = g_y;
+        ((int*)out)[2] = g_level;
+        return 1;
+    }
+    return g_tilePick(self, edx, sx, sy, out);
+}
+
 // cTSUserToolBase::slot32 (thiscall: screen x, y, int level, float out[3]) -> bool: the pick at a
 // fixed level, which the tools use once a pick is stored (a wall's drag).
 typedef char(__fastcall* PickLevelFn)(Ptr self, void* edx, int sx, int sy, int level, float* out);
 PickLevelFn g_pickLevel = nullptr;
 char __fastcall PickLevelDetour(Ptr self, void* edx, int sx, int sy, int level, float* out) {
+    g_picks++;
     if (g_override && out) {
         out[0] = g_x;
         out[1] = g_y;
@@ -365,6 +406,67 @@ void InitBuyHooks() {
     HookGame("cTSUserToolObject::SetFits", addr::tool::kObjectVerdict, (void*)VerdictDetour, (void**)&g_verdictFn);
     HookGame("cTSUserToolBase::ObjectPick", addr::tool::kObjectPick, (void*)ObjectPickDetour, (void**)&g_objectPick);
     HookGame("cTSUserToolBase::MouseLeave", addr::tool::kMouseLeave, (void*)LeaveDetour, (void**)&g_leave);
+    HookGame("cTSUserToolBase::WallPick", addr::tool::kWallPick, (void*)WallPickDetour, (void**)&g_wallPick);
+    HookGame("cTSUserToolBase::TilePick", addr::tool::kTilePick, (void*)TilePickDetour, (void**)&g_tilePick);
+}
+
+int PickCount() { return g_picks; }
+
+bool IsPaperTool(Ptr tool) { return IsKindOf(tool, "cTSUserToolWallpaper"); }
+
+bool PaperFaces(Ptr tool, const std::vector<WallFace>& faces, bool strip, int* count, int* price) {
+    *count = 0;
+    *price = 0;
+    if (!IsPaperTool(tool) || faces.empty() || !g_wallPick) return false;
+    typedef char(__thiscall * DispatchFn)(Ptr, int, int, int*, int);
+    typedef void(__thiscall * ModeFn)(Ptr, uint16_t);
+    typedef int(__thiscall * PriceFn)(Ptr);
+    Ptr vt = Rd<Ptr>(tool);
+    auto dispatch = InImage(vt) ? (DispatchFn)Rd<Ptr>(vt + addr::tool::kSlotDispatch * 4) : nullptr;
+    auto mode = InImage(vt) ? (ModeFn)Rd<Ptr>(vt + addr::tool::kSlotPaperMode * 4) : nullptr;
+    if (!dispatch || !mode) return false;
+    // The corners of each face, start to end, so that the face is on the right of the way
+    // (the -x wall of tile (x, y) runs (x, y) -> (x, y + 1), and so on round the tile).
+    auto raw = [](const WallFace& f) {
+        static const int kS[4][2] = {{0, 0}, {0, 1}, {1, 1}, {1, 0}}, kE[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
+        int d = f.side & 3;
+        return WallSideRaw{(float)(f.x + kS[d][0]), (float)(f.y + kS[d][1]), f.level,
+                           (float)(f.x + kE[d][0]), (float)(f.y + kE[d][1]), f.level};
+    };
+    int pos[2] = {1280, 640};
+    if (strip) SetSyntheticModifier(VK_CONTROL, true);
+    Guarded([&] { mode(tool, strip ? 2 : 1); });
+    g_wallOn = true;
+    g_wall = raw(faces[0]);
+    g_wallPicks = 0;
+    auto state = [&](const char* when) {
+        Ptr pv = Rd<Ptr>(tool + addr::tool::kPaperPreview);
+        LogVerbose("wallpaper %s: picks %d, valid %d, mode %d, held %d, preview %p sides %d, side %.0f,%.0f-%.0f,%.0f L%d",
+                   when, g_wallPicks, Rd<uint8_t>(tool + 0x5c), Rd<int>(tool + 0x58), Rd<uint8_t>(tool + 0x1c), (void*)pv,
+                   pv ? Rd<int>(pv + addr::tool::kPreviewSides) : -1, g_wall.x0, g_wall.y0, g_wall.x1, g_wall.y1, g_wall.level0);
+    };
+    bool ok = Guarded([&] { dispatch(tool, 0, 3, pos, 0); });                // over the first face
+    state("move");
+    ok = ok && Guarded([&] { dispatch(tool, 1, 4, pos, 0); });               // the button down
+    state("down");
+    for (size_t i = 1; ok && i < faces.size(); i++) {                         // held across the rest
+        g_wall = raw(faces[i]);
+        ok = Guarded([&] { dispatch(tool, 1, 3, pos, 0); });
+    }
+    Ptr preview = Rd<Ptr>(tool + addr::tool::kPaperPreview);
+    if (preview) {
+        *count = Rd<int>(preview + addr::tool::kPreviewSides);
+        Ptr pvt = Rd<Ptr>(preview);
+        auto p = InImage(pvt) ? (PriceFn)Rd<Ptr>(pvt + addr::tool::kSlotPreviewPrice * 4) : nullptr;
+        if (p) Guarded([&] { *price = p(preview); });
+    }
+    ok = ok && Guarded([&] { dispatch(tool, 1, 5, pos, 0); });               // let go: it paints
+    g_wallOn = false;
+    Guarded([&] { mode(tool, 1); });
+    if (strip) SetSyntheticModifier(VK_CONTROL, false);
+    Log("wallpaper: %d faces asked, %d taken, price %d%s%s", (int)faces.size(), *count, *price, strip ? " (strip)" : "",
+        ok ? "" : ", a call failed");
+    return ok;
 }
 
 void SetPickOverride(bool on, float x, float y, int level) {
@@ -440,6 +542,9 @@ bool ReadHeldObject(Ptr tool, HeldObject* out) {
         });
         Ptr objd = out->object ? Rd<Ptr>(out->object + addr::object::kDefinition) : 0;
         if (objd) out->objectType = Rd<uint16_t>(objd + addr::objd::kType);
+        // The tool's GUID field stays 0 for some objects picked up off the lot (the fridge, read
+        // live 2026-12-12: "cannot be picked up" while the hand held it): the object's own.
+        if (objd && !out->guid) out->guid = Rd<uint32_t>(objd + addr::objd::kGuid);
         // The object's own direction variable: what it goes down facing. The game turns it with the
         // rotation (so does SetHeldDirection); a moved object keeps its own while the rotation is
         // the last object's; over a surface the game sets it to the surface's direction turned by

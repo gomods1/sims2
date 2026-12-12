@@ -61,7 +61,8 @@ Tested live unless marked **not yet seen**.
 | Floors, pools | dedicated tile cursor |
 | Doors, windows | dedicated: buy placement's spots (the tool snaps them to walls; duplicates dropped), each with the wall side and the room behind ("Cocina, pared sur, da a Exterior") |
 | Stairs | buy placement's spots (verified: a straight staircase found its one spot and was placed) |
-| Roofs, terrain, wallpaper | **not yet** (wallpaper: the tool picks walls from the screen position, `STRUCTS.md`) |
+| Wallpaper | build cursor, a room at a time (`game::PaperFaces`, `STRUCTS.md` "Build mode: wallpaper") |
+| Roofs, terrain | **not yet** |
 
 ## Other
 

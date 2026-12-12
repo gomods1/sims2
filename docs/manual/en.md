@@ -110,7 +110,7 @@ Create a Family, Create a Sim and Create a Pet are groups like any screen:
 - **Control+Shift+E** says every choice made so far for the Sim or pet being created. After each
   choice, a moment later, the part chosen is said whole, its colour and shape together (the hair
   colour with the style, the eye colour with the eyes' shape).
-- **The hair page** has three separate groups: hair colour (black, brown, blond, red, custom), hair
+- **The hair page** has three separate groups: hair colour (black, brown, blonde, red, custom), hair
   styles (the grid; each style is described, its colour said at the end) and outfits (the outfit
   tabs and the button that sets the hair for each outfit).
 - **Steps**: going to another step of Create a Sim says its name first ("Step 3: Hair & Face").
@@ -119,7 +119,7 @@ Create a Family, Create a Sim and Create a Pet are groups like any screen:
 - **Control+F** finds a choice shown by its words: type a colour or a style ("red", "curly"), the
   arrows go through the matches, Enter chooses, Escape goes back. Only the page shown is
   searched.
-- **Done** warns once when the first name is empty or personality points are left; Enter again
+- **Accept Sim** warns once when the first name is empty or personality points are left; Enter again
   finishes anyway.
 - **Create a Pet** works the same way. Coats, colours, markings, fur accessories and collars
   are described from their names ("shaggy coat, brindle", "poodle cut, white"), the ready-made
@@ -152,7 +152,7 @@ The aspiration meter also says its colour, the game's aspiration level: platinum
 
 The needs panel's mood meter says how the Sim feels: good, neutral or bad, with how full it is ("70 percent, good"). Enter on the aspiration meter puts in the details buffer what the game shows when pointing at it: the name of the Sim's aspiration level ("Don Juan (Gold)"), the Sim's lifetime want with its description, and what the meter is for. The lifetime aspiration meter's details start with the lifetime want too.
 
-Career rewards say their career and whether the Sim has unlocked them ("Surgical Dummy, career: Medicine, locked"). With FreeTime, the aspiration rewards' lifetime aspiration benefits button opens the benefits: each says its name and whether it is owned, chosen or locked, with its description in the details buffer; Enter chooses or unchooses one, and Accept buys what is chosen. The Inventory page lists what the Sim carries ("Mobile phone, 2"); Enter takes it out to place it on the lot, with the same keys as placing in buy mode. When a Sim takes leftovers out of the fridge, each dish in the game's "Select a plate" says what is on it ("Serving Bowl: Chili con Carne").
+Career rewards say their career and whether the Sim has unlocked them ("Surgical Dummy, career: Medicine, locked"). With FreeTime, the aspiration rewards' lifetime aspiration benefits button opens the benefits: each says its name and whether it is owned, chosen or locked, with its description in the details buffer; Enter chooses or unchooses one, and Accept buys what is chosen. The Inventory page lists what the Sim carries ("Mobile phone, 2"); Enter takes it out to place it on the lot, with the same keys as placing in buy mode. When a Sim takes leftovers out of the fridge, each dish in the game's "Select a Dish" says what is on it ("Serving Bowl: Chili con Carne").
 
 The Relationships page says each person's daily and lifetime relationship and then the icons the game shows: friend, best friend, best friends forever, crush, love, going steady, engaged, married, enemy, family, the chemistry, and with pets their gender and the pet relationships (master, pack, mine, pet friend).
 
@@ -162,9 +162,9 @@ The Chemistry page (Nightlife) says each trait with its heading, turn-ons or tur
 
 The game's options (the control panel's Options button) are read the same way: each choice says its setting ("Shadows: High") and the sliders, such as the music volume, change with Left and Right ("Music, slider, 35 of 100"). A radio station's songs are a group of their own; Enter switches a song on or off.
 
-The job page says the Sim's hours; Enter on them adds when the carpool comes. To quit a job, call work on the phone. Each skill says its level and, when the next promotion needs more, how much: "Cooking, 2 of 10, the next promotion needs 4". The performance bar says how full it is ("Performance, 87 percent"), and the family friends how many the Sim has and how many more the next promotion needs ("Family Friends: 4, 1 more needed for the next promotion").
+The job page says the Sim's hours; Enter on them adds when the carpool comes. To quit a job, call work on the phone. Each skill says its level and, when the next promotion needs more, how much: "Cooking, 2 of 10, the next promotion needs 4". The performance bar says how full it is ("Job Performance, 87 percent"), and the family friends how many the Sim has and how many more the next promotion needs ("Family Friends: 4, 1 more needed for the next promotion").
 
-The Simology page's Personality says each pair of traits with its value; Enter on one says the description of each trait, the left one first. Reputation (Apartment Life) says the Sim's reputation in the game's words ("Reputation: Respected Resident"), and Enter explains it. Enter on Sim Bio reads the Sim's bio.
+The Simology page's Personality says each pair of traits with its value; Enter on one says the description of each trait, the left one first. Reputation (Apartment Life) says the Sim's reputation in the game's words ("Reputation: Reputable Resident"), and Enter explains it. Enter on Sim Bio reads the Sim's bio.
 
 ### Selecting Sims and the camera
 
@@ -184,7 +184,7 @@ The zoom and the way the camera faces are said when they change (Z and X zoom), 
 ### The lot's things
 
 Everything on the lot is in two groups: **things by kind** (Sims, then the buy mode categories:
-seating, surfaces, appliances..., then other) and **things by room** (the selected Sim's room
+comfort, surfaces, appliances..., then other) and **things by room** (the selected Sim's room
 first, then the others, each with its floor). Multi-tile furniture (beds, sofas, tables) counts
 once. Enter on a kind or a room lists its things,
 nearest first, as "Fridge, kitchen, 6 tiles north-east" from the selected Sim. Backspace goes
@@ -279,7 +279,7 @@ description. Moving past a page's last product (or before its first) turns the p
 | Left, Right | The previous or next page of the catalog, from its first product ("last page" at the end); Up and Down go product by product. |
 | Backspace | Back from a subcategory (dining chairs) to the categories. |
 
-The mode's categories (seating, surfaces...) and a category's subcategories are a group of their own, right after the mode's tools; the catalog lists its products first. Backspace goes back from a subcategory in build mode too.
+The mode's categories (comfort, surfaces...) and a category's subcategories are a group of their own, right after the mode's tools; the catalog lists its products first. Backspace goes back from a subcategory in build mode too.
 
 ### Placing an object
 
@@ -330,7 +330,7 @@ Pressing a tool moves you to its styles, in a group named after the tool; Tab go
 ### The build cursor
 
 Enter on a wall, fence, foundation, floor or pool style starts the build cursor at the selected
-Sim. Walls, fences and foundations go from corner to corner; floors and pools cover tiles.
+Sim. Walls, fences, foundations and pools go from corner to corner; floors cover tiles.
 
 | Key | What it does |
 |---|---|
@@ -347,6 +347,8 @@ The cursor follows the floor on its own, as placing does: out of a house on a fo
 
 After a wall is built, a Sim of the family shut in a room without a door is announced; the
 game's Control+Z undoes the wall.
+
+Enter on a wall covering (**Wall Coverings**) starts the same cursor on tiles. Enter papers every wall of the room under the cursor, on the room's side (on the yard, the outside walls); Control+Enter takes the paper off them. The cost is said; the game's Control+Z undoes it.
 
 ### Doors, windows, stairs and roofs
 
@@ -379,7 +381,7 @@ These are the game's, and still work:
 
 | Key | What it does |
 |---|---|
-| F1, F2, F3, F4, F5 | Live, buy, build, camera and options mode. |
+| F1, F2, F3, F4, F5 | Live, buy, build, story and options mode. |
 | P | Pause. |
 | 1, 2, 3 | Normal, fast, fastest speed. |
 | Space, N | Select the next Sim. |
@@ -409,5 +411,5 @@ The keys that change them save them at once.
 
 ## Not done yet
 
-Wallpaper, drawn roofs and terrain in build mode; naming the wants and fears Sims talk about; the expansions' own screens (university, nightlife, business, seasons, vacations,
+Drawn roofs and terrain in build mode; naming the wants and fears Sims talk about; the expansions' own screens (university, nightlife, business, seasons, vacations,
 apartments, magic) are only read by the generic navigation so far.

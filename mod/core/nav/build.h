@@ -18,6 +18,10 @@
 namespace nav::build {
 
 bool Active();
+bool PaperCursor();  // the cursor is the wallpaper tool's (a room at a time)
+// The level a tile cursor works on at (x, y), coming from `level`: down to the terrain off a
+// foundation's floor, up onto it from the yard (the map's arrows, as placing's and the build cursor's).
+int FloorAt(int x, int y, int level);
 void Begin(const std::string& toolName);
 bool OnKey(WPARAM vk, bool shift, bool ctrl);
 // The cursor's tile and level (for Ctrl+L); false when the cursor is not active.

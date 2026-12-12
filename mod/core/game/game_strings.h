@@ -27,8 +27,9 @@ std::string GameString(const char* file, unsigned instance, int index);
 
 // Entry `index` of STR# `instance` in group `group` of the objects' package (objects.package of the
 // newest pack), in the game's language (or English), falling back to English. UTF-8; empty when
-// missing. The first call indexes the package (a fraction of a second).
-std::string ObjectString(uint32_t group, unsigned instance, int index, bool english = false);
+// missing. The first call indexes the package (a fraction of a second). `tta`: the TTAs (an
+// object's interaction names, "Leer libro.../Misterio") instead of the STR#.
+std::string ObjectString(uint32_t group, unsigned instance, int index, bool english = false, bool tta = false);
 
 // A Create a Sim property set by its resource key (the key a thumbnail's caption holds: clothing,
 // hair, a face template, makeup...), from the Catalog\Skins and Catalog\Bins packages of every pack

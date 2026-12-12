@@ -1397,6 +1397,15 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "什么都不缺，也没有被挡住的地方"},
     {Str::HouseToCheck, "有%d件事要检查：Ctrl+上方向键朗读"},
     {Str::HouseToCheckOne, "有1件事要检查：Ctrl+上方向键朗读"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Enter为%s的所有墙贴壁纸"},
+    {Str::PaperNoWalls, "这个房间没有可贴壁纸的墙"},
+    {Str::PaperDone, "房间已贴壁纸，%d面墙"},
+    {Str::PaperStripped, "已撕掉壁纸，%d面墙"},
+    {Str::PaperNoStart, "壁纸按整个房间贴：不需要起点"},
+    {Str::KeysPaperCursor,
+     "方向键把光标移动一格，按住Shift移动五格；每格会说出所在房间。Enter为光标所在房间的所有墙内侧贴壁纸；在室外则为外墙。Ctrl+Enter撕掉房间墙上的壁纸。R说出全部，Home回到选中的模拟市民，Esca"
+     "pe退出光标。"},
     {Str::FwJawNarrow, "窄的"},
 };
 

@@ -49,10 +49,10 @@ jotkin kohteet avaavat syvemmän **tason**.
 | Control+Vaihto+F1 | Tämä käyttöopas. |
 
 Säätimet kertovat nimensä jälkeen, mitä ne ovat, kuten ruudunlukija: "Hyväksy, painike",
-"Asetukset, painike, valittu", "Ujo – Ulospäinsuuntautunut, liukusäädin, 6, enintään 10".
+"Asetukset, painike, valittu", "Ujo – Menevä, liukusäädin, 6, enintään 10".
 
-- **Liukusäätimet** (Luo simi -näkymän luonne): nuoli vasemmalle ja nuoli oikealle muuttavat
-  arvoa ja kertovat jäljellä olevat pisteet. Home ja End vievät sen päihin. Luo simi- ja Luo lemmikki -näkymien kasvosivulla jokainen hienosäätö on yksi liukusäädin, joka luetaan neutraalina tai plus- tai miinuslukuna sadasta (Vaihto nuolten kanssa ottaa suurempia askelia); valmis muoto kertoo, kuinka paljon sitä on käytetty, ja nuolet vasemmalle ja oikealle muuttavat sitäkin.
+- **Liukusäätimet** (Luo sim -näkymän luonne): nuoli vasemmalle ja nuoli oikealle muuttavat
+  arvoa ja kertovat jäljellä olevat pisteet. Home ja End vievät sen päihin. Luo sim- ja Luo lemmikki -näkymien kasvosivulla jokainen hienosäätö on yksi liukusäädin, joka luetaan neutraalina tai plus- tai miinuslukuna sadasta (Vaihto nuolten kanssa ottaa suurempia askelia); valmis muoto kertoo, kuinka paljon sitä on käytetty, ja nuolet vasemmalle ja oikealle muuttavat sitäkin.
 - **Tekstikentät** (perheen ja simien nimet, huijauskonsoli): siirry kenttään nuolilla ja
   kirjoita: kenttä saa näppäimistön heti, kun valinta on siinä. Jokainen kirjain toistetaan, ja
   Askelpalautin kertoo, minkä se poistaa. Nuoli vasemmalle, nuoli oikealle, Home ja End liikkuvat
@@ -85,31 +85,31 @@ riviltä:
 Naapuruston ensimmäinen ryhmä on **tontit**: jokainen kertoo nimensä, lajinsa, sen, kuka siellä
 asuu (kerrostalot asukkaineen), ja kokonsa ("40 kertaa 30 ruutua"). Enter tontin kohdalla avaa pelin tonttipaneelin.
 
-Muuttaaksesi perheen tontille valitse perhe perhesäiliöstä (perheiden paneeli) ja paina sitten
+Muuttaaksesi perheen tontille valitse perhe perhesäiliöstä (Perheet-paneeli) ja paina sitten
 Enter tontin kohdalla: peli kysyy, muutetaanko perhe sinne ja mitä se maksaa.
 
 Kun samassa kerrostalossa asuu useita perheitä, Enter talon kohdalla luettelee ne jäsenineen ja rahoineen; Askelpalautin palaa tontteihin. Enter perheen kohdalla pelaa sitä: modi valitsee sen asunnon pelin paneelista ja siirtyy tontille. Jos se ei onnistu, paneeli jää auki: valitse perhe siellä ja sitten Siirry tontille.
 
-Muuttaaksesi perheen pois paina perhepaneelin poismuuttopainiketta ja sitten Enter perheen tontin tai rakennuksen luettelon perheen kohdalla. Peli pyytää vahvistusta, ja sinä vastaat.
+Muuttaaksesi perheen pois paina Perheet-paneelin poismuuttopainiketta ja sitten Enter perheen tontin tai rakennuksen luettelon perheen kohdalla. Peli pyytää vahvistusta, ja sinä vastaat.
 
 ## Perheen ja simien luominen
 
-Luo perhe, Luo simi ja Luo lemmikki ovat ryhmiä kuten mikä tahansa näkymä:
+Luo perhe, Luo sim ja Luo lemmikki ovat ryhmiä kuten mikä tahansa näkymä:
 
 - Kirjoita perheen nimi ja kunkin simin nimet niiden tekstikenttiin.
 - Ikä, sukupuoli, iho, vartalo sekä päiden, hiusten, vaatteiden, meikkien ja asusteiden ruudukot ("3, enintään 6";
   lemmikkien rodut nimeltä). Jokainen pikkukuva kuvataan: pää hiusten, silmien ja ihon värillä
-  ("Mustat hiukset, Silmien väri: Ruskea, Ihonsävy: tumma, 2, enintään 12"), hiukset, vaatteet ja
-  muu ensin tyylillä ja väri erikseen ("kiinnipunotut letit, pitkä, Punaiset hiukset", "paksu, väri: musta", "T-paita, lyhyet
+  ("Mustat hiukset, Silmien väri: Ruskeat, Ihonväri: tumma, 2, enintään 12"), hiukset, vaatteet ja
+  muu ensin tyylillä ja väri erikseen ("kiinnipunotut letit, pitkä, Punertavat hiukset", "paksu, väri: musta", "T-paita, lyhyet
   hihat, väri: harmaa"). Sanat tulevat pelin omista nimistä, joten joillakin on vain väri tai ei mitään.
-  Ihonvärinäytteet kertovat sävynsä ("Ihonsävy: vaalea"). Vaiheen 1 kaksi vartalomallia ovat "Vartalotyyppi: hoikka" ja "Vartalotyyppi: tukeva". Valittu painike sanotaan vain "valittu".
+  Ihonvärinäytteet kertovat sävynsä ("Ihonväri: vaalea"). Vaiheen 1 kaksi vartalomallia ovat "Vartalotyyppi: hoikka" ja "Vartalotyyppi: tukeva". Valittu painike sanotaan vain "valittu".
 - **Kasvosivu**: jokaisella osalla (kulmakarvat, silmät, nenä, suu, leuka, koko kasvot) on ryhmä valmiita muotoja, jotka erottaa numerosta, ja ryhmä hienosäätöjä, joilla kullakin on nimi ("nenän leveys", "silmät, ylempänä tai alempana") sekä vasen ja oikea pää.
 - **Control+Vaihto+E** kertoo kaikki tähänastiset valinnat luotavalle simille tai lemmikille. Jokaisen valinnan jälkeen hetken päästä valittu osa sanotaan kokonaisena, väri ja muoto yhdessä (hiusten väri kampauksen kanssa, silmien väri silmien muodon kanssa).
-- **Hiussivulla** on kolme erillistä ryhmää: hiusten väri (musta, ruskea, vaalea, punainen, oma), kampaukset (ruudukko; jokainen kampaus kuvataan ja sen väri sanotaan lopuksi) ja asut (asujen välilehdet ja painike, joka asettaa hiukset kullekin asulle).
-- **Vaiheet**: siirtyminen Luo simi -näkymän toiseen vaiheeseen sanoo ensin sen nimen ("Vaihe 3: Hiukset ja kasvot").
+- **Hiussivulla** on kolme erillistä ryhmää: hiusten väri (mustat, ruskeat, vaaleat, punaiset, omat), kampaukset (ruudukko; jokainen kampaus kuvataan ja sen väri sanotaan lopuksi) ja asut (asujen välilehdet ja painike, joka asettaa hiukset kullekin asulle).
+- **Vaiheet**: siirtyminen Luo sim -näkymän toiseen vaiheeseen sanoo ensin sen nimen ("Vaihe 3: Hiukset ja kasvot").
 - **Ruudukot**: Ylös ja Alas etenevät pikkukuva kerrallaan, nuoli vasemmalle ja nuoli oikealle kääntävät ruudukon sivua ("sivu 2/5" ja uuden sivun ensimmäinen pikkukuva). Sarkain ryhmään osuu siihen, mikä siellä on valittu.
 - **Control+F** löytää sanoilla näytetyn valinnan: kirjoita väri tai tyyli ("punainen", "kihara"), nuolet käyvät läpi osumat, Enter valitsee, Escape palaa. Vain näkyvä sivu haetaan.
-- **Valmis** varoittaa kerran, kun etunimi on tyhjä tai luonteen pisteitä on jäljellä; uusi Enter lopettaa silti.
+- **Hyväksy sim** varoittaa kerran, kun etunimi on tyhjä tai luonteen pisteitä on jäljellä; uusi Enter lopettaa silti.
 - **Luo lemmikki** toimii samalla tavalla. Turkki, värit, kuviot, turkin koristeet ja kaulapannat
   kuvataan nimiensä mukaan ("pörröinen turkki, tiikerijuovainen", "villakoiraleikkaus,
   valkoinen"), valmiit muodot tyyppinsä mukaan ("luppakorvat, ajokoiran tyyppi") ja jokainen säätö
@@ -121,12 +121,12 @@ Luo perhe, Luo simi ja Luo lemmikki ovat ryhmiä kuten mikä tahansa näkymä:
   oikealle).
 - **Luonne**: nuoli vasemmalle ja nuoli oikealle lisäävät tai poistavat pisteen kustakin
   ominaisuusparista ("6, enintään 10, 4 pistettä jäljellä").
-- Tavoite, tähtimerkki ja viehätystekijät ovat painikkeita. Jokainen tähtimerkki laittaa kuvauksensa tiedot-puskuriin yhdessä niiden merkkien kanssa, joiden kanssa se tulee toimeen, ja niiden, joiden kanssa ei. Jokainen paikka kertoo, onko se viehätystekijä vai karkote, ja sitten siinä olevan piirteen tai "tyhjä".
+- Tavoite, tähtimerkki ja mieltymykset ovat painikkeita. Jokainen tähtimerkki laittaa kuvauksensa tiedot-puskuriin yhdessä niiden merkkien kanssa, joiden kanssa se tulee toimeen, ja niiden, joiden kanssa ei. Jokainen paikka kertoo, kuuluuko se otsikkoon "Mieltymykset" vai "Inhokki", ja sitten siinä olevan piirteen tai "tyhjä".
 - **Sukupuu** (Perhesuhteet): Enter simin kohdalla nostaa sen, Enter toisen simin kohdalla
   yhdistää heidät (peli kysyy sitten, miten he ovat sukua), Enter saman simin kohdalla laskee sen
   alas.
 
-## Tontti: elämätila
+## Tontti: Pelaa-tila
 
 Tontilla näkymä on ryhmien kehä kuten mikä tahansa muu. Sarkain käy ne läpi tässä järjestyksessä:
 
@@ -137,21 +137,21 @@ Tontilla näkymä on ryhmien kehä kuten mikä tahansa muu. Sarkain käy ne läp
    kiinnostukset...), perhe, toiveet ja pelot sekä mikä tahansa avaamasi paneeli.
 5. **modin ohje**.
 
-Sim-paneeli kertoo simin tavoitteen ("Tavoite: 24 prosenttia"). Yliopistolaajennuksen (University) kanssa vaikutusvaltamittari kertoo nimen, jonka peli antaa simin vaikutusvallalle, ja kuinka täynnä mittari on ("Vaikutusvalta: Pätevä perustelija, 40 prosenttia"); harrastuslaajennuksen (FreeTime) kanssa elämänpäämäärän mittari kertoo tasonsa ja kuinka täynnä se on. Enter kummankin kohdalla laittaa pelin kuvauksen tiedot-puskuriin. Tavoitepainike kertoo myös toissijaisen tavoitteen (FreeTime); sen toiveet ja pelot ovat samoissa luetteloissa kuin ensisijaisen. Palkintopaneeli (Palkinnot, sitten Tavoitepalkinnot) kertoo käytettävissä olevat tavoitepisteet, ja jokainen palkinto nimensä, hintansa tavoitepisteinä ja sen, riittävätkö simin pisteet ("ei varaa"); sen kuvaus on tiedot-puskurissa.
+Sim-paneeli kertoo simin tavoitteen ("Tavoite: 24 prosenttia"). Yliopistolaajennuksen (University) kanssa vaikutusvaltamittari kertoo nimen, jonka peli antaa simin vaikutusvallalle, ja kuinka täynnä mittari on ("Vaikutusvalta: Pätevä perustelija, 40 prosenttia"); harrastuslaajennuksen (FreeTime) kanssa elämäntavoitteiden mittari kertoo tasonsa ja kuinka täynnä se on. Enter kummankin kohdalla laittaa pelin kuvauksen tiedot-puskuriin. Tavoitepainike kertoo myös toissijaisen tavoitteen (FreeTime); sen toiveet ja pelot ovat samoissa luetteloissa kuin ensisijaisen. Palkintopaneeli (Tavarat ja palkinnot, sitten Tavoitepalkinnot) kertoo käytettävissä olevat tavoitepisteet, ja jokainen palkinto nimensä, hintansa tavoitepisteinä ja sen, riittävätkö simin pisteet ("ei varaa"); sen kuvaus on tiedot-puskurissa.
 
 Tavoitemittari kertoo myös värinsä, pelin tavoitetason: platina, kulta, tummanvihreä, vaaleanvihreä, punainen tai "punainen, epäonnistumassa", kun simiä uhkaa tavoitteen epäonnistuminen. Vaihto+Enter toiveen tai pelon kohdalla toiveiden ja pelkojen paneelissa lukitsee sen kuten pelin oikea napsautus (peli näyttää lukon): se säilyy päivän vaihtuessa, kunnes se täyttyy; uusi Vaihto+Enter avaa lukon. Lukittu toive sanoo "lukittu".
 
-Tarvepaneelin mielialamittari kertoo, miltä simistä tuntuu: hyvä, neutraali tai huono, ja kuinka täynnä mittari on ("70 prosenttia, hyvä"). Enter tavoitemittarin kohdalla vie lisätietopuskuriin sen, mitä peli näyttää, kun sitä osoitetaan: simin tavoitetason nimen, elämän toiveen kuvauksineen ja mihin mittari on tarkoitettu. Elämän tavoitemittarin lisätiedot alkavat myös elämän toiveella.
+Tarvepaneelin mielialamittari kertoo, miltä simistä tuntuu: hyvä, neutraali tai huono, ja kuinka täynnä mittari on ("70 prosenttia, hyvä"). Enter tavoitemittarin kohdalla vie lisätietopuskuriin sen, mitä peli näyttää, kun sitä osoitetaan: simin tavoitetason nimen, elämän toiveen kuvauksineen ja mihin mittari on tarkoitettu. Elämäntavoitteiden mittarin lisätiedot alkavat myös elämän toiveella.
 
-Urapalkinnot kertovat uransa ja sen, onko simi avannut ne ("Kirurgin harjoitusnukke, ura: Lääketiede, lukittu"). Harrastuslaajennuksen (FreeTime) kanssa elämänpäämäärän etujen painike avaa edut: jokainen kertoo nimensä ja sen, onko se omistettu, valittu vai lukittu, ja sen kuvaus on tietopuskurissa; Enter valitsee sen tai poistaa valinnan, ja Hyväksy ostaa valitut. Tavaraluettelosivu luettelee, mitä simi kantaa mukanaan ("Matkapuhelin, 2"); Enter ottaa sen esiin tontille asetettavaksi samoilla näppäimillä kuin asettaminen ostotilassa. Kun simi ottaa jääkaapista tähteitä, pelin "Valitse lautanen" -valikon jokainen annos kertoo, mitä siinä on ("Tarjoilukulho: Chili con carne").
+Urapalkinnot kertovat uransa ja sen, onko simi avannut ne ("Kirurgin harjoitusnukke, ura: Lääketiede, lukittu"). Harrastuslaajennuksen (FreeTime) kanssa Elämäntavoitteiden edut -painike avaa edut: jokainen kertoo nimensä ja sen, onko se omistettu, valittu vai lukittu, ja sen kuvaus on tietopuskurissa; Enter valitsee sen tai poistaa valinnan, ja Hyväksy ostaa valitut. Tavaraluettelosivu luettelee, mitä simi kantaa mukanaan ("Matkapuhelin, 2"); Enter ottaa sen esiin tontille asetettavaksi samoilla näppäimillä kuin asettaminen ostotilassa. Kun simi ottaa jääkaapista tähteitä, pelin "Valitse ruoka" -valikon jokainen annos kertoo, mitä siinä on ("Tarjoilukulho: Chili con carne").
 
 Suhteet-sivu kertoo jokaisen henkilön päivittäisen ja elinikäisen suhteen ja sitten pelin näyttämät kuvakkeet: ystävä, hyvä ystävä, bestikset, ihastus, rakastettu, seurustelusuhde, kihloissa, avio-/avoliitto, vihamies, sukulainen, yhteensopivuus, ja lemmikeillä niiden sukupuolen ja lemmikkisuhteet (johtaja, lauman jäsen, oma, lemmikkikamu).
 
 Muistot-sivu kertoo jokaisen muiston nimen jälkeen, onko se "hyvä muisto" vai "huono muisto"; peli näyttää sen vihreällä tai punaisella taustalla.
 
-Kemia-sivu (Yöelämä) kertoo jokaisen piirteen otsikkoineen, mikä viehättää tai karkottaa. Lemmikin persoonallisuussivu kertoo jokaisen piirreparin niin kuin lemmikillä on: toisen kahdesta tai ei kumpaakaan ("ei ... eikä ..."). Peli ei anna näille pareille lukua.
+Mieltymykset ja inhokit -sivu (Yöelämä) kertoo jokaisen piirteen otsikkoineen, "Mieltymykset" tai "Inhokki". Lemmikin Kaikki lemmikistäni -sivu kertoo jokaisen piirreparin niin kuin lemmikillä on: toisen kahdesta tai ei kumpaakaan ("ei Touhukas eikä Laiska"). Peli ei anna näille pareille lukua.
 
-Pelin asetukset (ohjauspaneelin Asetukset-painike) luetaan samalla tavalla: jokainen valinta kertoo asetuksensa ("Varjot: Korkea"), ja liukusäätimet, kuten musiikin äänenvoimakkuus, muuttuvat nuolella vasemmalle ja nuolella oikealle ("Musiikki, liukusäädin, 35/100"). Radioaseman kappaleet ovat oma ryhmänsä; Enter kytkee kappaleen päälle tai pois.
+Pelin asetukset (ohjauspaneelin Asetukset-painike) luetaan samalla tavalla: jokainen valinta kertoo asetuksensa ("Varjostustaso: Korkea"), ja liukusäätimet, kuten musiikin äänenvoimakkuus, muuttuvat nuolella vasemmalle ja nuolella oikealle ("Musiikki, liukusäädin, 35/100"). Radioaseman kappaleet ovat oma ryhmänsä; Enter kytkee kappaleen päälle tai pois.
 
 Työsivu kertoo simin työajat; Enter niiden kohdalla lisää, milloin kimppakyyti tulee. Irtisanoutuaksesi soita puhelimella töihin. Jokainen taito kertoo tasonsa ja, kun seuraava ylennys vaatii enemmän, kuinka paljon: "Ruoanlaitto, 2/10, seuraava ylennys vaatii 4". Työsuorituspalkki kertoo, kuinka täynnä se on ("Työssäkäynti, 87 prosenttia"), ja perhetuttavat, montako simillä on ja montako lisää seuraava ylennys vaatii ("Perhetuttavat: 4, seuraava ylennys vaatii vielä 1").
 
@@ -163,7 +163,7 @@ Simologia-sivun Luonne kertoo jokaisen piirreparin arvoineen; Enter yhden kohdal
 |---|---|
 | Control+1–Control+9 | Valitse perheen ensimmäinen–yhdeksäs simi. |
 | Control+E | Valittu simi yhdellä rivillä: missä se on, mitä se tekee, kiireelliset tarpeet. Myös liika kylmä tai kuuma. |
-| Control+Vaihto+E | Miltä Sim näyttää: ikä, hiukset, iho, silmät, silmälasit, vartalo ja vaatteet, pelin sanoin. Tontin asioista kohdistettu Sim, muuten valittu; Luo simi -näkymässä luotava simi. Simin tiedot (Control+Nuoli ylös sen kohdalla) kertovat sen myös. |
+| Control+Vaihto+E | Miltä Sim näyttää: ikä, hiukset, iho, silmät, silmälasit, vartalo ja vaatteet, pelin sanoin. Tontin asioista kohdistettu Sim, muuten valittu; Luo sim -näkymässä luotava simi. Simin tiedot (Control+Nuoli ylös sen kohdalla) kertovat sen myös. |
 | Control+Vaihto+A | Mitä Simin keho tekee nyt, kuvattuna pelin toistamien animaatioiden perusteella: odotusliikkeet, reaktiot ja tavat tehdä asioita, jotka tekevät pelin viehätyksen. Tontin asioista kohdistettu Sim, muuten valittu. |
 | Control+T | Kertoo kellon jokaisen uuden tunnin ("kello on 14:00"), tai lopettaa. Hyödyllinen suurimmalla nopeudella. |
 | Control+Vaihto+F | Kamera seuraa valittua simiä tai on vapaa. |
@@ -175,7 +175,7 @@ Zoom ja kameran suunta sanotaan, kun ne muuttuvat (Z ja X zoomaavat), ja ohjausp
 ### Tontin esineet
 
 Kaikki tontilla on kahdessa ryhmässä: **esineet lajeittain** (simit, sitten ostotilan luokat:
-istuimet, tasot, kodinkoneet..., sitten muut esineet) ja **esineet huoneittain** (ensin valitun
+tuolit ja sängyt, pöydät, kodinkoneet..., sitten muut esineet) ja **esineet huoneittain** (ensin valitun
 simin huone, sitten muut, kukin kerroksineen). Usean ruudun huonekalut (sängyt, sohvat, pöydät)
 lasketaan kerran. Enter lajin tai huoneen kohdalla luettelee sen esineet, lähin ensin, muodossa
 "Jääkaappi, keittiö, 6 ruutua koillissuuntaan" valitusta simistä. Askelpalautin palaa lajeihin tai
@@ -184,7 +184,7 @@ huoneisiin. Huoneiden nimet ovat modin arvauksia sen perusteella, mitä niissä 
 Samannimiset huoneet kertovat, millä puolella tonttia ne ovat: "Kylpyhuone (itä)", "Kylpyhuone (länsi)".
 
 Sinun ei tarvitse siirtyä sinne Sarkaimella: Page-näppäimet selaavat esineitä mistä tahansa
-tontilla, elämä-, osto- ja rakennustilassa.
+tontilla, Pelaa-, osto- ja rakennustilassa.
 
 | Näppäin | Mitä se tekee |
 |---|---|
@@ -268,7 +268,7 @@ ensimmäistä edemmäs), sivu kääntyy.
 | Nuoli vasemmalle, nuoli oikealle | Luettelon edellinen tai seuraava sivu sen ensimmäisestä tuotteesta alkaen (lopussa "viimeinen sivu"); nuoli ylös ja nuoli alas kulkevat tuote kerrallaan. |
 | Askelpalautin | Takaisin alaluokasta (ruokapöydän tuolit) luokkiin. |
 
-Tilan luokat (istuimet, pinnat...) ja luokan alaluokat ovat oma ryhmänsä heti tilan työkalujen jälkeen; luettelo luettelee ensin tuotteensa. Askelpalautin palaa alaluokasta myös rakennustilassa.
+Tilan luokat (tuolit ja sängyt, pöydät...) ja luokan alaluokat ovat oma ryhmänsä heti tilan työkalujen jälkeen; luettelo luettelee ensin tuotteensa. Askelpalautin palaa alaluokasta myös rakennustilassa.
 
 ### Esineen sijoittaminen
 
@@ -295,7 +295,7 @@ Valitun simin huoneen paikat tulevat ensin, sitten lähimmät. Paikka kirjoitusp
 Usean ruudun esine kertoo, kuinka paljon lattiaa se vie ("vie 2 ruutua: 2 lännestä itään, 1
 pohjoisesta etelään"). Sen ensimmäinen rivi, jokainen käännös ja R kertovat myös, minkä sen osan kohdalla kohdistin on ja mihin loput ulottuvat ("kohdistin sen länsireunalla, se ulottuu 2 ruutua itäsuuntaan").
 
-Kun se ei mahdu, rivi kertoo syyn pelin omin sanoin ("Täytyy olla seinää vasten") tai mihin se törmää, ja päättyy siihen, mikä toimisi: suunta, jossa se mahtuu samaan ruutuun ("mahtuu käännettynä, suunta: etelä"), muuten lähin ruutu, johon se mahtuu ("lähin paikka johon mahtuu 1 ruutu pohjoissuuntaan, suunta: etelä"). Huoneen valo kerrotaan huoneen mukana, kuten tontin kartalla.
+Kun se ei mahdu, rivi kertoo syyn pelin omin sanoin ("Kohde tulee sijoittaa seinää vasten") tai mihin se törmää, ja päättyy siihen, mikä toimisi: suunta, jossa se mahtuu samaan ruutuun ("mahtuu käännettynä, suunta: etelä"), muuten lähin ruutu, johon se mahtuu ("lähin paikka johon mahtuu 1 ruutu pohjoissuuntaan, suunta: etelä"). Huoneen valo kerrotaan huoneen mukana, kuten tontin kartalla.
 
 Istuimen paikat alkavat sieltä, missä jotain käytetään istuen, kuten kirjoituspöydän tietokone, ja istuin käännetään sitä kohti: "länteen päin, käyttämään Tietokone istuen". Esineen sijoittamisen jälkeen modi kertoo, miten sitä käytetään: "käyttämään Tietokone istuen", "käytetään paikasta Toimistotuoli", "simit pääsevät sen luo" tai "mikään Sim ei pääse sen luo".
 
@@ -315,8 +315,7 @@ Työkalun painaminen vie sen tyyleihin, työkalun mukaan nimettyyn ryhmään; Ta
 ### Rakennuskohdistin
 
 Enter seinä-, aita-, perustus-, lattia- tai allastyylin kohdalla käynnistää rakennuskohdistimen
-valitun simin kohdalta. Seinät, aidat ja perustukset kulkevat kulmasta kulmaan; lattiat ja altaat
-peittävät ruutuja.
+valitun simin kohdalta. Seinät, aidat, perustukset ja altaat kulkevat kulmasta kulmaan; lattiat peittävät ruutuja.
 
 | Näppäin | Mitä se tekee |
 |---|---|
@@ -333,6 +332,8 @@ Kohdistin seuraa lattiaa itsestään, kuten sijoittaessa: perustuksilla olevasta
 
 Kun seinä on rakennettu, modi ilmoittaa, jos perheen simi jäi suljetuksi huoneeseen, jossa ei ole
 ovea; pelin Control+Z peruu seinän.
+
+Enter seinäpäällysteen kohdalla (**Seinäpäällysteet**) aloittaa saman kohdistimen ruuduittain. Enter tapetoi kaikki kohdistimen alla olevan huoneen seinät huoneen puolelta (ulkona ulkoseinät); Control+Enter poistaa tapetin. Hinta kerrotaan; pelin Control+Z peruu sen.
 
 ### Ovet, ikkunat, portaat ja katot
 
@@ -356,7 +357,7 @@ oleva simi tai esine, rinne, huoneen vaihtuminen, tontin reuna sekä sijoittaess
 | Näppäin | Mitä se tekee |
 |---|---|
 | Control+Vaihto+C | Pelin huijauskonsoli: sen syöte on tekstikenttä; Enter sen kohdalla antaa sille näppäimistön, kirjoita huijaus, Enter suorittaa sen, ja mitä se kirjoittaa, luetaan ääneen. |
-| Control+Vaihto+V | Korosta valittu säädin näytöllä näkevää auttajaa varten. Elä-tilassa, kun pelin ikkuna on edessä, kamera katsoo myös tontin kohdistettua asiaa ja hiiren osoitin menee sen päälle. |
+| Control+Vaihto+V | Korosta valittu säädin näytöllä näkevää auttajaa varten. Pelaa-tilassa, kun pelin ikkuna on edessä, kamera katsoo myös tontin kohdistettua asiaa ja hiiren osoitin menee sen päälle. |
 | Control+Vaihto+F12 | Kytkee modin pois päältä ja takaisin päälle. Kun se on pois päältä, peli toimii kuin modia ei olisi asennettu: mitään ei puhuta ja kaikki näppäimet menevät pelille. Pelin uudelleenkäynnistys kytkee sen taas päälle. |
 
 ## Pelin omat näppäimet
@@ -365,7 +366,7 @@ Nämä ovat pelin omia ja toimivat yhä:
 
 | Näppäin | Mitä se tekee |
 |---|---|
-| F1, F2, F3, F4, F5 | Elämä-, osto-, rakennus-, kamera- ja asetustila. |
+| F1, F2, F3, F4, F5 | Pelaa-tila, ostotila, rakennustila, Valokuvakansio ja Asetukset. |
 | P | Tauko. |
 | 1, 2, 3 | Normaali, nopea, nopein nopeus. |
 | Välilyönti, N | Valitse seuraava simi. |
@@ -395,5 +396,5 @@ Asetuksia muuttavat näppäimet tallentavat ne heti.
 
 ## Vielä tekemättä
 
-Tapetit, piirretyt katot ja maasto rakennustilassa; niiden toiveiden ja pelkojen nimeäminen, joista simit puhuvat; laajennusten omat näkymät (yliopisto, yöelämä, yritykset, vuodenajat, lomat,
+Piirretyt katot ja maasto rakennustilassa; niiden toiveiden ja pelkojen nimeäminen, joista simit puhuvat; laajennusten omat näkymät (yliopisto, yöelämä, yritykset, vuodenajat, lomat,
 kerrostalot, taikuus) luetaan toistaiseksi vain yleisellä navigoinnilla.

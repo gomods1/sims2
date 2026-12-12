@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "../game/addresses.h"
 #include "../game/game_strings.h"
 #include "../game/objects.h"
 #include "../game/simantics.h"
@@ -126,6 +127,12 @@ const Effect* FindEffect(int index) {
 // (STR# 130: 1 hunger, 3 energy, 5 comfort, 7 fun, 9 hygiene, 11 social, 13 bladder, 15 environment.)
 const int kNeedCells[] = {-1, 3, 13, 9, 15, 7, 5, 1, 11, 1};
 
+// The last part of a menu path ("Leer libro.../Misterio": "Misterio").
+std::string LastPart(const std::string& path) {
+    size_t slash = path.rfind('/');
+    return slash == std::string::npos ? path : path.substr(slash + 1);
+}
+
 // What a sheet's cell pictures, in the game's words; empty when the mod does not know it.
 // name: the sheet's texture name (SheetName).
 std::string IconName(const std::string& name, int cell) {
@@ -213,6 +220,43 @@ std::string IconName(const std::string& name, int cell) {
         int a = cell % 8;
         return cell >= 0 && cell < 16 && a < 2 ? util::CleanForSpeech(game::GameString("Live.package", 0x91, 39 + a)) : "";
     }
+    // Pets' thought sheet: cell 0 is a food bowl, the pet interest Food (Live.package STR# 0x8c 23).
+    if (name.find("thoughtpets01") != std::string::npos)
+        return cell == 0 ? util::CleanForSpeech(game::GameString("Live.package", kInterestNames, 23)) : "";
+    // Free Time's book genres, one sheet a genre: named as the bookcase's Read Book menu does (its
+    // TTAs 3, "Leer libro.../Misterio": the part after the last slash).
+    static const struct {
+        const char* word;
+        int entry;
+    } kGenres[] = {{"bookgenre-children", 20}, {"bookgenre-cooking", 14}, {"bookgenre-drama", 12},
+                   {"bookgenre-mystery", 10},  {"bookgenre-romance", 13}, {"bookgenre-scifi", 11}};
+    for (const auto& g : kGenres)
+        if (name.find(g.word) != std::string::npos)
+            return util::CleanForSpeech(LastPart(game::ObjectString(0x7f327bce, 3, g.entry, false, true)));
+    // Bon Voyage's destinations, one sheet each (a Sim telling of a trip): the vacation album's
+    // names (UIText.package STR# 0xa9: 97 Far East, 98 Island, 99 Mountain).
+    if (name.find("conversation-fareast") != std::string::npos) return util::CleanForSpeech(game::GameString("UIText.package", 0xa9, 97));
+    if (name.find("conversation-tropical") != std::string::npos) return util::CleanForSpeech(game::GameString("UIText.package", 0xa9, 98));
+    if (name.find("conversation-mountain") != std::string::npos) return util::CleanForSpeech(game::GameString("UIText.package", 0xa9, 99));
+    // Apartment Life's Tell a Story, one sheet a topic: its menu's names (the object's STR# 0x12e,
+    // "Contar una historia.../Arte").
+    static const struct {
+        const char* word;
+        int entry;
+    } kStories[] = {{"conversation-mechanics", 0}, {"conversation-arts", 1}, {"conversation-sports", 2},
+                    {"conversation-computers", 3}, {"conversation-economy", 4}};
+    for (const auto& t : kStories)
+        if (name.find(t.word) != std::string::npos)
+            return util::CleanForSpeech(LastPart(game::ObjectString(0x7fef2e7d, 0x12e, t.entry)));
+    // Apartment Life's complaints to the landlord: 0 a wrench (Request Repair), 1 a clothespin (a
+    // smell), 2 sound waves (noise); named by the complaint objects' own menus (TTAs 0x80).
+    if (name.find("conversation-thoughtbubbles") != std::string::npos) {
+        static const struct {
+            uint32_t group;
+            int entry;
+        } kComplaints[] = {{0x7f235427, 0}, {0x7fd47264, 1}, {0x7f23aaf6, 1}};
+        return cell >= 0 && cell < 3 ? util::CleanForSpeech(game::ObjectString(kComplaints[cell].group, 0x80, kComplaints[cell].entry, false, true)) : "";
+    }
     at = name.find("converstaion-");
     if (at != std::string::npos) {
         std::string word = name.substr(at + 13);
@@ -272,7 +316,41 @@ bool Speak(Kind kind, bool family, bool withFamily, bool routeFailure) {
     return false;
 }
 
+// The want or fear a Sim talks about: entry Temp 5 of that Sim's list in the want simulator. The
+// icon variable may hold the Sim's object id or its neighbor id (both tried).
+std::string WishName(const game::Balloon& b) {
+    int sim = 0;
+    std::string first, last;
+    if (game::SimName(b.iconValue, &first, &last)) {
+        sim = b.iconValue;
+    } else {
+        for (const game::LotObject& o : game::LotObjects()) {
+            int nid = 0;
+            if (o.person && game::PersonDatum(o.id, game::addr::person::kDataNeighborId, &nid) && nid == b.iconValue) sim = o.id;
+        }
+    }
+    std::vector<game::Wish> list;
+    if (!sim || !game::SimWishes(sim, b.wishFear, &list) || b.wishIndex < 0 || b.wishIndex >= (int)list.size()) {
+        LogVerbose("balloon: %s %d of Sim %d not found (%d listed)", b.wishFear ? "fear" : "want", b.wishIndex, b.iconValue,
+                   (int)list.size());
+        return "";
+    }
+    return list[b.wishIndex].name;
+}
+
 }  // namespace
+
+void LogSheetNames() {
+    static const char* kSheets[] = {"uieffects-headlines-thoughtpets01", "uieffects-headlines-bookgenre-children",
+                                    "uieffects-headlines-bookgenre-cooking", "uieffects-headlines-bookgenre-drama",
+                                    "uieffects-headlines-bookgenre-mystery", "uieffects-headlines-bookgenre-romance",
+                                    "uieffects-headlines-bookgenre-scifi", "uieffects-healines-conversation-fareast",
+                                    "uieffects-healines-conversation-tropical", "uieffects-healines-conversation-mountain",
+                                    "conversation-mechanics", "conversation-arts", "conversation-sports",
+                                    "conversation-computers", "conversation-economy", "conversation-thoughtbubbles"};
+    for (const char* sheet : kSheets)
+        for (int cell = 0; cell < 3; cell++) Log("sheet %s cell %d: \"%s\"", sheet, cell, IconName(sheet, cell).c_str());
+}
 
 void Tick() {
     game::Balloon got[32];
@@ -284,15 +362,18 @@ void Tick() {
         const game::Balloon& b = got[i];
         if (b.mode != 0 && b.mode != 0xf) continue;  // starts only: 2-4 stop effects, 1 and 3 refresh them
         LogVerbose("balloon: over %d, effect 0x%x, flags %04x, group %08x (sheets %08x, %08x), sheet %d, icon %d%s, "
-                   "thing %d, guid %08x",
+                   "thing %d, guid %08x%s",
                    b.objectId, b.effect, b.flags, b.group, b.sheetGroup, b.semiGroup, b.sheet, b.iconValue,
-                   b.iconObject ? " (a Sim)" : "", b.iconThing, b.iconGuid);
+                   b.iconObject ? " (a Sim)" : "", b.iconThing, b.iconGuid,
+                   b.iconWish ? (b.wishFear ? ", a fear" : ", a want") : "");
         const Effect* e = FindEffect(b.effect);
         if (!e) continue;
         std::string who, last;
         if (!game::SimName(b.objectId, &who, &last)) continue;  // over an object
         std::string icon, sheet = SheetName(b);
-        if (b.iconObject) {
+        if (b.iconWish) {
+            icon = WishName(b);
+        } else if (b.iconObject) {
             game::NeighborName(b.iconValue, &icon, nullptr);
         } else if (b.sheet >= 0) {
             icon = IconName(sheet, b.iconValue);

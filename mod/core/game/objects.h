@@ -82,6 +82,8 @@ bool NeighborName(int neighborId, std::string* first, std::string* last);
 // values of game/addresses.h looks (0 when unknown), its age stage and the outfit it wears.
 struct SimLooks {
     bool human = true;
+    int species = 0;     // person data 186: 0 human, 1 large dog, 2 small dog, 3 cat (SimPE's order,
+                         // Create a Pet's names in CAS STR# 0x97 0..2)
     int ageDays = 0;
     bool youngAdult = false;
     int gender = 0;      // 0 male, 1 female
@@ -170,6 +172,9 @@ int RoomOfType(float x, float y, int level, int type);
 // daylight), about 0 dark to 1 bright; false when unknown. LightThresholds: below dark the game
 // counts it dark, from lit fully lit (its tuning, 0.55 and 0.9 by default).
 bool LightAt(float x, float y, int level, float* light);
+// A light room's light (lighting manager slot 35): its lights' colours averaged; light room 0 is
+// the open air, whose value is the time of day's light.
+bool LightOfRoom(int lightRoom, float* light);
 void LightThresholds(float* dark, float* lit);
 
 // The game is paused (the Pause command's state); false also when no lot is loaded.

@@ -63,7 +63,7 @@ El primer grupo del barrio es **solares**: cada uno dice su nombre, su tipo, qui
 
 Para mudar una familia, elígela en el contenedor de familias (el panel de familias) y pulsa Intro sobre un solar: el juego pregunta si quieres mudarla y cuánto cuesta.
 
-Cuando varias familias viven en un mismo edificio de apartamentos, Intro sobre el edificio las lista, con sus miembros y sus fondos; Retroceso vuelve a los solares. Intro sobre una familia la juega: el mod elige su apartamento en el panel del juego y entra en el solar. Si no puede, el panel queda abierto: elige allí la familia y luego Entrar en el solar.
+Cuando varias familias viven en un mismo edificio de apartamentos, Intro sobre el edificio las lista, con sus miembros y sus fondos; Retroceso vuelve a los solares. Intro sobre una familia la juega: el mod elige su apartamento en el panel del juego y entra en el solar. Si no puede, el panel queda abierto: elige allí la familia y luego Entrar en solar.
 
 Para mudar fuera a una familia, pulsa el botón de mudanza del panel de familias y luego Intro sobre el solar de la familia, o sobre la familia en la lista de un edificio. El juego pide confirmación, y respondes tú.
 
@@ -76,20 +76,20 @@ Crear una familia, Crear un Sim y Crear una mascota son grupos como cualquier pa
   las razas de las mascotas, por su nombre). Cada miniatura se describe: una cabeza, por el color
   de su cabello, de sus ojos y de su piel («Cabello negro, Color de ojos: Castaño, Tono de piel:
   oscuro, 2 de 12»); los peinados, la ropa y el resto, primero por su estilo y su color aparte («trenzas
-  africanas, largo, Cabello pelirrojo», «grueso, color: negro», «camiseta, manga corta, color: gris»). Las palabras salen de los
+  africanas, largo, Cabello rojo», «grueso, color: negro», «camiseta, manga corta, color: gris»). Las palabras salen de los
   nombres que les da el propio juego, así que unas pocas tienen solo un color o nada.
   Las muestras de piel dicen su tono («Tono de piel: claro»). Las dos complexiones del paso 1 se llaman «Forma física: delgado» y «Forma física: corpulento». Un botón elegido se dice solo «seleccionado».
 - **La página del rostro**: cada parte (ceja, ojos, nariz, boca, mandíbula, todo el rostro) tiene un grupo de formas ya hechas, que se distinguen por su número, y un grupo de ajustes finos, cada uno con su nombre («ancho de la nariz», «ojos, más arriba o más abajo») y con su extremo izquierdo y su extremo derecho.
 - **Control+Mayúsculas+E** dice todas las elecciones hechas hasta ahora para el Sim o la mascota que se está creando. Después de cada elección, un momento más tarde, la parte elegida se dice entera, su color y su forma juntos (el color del cabello con el peinado, el color de ojos con la forma de los ojos).
-- **La página del cabello** tiene tres grupos separados: color del cabello (negro, castaño, rubio, pelirrojo, personalizado), peinados (la cuadrícula; cada peinado se describe y su color se dice al final) y atuendos (las pestañas de atuendo y el botón que fija el cabello de cada atuendo).
-- **Pasos**: al ir a otro paso de Crear un Sim, dice primero su nombre («Paso 3: Pelo y rostro»).
+- **La página del cabello** tiene tres grupos separados: color del cabello (negro, castaño, rubio, rojo, personalizado), peinados (la cuadrícula; cada peinado se describe y su color se dice al final) y atuendos (las pestañas de atuendo y el botón que fija el cabello de cada atuendo).
+- **Pasos**: al ir a otro paso de Crear un Sim, dice primero su nombre («Paso 3: Pelo y cara»).
 - **Cuadrículas**: Arriba y Abajo van miniatura por miniatura, Izquierda y Derecha pasan la página de la cuadrícula («página 2 de 5» y la primera miniatura de la página nueva). Tab hacia un grupo cae en lo que está elegido allí.
 - **Control+F** busca una opción mostrada con palabras: escribe un color o un estilo («rojo», «rizado»), las flechas recorren lo que coincide, Intro elige, Escape vuelve. Solo se busca en la página mostrada.
-- **Hecho** avisa una vez cuando el nombre está vacío o quedan puntos de personalidad; otra vez Intro termina de todos modos.
+- **Aceptar Sim** avisa una vez cuando el nombre está vacío o quedan puntos de personalidad; otra vez Intro termina de todos modos.
 - **Crear una mascota** funciona igual. El pelaje, los colores, las marcas, los accesorios para el pelo y los collares se describen por su nombre («pelaje desgreñado, atigrado», «corte de caniche, blanco»), las formas ya hechas por su tipo («orejas caídas, tipo sabueso») y cada ajuste por lo que hace («hocico más largo», «belfos colgantes»). Una marca dice dónde está («calcetín, delantera izquierda», «lomo, borde suave, tamaño grande»), un collar su motivo y su color («huesos, color: negro»), las orejas y las colas su forma («cola enroscada sobre el lomo»). En la página del pelaje las capas forman un grupo aparte: Intro sobre una capa la selecciona, luego las cuadrículas de colores y de marcas cambian esa capa, y la opacidad de la capa es un control deslizante (Izquierda y Derecha).
 - **Personalidad**: Izquierda y Derecha añaden o quitan un punto a cada par de rasgos («6 de 10, quedan 4 puntos»).
-- La aspiración, el signo del zodiaco y lo que le atrae son botones. Cada signo del zodiaco pone su descripción en el búfer de detalles, con los signos con los que se lleva bien y con los que no. Cada casilla dice si es de lo que le pone o de lo que le corta, y luego el rasgo que tiene, o "vacío".
-- **El árbol familiar** (Relaciones de familia): Intro sobre un Sim lo selecciona, Intro sobre otro Sim los une (el juego pregunta entonces qué relación tienen), Intro sobre el mismo Sim lo suelta.
+- La aspiración, el signo del zodiaco y las afinidades son botones. Cada signo del zodiaco pone su descripción en el búfer de detalles, con los signos con los que se lleva bien y con los que no. Cada casilla dice si es de «Me pone» o de «Me corta», y luego el rasgo que tiene, o "vacío".
+- **El árbol genealógico** (Relaciones de familia): Intro sobre un Sim lo selecciona, Intro sobre otro Sim los une (el juego pregunta entonces qué relación tienen), Intro sobre el mismo Sim lo suelta.
 
 ## El solar: el modo Vivir
 
@@ -105,15 +105,15 @@ El panel del Sim dice la aspiración del Sim («Aspiración: 24 por ciento»). C
 
 El medidor de aspiración dice también su color, el nivel de aspiración del juego: platino, oro, verde oscuro, verde claro, rojo, o "rojo, a punto de fallar" cuando el Sim está cerca de un fracaso de aspiración. Mayúsculas+Intro en un deseo o miedo del panel de deseos y miedos lo bloquea, como el clic derecho del juego (el juego muestra un candado): no se quita al cambiar de día hasta que se cumpla; Mayúsculas+Intro otra vez lo desbloquea. Un deseo bloqueado dice "bloqueado".
 
-El medidor de ánimo del panel de necesidades dice cómo se siente el Sim: bueno, neutral o malo, con lo lleno que está ("70 por ciento, bueno"). Intro sobre el medidor de aspiración pone en el búfer de detalles lo que el juego muestra al señalarlo: el nombre del nivel de aspiración del Sim, el deseo de toda la vida con su descripción y para qué sirve el medidor. Los detalles del medidor de aspiraciones vitales también empiezan por el deseo de toda la vida.
+El medidor de humor del panel de necesidades dice cómo se siente el Sim: bueno, neutral o malo, con lo lleno que está ("70 por ciento, bueno"). Intro sobre el medidor de aspiración pone en el búfer de detalles lo que el juego muestra al señalarlo: el nombre del nivel de aspiración del Sim, el deseo de toda la vida con su descripción y para qué sirve el medidor. Los detalles del medidor de aspiraciones vitales también empiezan por el deseo de toda la vida.
 
-Las recompensas de profesión dicen su profesión y si el Sim ya las desbloqueó ("Maniquí quirúrgico, profesión: Medicina, bloqueada"). Con la expansión de aficiones (FreeTime), el botón de recompensas por aspiraciones vitales abre los beneficios: cada uno dice su nombre y si está obtenido, elegido o bloqueado, con su descripción en el búfer de detalles; Intro lo elige o lo quita, y Aceptar compra lo elegido. La página del inventario lista lo que lleva el Sim ("Teléfono móvil, 2"); Intro lo saca para colocarlo en el solar, con las mismas teclas que al colocar en el modo Comprar. Cuando un Sim coge sobras de la nevera, cada plato del "Selecciona un plato" del juego dice qué lleva ("Bol para servir: Chili con carne").
+Las recompensas profesionales dicen su profesión y si el Sim ya las desbloqueó ("Maniquí quirúrgico, profesión: Medicina, bloqueada"). Con la expansión de aficiones (FreeTime), el botón Beneficios de aspiraciones vitales de las recompensas por aspiraciones abre los beneficios: cada uno dice su nombre y si está obtenido, elegido o bloqueado, con su descripción en el búfer de detalles; Intro lo elige o lo quita, y Aceptar compra lo elegido. La página del inventario lista lo que lleva el Sim ("Teléfono móvil, 2"); Intro lo saca para colocarlo en el solar, con las mismas teclas que al colocar en el modo Comprar. Cuando un Sim coge sobras de la nevera, cada plato del "Selecciona un plato" del juego dice qué lleva ("Bol para servir: Chili con carne").
 
 La página Relaciones dice de cada persona la relación diaria y la de toda la vida, y luego los iconos que muestra el juego: amigo, mejor amigo, amigos para siempre, encaprichado, amor, con pareja estable, comprometido, casado/a, enemigo, familia, la química, y con las mascotas su sexo y las relaciones de mascota (amo, manada, mío, mascota amiga).
 
 La página Recuerdos dice tras el nombre de cada recuerdo si es un "buen recuerdo" o un "mal recuerdo", lo que el juego muestra con un fondo verde o rojo.
 
-La página Química (Noctámbulos) dice cada rasgo con su encabezado, lo que le gusta o lo que no. La página de Petología de una mascota dice cada par de rasgos como lo tiene la mascota: uno de los dos, o ninguno ("ni Hiperactivo ni Perezoso"). El juego no da número a estos pares.
+La página Química (Noctámbulos) dice cada rasgo con su encabezado, «Me pone» o «Me corta». La página de Mascotología de una mascota dice cada par de rasgos como lo tiene la mascota: uno de los dos, o ninguno ("ni Híper ni Perezoso"). El juego no da número a estos pares.
 
 Las opciones del juego (el botón Opciones del panel de control) se leen igual: cada opción dice su valor («Sombras: Alto») y los controles deslizantes, como el volumen de la música, cambian con Izquierda y Derecha («Música, control deslizante, 35 de 100»). Las canciones de una emisora de radio son un grupo aparte; Intro activa o desactiva una canción.
 
@@ -138,7 +138,7 @@ El zoom y hacia dónde mira la cámara se dicen cuando cambian (Z y X acercan y 
 
 ### Los objetos del solar
 
-Todo lo que hay en el solar está en dos grupos: **objetos por tipo** (los Sims, luego las categorías del modo Comprar: asientos, superficies, electrodomésticos..., luego otros) y **objetos por habitación** (primero la habitación del Sim seleccionado, luego las demás, cada una con su piso). Los muebles de varias casillas (camas, sofás, mesas) cuentan una sola vez. Intro sobre un tipo o una habitación lista sus objetos, del más cercano al más lejano, como «Frigorífico, cocina, a 6 casillas al noreste» desde el Sim seleccionado. Retroceso vuelve a los tipos o las habitaciones. Los nombres de las habitaciones los deduce el mod de lo que hay en ellas.
+Todo lo que hay en el solar está en dos grupos: **objetos por tipo** (los Sims, luego las categorías del modo Comprar: comodidad, superficies, electrodomésticos..., luego otros) y **objetos por habitación** (primero la habitación del Sim seleccionado, luego las demás, cada una con su piso). Los muebles de varias casillas (camas, sofás, mesas) cuentan una sola vez. Intro sobre un tipo o una habitación lista sus objetos, del más cercano al más lejano, como «Frigorífico, cocina, a 6 casillas al noreste» desde el Sim seleccionado. Retroceso vuelve a los tipos o las habitaciones. Los nombres de las habitaciones los deduce el mod de lo que hay en ellas.
 
 Las habitaciones con el mismo nombre dicen en qué lado del solar están: «Baño (este)», «Baño (oeste)».
 
@@ -217,7 +217,7 @@ F2 abre el modo Comprar. Los productos del catálogo son botones: cada producto 
 | Izquierda, Derecha | La página anterior o siguiente del catálogo, desde su primer producto («última página» al final); Arriba y Abajo van producto a producto. |
 | Retroceso | Vuelve de una subcategoría (sillas de comedor) a las categorías. |
 
-Las categorías del modo (asientos, superficies...) y las subcategorías de una categoría son un grupo propio, justo después de las herramientas del modo; el catálogo nombra primero sus productos. Retroceso vuelve de una subcategoría también en el modo Construir.
+Las categorías del modo (comodidad, superficies...) y las subcategorías de una categoría son un grupo propio, justo después de las herramientas del modo; el catálogo nombra primero sus productos. Retroceso vuelve de una subcategoría también en el modo Construir.
 
 ### Colocar un objeto
 
@@ -260,7 +260,7 @@ Pulsar una herramienta te lleva a sus estilos, en un grupo con el nombre de la h
 
 ### El cursor de construcción
 
-Intro sobre un estilo de pared, valla, cimientos, suelo o piscina inicia el cursor de construcción en el Sim seleccionado. Las paredes, vallas y cimientos van de esquina a esquina; los suelos y las piscinas cubren casillas.
+Intro sobre un estilo de pared, valla, cimientos, suelo o piscina inicia el cursor de construcción en el Sim seleccionado. Las paredes, vallas, cimientos y piscinas van de esquina a esquina; los suelos cubren casillas.
 
 | Tecla | Qué hace |
 |---|---|
@@ -276,6 +276,8 @@ Intro sobre un estilo de pared, valla, cimientos, suelo o piscina inicia el curs
 El cursor sigue el suelo por sí solo, como al colocar: de una casa sobre cimientos baja al jardín y vuelve a subir a los cimientos; el nivel se dice cuando cambia.
 
 Después de construir una pared, se avisa si un Sim de la familia ha quedado encerrado en una habitación sin puerta; el Control+Z del juego deshace la pared.
+
+Intro sobre un recubrimiento (**Recubrimientos de pared**) abre el mismo cursor, por casillas. Intro empapela todas las paredes de la habitación del cursor, por el lado de la habitación (en el exterior, las paredes de fuera); Control+Intro les quita el papel. Se dice el coste; el Control+Z del juego lo deshace.
 
 ### Puertas, ventanas, escaleras y tejados
 
@@ -329,4 +331,4 @@ Los ajustes del mod están en `Sims2Access\Sims2Access.ini` en la carpeta del ju
 
 ## Aún sin hacer
 
-El papel pintado, los tejados dibujados a mano y el terreno en el modo Construir; nombrar los deseos y miedos de los que hablan los Sims; las pantallas propias de las expansiones (universidad, vida nocturna, negocios, estaciones, vacaciones, apartamentos, magia) por ahora solo las lee la navegación genérica.
+Los tejados dibujados a mano y el terreno en el modo Construir; nombrar los deseos y miedos de los que hablan los Sims; las pantallas propias de las expansiones (universidad, vida nocturna, negocios, estaciones, vacaciones, apartamentos, magia) por ahora solo las lee la navegación genérica.

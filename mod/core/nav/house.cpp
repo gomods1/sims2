@@ -110,7 +110,12 @@ void SayOverview() {
         speech::Say(S(Str::NotOnLot));
         return;
     }
+    // Objects off the lot (x < 0) are left out, as the lists leave them: a sold fridge stays in
+    // the game's objects for its undo, and the overview found no fridge missing (2026-12-12).
     std::vector<game::LotObject> objects = game::LotObjects();
+    objects.erase(std::remove_if(objects.begin(), objects.end(),
+                                 [](const game::LotObject& o) { return o.x < 0 || o.y < 0; }),
+                  objects.end());
 
     // The indoor rooms, by the floor they are said on: a room (RoomAt) in a light room of its own
     // (light room 0 is the open air: the yards a fence closes off read 0, read live 2026-12-12);

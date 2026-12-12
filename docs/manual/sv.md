@@ -61,11 +61,11 @@ Allt får inte plats på en talad rad. Modden har två buffertar som du kan läs
 
 Grannskapets första grupp är **tomter**: varje tomt säger sitt namn, sin sort, vem som bor där (lägenheter med sina hyresgäster) och sin storlek ("40 gånger 30 rutor"). Enter på en tomt öppnar spelets tomtpanel.
 
-För att flytta in en familj väljer du familjen i familjekorgen (familjepanelen) och trycker sedan Enter på en tomt: spelet frågar om de ska flytta in och vad det kostar.
+För att flytta in en familj väljer du familjen i familjekorgen (panelen Familjer) och trycker sedan Enter på en tomt: spelet frågar om de ska flytta in och vad det kostar.
 
-När flera familjer bor i samma lägenhetshus listar Enter på huset dem, med medlemmar och pengar; Backspace går tillbaka till tomterna. Enter på en familj spelar den: modden väljer dess lägenhet i spelets panel och går in på tomten. Om det inte går förblir panelen öppen: välj familjen där och sedan Gå in på tomten.
+När flera familjer bor i samma lägenhetshus listar Enter på huset dem, med medlemmar och pengar; Backspace går tillbaka till tomterna. Enter på en familj spelar den: modden väljer dess lägenhet i spelets panel och går in på tomten. Om det inte går förblir panelen öppen: välj familjen där och sedan Öppna tomt.
 
-För att flytta ut en familj, tryck på flyttknappen i familjepanelen, sedan Enter på familjens tomt eller på familjen i en byggnads lista. Spelet ber om bekräftelse, och du svarar.
+För att flytta ut en familj, tryck på flyttknappen i panelen Familjer, sedan Enter på familjens tomt eller på familjen i en byggnads lista. Spelet ber om bekräftelse, och du svarar.
 
 ## Skapa en familj och simmar
 
@@ -74,21 +74,21 @@ Skapa en familj, Skapa en sim och Skapa ett husdjur är grupper som vilken skär
 - Skriv familjenamnet och varje sims namn i deras textfält.
 - Ålder, kön, hy, kropp och rutnäten med huvuden, frisyrer, kläder, smink och tillbehör ("3 av 6";
   husdjursraser med namn). Varje miniatyr beskrivs: ett huvud genom färgen på hår, ögon och hy
-  ("Svart hår, Ögonfärg: Brun, Hudton: mörk, 2 av 12"), frisyrer, kläder och resten genom stil
+  ("Svart hår, Ögonfärg: Brunt, Hudfärg: mörk, 2 av 12"), frisyrer, kläder och resten genom stil
   först och färgen för sig ("cornrows, långt, Rött hår", "tjock, färg: svart", "t-shirt, korta ärmar, färg: grå"). Orden kommer från
   spelets egna namn på dem, så några få har bara en färg eller ingenting.
-  Hudproverna säger sin ton ("Hudton: ljus"). De två kroppsformerna i steg 1 heter "Kroppstyp: smal" och "Kroppstyp: kraftig". En vald knapp sägs bara "vald".
+  Hudproverna säger sin ton ("Hudfärg: ljus"). De två kroppsformerna i steg 1 heter "Kroppstyp: smal" och "Kroppstyp: kraftig". En vald knapp sägs bara "vald".
 - **Ansiktssidan**: varje del (ögonbryn, ögon, näsa, mun, käke, hela ansiktet) har en grupp färdiga former, som skiljs åt med sitt nummer, och en grupp finjusteringar, var och en med ett namn ("näsbredd", "ögon, högre eller lägre") och med sin vänstra och högra ände.
 - **Ctrl+Skift+E** säger alla val som gjorts hittills för den sim eller det husdjur som skapas. Efter varje val sägs den valda delen en stund senare hel, med färg och form tillsammans (hårfärgen med frisyren, ögonfärgen med ögonens form).
-- **Hårsidan** har tre separata grupper: hårfärg (svart, brun, blond, röd, egen), frisyrer (rutnätet; varje frisyr beskrivs och dess färg sägs sist) och outfits (outfitflikarna och knappen som ställer in håret för varje outfit).
-- **Steg**: att gå till ett annat steg i Skapa en sim säger först dess namn ("Steg 3: Hår och ansikte").
+- **Hårsidan** har tre separata grupper: hårfärg (svart, brun, blond, röd, anpassad), frisyrer (rutnätet; varje frisyr beskrivs och dess färg sägs sist) och outfits (outfitflikarna och knappen som ställer in håret för varje outfit).
+- **Steg**: att gå till ett annat steg i Skapa en sim säger först dess namn ("Steg 3: Hår & ansikte").
 - **Rutnät**: Upp och Ned går miniatyr för miniatyr, Pil vänster och Pil höger bläddrar rutnätets sida ("sida 2 av 5" och den första miniatyren på den nya sidan). Tabb in i en grupp landar på det som är valt där.
 - **Ctrl+F** hittar ett val som visas med ord: skriv en färg eller en stil ("röd", "lockigt"), pilarna går genom träffarna, Enter väljer, Escape går tillbaka. Bara sidan som visas söks igenom.
-- **Klar** varnar en gång när förnamnet är tomt eller personlighetspoäng återstår; Enter igen avslutar ändå.
+- **Godkänn sim** varnar en gång när förnamnet är tomt eller personlighetspoäng återstår; Enter igen avslutar ändå.
 - **Skapa ett husdjur** fungerar likadant. Päls, färger, teckningar, pälstillbehör och halsband beskrivs efter sina namn ("burrig päls, tigrerad", "pudelklippning, vit"), de färdiga formerna efter sin typ ("hängöron, spårhundstyp") och varje justering efter vad den gör ("längre nos", "hängande läppar"). En teckning säger var den sitter ("socka, fram vänster", "rygg, mjuk kant, stor storlek"), ett halsband sitt mönster och sin färg ("botten, färg: svart"), öronen och svansarna sin form ("svans ringlad över ryggen"). På pälssidan utgör lagren en egen grupp: Enter på ett lager väljer det, sedan ändrar färg- och teckningsrutnäten det lagret, och lagrets opacitet är ett skjutreglage (Pil vänster och Pil höger).
 - **Personlighet**: Pil vänster och Pil höger lägger till eller tar bort ett poäng från varje par av egenskaper ("6 av 10, 4 poäng kvar").
-- Ambition, stjärntecken och preferenser är knappar. Varje stjärntecken lägger sin beskrivning i detaljbufferten, med de tecken det kommer överens med och de det inte kommer överens med. Varje ruta säger om den är en preferens eller det som stöter bort, sedan egenskapen i den, eller "tomt".
-- **Släktträdet** (Familjerelationer): Enter på en sim plockar upp den, Enter på en annan sim förenar dem (spelet frågar sedan hur de är släkt), Enter på samma sim lägger ner den igen.
+- Ambition, stjärntecken och preferenser är knappar. Varje stjärntecken lägger sin beskrivning i detaljbufferten, med de tecken det kommer överens med och de det inte kommer överens med. Varje ruta säger om den hör till "Tändande" eller "Avtändande", sedan egenskapen i den, eller "tomt".
+- **Familjeträdet** (Familjerelationer): Enter på en sim plockar upp den, Enter på en annan sim förenar dem (spelet frågar sedan hur de är släkt), Enter på samma sim lägger ner den igen.
 
 ## Tomten: Boendeläge
 
@@ -100,25 +100,25 @@ På en tomt är skärmen en ring av grupper som vilken annan som helst. Tabb gå
 4. Spelets paneler: kontrollpanelen, Sim-panelen (behov, relationer, jobb, färdigheter, personlighet, intressen...), familjen, önskningar och rädslor, och varje panel du öppnar.
 5. **modhjälp**.
 
-Sim-panelen säger simmens ambition ("Ambition: 24 procent"). Med universitetsexpansionen (University) säger inflytelsemätaren namnet som spelet ger simmens inflytande och hur full den är ("Inflytelsemätaren: Övertygande övertalare, 40 procent"); med hobbyexpansionen (FreeTime) säger livsmålsmätaren sin nivå och hur full den är. Enter på någon av dem lägger spelets beskrivning i detaljbufferten. Ambitionsknappen nämner också den sekundära ambitionen (FreeTime); dess önskningar och rädslor finns i samma listor som den förstas. Belöningspanelen (Belöningar, sedan Ambitionsbelöningar) säger ambitionspoängen du kan spendera, och varje belöning sitt namn, sitt pris i ambitionspoäng och om simmen har råd ("har inte råd"); beskrivningen finns i detaljbufferten.
+Sim-panelen säger simmens ambition ("Ambition: 24 procent"). Med universitetsexpansionen (University) säger inflytelsemätaren namnet som spelet ger simmens inflytande och hur full den är ("Inflytelsemätaren: Övertygande övertalare, 40 procent"); med hobbyexpansionen (FreeTime) säger den livslånga ambitionsmätaren sin nivå och hur full den är. Enter på någon av dem lägger spelets beskrivning i detaljbufferten. Ambitionsknappen nämner också den sekundära ambitionen (FreeTime); dess önskningar och rädslor finns i samma listor som den förstas. Belöningspanelen (Belöningar, sedan Ambitionsbelöningar) säger ambitionspoängen du kan spendera, och varje belöning sitt namn, sitt pris i ambitionspoäng och om simmen har råd ("har inte råd"); beskrivningen finns i detaljbufferten.
 
 Ambitionsmätaren säger också sin färg, spelets ambitionsnivå: platina, guld, mörkgrön, ljusgrön, röd, eller "röd, nära att misslyckas" när simmen är nära ett ambitionsmisslyckande. Skift+Enter på en önskan eller rädsla i panelen för önskningar och rädslor låser den, som spelets högerklick (spelet visar ett hänglås): den stannar när dagen byts tills den uppfylls; Skift+Enter igen låser upp den. En låst önskan säger "låst".
 
-Humörmätaren i behovspanelen säger hur simmen mår: bra, neutralt eller dåligt, med hur full den är ("70 procent, bra"). Enter på ambitionsmätaren lägger i detaljbufferten det spelet visar när man pekar på den: namnet på simmens ambitionsnivå, livsönskan med sin beskrivning och vad mätaren är till för. Detaljerna för livsambitionsmätaren börjar också med livsönskan.
+Humörmätaren i behovspanelen säger hur simmen mår: bra, neutralt eller dåligt, med hur full den är ("70 procent, bra"). Enter på ambitionsmätaren lägger i detaljbufferten det spelet visar när man pekar på den: namnet på simmens ambitionsnivå, livsönskan med sin beskrivning och vad mätaren är till för. Detaljerna för den livslånga ambitionsmätaren börjar också med livsönskan.
 
-Karriärbelöningar säger sin karriär och om simmen har låst upp dem ("Kirurgdocka, karriär: Medicin, låst"). Med hobbyexpansionen (FreeTime) öppnar knappen för livsmålsförmåner förmånerna: var och en säger sitt namn och om den är ägd, vald eller låst, med beskrivningen i detaljbufferten; Enter väljer den eller tar bort den, och Acceptera köper det valda. Inventariesidan listar vad simmen bär på ("Mobiltelefon, 2"); Enter tar fram det för att placera det på tomten, med samma tangenter som vid placering i köpläget. När en sim tar rester ur kylskåpet säger varje rätt i spelets "Välj en tallrik" vad som finns på den ("Serveringsskål: Chili con carne").
+Karriärsbelöningar säger sin karriär och om simmen har låst upp dem ("Kirurgdocka, karriär: Medicin, låst"). Med hobbyexpansionen (FreeTime) öppnar knappen Livslånga ambitionsbonusar förmånerna: var och en säger sitt namn och om den är ägd, vald eller låst, med beskrivningen i detaljbufferten; Enter väljer den eller tar bort den, och Acceptera köper det valda. Sidan Katalog listar vad simmen bär på ("Mobiltelefon, 2"); Enter tar fram det för att placera det på tomten, med samma tangenter som vid placering i köpläget. När en sim tar rester ur kylskåpet säger varje rätt i spelets "Välj en rätt" vad som finns på den ("Serveringsskål: Chili con carne").
 
 Sidan Relationer säger för varje person den dagliga och den livslånga relationen och sedan ikonerna som spelet visar: vän, bästa vän, bästisar för evigt, förälskelse, kärlek, kilar stadigt, förlovad, gift, ovän, familj, personkemin, och för husdjur deras kön och husdjursrelationerna (herre, flock, min, djurkompis).
 
 Sidan Minnen säger efter varje minnes namn om det är ett "gott minne" eller ett "dåligt minne", vilket spelet visar med en grön eller röd bakgrund.
 
-Sidan Kemi (Nattliv) säger varje egenskap med sin rubrik, vad som tänder eller stöter bort. Ett husdjurs personlighetssida säger varje par egenskaper som djuret har det: en av de två eller ingen av dem ("varken ... eller ..."). Spelet ger inte dessa par något tal.
+Sidan Personkemi (Nattliv) säger varje egenskap med sin rubrik, "Tändande" eller "Avtändande". Ett husdjurs sida Djurologi säger varje par egenskaper som djuret har det: en av de två eller ingen av dem ("varken Hyper eller Lat"). Spelet ger inte dessa par något tal.
 
 Spelets alternativ (knappen Alternativ på kontrollpanelen) läses på samma sätt: varje val säger sin inställning ("Skuggor: Hög") och skjutreglagen, som musikens volym, ändras med Pil vänster och Pil höger ("Musik, skjutreglage, 35 av 100"). En radiostations låtar är en egen grupp; Enter slår på eller av en låt.
 
-Jobbsidan säger simmens arbetstider; Enter på dem lägger till när samåkningen kommer. För att säga upp ett jobb, ring till jobbet på telefonen. Varje färdighet säger sin nivå och, när nästa befordran kräver mer, hur mycket: "Matlagning, 2 av 10, nästa befordran kräver 4". Prestationsstapeln säger hur full den är ("Prestation, 87 procent"), och familjevännerna hur många simmen har och hur många till som behövs för nästa befordran ("Familjevänner: 4, 1 till behövs för nästa befordran").
+Jobbsidan säger simmens arbetstider; Enter på dem lägger till när samåkningen kommer. För att säga upp ett jobb, ring till jobbet på telefonen. Varje färdighet säger sin nivå och, när nästa befordran kräver mer, hur mycket: "Matlagning, 2 av 10, nästa befordran kräver 4". Prestationsstapeln säger hur full den är ("Arbetsprestation, 87 procent"), och familjevännerna hur många simmen har och hur många till som behövs för nästa befordran ("Familjevänner: 4, 1 till behövs för nästa befordran").
 
-Personligheten på sidan Simologi säger varje par av egenskaper med sitt värde; Enter på ett par säger beskrivningen av varje egenskap, den vänstra först. Rykte (Lägenhetsliv) säger simmens rykte med spelets ord ("Rykte: Respekterad invånare"), och Enter förklarar det. Enter på Sim-biografi läser simmens biografi.
+Personligheten på sidan Simologi säger varje par av egenskaper med sitt värde; Enter på ett par säger beskrivningen av varje egenskap, den vänstra först. Rykte (Lägenhetsliv) säger simmens rykte med spelets ord ("Rykte: Hedervärd hyresgäst"), och Enter förklarar det. Enter på Simbiografi läser simmens biografi.
 
 ### Välja simmar och kameran
 
@@ -137,7 +137,7 @@ Zoomen och kamerans riktning sägs när de ändras (Z och X zoomar), och kontrol
 
 ### Tomtens föremål
 
-Allt på tomten finns i två grupper: **föremål efter sort** (simmar, sedan köplägets kategorier: sittmöbler, ytor, apparater..., sedan övrigt) och **föremål efter rum** (den valda simmens rum först, sedan de andra, vart och ett med sin våning). Möbler över flera rutor (sängar, soffor, bord) räknas en gång. Enter på en sort eller ett rum listar dess föremål, de närmaste först, som "Kylskåp, kök, 6 rutor åt nordost" från den valda simmen. Backspace går tillbaka till sorterna eller rummen. Rummens namn är moddens gissning utifrån vad som finns i dem.
+Allt på tomten finns i två grupper: **föremål efter sort** (simmar, sedan köplägets kategorier: komfort, ytor, apparater..., sedan övrigt) och **föremål efter rum** (den valda simmens rum först, sedan de andra, vart och ett med sin våning). Möbler över flera rutor (sängar, soffor, bord) räknas en gång. Enter på en sort eller ett rum listar dess föremål, de närmaste först, som "Kylskåp, kök, 6 rutor åt nordost" från den valda simmen. Backspace går tillbaka till sorterna eller rummen. Rummens namn är moddens gissning utifrån vad som finns i dem.
 
 Rum med samma namn säger vilken sida av tomten de ligger på: "Badrum (öster)", "Badrum (väster)".
 
@@ -216,7 +216,7 @@ F2 öppnar köpläget. Katalogens produkter är knappar: varje produkt säger si
 | Pil vänster, Pil höger | Katalogens föregående eller nästa sida, från dess första produkt ("sista sidan" i slutet); Pil upp och Pil ned går produkt för produkt. |
 | Backspace | Tillbaka från en underkategori (matstolar) till kategorierna. |
 
-Lägets kategorier (sittplatser, ytor...) och en kategoris underkategorier är en egen grupp, direkt efter lägets verktyg; katalogen räknar upp sina produkter först. Backspace går tillbaka från en underkategori i byggläget också.
+Lägets kategorier (komfort, ytor...) och en kategoris underkategorier är en egen grupp, direkt efter lägets verktyg; katalogen räknar upp sina produkter först. Backspace går tillbaka från en underkategori i byggläget också.
 
 ### Placera ett föremål
 
@@ -259,7 +259,7 @@ Att trycka på ett verktyg leder till dess stilar, i en grupp med verktygets nam
 
 ### Byggmarkören
 
-Enter på en stil för väggar, staket, underlag, golv eller pooler startar byggmarkören vid den valda simmen. Väggar, staket och underlag går från hörn till hörn; golv och pooler täcker rutor.
+Enter på en stil för väggar, staket, underlag, golv eller pooler startar byggmarkören vid den valda simmen. Väggar, staket, underlag och pooler går från hörn till hörn; golv täcker rutor.
 
 | Tangent | Vad den gör |
 |---|---|
@@ -276,6 +276,8 @@ Markören följer golvet av sig själv, som när du placerar: ut ur ett hus på 
 
 När en vägg har byggts meddelas det om en sim i familjen är instängd i ett rum utan dörr; spelets Ctrl+Z ångrar väggen.
 
+Enter på en väggbeklädnad (**Väggbeklädnader**) startar samma markör, ruta för ruta. Enter tapetserar alla väggar i rummet under markören, på rummets sida (utomhus ytterväggarna); Ctrl+Enter tar bort tapeten igen. Kostnaden sägs; spelets Ctrl+Z ångrar det.
+
 ### Dörrar, fönster, trappor och tak
 
 Dörrar, fönster och trappor placeras som möbler, från platserna där de får plats: en dörrs plats säger vilken vägg den sitter i och vilket rum den leder till. Tak: knapparna för automatiska tak på taksidan.
@@ -291,7 +293,7 @@ Byggmarkören, pilarna vid placering och tomtens karta spelar ett kort ljud vid 
 | Tangent | Vad den gör |
 |---|---|
 | Ctrl+Skift+C | Spelets fuskkonsol: dess inmatning är ett textfält; Enter på det ger det tangentbordet, skriv fusket, Enter kör det, och det den skriver läses upp. |
-| Ctrl+Skift+V | Lyser upp den valda kontrollen på skärmen, för en seende hjälpare. I leva-läget, med spelets fönster främst, tittar kameran också på den sak på tomten som har fokus och muspekaren går till den. |
+| Ctrl+Skift+V | Lyser upp den valda kontrollen på skärmen, för en seende hjälpare. I boendeläget, med spelets fönster främst, tittar kameran också på den sak på tomten som har fokus och muspekaren går till den. |
 | Ctrl+Skift+F12 | Stänger av modden och slår på den igen. Avstängd körs spelet som om modden inte var installerad: ingenting läses upp och alla tangenter går till spelet. När spelet startas om är den påslagen igen. |
 
 ## Spelets egna tangenter
@@ -300,7 +302,7 @@ Dessa hör till spelet och fungerar fortfarande:
 
 | Tangent | Vad den gör |
 |---|---|
-| F1, F2, F3, F4, F5 | Boende-, köp-, bygg-, kamera- och alternativläge. |
+| F1, F2, F3, F4, F5 | Boendeläget, köpläget, byggläget, Fotoalbum och Alternativ. |
 | P | Paus. |
 | 1, 2, 3 | Normal, snabb, snabbaste hastighet. |
 | Mellanslag, N | Väljer nästa sim. |
@@ -328,4 +330,4 @@ Moddens inställningar finns i `Sims2Access\Sims2Access.ini` i spelets mapp, avs
 
 ## Inte klart än
 
-Tapeter, ritade tak och terräng i byggläge; att namnge de önskningar och rädslor simmar pratar om; expansionernas egna skärmar (universitet, nattliv, företag, årstider, semester, lägenheter, magi) läses än så länge bara av den allmänna navigeringen.
+Ritade tak och terräng i byggläge; att namnge de önskningar och rädslor simmar pratar om; expansionernas egna skärmar (universitet, nattliv, företag, årstider, semester, lägenheter, magi) läses än så länge bara av den allmänna navigeringen.

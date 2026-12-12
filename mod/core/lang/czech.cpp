@@ -1431,6 +1431,16 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "nic nechybí, nic není zablokované"},
     {Str::HouseToCheck, "%d věcí ke kontrole: Ctrl+šipka nahoru je přečte"},
     {Str::HouseToCheckOne, "1 věc ke kontrole: Ctrl+šipka nahoru ji přečte"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Enter vytapetuje všechny stěny místnosti %s"},
+    {Str::PaperNoWalls, "tato místnost nemá žádné stěny k tapetování"},
+    {Str::PaperDone, "místnost vytapetována, stran stěn: %d"},
+    {Str::PaperStripped, "tapeta sundána, stran stěn: %d"},
+    {Str::PaperNoStart, "tapeta jde na celé místnosti: začátek není potřeba"},
+    {Str::KeysPaperCursor,
+     "Tapety: šipky posouvají kurzor o jedno pole, se Shiftem o pět; každé pole řekne svou místnost. Enter "
+     "vytapetuje všechny stěny místnosti pod kurzorem, zevnitř té místnosti; venku vnější stěny. Ctrl+Enter "
+     "sundá tapetu ze stěn místnosti. R řekne vše, Home zpět k vybranému Simovi, Escape ukončí kurzor."},
     {Str::FwJawNarrow, "úzká"},
 };
 

@@ -82,14 +82,14 @@ Um eine Familie ausziehen zu lassen, drücke in der Familienleiste die Schaltfl�
 - **Die Gesichtsseite**: Jeder Teil (Braue, Augen, Nase, Mund, Kiefer, das ganze Gesicht) hat eine Gruppe fertiger Formen, die man an ihrer Nummer unterscheidet, und eine Gruppe feiner Anpassungen, jede mit Namen („Nasenbreite“, „Augen, höher oder tiefer“) und mit ihrem linken und rechten Ende.
 - **Strg+Umschalt+E** sagt alle bisher getroffenen Entscheidungen für den Sim oder das Haustier, das gerade erstellt wird. Nach jeder Wahl wird kurz darauf der gewählte Teil ganz gesagt, seine Farbe und Form zusammen (die Haarfarbe mit der Frisur, die Augenfarbe mit der Form der Augen).
 - **Die Haarseite** hat drei getrennte Gruppen: Haarfarbe (schwarz, braun, blond, rot, benutzerdefiniert), Frisuren (das Raster; jede Frisur wird beschrieben, ihre Farbe am Ende gesagt) und Outfits (die Outfit-Reiter und die Schaltfläche, die das Haar für jedes Outfit festlegt).
-- **Schritte**: Beim Wechsel zu einem anderen Schritt von „Einen Sim erstellen“ wird zuerst sein Name gesagt („Schritt 3: Haare & Gesicht“).
+- **Schritte**: Beim Wechsel zu einem anderen Schritt von „Einen Sim erstellen“ wird zuerst sein Name gesagt („Schritt 3: Haar & Gesicht“).
 - **Raster**: Auf und Ab gehen Vorschaubild für Vorschaubild, Pfeil nach links und Pfeil nach rechts blättern die Seite des Rasters um („Seite 2 von 5“ und das erste Vorschaubild der neuen Seite). Mit Tab in eine Gruppe landet man auf dem, was dort gewählt ist.
 - **Strg+F** findet eine Auswahl, die mit Worten angezeigt wird: Tippe eine Farbe oder einen Stil („rot“, „lockig“), Auf und Ab gehen durch die Treffer, die Eingabetaste wählt, Escape führt zurück. Es wird nur die angezeigte Seite durchsucht.
-- **Fertig** warnt einmal, wenn der Vorname leer ist oder Persönlichkeitspunkte übrig sind; nochmals die Eingabetaste beendet trotzdem.
+- **Sim annehmen** warnt einmal, wenn der Vorname leer ist oder Persönlichkeitspunkte übrig sind; nochmals die Eingabetaste beendet trotzdem.
 - **Haustier erstellen** funktioniert genauso. Fell, Farben, Zeichnungen, Fellschmuck und Halsbänder werden nach ihren Namen beschrieben („Zotteliges Fell, getigert“, „Pudelschnitt, weiß“), die fertigen Formen nach ihrem Typ („Schlappohren, Laufhundtyp“) und jede Anpassung danach, was sie bewirkt („längere Schnauze“, „hängende Lefzen“). Eine Zeichnung sagt, wo sie liegt („Socke, vorne links“, „Rücken, weicher Rand, große Größe“), ein Halsband sein Muster und seine Farbe („Knochen, Farbe: schwarz“), Ohren und Schwänze ihre Form („über den Rücken geringelter Schwanz“). Auf der Fellseite bilden die Ebenen eine eigene Gruppe: Eingabe auf einer Ebene wählt sie aus, dann ändern die Farb- und Zeichnungsraster diese Ebene, und die Deckkraft der Ebene ist ein Schieberegler (Pfeil nach links und Pfeil nach rechts).
 - **Persönlichkeit**: Pfeil nach links und Pfeil nach rechts geben jedem Merkmalspaar einen Punkt oder nehmen ihn weg („6 von 10, 4 Punkte übrig“).
-- Laufbahn, Sternzeichen und Antörner sind Schalter. Jedes Sternzeichen legt seine Beschreibung in den Details-Puffer, mit den Zeichen, mit denen es sich versteht, und denen, mit denen nicht. Jedes Feld sagt, ob es ein Antörner oder der Abtörner ist, dann die Eigenschaft darin oder „leer“.
-- **Der Stammbaum** (Familienbeziehungen): Eingabe auf einem Sim nimmt ihn auf, Eingabe auf einem anderen Sim verbindet sie (das Spiel fragt dann, wie sie verwandt sind), Eingabe auf demselben Sim legt ihn wieder ab.
+- Laufbahn, Sternzeichen und Antörner sind Schalter. Jedes Sternzeichen legt seine Beschreibung in den Details-Puffer, mit den Zeichen, mit denen es sich versteht, und denen, mit denen nicht. Jedes Feld sagt zuerst seine Überschrift, „Meine Antörner“ oder „Meine Abtörner“, dann die Eigenschaft darin oder „leer“.
+- **Der Familienstammbaum** (Familienbeziehungen): Eingabe auf einem Sim nimmt ihn auf, Eingabe auf einem anderen Sim verbindet sie (das Spiel fragt dann, wie sie verwandt sind), Eingabe auf demselben Sim legt ihn wieder ab.
 
 ## Das Grundstück: der Live-Modus
 
@@ -101,25 +101,25 @@ Auf einem Grundstück ist die Oberfläche ein Ring von Gruppen wie jeder andere.
 4. Die Leisten des Spiels: die Steuerleiste, die Sim-Leiste (Bedürfnisse, Beziehungen, Beruf, Fähigkeiten, Persönlichkeit, Hobbys...), die Familie, Wünsche und Ängste und jede Leiste, die Du öffnest.
 5. **Mod-Hilfe**.
 
-Die Sim-Leiste sagt die Laufbahn des Sims („Laufbahn: 24 Prozent“). Mit der Uni-Erweiterung (University) sagt die Einfluss-Anzeige den Namen, den das Spiel dem Einfluss des Sims gibt, und wie voll sie ist („Die Einfluss-Anzeige: Überredungskünstler, 40 Prozent“); mit der Freizeit-Erweiterung (FreeTime) sagt die Lebensziel-Anzeige ihre Stufe und wie voll sie ist. Eingabe auf einer der beiden legt die Beschreibung des Spiels in den Details-Puffer. Die Laufbahn-Schaltfläche nennt auch die zweite Laufbahn (FreeTime); deren Wünsche und Ängste stehen in denselben Listen wie die der ersten. Die Belohnungsleiste (Belohnungen, dann Laufbahn-Belohnungen) sagt die Laufbahnpunkte, die Du ausgeben kannst, und jede Belohnung ihren Namen, ihren Preis in Laufbahnpunkten und ob der Sim genug hat („zu teuer“); ihre Beschreibung steht im Details-Puffer.
+Die Sim-Leiste sagt die Laufbahn des Sims („Laufbahn: 24 Prozent“). Mit der Uni-Erweiterung (University) sagt die Einfluss-Anzeige den Namen, den das Spiel dem Einfluss des Sims gibt, und wie voll sie ist („Die Einfluss-Anzeige: Überredungskünstler, 40 Prozent“); mit der Freizeit-Erweiterung (FreeTime) sagt die Lebenszeit-Laufbahnanzeige ihre Stufe und wie voll sie ist. Eingabe auf einer der beiden legt die Beschreibung des Spiels in den Details-Puffer. Die Laufbahn-Schaltfläche nennt auch die zweite Laufbahn (FreeTime); deren Wünsche und Ängste stehen in denselben Listen wie die der ersten. Die Belohnungsleiste (Belohnungen, dann Laufbahn-Belohnungen) sagt die Laufbahnpunkte, die Du ausgeben kannst, und jede Belohnung ihren Namen, ihren Preis in Laufbahnpunkten und ob der Sim genug hat („zu teuer“); ihre Beschreibung steht im Details-Puffer.
 
 Die Laufbahnanzeige sagt auch ihre Farbe, die Laufbahnstufe des Spiels: Platin, Gold, dunkelgrün, hellgrün, rot oder „rot, kurz vor dem Scheitern“, wenn dem Sim ein Laufbahnversagen droht. Umschalt+Eingabe auf einem Wunsch oder einer Angst in der Wünsche-und-Ängste-Leiste sperrt ihn wie der Rechtsklick des Spiels (das Spiel zeigt ein Schloss): er bleibt beim Tageswechsel, bis er erfüllt ist; noch einmal Umschalt+Eingabe entsperrt ihn. Ein gesperrter Wunsch sagt „gesperrt“.
 
-Die Stimmungsanzeige im Bedürfnisfeld sagt, wie sich der Sim fühlt: gut, neutral oder schlecht, mit ihrem Füllstand ("70 Prozent, gut"). Eingabe auf der Laufbahnanzeige legt in den Detailpuffer, was das Spiel beim Zeigen darauf anzeigt: den Namen der Laufbahnstufe des Sims, den Lebenswunsch mit seiner Beschreibung und wozu die Anzeige dient. Die Details der Lebenslaufbahnanzeige beginnen ebenfalls mit dem Lebenswunsch.
+Die Launenanzeige im Bedürfnisfeld sagt, wie sich der Sim fühlt: gut, neutral oder schlecht, mit ihrem Füllstand ("70 Prozent, gut"). Eingabe auf der Laufbahnanzeige legt in den Detailpuffer, was das Spiel beim Zeigen darauf anzeigt: den Namen der Laufbahnstufe des Sims, das Lebensziel mit seiner Beschreibung und wozu die Anzeige dient. Die Details der Lebenszeit-Laufbahnanzeige beginnen ebenfalls mit dem Lebensziel.
 
-Karrierebelohnungen nennen ihre Karriere und ob der Sim sie freigeschaltet hat („Chirurgische Puppe, Karriere: Medizin, gesperrt“). Mit der Freizeit-Erweiterung (FreeTime) öffnet die Schaltfläche für die Lebensziel-Vorteile die Vorteile: Jeder nennt seinen Namen und ob er erworben, gewählt oder gesperrt ist, die Beschreibung steht im Detailpuffer; Eingabe wählt ihn oder nimmt ihn zurück, und Annehmen kauft das Gewählte. Die Inventarseite listet, was der Sim bei sich trägt („Handy, 2“); Eingabe nimmt es heraus, um es auf dem Grundstück zu platzieren, mit denselben Tasten wie beim Platzieren im Kaufmodus. Wenn ein Sim Reste aus dem Kühlschrank nimmt, sagt jeder Teller im „Teller auswählen“ des Spiels, was darauf ist („Servierschüssel: Chili con Carne“).
+Karrierebelohnungen nennen ihre Karriere und ob der Sim sie freigeschaltet hat („Chirurgische Puppe, Karriere: Medizin, gesperrt“). Mit der Freizeit-Erweiterung (FreeTime) öffnet die Schaltfläche Lebenszeit-Laufbahnvorteile der Laufbahn-Belohnungen die Vorteile: Jeder nennt seinen Namen und ob er erworben, gewählt oder gesperrt ist, die Beschreibung steht im Detailpuffer; Eingabe wählt ihn oder nimmt ihn zurück, und Annehmen kauft das Gewählte. Die Inventarseite listet, was der Sim bei sich trägt („Handy, 2“); Eingabe nimmt es heraus, um es auf dem Grundstück zu platzieren, mit denselben Tasten wie beim Platzieren im Kaufmodus. Wenn ein Sim Reste aus dem Kühlschrank nimmt, sagt jeder Teller im „Gericht wählen“ des Spiels, was darauf ist („Servierschüssel: Chili con Carne“).
 
 Die Seite Beziehungen sagt für jede Person die tägliche und die lebenslange Beziehung und dann die Symbole, die das Spiel zeigt: Freund, Bester Freund, Freunde fürs Leben, Verknallt, Liebe, Feste Beziehung, Verlobt, (Ehe-)Paar, Feind, Familie, die Chemie, und bei Haustieren ihr Geschlecht und die Haustierbeziehungen (Herr und Meister, Zarte Bande, Mein Ein und Alles, Tierfreund).
 
 Die Seite Erinnerungen sagt nach dem Namen jeder Erinnerung, ob es eine „gute Erinnerung“ oder eine „schlechte Erinnerung“ ist, was das Spiel mit einem grünen oder roten Hintergrund zeigt.
 
-Die Seite Chemie (Nightlife) sagt jede Eigenschaft mit ihrer Überschrift, was anzieht oder abstößt. Die Persönlichkeitsseite eines Haustiers sagt jedes Eigenschaftspaar so, wie das Tier es hat: eine der beiden oder keine ("weder ... noch ..."). Das Spiel gibt diesen Paaren keine Zahl.
+Die Seite Chemie (Nightlife) sagt jede Eigenschaft mit ihrer Überschrift, „Meine Antörner“ oder „Meine Abtörner“. Die Seite Haustierkunde eines Haustiers sagt jedes Eigenschaftspaar so, wie das Tier es hat: eine der beiden oder keine ("weder Hyperaktiv noch Faul"). Das Spiel gibt diesen Paaren keine Zahl.
 
 Die Optionen des Spiels (der Schalter Optionen in der Steuerleiste) werden genauso gelesen: jede Auswahl sagt ihre Einstellung („Schatten: Hoch“), und die Schieberegler, etwa die Lautstärke der Musik, ändern sich mit Pfeil nach links und Pfeil nach rechts („Musik, Schieberegler, 35 von 100“). Die Lieder eines Radiosenders sind eine eigene Gruppe; die Eingabetaste schaltet ein Lied ein oder aus.
 
-Die Seite zum Job nennt die Arbeitszeiten des Sims; die Eingabetaste darauf ergänzt, wann die Fahrgemeinschaft kommt. Um einen Job zu kündigen, ruf per Telefon bei der Arbeit an. Jede Fähigkeit sagt ihre Stufe und, wenn die nächste Beförderung mehr verlangt, wie viel: „Kochen, 2 von 10, die nächste Beförderung verlangt 4“. Der Leistungsbalken sagt, wie voll er ist („Leistung, 87 Prozent“), und die Freunde der Familie, wie viele der Sim hat und wie viele für die nächste Beförderung noch fehlen („Freunde der Familie: 4, für die nächste Beförderung fehlen noch 1“).
+Die Seite zum Job nennt die Arbeitszeiten des Sims; die Eingabetaste darauf ergänzt, wann die Fahrgemeinschaft kommt. Um einen Job zu kündigen, ruf per Telefon bei der Arbeit an. Jede Fähigkeit sagt ihre Stufe und, wenn die nächste Beförderung mehr verlangt, wie viel: „Kochen, 2 von 10, die nächste Beförderung verlangt 4“. Der Leistungsbalken sagt, wie voll er ist („Jobleistung, 87 Prozent“), und die Familienfreunde, wie viele der Sim hat und wie viele für die nächste Beförderung noch fehlen („Familienfreunde: 4, für die nächste Beförderung fehlen noch 1“).
 
-Die Persönlichkeit auf der Seite Simologie sagt jedes Merkmalspaar mit seinem Wert; die Eingabetaste auf einem sagt die Beschreibung jedes Merkmals, das linke zuerst. Ruf (Apartment-Leben) sagt den Ruf des Sims in den Worten des Spiels („Ruf: Angesehener Bewohner“), und die Eingabetaste erklärt ihn. Die Eingabetaste auf Sim-Biografie liest die Biografie des Sims.
+Die Persönlichkeit auf der Seite Simologie sagt jedes Merkmalspaar mit seinem Wert; die Eingabetaste auf einem sagt die Beschreibung jedes Merkmals, das linke zuerst. Ruf (Apartment-Leben) sagt den Ruf des Sims in den Worten des Spiels („Ruf: Ehrenhafter Bürger“), und die Eingabetaste erklärt ihn. Die Eingabetaste auf Sim-Biografie liest die Biografie des Sims.
 
 ### Sims auswählen und die Kamera
 
@@ -138,7 +138,7 @@ Zoom und Blickrichtung der Kamera werden gesagt, wenn sie sich ändern (Z und X 
 
 ### Die Objekte des Grundstücks
 
-Alles auf dem Grundstück steht in zwei Gruppen: **Objekte nach Art** (Sims, dann die Kategorien des Kaufmodus: Sitzgelegenheiten, Oberflächen, Haushaltsgeräte..., dann Sonstiges) und **Objekte nach Zimmer** (zuerst das Zimmer des ausgewählten Sims, dann die anderen, jedes mit seiner Etage). Möbel über mehrere Felder (Betten, Sofas, Tische) zählen nur einmal. Eingabe auf einer Art oder einem Zimmer listet deren Objekte auf, die nächsten zuerst, als „Kühlschrank, Küche, 6 Felder Richtung Nordosten“ vom ausgewählten Sim aus. Die Rücktaste geht zurück zu den Arten oder Zimmern. Die Zimmernamen errät der Mod aus dem, was darin steht.
+Alles auf dem Grundstück steht in zwei Gruppen: **Objekte nach Art** (Sims, dann die Kategorien des Kaufmodus: Komfort, Oberflächen, Haushaltsgeräte..., dann Sonstiges) und **Objekte nach Zimmer** (zuerst das Zimmer des ausgewählten Sims, dann die anderen, jedes mit seiner Etage). Möbel über mehrere Felder (Betten, Sofas, Tische) zählen nur einmal. Eingabe auf einer Art oder einem Zimmer listet deren Objekte auf, die nächsten zuerst, als „Kühlschrank, Küche, 6 Felder Richtung Nordosten“ vom ausgewählten Sim aus. Die Rücktaste geht zurück zu den Arten oder Zimmern. Die Zimmernamen errät der Mod aus dem, was darin steht.
 
 Räume mit demselben Namen sagen, auf welcher Seite des Grundstücks sie liegen: „Badezimmer (Osten)“, „Badezimmer (Westen)“.
 
@@ -217,7 +217,7 @@ F2 öffnet den Kaufmodus. Die Produkte des Katalogs sind Schalter: jedes Produkt
 | Pfeil nach links, Pfeil nach rechts | Die vorherige oder nächste Seite des Katalogs, ab ihrem ersten Produkt („letzte Seite“ am Ende); Pfeil nach oben und Pfeil nach unten gehen von Produkt zu Produkt. |
 | Rücktaste | Von einer Unterkategorie (Esszimmerstühle) zurück zu den Kategorien. |
 
-Die Kategorien des Modus (Sitzgelegenheiten, Oberflächen...) und die Unterkategorien einer Kategorie sind eine eigene Gruppe, gleich nach den Werkzeugen des Modus; der Katalog nennt zuerst seine Produkte. Rücktaste geht auch im Baumodus aus einer Unterkategorie zurück.
+Die Kategorien des Modus (Komfort, Oberflächen...) und die Unterkategorien einer Kategorie sind eine eigene Gruppe, gleich nach den Werkzeugen des Modus; der Katalog nennt zuerst seine Produkte. Rücktaste geht auch im Baumodus aus einer Unterkategorie zurück.
 
 ### Ein Objekt platzieren
 
@@ -242,7 +242,7 @@ Plätze im Raum des ausgewählten Sims kommen zuerst, dann die nächsten. Ein Pl
 
 Ein Objekt über mehrere Felder sagt, wie viel Boden es belegt („belegt 2 Felder: 2 von West nach Ost, 1 von Nord nach Süd“). Seine erste Zeile, jede Drehung und R sagen auch, an welchem Teil davon der Cursor ist und wohin der Rest reicht („Cursor an seinem Rand im Westen, es reicht 2 Felder Richtung Osten“).
 
-Wenn es nicht passt, sagt die Zeile mit den Worten des Spiels, warum („Muss an einer Wand stehen“), oder woran es stößt, und endet mit dem, was gehen würde: der Ausrichtung, in der es auf demselben Feld passt („passt gedreht, Ausrichtung: Süden“), sonst dem nächsten Feld, auf das es passt („nächster passender Platz 1 Feld Richtung Norden, Ausrichtung: Süden“). Das Licht des Zimmers kommt mit dem Zimmer, wie auf dem Grundstücksplan.
+Wenn es nicht passt, sagt die Zeile mit den Worten des Spiels, warum („Muss an einer Wand platziert werden“), oder woran es stößt, und endet mit dem, was gehen würde: der Ausrichtung, in der es auf demselben Feld passt („passt gedreht, Ausrichtung: Süden“), sonst dem nächsten Feld, auf das es passt („nächster passender Platz 1 Feld Richtung Norden, Ausrichtung: Süden“). Das Licht des Zimmers kommt mit dem Zimmer, wie auf dem Grundstücksplan.
 
 Die Plätze einer Sitzgelegenheit beginnen dort, wo etwas im Sitzen benutzt wird, etwa ein Computer auf einem Schreibtisch, und der Sitz wird dorthin gedreht: „nach Westen, um Computer im Sitzen zu benutzen“. Nach dem Platzieren sagt der Mod, wie das Objekt benutzt wird: „um Computer im Sitzen zu benutzen“, „benutzt von Bürostuhl aus“, „Sims können es erreichen“ oder „kein Sim kann es erreichen“.
 
@@ -260,7 +260,7 @@ Das Drücken eines Werkzeugs führt zu seinen Stilen, in einer Gruppe mit dem Na
 
 ### Der Bau-Cursor
 
-Eingabe auf einem Stil für Wände, Zäune, Fundamente, Böden oder Pools startet den Bau-Cursor beim ausgewählten Sim. Wände, Zäune und Fundamente gehen von Ecke zu Ecke; Böden und Pools bedecken Felder.
+Eingabe auf einem Stil für Wände, Zäune, Fundamente, Böden oder Pools startet den Bau-Cursor beim ausgewählten Sim. Wände, Zäune, Fundamente und Pools gehen von Ecke zu Ecke; Böden bedecken Felder.
 
 | Taste | Was sie tut |
 |---|---|
@@ -276,6 +276,8 @@ Eingabe auf einem Stil für Wände, Zäune, Fundamente, Böden oder Pools starte
 Der Cursor folgt dem Boden von selbst, wie beim Platzieren: aus einem Haus auf einem Fundament hinunter in den Garten, zurück hinauf auf das Fundament; die Ebene wird gesagt, wenn sie wechselt.
 
 Nachdem eine Wand gebaut ist, wird ein Sim der Familie angesagt, der in einem Zimmer ohne Tür eingesperrt ist; Strg+Z des Spiels macht die Wand rückgängig.
+
+Eingabe auf einem Wandbelag (**Wandbeläge**) startet denselben Cursor, in Feldern. Eingabe tapeziert alle Wände des Zimmers unter dem Cursor, auf der Seite des Zimmers (draußen die Außenwände); Strg+Eingabe entfernt die Tapete wieder. Die Kosten werden gesagt; Strg+Z des Spiels macht es rückgängig.
 
 ### Türen, Fenster, Treppen und Dächer
 
@@ -301,7 +303,7 @@ Diese gehören zum Spiel und funktionieren weiterhin:
 
 | Taste | Was sie tut |
 |---|---|
-| F1, F2, F3, F4, F5 | Live-, Kauf-, Bau-, Kamera- und Optionenmodus. |
+| F1, F2, F3, F4, F5 | Live-Modus, Kauf-Modus, Bau-Modus, Geschichten-Editor und Optionen. |
 | P | Pause. |
 | 1, 2, 3 | Normale, schnelle, schnellste Geschwindigkeit. |
 | Leertaste, N | Wählt den nächsten Sim aus. |
@@ -329,4 +331,4 @@ Die Einstellungen des Mods stehen in `Sims2Access\Sims2Access.ini` im Ordner des
 
 ## Noch nicht fertig
 
-Tapeten, gezeichnete Dächer und Gelände im Baumodus; die Wünsche und Ängste benennen, über die Sims sprechen; die eigenen Bildschirme der Erweiterungen (Uni, Nightlife, Geschäfte, Jahreszeiten, Urlaub, Wohnungen, Magie) werden bisher nur von der allgemeinen Navigation gelesen.
+Gezeichnete Dächer und Gelände im Baumodus; die Wünsche und Ängste benennen, über die Sims sprechen; die eigenen Bildschirme der Erweiterungen (Uni, Nightlife, Geschäfte, Jahreszeiten, Urlaub, Wohnungen, Magie) werden bisher nur von der allgemeinen Navigation gelesen.

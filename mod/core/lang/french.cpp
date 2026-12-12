@@ -1446,6 +1446,17 @@ const Translation kEntries[] = {
     {Str::HouseAllGood, "rien ne manque, rien n'est bloqué"},
     {Str::HouseToCheck, "%d points à vérifier : Contrôle+flèche haut les lit"},
     {Str::HouseToCheckOne, "1 point à vérifier : Contrôle+flèche haut le lit"},
+    // Wallpaper cursor
+    {Str::PaperPlan, "Entrée tapisse tous les murs de %s"},
+    {Str::PaperNoWalls, "cette pièce n'a pas de murs à tapisser"},
+    {Str::PaperDone, "pièce tapissée, %d faces de mur"},
+    {Str::PaperStripped, "papier peint retiré, %d faces de mur"},
+    {Str::PaperNoStart, "le papier peint se pose par pièce entière : pas besoin de départ"},
+    {Str::KeysPaperCursor,
+     "Les flèches déplacent le curseur d'une case, avec Maj de cinq ; chaque case dit sa pièce. Entrée tapisse "
+     "tous les murs de la pièce du curseur, à l'intérieur ; dehors, les murs extérieurs. Contrôle+Entrée retire "
+     "le papier peint des murs de la pièce. R dit tout, Début revient au Sim sélectionné, Échap quitte le "
+     "curseur."},
     {Str::FwJawNarrow, "étroite"},
 };
 
