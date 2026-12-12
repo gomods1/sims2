@@ -179,7 +179,7 @@ const Translation kEntries[] = {
     {Str::NoSuchSim, "non c'è il Sim %d"},
     // Narrator: visitors
     {Str::VisitorArrived, "%s arriva"},
-    {Str::VisitorAtDoor, "%s è alla porta e aspetta di essere accolto"},
+    {Str::VisitorAtDoor, "%s è alla porta e aspetta un saluto"},
     {Str::WantFulfilled, "%1$s ha esaudito un desiderio: %2$s, %3$d punti aspirazione"},
     {Str::AspirationPointsGained, "%1$s guadagna %2$d punti aspirazione"},
     {Str::FearRealized, "%1$s: si è avverata una paura: %2$s"},
@@ -288,6 +288,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s sogna: %2$s"},
     {Str::BalloonSays, "%1$s parla di %2$s"},
     {Str::BalloonTalksAgainst, "%1$s si lamenta di %2$s"},
+    {Str::BalloonWants, "%1$s desidera: %2$s"},
+    {Str::BalloonFears, "%1$s teme: %2$s"},
     {Str::BalloonScreams, "%1$s urla: %2$s"},
     {Str::BalloonScreamsNothing, "%s urla"},
     {Str::BalloonCrossed, "niente %s"},
@@ -1418,6 +1420,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "larga"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, %2$d caselle"},
+    {Str::HouseRoomItemOne, "%s, 1 casella"},
     {Str::HouseNone, "Ancora nessuna casa: il lotto è tutto esterno, %d caselle"},
     {Str::HouseSummary, "La casa: %1$d piani, %2$d stanze, %3$d caselle dentro; %4$d caselle fuori"},
     {Str::HouseSummaryOneFloor, "La casa: un piano, %1$d stanze, %2$d caselle dentro; %3$d caselle fuori"},

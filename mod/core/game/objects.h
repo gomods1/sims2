@@ -96,6 +96,9 @@ bool SimLook(int objectId, SimLooks* out);
 
 // The object an action queue icon's action is done with (its id), 0 when unknown.
 int QueueIconObject(Ptr icon);
+// The other Sim of an action queue icon's action (a social: "Charlar" with a visitor), 0 none:
+// the first person other than `self` among the interaction's object ids.
+int QueueIconSim(Ptr icon, int self);
 
 // The view: its zoom step (0 the farthest) of `steps`, and its compass direction 0 north, 1
 // north-east ... 7 north-west: what the top of the screen looks toward. False when no lot's camera

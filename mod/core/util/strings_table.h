@@ -264,6 +264,8 @@
     X(BalloonDreams, "%1$s dreams: %2$s")                                                                              \
     X(BalloonSays, "%1$s talks about %2$s")                                                                            \
     X(BalloonTalksAgainst, "%1$s complains about %2$s")                                                                \
+    X(BalloonWants, "%1$s wants: %2$s")                                                                                \
+    X(BalloonFears, "%1$s fears: %2$s")                                                                                \
     X(BalloonScreams, "%1$s screams: %2$s")                                                                            \
     X(BalloonScreamsNothing, "%s screams")                                                                             \
     X(BalloonCrossed, "no %s")                                                                                         \
@@ -1359,6 +1361,7 @@
     X(FwJawWide, "wide") \
     /* House overview (Ctrl+Shift+L) */                                                                                \
     X(HouseRoomItem, "%1$s, %2$d tiles")                                                                               \
+    X(HouseRoomItemOne, "%s, 1 tile")                                                                                  \
     X(HouseNone, "No house yet: the lot is all outdoors, %d tiles")                                                    \
     X(HouseSummary, "The house: %1$d floors, %2$d rooms, %3$d tiles indoors; %4$d tiles outdoors")                     \
     X(HouseSummaryOneFloor, "The house: one floor, %1$d rooms, %2$d tiles indoors; %3$d tiles outdoors")               \

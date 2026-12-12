@@ -180,7 +180,7 @@ const Translation kEntries[] = {
     {Str::NoSuchSim, "no hay Sim %d"},
     // Narrator: visitors
     {Str::VisitorArrived, "%s ha llegado"},
-    {Str::VisitorAtDoor, "%s está en la puerta esperando que lo saluden"},
+    {Str::VisitorAtDoor, "%s está en la puerta, esperando un saludo"},
     {Str::WantFulfilled, "%1$s cumplió un deseo: %2$s, %3$d puntos de aspiración"},
     {Str::AspirationPointsGained, "%1$s gana %2$d puntos de aspiración"},
     {Str::FearRealized, "%1$s: se cumplió un miedo: %2$s"},
@@ -292,6 +292,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s sueña: %2$s"},
     {Str::BalloonSays, "%1$s habla de %2$s"},
     {Str::BalloonTalksAgainst, "%1$s se queja de %2$s"},
+    {Str::BalloonWants, "%1$s desea: %2$s"},
+    {Str::BalloonFears, "%1$s teme: %2$s"},
     {Str::BalloonScreams, "%1$s grita: %2$s"},
     {Str::BalloonScreamsNothing, "%s grita"},
     {Str::BalloonCrossed, "no %s"},
@@ -1425,6 +1427,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "ancha"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, %2$d casillas"},
+    {Str::HouseRoomItemOne, "%s, 1 casilla"},
     {Str::HouseNone, "Todavía no hay casa: el solar es todo exterior, %d casillas"},
     {Str::HouseSummary, "La casa: %1$d pisos, %2$d habitaciones, %3$d casillas dentro; %4$d casillas fuera"},
     {Str::HouseSummaryOneFloor, "La casa: un piso, %1$d habitaciones, %2$d casillas dentro; %3$d casillas fuera"},

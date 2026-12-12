@@ -606,6 +606,9 @@ enum Property { kHair = 0, kSkin = 1, kEyes = 2, kFacialHair = 3, kGlasses = 4, 
 namespace interaction {
 constexpr int kIconInteraction = 0xfc;
 constexpr int kObjectId = 0x0e;
+// Its short object ids, each found by a slot (16 +0x0e, 17 +0x0c, 61 +0x12, 63 +0x10); slot 73
+// gives the icon's definition GUID (+0x38, looked up in the object folder) and +0x3c.
+constexpr int kObjectIds[] = {0x0e, 0x10, 0x12, 0x0c};
 }  // namespace interaction
 
 // The camera (cTSCameraSmoothSims1Controller; nTSSG::cCameraLive its leaf). The lot's own is the one

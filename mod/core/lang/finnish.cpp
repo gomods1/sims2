@@ -292,6 +292,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s näkee unta: %2$s"},
     {Str::BalloonSays, "%1$s puhuu aiheesta %2$s"},
     {Str::BalloonTalksAgainst, "%1$s valittaa aiheesta %2$s"},
+    {Str::BalloonWants, "%1$s toivoo: %2$s"},
+    {Str::BalloonFears, "%1$s pelkää: %2$s"},
     {Str::BalloonScreams, "%1$s huutaa: %2$s"},
     {Str::BalloonScreamsNothing, "%s huutaa"},
     {Str::BalloonCrossed, "ei %s"},
@@ -1420,6 +1422,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "leveät"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, %2$d ruutua"},
+    {Str::HouseRoomItemOne, "%s, 1 ruutu"},
     {Str::HouseNone, "Ei vielä taloa: koko tontti on ulkona, %d ruutua"},
     {Str::HouseSummary, "Talo: %1$d kerrosta, %2$d huonetta, %3$d ruutua sisällä; %4$d ruutua ulkona"},
     {Str::HouseSummaryOneFloor, "Talo: yksi kerros, %1$d huonetta, %2$d ruutua sisällä; %3$d ruutua ulkona"},

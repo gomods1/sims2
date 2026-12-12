@@ -281,6 +281,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s의 꿈: %2$s"},
     {Str::BalloonSays, "%1$s의 화제: %2$s"},
     {Str::BalloonTalksAgainst, "%1$s의 불평: %2$s"},
+    {Str::BalloonWants, "%1$s의 소원: %2$s"},
+    {Str::BalloonFears, "%1$s의 두려움: %2$s"},
     {Str::BalloonScreams, "%1$s의 외침: %2$s"},
     {Str::BalloonScreamsNothing, "%s 외침"},
     {Str::BalloonCrossed, "%s 싫음"},
@@ -1387,6 +1389,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "넓은"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, %2$d칸"},
+    {Str::HouseRoomItemOne, "%s, 1칸"},
     {Str::HouseNone, "아직 집이 없습니다: 부지 전체가 바깥입니다, %d칸"},
     {Str::HouseSummary, "집: %1$d층, 방 %2$d개, 실내 %3$d칸, 실외 %4$d칸"},
     {Str::HouseSummaryOneFloor, "집: 1층, 방 %1$d개, 실내 %2$d칸, 실외 %3$d칸"},

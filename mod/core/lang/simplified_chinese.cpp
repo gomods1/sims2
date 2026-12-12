@@ -278,6 +278,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s梦见：%2$s"},
     {Str::BalloonSays, "%1$s聊起%2$s"},
     {Str::BalloonTalksAgainst, "%1$s抱怨%2$s"},
+    {Str::BalloonWants, "%1$s的愿望：%2$s"},
+    {Str::BalloonFears, "%1$s的恐惧：%2$s"},
     {Str::BalloonScreams, "%1$s喊：%2$s"},
     {Str::BalloonScreamsNothing, "%s在喊叫"},
     {Str::BalloonCrossed, "不要%s"},
@@ -1378,6 +1380,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "宽的"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s，%2$d格"},
+    {Str::HouseRoomItemOne, "%s，1格"},
     {Str::HouseNone, "还没有房子：整个地块都是室外，%d格"},
     {Str::HouseSummary, "房子：%1$d层，%2$d个房间，室内%3$d格，室外%4$d格"},
     {Str::HouseSummaryOneFloor, "房子：一层，%1$d个房间，室内%2$d格，室外%3$d格"},

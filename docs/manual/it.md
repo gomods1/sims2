@@ -194,8 +194,8 @@ Il gioco mostra molte cose solo con immagini. La mod le dice quando accadono e l
 - **I fumetti** sopra i Sim: "Carlos pensa: Energia", "Carlos parla di Politica" (i fumetti di una conversazione sono i suoi argomenti; uno barrato: "Carlos si lamenta di Politica"), un pensiero barrato ("niente ..."), le urla, l'indirizzo di studi di uno studente ("parla di Biologia"), e i titoli delle relazioni ("la relazione migliora", "nuovo amico", "primo bacio").
 - **Cosa manca per un pasto**: "Carlos pensa: serve un bancone" (un forno, un fornello, un barbecue, un microonde).
 - **I percorsi**: "Carlos non riesce ad arrivarci".
-- **I visitatori alla porta**: "Elvira è alla porta e aspetta di essere salutata"; salutala (il suo menu delle interazioni) per farla entrare.
-- **Desideri e timori**: "Carlos ha esaudito un desiderio: Andare a nuotare, 500 punti di aspirazione", "Carlos: un timore si è avverato: ...".
+- **I visitatori alla porta**: "Elvira è alla porta e aspetta un saluto"; salutala (il suo menu delle interazioni) per farla entrare.
+- **Desideri e timori**: "Carlos ha esaudito un desiderio: Andare a nuotare, 500 punti di aspirazione", "Carlos: un timore si è avverato: ...". Quando un Sim ne chiede a un altro: "Josefina desidera: Intrattenere", "Josefina teme: Fuoco!".
 - **Freddo e caldo** (Quattro stagioni): "Carlos ha freddo", "Carlos sta congelando: scaldalo o portalo dentro", "Carlos ha caldo", "Carlos si sta surriscaldando", e quando passa. Chi vede lo schermo vede il Sim tremare o sudare.
 - **Le azioni** della famiglia, **i bisogni** che calano o iniziano a salire o scendere in fretta («Carlos: Fame sale in fretta»), **i visitatori**, e il denaro pagato o ricevuto. Quando un'azione viene interrotta e aspetta in coda, viene detto: «Carlos ha interrotto Sedersi per Panico; aspetta in coda».
 - **I mobili che lasciano il lotto** (un ladro, l'ufficiale giudiziario), con il loro valore.
@@ -331,4 +331,4 @@ Le impostazioni della mod sono in `Sims2Access\Sims2Access.ini` nella cartella d
 
 ## Non ancora fatto
 
-I tetti disegnati e il terreno in modalità Costruisci; dare un nome ai desideri e ai timori di cui parlano i Sim; le schermate proprie delle espansioni (università, vita notturna, attività commerciali, stagioni, vacanze, appartamenti, magia) per ora sono lette solo dalla navigazione generica.
+I tetti disegnati e il terreno in modalità Costruisci; le schermate proprie delle espansioni (università, vita notturna, attività commerciali, stagioni, vacanze, appartamenti, magia) per ora sono lette solo dalla navigazione generica.

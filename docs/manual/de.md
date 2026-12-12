@@ -195,7 +195,7 @@ Das Spiel zeigt vieles nur als Bild. Der Mod sagt es, wenn es passiert, und beh�
 - **Was einer Mahlzeit fehlt**: „Carlos denkt: eine Arbeitsplatte fehlt“ (ein Ofen, ein Herd, ein Grill, eine Mikrowelle).
 - **Wege**: „Carlos kommt nicht hin“.
 - **Besucher an der Tür**: „Elvira ist an der Tür und wartet darauf, begrüßt zu werden“; begrüße sie (ihr Interaktionsmenü), um sie hereinzulassen.
-- **Wünsche und Ängste**: „Carlos hat einen Wunsch erfüllt: Schwimmen gehen, 500 Laufbahnpunkte“, „Carlos: eine Angst ist eingetreten: ...“.
+- **Wünsche und Ängste**: „Carlos hat einen Wunsch erfüllt: Schwimmen gehen, 500 Laufbahnpunkte“, „Carlos: eine Angst ist eingetreten: ...“. Wenn ein Sim einen anderen danach fragt: „Josefina wünscht sich: Unterhalten“, „Josefina fürchtet: Feuer!“.
 - **Kälte und Hitze** (Jahreszeiten): „Carlos friert“, „Carlos erfriert gleich: warm anziehen oder ins Haus bringen“, „Carlos ist heiß“, „Carlos überhitzt“, und wenn es vorbei ist. Sehende sehen den Sim zittern oder schwitzen.
 - **Aktionen** der Familie, **Bedürfnisse**, die niedrig werden oder schnell zu steigen oder zu sinken beginnen („Carlos: Hunger steigt schnell“), **Besucher** und gezahltes oder erhaltenes Geld. Wird eine Aktion unterbrochen und wartet in der Warteschlange, wird das gesagt: „Carlos hat Hinsetzen für Panik unterbrochen; es wartet in der Warteschlange“.
 - **Möbel, die das Grundstück verlassen** (ein Einbrecher, der Gerichtsvollzieher), mit ihrem Wert.
@@ -331,4 +331,4 @@ Die Einstellungen des Mods stehen in `Sims2Access\Sims2Access.ini` im Ordner des
 
 ## Noch nicht fertig
 
-Gezeichnete Dächer und Gelände im Baumodus; die Wünsche und Ängste benennen, über die Sims sprechen; die eigenen Bildschirme der Erweiterungen (Uni, Nightlife, Geschäfte, Jahreszeiten, Urlaub, Wohnungen, Magie) werden bisher nur von der allgemeinen Navigation gelesen.
+Gezeichnete Dächer und Gelände im Baumodus; die eigenen Bildschirme der Erweiterungen (Uni, Nightlife, Geschäfte, Jahreszeiten, Urlaub, Wohnungen, Magie) werden bisher nur von der allgemeinen Navigation gelesen.

@@ -243,7 +243,7 @@ tapahtumat-puskuriin:
 - **Mitä ateriasta puuttuu**: "Carlos ajattelee: tarvitaan työtaso" (uuni, liesi, grilli, mikroaaltouuni).
 - **Reitit**: "Carlos ei pääse sinne".
 - **Vieraat ovella**: "Elvira on ovella ja odottaa tervehdystä"; tervehdi häntä (hänen toimintovalikostaan) päästääksesi hänet sisään.
-- **Toiveet ja pelot**: "Carlos toteutti toiveen: Mene uimaan, 500 tavoitepistettä", "Carlos: pelko kävi toteen: ...".
+- **Toiveet ja pelot**: "Carlos toteutti toiveen: Mene uimaan, 500 tavoitepistettä", "Carlos: pelko kävi toteen: ...". Kun simi kysyy niistä toiselta: "Josefina toivoo: Viihdyttää", "Josefina pelkää: Tulipalo!".
 - **Kylmä ja kuuma** (Vuodenajat): "Carlos palelee", "Carlos on jäätymässä: lämmitä tai vie sisälle", "Carlos on kuuma", "Carlos ylikuumenee", ja kun se menee ohi. Näkevät pelaajat näkevät simin värisevän tai hikoilevan.
 - Perheen **toiminnot**, laskevat **tarpeet** ja ne, jotka alkavat nousta tai laskea nopeasti ("Carlos: Nälkä nousee nopeasti"), **vieraat** sekä maksetut tai saadut rahat. Kun toiminto keskeytyy ja jää odottamaan jonoon, se kerrotaan: "Carlos keskeytti Istu toiminnon Paniikki vuoksi; se odottaa jonossa".
 - **Tontilta lähtevät huonekalut** (murtovaras, ulosottomies) arvoineen.
@@ -396,5 +396,5 @@ Asetuksia muuttavat näppäimet tallentavat ne heti.
 
 ## Vielä tekemättä
 
-Piirretyt katot ja maasto rakennustilassa; niiden toiveiden ja pelkojen nimeäminen, joista simit puhuvat; laajennusten omat näkymät (yliopisto, yöelämä, yritykset, vuodenajat, lomat,
+Piirretyt katot ja maasto rakennustilassa; laajennusten omat näkymät (yliopisto, yöelämä, yritykset, vuodenajat, lomat,
 kerrostalot, taikuus) luetaan toistaiseksi vain yleisellä navigoinnilla.

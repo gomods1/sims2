@@ -150,6 +150,16 @@ outdoors says its light (the tile's light map); placing names doors it runs into
 overview leaves out objects off the lot (a sold object stays for its undo); a picked-up fridge
 (tool GUID 0) is held; the neighborhood's apartment rows; balloon sheets named from the objects'
 TTAs (`ObjectString(..., tta)`, dev `!sheets`).
+Since 2026-12-13 (the still open checks, Contreras lot; ROADMAP.md): heard a thing no Sim can
+reach (a palm walled in: its routing slots behind the walls no longer count), both door warnings
+(a door's far part had opened the wall past it: a doorway joins only the door's own tiles), the
+promotion mark ("el próximo ascenso pide 1"); a Sim's helper objects (head slots holder, plumb
+bob) no longer block the reach flood (a visitor beside the fridge made it "unreachable");
+same-named empty rooms are numbered; the queue looks for the other Sim in every id of the
+interaction ("Saludar, con Josefina"); wants and fears Sims tell each other ("Josefina desea:
+Entretener", "Josefina teme: ¡Fuego!"); pets' looks in Create a Pet ("especie: Perro grande").
+`!reach` draws the flood around what it finds unreachable. Not seen: an interrupted action (a
+visitor's social and a fire replaced the running one).
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:
 `STRUCTS.md`.
 
@@ -185,7 +195,9 @@ Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARG
   `sounds\*.wav` and `docs\*.html`. From the Bash tool: `powershell -NoProfile -Command 'cmd /c
   "C:\...\mod\build.bat deploy"'` (cmd from Git Bash does not find it by a relative name).
 - Several research agents attaching Frida to the game at once crashed it (2026-11-10): one live
-  reader at a time; agents doing RE work statically.
+  reader at a time; agents doing RE work statically. **Two attaches one after the other also
+  killed it** (2026-12-13: `wintree2.py`, then a `memtool.py` line; "refused to load frida-agent",
+  the game gone, nothing saved): one Frida attach per game run, else the mod's dev commands.
 - **Keys and docs never drift** (the user's rule in the Sims 1 mod, 2026-11-01): a change to a key or
   a feature edits, in the same change, the code, the `Keys*` strings Ctrl+F1 speaks (English and all
   19 languages), the manual `docs/manual/en.md` and its 19 translations, and `NAVIGATION.md` when the

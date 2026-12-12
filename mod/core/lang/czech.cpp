@@ -285,6 +285,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s sní: %2$s"},
     {Str::BalloonSays, "%1$s mluví na téma: %2$s"},
     {Str::BalloonTalksAgainst, "%1$s si stěžuje na: %2$s"},
+    {Str::BalloonWants, "%1$s si přeje: %2$s"},
+    {Str::BalloonFears, "%1$s se bojí: %2$s"},
     {Str::BalloonScreams, "%1$s křičí: %2$s"},
     {Str::BalloonScreamsNothing, "%s křičí"},
     {Str::BalloonCrossed, "ne %s"},
@@ -1412,6 +1414,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "široká"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, %2$d políček"},
+    {Str::HouseRoomItemOne, "%s, 1 políčko"},
     {Str::HouseNone, "Zatím žádný dům: celý pozemek je venku, %d políček"},
     {Str::HouseSummary, "Dům: %1$d podlaží, %2$d místností, %3$d políček uvnitř; %4$d políček venku"},
     {Str::HouseSummaryOneFloor, "Dům: jedno podlaží, %1$d místností, %2$d políček uvnitř; %3$d políček venku"},

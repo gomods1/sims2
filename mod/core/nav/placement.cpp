@@ -1273,6 +1273,17 @@ void Tick() {
             if (use == 2) unreachable++;
             Log("  reach %s (#%d) at %.1f,%.1f floor %d: %d, %s", world::DisplayName(o).c_str(), o.id, o.x, o.y, o.level, use,
                 UsedHow(o.id).c_str());
+            if (use == 2) {
+                // the flood around it: '.' reached, 'o' floor nobody gets to, '#' taken or no floor
+                for (int y = (int)o.y - 3; y <= (int)o.y + 3; y++) {
+                    std::string row;
+                    for (int x = (int)o.x - 3; x <= (int)o.x + 3; x++) {
+                        int r = reach::TileReach(o.level, x, y);
+                        row += (x == (int)o.x && y == (int)o.y) ? '@' : r < 0 ? '#' : r ? '.' : 'o';
+                    }
+                    Log("    %3d %s", y, row.c_str());
+                }
+            }
         }
         Log("reach: %d of %d things no Sim can reach, %llu ms", unreachable, checked, GetTickCount64() - t0);
     }

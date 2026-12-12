@@ -132,7 +132,12 @@ caption "First Name" (UI 0xcb980e81, 0xfeed8005).
   Fire, Roaches, Trash - Trash Pile / Furniture Debris Pile / Electronic Debris Pile, Dirt Pile.
 - Action queue: an icon (`cTSWinActionQueueIcon`, from the cIGZWin pointer) has its `cTSInteraction` at
   +0xfc, whose +0x0e is the short id of the object it is done with (slot 16 finds the object by it;
-  read live: "Usar" gave the toilet). The person interface's slots 126 and 129 (Lua's
+  read live: "Usar" gave the toilet). Short ids also at +0x0c (slot 17), +0x10 (slots 63-65),
+  +0x12 (slots 61, 62); slot 73 gives the icon (+0x38, a definition GUID looked up in the object
+  folder, cTSGlobals slot 24 = +0x70, and +0x3c handed to the face drawing when that definition
+  is a person; the icon refresh 0xa07ade06). "Charlar" with the Social Bunny gave no Sim at +0x0e
+  (2026-12-13): the mod takes any of the four that is another person (heard with a visitor's
+  socials, "Saludar, con Josefina"). The person interface's slots 126 and 129 (Lua's
   getNumQueuedInteractions, getQueuedInteractionObjectId) read a deque at its +0x2a8 that was empty
   with an action running: not what the icons show.
 - Camera: `nTSSG::cCameraLive` (vtable 0xa0dba6fc, three instances; the lot's has the most zoom steps,
@@ -178,7 +183,13 @@ caption "First Name" (UI 0xcb980e81, 0xfeed8005).
   The SLOT resources (type 0x534C4F54, instance OBJD field 0x14) give no positions for bone slots
   (2230 of the base game's 2857 routing slots), so the game is asked live (`game::UseSpots`).
 - `+0xaa` short: the object it stands on (a computer: its desk), 0 none; `+0xac` the slot index in
-  it; object slot 71 returns the container.
+  it; object slot 71 returns the container. A Sim's helpers are contained by it and stand on its
+  tile (read live 2026-12-13): "Head Slots Holder" (container the person), "PlumbBob" (container
+  the head slots holder), "Emitter - Be Greeted", a held fork (the person). They are not walk
+  through: the reach flood skips objects carried by a person on that tile.
+- A door's parts (OBJD type 8) stand on both sides of its wall, each with the door's direction:
+  the lead's tile minus its step is the other part; a further part's tile minus the step is the
+  tile past the next wall (a west-facing door at 36,4: parts 36,4 and 37,4). Windows likewise.
 - OBJD field 94 (offset 4 + 2 * 94 of the whole object's OBJD, a multi-tile part's master's): the
   catalog sub-sort within the function; surfaces read live: 1 counter, 2 dining table, 8 desk, 16
   coffee table (`game::ObjdField`, `!objd <id>` dumps fields 0-119).
@@ -833,7 +844,10 @@ both). Internal names (`LotObject.name`, English): "Toilet - Cheap", "Fridge - C
     cTSGlobals slot 4 (+0x24 the `cTSWantSimulator`), its slot 21 (neighbor id) the wants, 22 the
     fears (begin/end of `cTSWantInstance*`); an instance's slot 12 its definition, whose slot 12
     (index, out cIGZString*) its strings (0 male, 1 female, 2 generic, 3 description; tokens
-    `$neighbor`, `$CareerTrack`). Not done: the hook records nothing for 0x2000 yet.
+    `$neighbor`, `$CareerTrack`). The hook records them since 2026-12-12 (`Balloon::iconWish`,
+    `WishName` in `nav/balloons.cpp`); seen live 2026-12-13: "¿Cuáles son tus deseos?" gave
+    effect 0x2b flags 0x2001, the icon variable the speaker's object id (a visitor's), her list's
+    entry ("Entretener"); the fear question "¡Fuego!".
   - Read live 2026-11-10 (`!wants`): slot 21 / 22 take the neighbor id **by value** (they pass
     their argument's address on to the map's operator[], which inserts a missing key: a call with
     a pointer added two empty entries); an instance's slot 6 (0xa054e790, (cIGZString*, bool

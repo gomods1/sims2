@@ -250,7 +250,7 @@ pufferben tartja őket:
 - **Ami egy ételhez hiányzik**: „Carlos gondolja: pult kellene” (sütő, tűzhely, grill, mikrohullámú sütő).
 - **Útvonalak**: "Carlos nem jut oda".
 - **Látogatók az ajtóban**: „Elvira az ajtóban vár, hogy üdvözöljék”; üdvözöld (az interakciós menüjéből), hogy beengedd.
-- **Vágyak és félelmek**: „Carlos teljesített egy vágyat: Úszni menni, 500 törekvéspont”, „Carlos: egy félelem valóra vált: ...”.
+- **Vágyak és félelmek**: „Carlos teljesített egy vágyat: Úszni menni, 500 törekvéspont”, „Carlos: egy félelem valóra vált: ...”. Amikor egy Sim megkérdez egy másikat róluk: „Josefina vágya: Szórakoztatás”, „Josefina félelme: Tűz!”.
 - **Hideg és hőség** (Évszakok): „Carlos fázik”, „Carlos megfagy: melegítsd fel vagy vidd be”, „Carlosnak melege van”, „Carlos túlhevül”, és amikor elmúlik. A látó játékosok látják, hogy a Sim reszket vagy izzad.
 - A család **cselekvései**, alacsonyra csökkenő vagy gyorsan nőni, illetve csökkenni kezdő **szükségletek** („Carlos: Éhség gyorsan nő”), **látogatók**, valamint a
   kifizetett vagy kapott pénz. Ha egy cselekvés megszakad és a sorban vár, ezt elmondja: „Carlos abbahagyta ezt: Leülés, emiatt: Pánik; a sorban vár”.
@@ -405,5 +405,5 @@ A mod beállításai a játék mappájában lévő `Sims2Access\Sims2Access.ini`
 
 ## Még nincs kész
 
-Rajzolt tetők és terep építés módban; azoknak a vágyaknak és félelmeknek a megnevezése, amelyekről a Simek beszélnek; a kiegészítők saját képernyőit (egyetem, éjszakai élet, vállalkozás, évszakok, nyaralás,
+Rajzolt tetők és terep építés módban; a kiegészítők saját képernyőit (egyetem, éjszakai élet, vállalkozás, évszakok, nyaralás,
 bérlakások, varázslat) egyelőre csak az általános navigáció olvassa.

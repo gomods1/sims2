@@ -194,8 +194,8 @@ O jogo mostra muitas coisas só como imagens. O mod as diz quando acontecem e as
 - **Os balões** sobre os Sims: "Carlos pensa: Energia", "Carlos fala sobre Política" (os balões de uma conversa são os assuntos dela; um riscado: "Carlos reclama de Política"), um pensamento riscado ("sem ..."), os gritos, o curso de um estudante ("fala sobre Biologia"), e as manchetes de relacionamento ("o relacionamento melhora", "novo amigo", "primeiro beijo").
 - **O que falta a uma refeição**: "Carlos pensa: é preciso uma bancada" (um forno, um fogão, uma churrasqueira, um micro-ondas).
 - **Os trajetos**: "Carlos não consegue chegar lá".
-- **As visitas à porta**: "Elvira está à porta esperando ser cumprimentada"; cumprimente-a (o menu de interações dela) para deixá-la entrar.
-- **Os desejos e medos**: "Carlos realizou um desejo: Ir nadar, 500 pontos de aspiração", "Carlos: um medo se realizou: ...".
+- **As visitas à porta**: "Elvira está na porta esperando uma saudação"; cumprimente-a (o menu de interações dela) para deixá-la entrar.
+- **Os desejos e medos**: "Carlos realizou um desejo: Ir nadar, 500 pontos de aspiração", "Carlos: um medo se realizou: ...". Quando um Sim pergunta a outro sobre eles: "Josefina deseja: Entreter", "Josefina teme: Fogo!".
 - **Frio e calor** (Quatro Estações): "Carlos está com frio", "Carlos está congelando: agasalhe ou leve para dentro", "Carlos está com calor", "Carlos está superaquecendo", e quando passa. Quem enxerga vê o Sim tremer ou suar.
 - **As ações** da família, **as necessidades** que caem ou começam a subir ou cair rápido («Carlos: Fome subindo rápido»), **as visitas**, e o dinheiro pago ou recebido. Quando uma ação é interrompida e espera na fila, isso é dito: «Carlos parou Sentar por Pânico; espera na fila».
 - **Os móveis que saem do lote** (um ladrão, o oficial de justiça), com o seu valor.
@@ -331,4 +331,4 @@ As configurações do mod ficam em `Sims2Access\Sims2Access.ini` na pasta do jog
 
 ## Ainda não feito
 
-Telhados desenhados e terreno no modo Construção; nomear os desejos e medos de que os Sims falam; as telas próprias das expansões (universidade, vida noturna, negócios, estações, férias, apartamentos, magia) por enquanto só são lidas pela navegação genérica.
+Telhados desenhados e terreno no modo Construção; as telas próprias das expansões (universidade, vida noturna, negócios, estações, férias, apartamentos, magia) por enquanto só são lidas pela navegação genérica.

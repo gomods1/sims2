@@ -370,6 +370,49 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     book genres, Bon Voyage's destinations, Apartment Life's stories and complaints, from the
     objects' own STR# and TTAs; `!sheets` logs the names), pets' looks (species, age, sex from
     Create a Pet's words).
+- 2026-12-13, the still open checks (Contreras lot; the game was closed by a second Frida attach
+  midway, read-only, as CLAUDE.md warns):
+  - **A thing no Sim can reach**, heard: a palm walled in on its tile was "Palmera "Palmarés",
+    ningún Sim puede llegar" in the lists and "los Sims no llegan a: Palmera" in the house
+    overview. Its routing slots lay behind the walls and counted as ways to it: a slot tile a wall
+    cuts off from every body tile it touches no longer counts, and an object whose every use tile
+    is cut off is unreachable (`CutOff` in `nav/reach.cpp`).
+  - **The door check's two warnings**, heard: a door placed over the palm (the game's `moveObjects
+    on`) "Aviso: los Sims no pueden usar esta puerta, Palmera "Palmarés" la bloquea"; a door
+    between two walled-in cells "Aviso: los Sims no pueden llegar a esta puerta desde la entrada
+    del solar". The second had said usable at first: each door part opened its wall to the tile
+    behind it, so a west-facing door's far part opened the box's outer wall. A doorway now joins
+    only two tiles of the same door. The house overview's "sin forma de entrar" listed both
+    cells; windows light the rooms their own parts stand in (the same slip, no change heard).
+  - **Things a Sim carries no longer block the flood**: a visitor's "Head Slots Holder" (and a
+    Sim's plumb bob, greeting emitter, fork) stand on the Sim's tile as objects and walled the
+    fridge's front off: "ningún Sim puede llegar" on the fridge, a plate and two chairs while the
+    Social Bunny stood by them. Objects whose container (or its container) is a person on that
+    tile are skipped: 0 of 243 again. `!reach` draws the flood around an unreachable thing.
+  - **The promotion mark**, heard: Carlos took a beginner job from the newspaper (the offer and
+    the warning about losing his job read in full); with his Creativity set below the mark
+    (`!setpd 15 0`), "Habilidad 'Creatividad': 0 de 10, el próximo ascenso pide 1". Met
+    requirements stay silent, as in the Sims 1 mod.
+  - Room names: walled-in cells of the same name and side are numbered ("Sala de estar (noreste)
+    3": the empty ones had shared the name of one with things); "1 casilla", not "1 casillas".
+  - A dialog named by its message drops its final period before the count ("...si puedo, 3
+    elementos"); "está en la puerta esperando que lo saluden" said of a woman: the Spanish,
+    Italian, Portuguese and Russian lines have no gender now.
+  - The queue names the other Sim of a social from any of the interaction's object ids (+0x0e,
+    +0x10, +0x12, +0x0c): "Charlar" with the Social Bunny was said alone. Heard with a visitor
+    invited by phone (Josefina): "Carlos: Saludar, con Josefina", "Besar por el brazo, con
+    Josefina", "Preguntar sobre deseos, con Josefina" (the bunny not tried again).
+  - **Wants and fears Sims talk about**, heard: "¿Cuáles son tus deseos?" gave "Josefina habla de
+    Entretener", now "Josefina desea: Entretener" (the game's own dialog says "Mi deseo"), and
+    "Josefina teme: ¡Fuego!". The visitor's talk counted as with the family under Ctrl+Shift+N's
+    default scope ("quien hable con tu familia"; the four scopes cycle and come back).
+  - **Pets' looks**, heard in Create a Pet: "especie: Perro grande. edad: Adulto. sexo: Hembra",
+    then "especie: Perro pequeño. edad: Adulto. sexo: Macho" after the choices.
+  - Heard on the way: a phone call's answers and the "Call Sim Options" dialog (the game's own
+    English caption), the newspaper's job offer, a grill fire ("Carlos: ¡Fuego!", the grill "ya
+    no está en el solar"; buy and build mode "no disponible" during it), "Makoto Sanjulián está en
+    la puerta, esperando un saludo". No interrupted action came: a visitor's social and the fire
+    took the running action's place instead of queueing it.
 
 ## Next
 
@@ -379,21 +422,16 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
 - A tester was stood up downtown because the car that picks a Sim up was missing from the lists
   (probably an older build: the taxi was listed since 2026-11-08); ask which car it is if it
   happens again.
-- Wants and fears that Sims talk about (balloon flag 0x2000): named since 2026-12-12 from the
-  effect's Temp 4 / 5 through the want simulator; hear one in the game.
 - The 2026-11-08 tester feedback, still open: eating out (a restaurant lot: the host, waiter and chef are now named;
   the destination dialog does not say a lot's kind); build mode "needs a lot of love". Not seen
   live: a "counter is needed" thought (the sheet lookup is the game's, the cells from the
   texture), "$Subject" in a thought, a fear come true.
 
 - Check in the game what the 2026-11-07 port (the Sims 1 mod's tester feedback of 2026-11-06)
-  could not try on the Contreras lot: a thing no Sim can reach (only "reachable" was heard, 0 of
-  238), a promotion mark (Carlos is at his
-  career's top: try a Sim below it), an interrupted action ("X stopped A for B; it waits in the
-  queue"), a visitor's conversation with the family under Ctrl+Shift+N (the balloon's stack
-  object), the pointer moving with Ctrl+Shift+V (the game must be in front). Pets: Ctrl+Shift+E
-  says the species, age and sex since 2026-12-12 (person data 186 in SimPE's order: hear it on a
-  pet).
+  could not try on the Contreras lot: an interrupted action ("X stopped A for B; it waits in the
+  queue": not seen on 2026-12-13, a visitor's socials and a fire replaced the running action;
+  perhaps the Sims 2 never requeues one), the pointer moving with Ctrl+Shift+V (the game must be
+  in front). Visitors invited by phone leave if nobody greets them: greet at normal speed.
 - Not ported from the Sims 1 commit: "Enter on N alike" (the Sims 2 lists never merge identical
   things: each is its own item already); the travel map's filters (no equivalent: the Sims 2
   taxi's "Where would you like to go?" dialog, UI script `a99d8a11_cafe0090`, is a list box, a text
@@ -401,10 +439,7 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   neighborhood buttons and no lot filters); the relationship numbers of pairs without the selected Sim (the
   Sims 2 mod has no relationship watch yet: it speaks the game's headlines instead).
 
-- Check in the game what the 2026-11-02 port could not try: an action with another Sim (no visitor
-  was on the lot: "Carlos: Saludar, con Elvira"), the door check's two warnings (it only ever said
-  usable). The panel's Rotar buttons do nothing to a press; the game's comma and period turn the
-  camera.
+- The panel's Rotar buttons do nothing to a press; the game's comma and period turn the camera.
 
 - Check in the game what the port built but could not try on the Contreras lot: Enter on a skill
   or interest (its description), slopes (the lot is flat: the

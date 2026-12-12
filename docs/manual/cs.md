@@ -236,7 +236,7 @@ Hra mnoho věcí ukazuje jen obrázky. Mod je říká, když se dějí, a uklád
 - **Co chybí k jídlu**: „Carlos myslí: je potřeba kuchyňská linka“ (trouba, sporák, gril, mikrovlnka).
 - **Cesty**: "Carlos se tam nedostane".
 - **Návštěvy u dveří**: „Elvira stojí u dveří a čeká na přivítání“; pozdravte ji (její nabídka interakcí), abyste ji pustili dovnitř.
-- **Přání a obavy**: „Carlos splnil přání: Jít plavat, 500 aspiračních bodů“, „Carlos: obava se naplnila: ...“.
+- **Přání a obavy**: „Carlos splnil přání: Jít plavat, 500 aspiračních bodů“, „Carlos: obava se naplnila: ...“. Když se Sim na ně zeptá jiného: „Josefina si přeje: Bavit“, „Josefina se bojí: Oheň!“.
 - **Zima a horko** (Roční období): „Carlosovi je zima“, „Carlos mrzne: zahřejte ho nebo ho vezměte dovnitř“, „Carlosovi je horko“, „Carlos se přehřívá“ a kdy to přejde. Vidící hráči vidí, jak se Sim třese nebo potí.
 - **Akce** rodiny, klesající **potřeby** a ty, které začnou rychle stoupat nebo klesat („Carlos: Hlad stoupá rychle“), **návštěvy** a zaplacené nebo přijaté peníze. Když se akce přeruší a čeká ve frontě, řekne se to: „Carlos přerušil Posadit se kvůli Panika; čeká to ve frontě“.
 - **Nábytek, který opouští pozemek** (zloděj, exekutor), s jeho hodnotou.
@@ -388,5 +388,5 @@ Klávesy, které je mění, je hned uloží.
 
 ## Zatím nehotové
 
-Kreslené střechy a terén v režimu výstavby; pojmenování přání a obav, o kterých Simové mluví; vlastní obrazovky rozšíření (univerzita, noční život, podnikání, roční období, dovolená, byty,
+Kreslené střechy a terén v režimu výstavby; vlastní obrazovky rozšíření (univerzita, noční život, podnikání, roční období, dovolená, byty,
 magie) zatím čte jen obecná navigace.

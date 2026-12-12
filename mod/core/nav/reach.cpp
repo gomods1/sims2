@@ -3,6 +3,7 @@
 #include <windows.h>
 
 #include <algorithm>
+#include <cstdlib>
 #include <map>
 #include <set>
 
@@ -51,14 +52,42 @@ Floor Read(int level, const std::vector<game::PlacedPart>& parts) {
     if (f.w < 1 || f.h < 1 || f.w > 256 || f.h > 256) f.w = f.h = 0;
     f.blocked.assign(f.w * f.h, 0);
     f.stairs.assign(f.w * f.h, 0);
+    // A door's parts stand on both sides of its wall: a doorway joins two tiles of the same door
+    // along its facing. Only those: the far part of a door facing west stepped on through the
+    // next wall out (a door inside a walled-in box was said to be reachable, 2026-12-13).
+    std::set<std::pair<int, int>> doorCells;  // (door, cell)
+    for (const game::PlacedPart& p : parts)
+        if (p.type == 8 && p.level == level && f.Inside(p.tileX, p.tileY))
+            doorCells.insert({p.lead ? p.lead : p.id, f.At(p.tileX, p.tileY)});
+    // What a Sim carries stands on the Sim's tile and goes with it: the head slots holder, the
+    // plumb bob on it, the greeting emitter, a fork. A visitor's helper walled the fridge's front
+    // off (2026-12-13); they are the Sim's (their container, or its container, is a person).
+    std::set<int> people;
+    std::set<std::pair<int, int>> simCells;  // (level, cell)
+    for (const game::PlacedPart& p : parts)
+        if (p.person && f.Inside(p.tileX, p.tileY)) {
+            people.insert(p.id);
+            simCells.insert({p.level, f.At(p.tileX, p.tileY)});
+        }
+    auto carried = [&](int id) {
+        for (int i = 0; i < 4 && id; i++) {
+            id = game::ContainerOf(id);
+            if (people.count(id)) return true;
+        }
+        return false;
+    };
     for (const game::PlacedPart& p : parts) {
         if (!f.Inside(p.tileX, p.tileY)) continue;
         if (p.stairs && (p.level == level || p.level == level - 1)) f.stairs[f.At(p.tileX, p.tileY)] = 1;
         if (p.level != level || p.person) continue;
+        if (simCells.count({p.level, f.At(p.tileX, p.tileY)}) && carried(p.id)) continue;
         if (p.type == 8) {
-            int pd = (p.direction / 2) & 3;
-            int bx = p.tileX - kStepX[pd], by = p.tileY - kStepY[pd];
-            if (f.Inside(bx, by)) f.doorways.insert(std::minmax(f.At(p.tileX, p.tileY), f.At(bx, by)));
+            int door = p.lead ? p.lead : p.id, pd = (p.direction / 2) & 3;
+            for (int sign : {1, -1}) {
+                int bx = p.tileX - sign * kStepX[pd], by = p.tileY - sign * kStepY[pd];
+                if (f.Inside(bx, by) && doorCells.count({door, f.At(bx, by)}))
+                    f.doorways.insert(std::minmax(f.At(p.tileX, p.tileY), f.At(bx, by)));
+            }
         }
         if (!p.walkThrough && !p.stairs) f.blocked[f.At(p.tileX, p.tileY)] = p.lead ? p.lead : p.id;
     }
@@ -115,25 +144,58 @@ Floor& FloorOf(int level) {
     return g_cache.floors.emplace(level, std::move(f)).first->second;
 }
 
+// A tile beside the object's body (four ways or across a corner) that a wall cuts off from every
+// body tile it touches: a Sim there cannot reach it (a palm walled in on its tile, 2026-12-13).
+bool CutOff(const Floor& f, const std::vector<std::pair<int, int>>& body, int x, int y) {
+    bool touches = false;
+    for (const auto& t : body) {
+        int dx = x - t.first, dy = y - t.second;
+        if (std::abs(dx) > 1 || std::abs(dy) > 1 || (dx == 0 && dy == 0)) continue;
+        touches = true;
+        if (dx == 0 || dy == 0) {
+            if (!f.WallBetween(t.first, t.second, x, y)) return false;
+        } else if ((!f.WallBetween(t.first, t.second, x, t.second) && !f.WallBetween(x, t.second, x, y)) ||
+                   (!f.WallBetween(t.first, t.second, t.first, y) && !f.WallBetween(t.first, y, x, y))) {
+            return false;  // across the corner, round one side or the other
+        }
+    }
+    return touches;
+}
+
 // The tiles a Sim would use an object from: its routing slots (a computer: its desk's), else each
-// tile beside it, not through a wall.
-std::vector<std::pair<int, int>> UseTiles(const Floor& f, int objectId, const std::vector<std::pair<int, int>>& body) {
+// tile beside it, not through a wall. `walledIn`: every such tile was behind a wall.
+std::vector<std::pair<int, int>> UseTiles(const Floor& f, int objectId, const std::vector<std::pair<int, int>>& body,
+                                          bool* walledIn) {
     std::vector<std::pair<int, int>> out;
+    bool cut = false;
     int container = game::ContainerOf(objectId);
     std::vector<game::UseSpot> spots = game::UseSpots(objectId);
     if (spots.empty() && container) spots = game::UseSpots(container);
-    for (const game::UseSpot& u : spots)
-        if (f.Inside(u.tileX, u.tileY) && std::find(out.begin(), out.end(), std::make_pair(u.tileX, u.tileY)) == out.end())
-            out.push_back({u.tileX, u.tileY});
-    if (!out.empty()) return out;
+    for (const game::UseSpot& u : spots) {
+        if (!f.Inside(u.tileX, u.tileY) || std::find(out.begin(), out.end(), std::make_pair(u.tileX, u.tileY)) != out.end())
+            continue;
+        if (!container && CutOff(f, body, u.tileX, u.tileY)) {  // a slot behind a wall (a container's are its own)
+            cut = true;
+            continue;
+        }
+        out.push_back({u.tileX, u.tileY});
+    }
+    if (!out.empty() || (cut && spots.size())) {
+        *walledIn = out.empty();
+        return out;
+    }
     for (const auto& t : body)
         for (int k = 0; k < 4; k++) {
             std::pair<int, int> n = {t.first + kStepX[k], t.second + kStepY[k]};
             if (!f.Inside(n.first, n.second) || std::find(body.begin(), body.end(), n) != body.end()) continue;
             if (std::find(out.begin(), out.end(), n) != out.end()) continue;
-            if (f.Inside(t.first, t.second) && f.WallBetween(t.first, t.second, n.first, n.second)) continue;
+            if (f.Inside(t.first, t.second) && f.WallBetween(t.first, t.second, n.first, n.second)) {
+                cut = true;
+                continue;
+            }
             out.push_back(n);
         }
+    *walledIn = out.empty() && cut;
     return out;
 }
 
@@ -142,8 +204,10 @@ int CanUseOn(Floor& f, int objectId) {
     if (!game::ReadLotObject(objectId, &o) || o.person || o.x < 0 || o.type == 8 || o.type == 9 || f.w == 0) return 0;
     std::vector<std::pair<int, int>> body = game::ObjectTiles(objectId, g_cache.parts);
     if (body.empty()) body.push_back({(int)o.x, (int)o.y});
-    bool open = false;
-    for (const auto& u : UseTiles(f, objectId, body)) {
+    bool open = false, walledIn = false;
+    std::vector<std::pair<int, int>> use = UseTiles(f, objectId, body, &walledIn);
+    if (walledIn) return 2;  // walls all round it: nobody gets to it
+    for (const auto& u : use) {
         if (f.reached[f.At(u.first, u.second)]) return 1;
         // A tile beside it taken by furniture is how it is used (a chair at a desk): only open
         // floor nobody can get to makes it unusable.

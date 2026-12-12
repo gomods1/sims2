@@ -180,7 +180,7 @@ const Translation kEntries[] = {
     {Str::NoSuchSim, "нет сима %d"},
     // Narrator: visitors
     {Str::VisitorArrived, "%s пришёл"},
-    {Str::VisitorAtDoor, "%s ждёт у двери, чтобы его встретили"},
+    {Str::VisitorAtDoor, "%s ждёт у двери приветствия"},
     {Str::WantFulfilled, "%1$s исполняет желание: %2$s, очков стремления: %3$d"},
     {Str::AspirationPointsGained, "%1$s получает очки стремления: %2$d"},
     {Str::FearRealized, "%1$s: сбылся страх: %2$s"},
@@ -291,6 +291,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s видит сон: %2$s"},
     {Str::BalloonSays, "%1$s говорит на тему: %2$s"},
     {Str::BalloonTalksAgainst, "%1$s жалуется на тему: %2$s"},
+    {Str::BalloonWants, "%1$s хочет: %2$s"},
+    {Str::BalloonFears, "%1$s боится: %2$s"},
     {Str::BalloonScreams, "%1$s кричит: %2$s"},
     {Str::BalloonScreamsNothing, "%s кричит"},
     {Str::BalloonCrossed, "не %s"},
@@ -1419,6 +1421,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "широкая"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, клеток: %2$d"},
+    {Str::HouseRoomItemOne, "%s, 1 клетка"},
     {Str::HouseNone, "Дома пока нет: весь участок снаружи, клеток: %d"},
     {Str::HouseSummary, "Дом: этажей: %1$d, комнат: %2$d, клеток внутри: %3$d; снаружи: %4$d"},
     {Str::HouseSummaryOneFloor, "Дом: один этаж, комнат: %1$d, клеток внутри: %2$d; снаружи: %3$d"},

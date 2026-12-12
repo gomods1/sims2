@@ -254,7 +254,7 @@ the events buffer:
 - **What a meal lacks**: "Carlos thinks: a counter is needed" (an oven, a stove, a grill, a microwave).
 - **Routes**: "Carlos cannot get there".
 - **Visitors at the door**: "Elvira is at the door waiting to be greeted"; greet her (her interaction menu) to let her in.
-- **Wants and fears**: "Carlos fulfilled a want: Go swimming, 500 aspiration points", "Carlos: a fear came true: ...".
+- **Wants and fears**: "Carlos fulfilled a want: Go swimming, 500 aspiration points", "Carlos: a fear came true: ...". When a Sim asks another about them: "Josefina wants: Entertain", "Josefina fears: Fire!".
 - **Cold and heat** (Seasons): "Carlos is cold", "Carlos is freezing: warm them up or bring them inside", "Carlos is hot", "Carlos is overheating", and when it passes. Sighted players see the Sim shiver or sweat.
 - **Actions** of the family, **needs** falling low or starting to rise or fall fast ("Carlos: Hunger rising fast"), **visitors**, and money paid or received. When an action is interrupted and waits in the queue, that is said: "Carlos stopped Sit for Panic; it waits in the queue".
 - **Furniture leaving the lot** (a burglar, the repo man), with its value.
@@ -411,5 +411,5 @@ The keys that change them save them at once.
 
 ## Not done yet
 
-Drawn roofs and terrain in build mode; naming the wants and fears Sims talk about; the expansions' own screens (university, nightlife, business, seasons, vacations,
+Drawn roofs and terrain in build mode; the expansions' own screens (university, nightlife, business, seasons, vacations,
 apartments, magic) are only read by the generic navigation so far.

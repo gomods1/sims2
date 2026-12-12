@@ -257,6 +257,8 @@ std::string GroupName(const Group& g) {
 
 std::string GroupSummary(const Group& g) {
     std::string name = GroupName(g);
+    // a dialog named by its message: "si puedo, 3 elementos", not "si puedo., 3 elementos"
+    while (name.size() > 1 && (name.back() == '.' || name.back() == ' ')) name.pop_back();
     return g.items.size() == 1 ? util::Format(S(Str::GroupSummaryOne), name.c_str())
                                : util::Format(S(Str::GroupSummary), name.c_str(), (int)g.items.size());
 }

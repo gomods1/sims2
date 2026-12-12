@@ -398,7 +398,8 @@ void Tick() {
             // A conversation's balloons are its topics, not its words (a tester: "habla de Dinero",
             // not "dice: Dinero"); a crossed-out topic is a complaint about it.
             Str form = e->headline;
-            if (e->kind == Kind::Talk && e->crossed) form = Str::BalloonTalksAgainst;
+            if (b.iconWish && !e->crossed) form = b.wishFear ? Str::BalloonFears : Str::BalloonWants;  // as the game's "Mi deseo"
+            else if (e->kind == Kind::Talk && e->crossed) form = Str::BalloonTalksAgainst;
             else if (e->crossed) icon = util::Format(S(Str::BalloonCrossed), icon.c_str());
             line = util::Format(S(form), who.c_str(), icon.c_str());
         } else if (e->kind == Kind::Scream) {

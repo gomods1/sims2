@@ -290,6 +290,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s álmodik: %2$s"},
     {Str::BalloonSays, "%1$s erről beszél: %2$s"},
     {Str::BalloonTalksAgainst, "%1$s erre panaszkodik: %2$s"},
+    {Str::BalloonWants, "%1$s vágya: %2$s"},
+    {Str::BalloonFears, "%1$s félelme: %2$s"},
     {Str::BalloonScreams, "%1$s kiabál: %2$s"},
     {Str::BalloonScreamsNothing, "%s kiabál"},
     {Str::BalloonCrossed, "nem %s"},
@@ -1421,6 +1423,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "széles"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, %2$d mező"},
+    {Str::HouseRoomItemOne, "%s, 1 mező"},
     {Str::HouseNone, "Még nincs ház: az egész telek kint van, %d mező"},
     {Str::HouseSummary, "A ház: %1$d szint, %2$d szoba, %3$d mező bent; %4$d mező kint"},
     {Str::HouseSummaryOneFloor, "A ház: egy szint, %1$d szoba, %2$d mező bent; %3$d mező kint"},

@@ -194,7 +194,7 @@ Spelet visar många saker bara som bilder. Modden säger dem när de händer och
 - **Vad en måltid saknar**: "Carlos tänker: det behövs en köksbänk" (en ugn, en spis, en grill, en mikrovågsugn).
 - **Vägar**: "Carlos kan inte ta sig dit".
 - **Besökare vid dörren**: "Elvira står vid dörren och väntar på att bli hälsad på"; hälsa på henne (hennes interaktionsmeny) för att släppa in henne.
-- **Önskningar och farhågor**: "Carlos uppfyllde en önskan: Ta en simtur, 500 ambitionspoäng", "Carlos: en farhåga besannades: ...".
+- **Önskningar och farhågor**: "Carlos uppfyllde en önskan: Ta en simtur, 500 ambitionspoäng", "Carlos: en farhåga besannades: ...". När en sim frågar en annan om dem: "Josefina önskar: Underhålla", "Josefina fruktar: Eld!".
 - **Kyla och värme** (Årstider): "Carlos fryser", "Carlos håller på att frysa: värm upp eller ta in", "Carlos är varm", "Carlos överhettas", och när det går över. Seende spelare ser simmen huttra eller svettas.
 - Familjens **handlingar**, **behov** som blir låga eller börjar stiga eller sjunka snabbt ("Carlos: Hunger stiger snabbt"), **besökare** och pengar som betalas eller tas emot. När en handling avbryts och väntar i kön sägs det: "Carlos slutade Sätta sig för Panik; den väntar i kön".
 - **Möbler som lämnar tomten** (en inbrottstjuv, utmätningsmannen), med sitt värde.
@@ -330,4 +330,4 @@ Moddens inställningar finns i `Sims2Access\Sims2Access.ini` i spelets mapp, avs
 
 ## Inte klart än
 
-Ritade tak och terräng i byggläge; att namnge de önskningar och rädslor simmar pratar om; expansionernas egna skärmar (universitet, nattliv, företag, årstider, semester, lägenheter, magi) läses än så länge bara av den allmänna navigeringen.
+Ritade tak och terräng i byggläge; expansionernas egna skärmar (universitet, nattliv, företag, årstider, semester, lägenheter, magi) läses än så länge bara av den allmänna navigeringen.

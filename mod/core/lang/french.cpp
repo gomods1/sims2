@@ -293,6 +293,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s rêve : %2$s"},
     {Str::BalloonSays, "%1$s parle de %2$s"},
     {Str::BalloonTalksAgainst, "%1$s se plaint de %2$s"},
+    {Str::BalloonWants, "%1$s souhaite : %2$s"},
+    {Str::BalloonFears, "%1$s craint : %2$s"},
     {Str::BalloonScreams, "%1$s crie : %2$s"},
     {Str::BalloonScreamsNothing, "%s crie"},
     {Str::BalloonCrossed, "pas %s"},
@@ -1427,6 +1429,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "large"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, %2$d cases"},
+    {Str::HouseRoomItemOne, "%s, 1 case"},
     {Str::HouseNone, "Pas encore de maison : tout le terrain est dehors, %d cases"},
     {Str::HouseSummary, "La maison : %1$d étages, %2$d pièces, %3$d cases à l'intérieur ; %4$d cases dehors"},
     {Str::HouseSummaryOneFloor, "La maison : un étage, %1$d pièces, %2$d cases à l'intérieur ; %3$d cases dehors"},

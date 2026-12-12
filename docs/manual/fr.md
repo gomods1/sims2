@@ -195,7 +195,7 @@ Le jeu montre beaucoup de choses seulement en images. Le mod les dit quand elles
 - **Ce qui manque pour un repas** : « Carlos pense : il faut un plan de travail » (un four, une cuisinière, un barbecue, un micro-ondes).
 - **Les trajets** : « Carlos ne peut pas y aller ».
 - **Les visiteurs à la porte** : « Elvira est à la porte et attend qu'on l'accueille » ; saluez-la (son menu d'interactions) pour la faire entrer.
-- **Désirs et craintes** : « Carlos a réalisé un désir : Aller nager, 500 points d'aspiration », « Carlos : une crainte s'est réalisée : ... ».
+- **Désirs et craintes** : « Carlos a réalisé un désir : Aller nager, 500 points d'aspiration », « Carlos : une crainte s'est réalisée : ... ». Quand un Sim interroge un autre à leur sujet : « Josefina souhaite : Divertir », « Josefina craint : Le feu ! ».
 - **Le froid et la chaleur** (Au fil des saisons) : « Carlos a froid », « Carlos est en train de geler : réchauffez-le ou faites-le rentrer », « Carlos a chaud », « Carlos est en surchauffe », et quand cela passe. Les joueurs voyants voient le Sim grelotter ou transpirer.
 - **Les actions** de la famille, **les besoins** qui baissent ou commencent à monter ou baisser vite (« Carlos : Appétit monte vite »), **les visiteurs**, et l'argent payé ou reçu. Quand une action est interrompue et attend dans la file, c'est dit : « Carlos a arrêté S'asseoir pour Panique ; elle attend dans la file ».
 - **Les meubles qui quittent le terrain** (un cambrioleur, l'huissier), avec leur valeur.
@@ -331,4 +331,4 @@ Les réglages du mod sont dans `Sims2Access\Sims2Access.ini` dans le dossier du 
 
 ## Pas encore fait
 
-Les toits dessinés et le terrain en mode Construction ; nommer les souhaits et peurs dont parlent les Sims ; les écrans propres aux extensions (université, vie nocturne, entreprise, saisons, vacances, appartements, magie) ne sont lus pour l'instant que par la navigation générique.
+Les toits dessinés et le terrain en mode Construction ; les écrans propres aux extensions (université, vie nocturne, entreprise, saisons, vacances, appartements, magie) ne sont lus pour l'instant que par la navigation générique.

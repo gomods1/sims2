@@ -244,7 +244,7 @@ zdarzeń:
 - **Czego brakuje do posiłku**: „Carlos myśli: potrzebny jest blat” (piekarnik, kuchenka, grill, mikrofalówka).
 - **Trasy**: "Carlos nie może tam dojść".
 - **Goście przy drzwiach**: „Elvira stoi przy drzwiach i czeka na powitanie”; przywitaj ją (jej menu działań), aby ją wpuścić.
-- **Pragnienia i lęki**: „Carlos spełnił pragnienie: Iść popływać, 500 punktów aspiracji”, „Carlos: spełnił się lęk: ...”.
+- **Pragnienia i lęki**: „Carlos spełnił pragnienie: Iść popływać, 500 punktów aspiracji”, „Carlos: spełnił się lęk: ...”. Gdy Sim pyta o nie innego: „Josefina pragnie: Zabawiać”, „Josefina boi się: Pożar!”.
 - **Zimno i upał** (Cztery pory roku): „Carlos marznie”, „Carlos zamarza: ogrzej albo zabierz do środka”, „Carlosowi jest gorąco”, „Carlos się przegrzewa”, i kiedy to mija. Widzący gracze widzą, jak Sim drży albo się poci.
 - **Działania** rodziny, spadające **potrzeby** i te, które zaczynają szybko rosnąć lub spadać („Carlos: Głód rośnie szybko”), **goście** oraz zapłacone lub otrzymane pieniądze. Gdy czynność zostaje przerwana i czeka w kolejce, jest to mówione: „Carlos przerwał Usiądź dla Panika; czeka w kolejce”.
 - **Meble znikające z parceli** (włamywacz, komornik), z ich wartością.
@@ -397,6 +397,6 @@ Klawisze, które je zmieniają, od razu je zapisują.
 
 ## Jeszcze nie gotowe
 
-Rysowane dachy i teren w trybie budowy; nazywanie pragnień i lęków, o których rozmawiają Simowie;
+Rysowane dachy i teren w trybie budowy;
 własne ekrany dodatków (studia, nocne życie, biznes, pory roku, wakacje, mieszkania, magia) są na
 razie odczytywane tylko przez ogólną nawigację.

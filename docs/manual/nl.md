@@ -194,7 +194,7 @@ Het spel laat veel dingen alleen als plaatjes zien. De mod zegt ze wanneer ze ge
 - **Wat een maaltijd mist**: "Carlos denkt: er is een aanrecht nodig" (een oven, een fornuis, een grill, een magnetron).
 - **Routes**: "Carlos kan er niet komen".
 - **Bezoekers aan de deur**: "Elvira staat aan de deur en wacht om begroet te worden"; begroet haar (haar interactiemenu) om haar binnen te laten.
-- **Verlangens en angsten**: "Carlos vervulde een verlangen: Zwemmen, 500 wenspunten", "Carlos: een angst kwam uit: ...".
+- **Verlangens en angsten**: "Carlos vervulde een verlangen: Zwemmen, 500 wenspunten", "Carlos: een angst kwam uit: ...". Als een Sim een ander ernaar vraagt: "Josefina wil: Vermaken", "Josefina vreest: Brand!".
 - **Kou en hitte** (Seizoenen): "Carlos heeft het koud", "Carlos bevriest bijna: warm aankleden of naar binnen brengen", "Carlos heeft het warm", "Carlos raakt oververhit", en wanneer het over is. Zienden zien de Sim rillen of zweten.
 - **Acties** van het gezin, **behoeften** die laag worden of snel beginnen te stijgen of te dalen ("Carlos: Honger stijgt snel"), **bezoekers**, en geld dat betaald of ontvangen wordt. Als een actie wordt onderbroken en in de wachtrij wacht, wordt dat gezegd: "Carlos stopte met Zitten voor Paniek; het wacht in de wachtrij".
 - **Meubels die het kavel verlaten** (een inbreker, de deurwaarder), met hun waarde.
@@ -330,4 +330,4 @@ De instellingen van de mod staan in `Sims2Access\Sims2Access.ini` in de map van 
 
 ## Nog niet klaar
 
-Getekende daken en terrein in de bouwmodus; de wensen en angsten benoemen waar Sims over praten; de eigen schermen van de uitbreidingen (studeren, nachtleven, bedrijven, seizoenen, vakanties, appartementen, magie) worden tot nu toe alleen door de algemene navigatie gelezen.
+Getekende daken en terrein in de bouwmodus; de eigen schermen van de uitbreidingen (studeren, nachtleven, bedrijven, seizoenen, vakanties, appartementen, magie) worden tot nu toe alleen door de algemene navigatie gelezen.

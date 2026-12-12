@@ -571,9 +571,8 @@ Group QueueGroup() {
         it.rect = game::ScreenRect(w);
         if (it.label.empty()) continue;
         // The other Sim of an action done with one, whoever chose it ("Saludar, con Elvira").
-        int with = game::QueueIconObject(w);
-        game::LotObject other;
-        if (with && with != self && game::ReadLotObject(with, &other) && other.person)
+        int with = game::QueueIconSim(w, self);
+        if (with)
             it.label = util::Format(S(Str::ActionWithSim), it.label.c_str(), SimName(with).c_str());
         g.items.push_back(it);
     }
@@ -727,7 +726,8 @@ int RunningActionWith() {
     if (icons.empty()) return 0;
     Ptr first = *std::min_element(icons.begin(), icons.end(),
                                   [](Ptr a, Ptr b) { return game::Area(a).left < game::Area(b).left; });
-    return game::QueueIconObject(first);
+    int with = game::QueueIconSim(first, game::SelectedSimId());
+    return with ? with : game::QueueIconObject(first);
 }
 
 void ToggleHours() {

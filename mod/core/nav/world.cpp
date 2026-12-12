@@ -390,6 +390,18 @@ std::string RoomName(int level, int room, const std::vector<LotObject>& all) {
     }
     Str side = SideFrom(cx, cy, sx / tiles, sy / tiles);
     name = util::Format(S(Str::RoomWithSide), name.c_str(), S(side == Str::Count ? Str::RoomMiddle : side));
+    // numbered after the rooms of that name already worked out on this floor (two walled-in cells
+    // beside each other were both "Sala de estar (noreste)", 2026-12-13)
+    auto taken = [&](const std::string& n) {
+        for (const auto& [key, other] : g_roomNames.names)
+            if (other == n && ShownFloor(key.first) == ShownFloor(level)) return true;
+        return false;
+    };
+    if (taken(name)) {
+        int n = 2;
+        while (taken(name + " " + std::to_string(n))) n++;
+        name += " " + std::to_string(n);
+    }
     g_roomNames.names[{level, room}] = name;  // kept with the others until they are worked out again
     return name;
 }

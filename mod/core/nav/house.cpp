@@ -94,7 +94,9 @@ std::string Label(const Room& r) {
     std::string floor = ", " + util::Format(S(Str::FloorNumber), ShownFloor(r.level));
     if (name.size() > floor.size() && name.compare(name.size() - floor.size(), floor.size(), floor) == 0)
         name.erase(name.size() - floor.size());
-    return name.empty() ? util::Format(S(Str::HouseRoomItem), "?", r.tiles) : util::Format(S(Str::HouseRoomItem), name.c_str(), r.tiles);
+    if (name.empty()) name = "?";
+    if (r.tiles == 1) return util::Format(S(Str::HouseRoomItemOne), name.c_str());  // not "1 casillas"
+    return util::Format(S(Str::HouseRoomItem), name.c_str(), r.tiles);
 }
 
 }  // namespace
@@ -209,17 +211,11 @@ void SayOverview() {
     int sims = SimsNeedingBeds();
     if (sims > 0 && e.bedPlaces < sims) problems.push_back(util::Format(S(Str::HouseBeds), e.bedPlaces, sims));
 
-    // Windows (their parts stand on both sides of their wall) and lamps, by the room they light.
+    // Windows (their parts stand on both sides of their wall, so each part's own tile) and lamps,
+    // by the room they light.
     std::set<std::pair<int, int>> lit;  // (level, room)
-    for (const game::PlacedPart& p : parts) {
-        if (p.type != 9) continue;
-        static const int kDx[] = {-1, 0, 1, 0}, kDy[] = {0, 1, 0, -1};
-        int d = (p.direction / 2) & 3;
-        for (int side = 0; side < 2; side++) {
-            int x = p.tileX - side * kDx[d], y = p.tileY - side * kDy[d];
-            lit.insert({p.level, game::RoomAt(x + 0.5f, y + 0.5f, p.level)});
-        }
-    }
+    for (const game::PlacedPart& p : parts)
+        if (p.type == 9) lit.insert({p.level, game::RoomAt(p.tileX + 0.5f, p.tileY + 0.5f, p.level)});
     for (const game::LotObject& o : objects)
         if (!o.person && (o.functionFlags & 0x80) && o.room > 0) lit.insert({o.level, o.room});
 

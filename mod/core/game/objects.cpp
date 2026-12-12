@@ -986,6 +986,20 @@ int QueueIconObject(Ptr icon) {
     return IsKindOf(interaction, "cTSInteraction") ? Rd<int16_t>(interaction + addr::interaction::kObjectId) : 0;
 }
 
+int QueueIconSim(Ptr icon, int self) {
+    Ptr interaction = Rd<Ptr>(icon + addr::interaction::kIconInteraction);
+    if (!IsKindOf(interaction, "cTSInteraction")) return 0;
+    // Four short object ids (slots 16, 17, 61, 63 find each): +0x0e what it is done with ("Usar":
+    // the toilet), the others the caller and further objects. A social was "Charlar" alone with
+    // +0x0e only: any of them that is another Sim (heard: "Saludar, con Josefina", 2026-12-13).
+    for (int off : addr::interaction::kObjectIds) {
+        int id = Rd<int16_t>(interaction + off);
+        LotObject o;
+        if (id > 0 && id != self && ReadLotObject(id, &o) && o.person) return id;
+    }
+    return 0;
+}
+
 namespace {
 
 // The lot's camera: no path to it from the game's globals was found, so it is found by its vtable

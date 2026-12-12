@@ -194,8 +194,8 @@ El juego muestra muchas cosas solo con imágenes. El mod las dice cuando pasan y
 - **Los globos** sobre los Sims: «Carlos piensa: Energía», «Carlos habla de Política» (los globos de una conversación son sus temas; uno tachado: «Carlos se queja de Política»), un pensamiento tachado («no ...»), los gritos, la carrera de un estudiante («habla de Biología») y los titulares de las relaciones («la relación mejora», «nuevo amigo», «primer beso»).
 - **Lo que le falta a una comida**: «Carlos piensa: falta una encimera» (un horno, una cocina, una parrilla, un microondas).
 - **Los caminos**: «Carlos no puede llegar».
-- **Las visitas en la puerta**: «Elvira está en la puerta esperando que lo saluden»; salúdala (su menú de interacciones) para dejarla entrar.
-- **Deseos y miedos**: «Carlos cumplió un deseo: Ir a nadar, 500 puntos de aspiración», «Carlos: se cumplió un miedo: ...».
+- **Las visitas en la puerta**: «Elvira está en la puerta esperando un saludo»; salúdala (su menú de interacciones) para dejarla entrar.
+- **Deseos y miedos**: «Carlos cumplió un deseo: Ir a nadar, 500 puntos de aspiración», «Carlos: se cumplió un miedo: ...». Cuando un Sim le pregunta a otro por ellos: «Josefina desea: Entretener», «Josefina teme: ¡Fuego!».
 - **Frío y calor** (Cuatro Estaciones): "Carlos tiene frío", "Carlos se está congelando: abrígalo o llévalo dentro", "Carlos tiene calor", "Carlos se está asfixiando de calor", y cuando se le pasa. Quien ve la pantalla ve al Sim tiritar o sudar.
 - **Las acciones** de la familia, **las necesidades** que bajan o empiezan a subir o bajar deprisa («Carlos: Hambre sube deprisa»), **las visitas** y el dinero pagado o recibido. Cuando una acción se interrumpe y espera en la cola, se dice: «Carlos dejó Sentarse por Pánico; espera en la cola».
 - **Los muebles que salen del solar** (un ladrón, el embargador), con su valor.
@@ -331,4 +331,4 @@ Los ajustes del mod están en `Sims2Access\Sims2Access.ini` en la carpeta del ju
 
 ## Aún sin hacer
 
-Los tejados dibujados a mano y el terreno en el modo Construir; nombrar los deseos y miedos de los que hablan los Sims; las pantallas propias de las expansiones (universidad, vida nocturna, negocios, estaciones, vacaciones, apartamentos, magia) por ahora solo las lee la navegación genérica.
+Los tejados dibujados a mano y el terreno en el modo Construir; las pantallas propias de las expansiones (universidad, vida nocturna, negocios, estaciones, vacaciones, apartamentos, magia) por ahora solo las lee la navegación genérica.

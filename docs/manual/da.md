@@ -194,7 +194,7 @@ Spillet viser mange ting kun som billeder. Modden siger dem, når de sker, og ge
 - **Hvad et måltid mangler**: "Carlos tænker: der mangler et køkkenbord" (en ovn, et komfur, en grill, en mikroovn).
 - **Ruter**: "Carlos kan ikke komme derhen".
 - **Besøgende ved døren**: "Elvira står ved døren og venter på at blive hilst på"; hils på hende (hendes handlingsmenu) for at lukke hende ind.
-- **Ønsker og bekymringer**: "Carlos opfyldte et ønske: Tag ud at svømme, 500 stræberpoint", "Carlos: en bekymring gik i opfyldelse: ...".
+- **Ønsker og bekymringer**: "Carlos opfyldte et ønske: Tag ud at svømme, 500 stræberpoint", "Carlos: en bekymring gik i opfyldelse: ...". Når en Sim spørger en anden om dem: "Josefina ønsker: Underholde", "Josefina frygter: Brand!".
 - **Kulde og varme** (Årstider): "Carlos fryser", "Carlos er ved at fryse ihjel: varm op eller tag med indenfor", "Carlos har det varmt", "Carlos overophedes", og når det går over. Seende spillere ser simmen ryste eller svede.
 - Familiens **handlinger**, **behov** der bliver lave eller begynder at stige eller falde hurtigt ("Carlos: Sult stiger hurtigt"), **besøgende** og penge, der betales eller modtages. Når en handling afbrydes og venter i køen, siges det: "Carlos stoppede Sæt dig for Panik; den venter i køen".
 - **Møbler der forlader grunden** (en indbrudstyv, fogeden), med deres værdi.
@@ -330,4 +330,4 @@ Moddens indstillinger ligger i `Sims2Access\Sims2Access.ini` i spillets mappe, a
 
 ## Ikke færdigt endnu
 
-Tegnede tage og terræn i byggetilstand; at navngive de ønsker og frygter, Sims taler om; udvidelsernes egne skærme (universitet, natteliv, forretning, årstider, ferie, lejligheder, magi) læses indtil videre kun af den generelle navigation.
+Tegnede tage og terræn i byggetilstand; udvidelsernes egne skærme (universitet, natteliv, forretning, årstider, ferie, lejligheder, magi) læses indtil videre kun af den generelle navigation.

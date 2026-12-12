@@ -293,6 +293,8 @@ const Translation kEntries[] = {
     {Str::BalloonDreams, "%1$s drømmer: %2$s"},
     {Str::BalloonSays, "%1$s taler om %2$s"},
     {Str::BalloonTalksAgainst, "%1$s klager over %2$s"},
+    {Str::BalloonWants, "%1$s ønsker: %2$s"},
+    {Str::BalloonFears, "%1$s frygter: %2$s"},
     {Str::BalloonScreams, "%1$s skriger: %2$s"},
     {Str::BalloonScreamsNothing, "%s skriger"},
     {Str::BalloonCrossed, "ingen %s"},
@@ -1420,6 +1422,7 @@ const Translation kEntries[] = {
     {Str::FwJawWide, "bred"},
     // House overview (Ctrl+Shift+L)
     {Str::HouseRoomItem, "%1$s, %2$d fliser"},
+    {Str::HouseRoomItemOne, "%s, 1 flise"},
     {Str::HouseNone, "Intet hus endnu: hele grunden er udendørs, %d felter"},
     {Str::HouseSummary, "Huset: %1$d etager, %2$d rum, %3$d felter indendørs; %4$d felter udendørs"},
     {Str::HouseSummaryOneFloor, "Huset: én etage, %1$d rum, %2$d felter indendørs; %3$d felter udendørs"},
