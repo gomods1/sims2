@@ -896,7 +896,9 @@ Ptr WorldDB() {
     return s_world;
 }
 
-int RoomAt(float x, float y, int level) {
+int RoomAt(float x, float y, int level) { return RoomOfType(x, y, level, 2); }
+
+int RoomOfType(float x, float y, int level, int type) {
     Ptr s_world = WorldDB();
     if (!s_world) return -1;
     struct Spot {
@@ -908,7 +910,7 @@ int RoomAt(float x, float y, int level) {
     short room = -1;
     bool ok = Guarded([&] {
         Ptr rm = Slot<GetFn>(s_world, addr::world::kSlotRoomManager)(s_world);
-        if (rm) room = Slot<RoomFn>(rm, addr::world::kRoomManagerSlotRoomAt)(rm, &spot, 2, 1);
+        if (rm) room = Slot<RoomFn>(rm, addr::world::kRoomManagerSlotRoomAt)(rm, &spot, type, 1);
     });
     return ok ? room : -1;
 }

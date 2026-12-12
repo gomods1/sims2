@@ -167,6 +167,7 @@ Enter på en genstand (eller på en Sim) åbner spillets handlingsmenu. Pil op o
 | Tast | Hvad den gør |
 |---|---|
 | Ctrl+L | Værelsets indretning (ved byggemarkøren eller kortets markør, ellers hvor den valgte Sim står): navn, etage, felter, grænser, døre og vinduer; hver dør og hvert vindue, med sin væg og værelset bagved, er i detaljebufferen. Den siger også lyset i værelset ("lys 64 %": vinduer og lamper), som tæller med i behovet Miljø. |
+| Ctrl+Skift+L | Hele huset: etager og rum med deres størrelse, felterne inde og ude, og så hvad der skal tjekkes: hvad en husstand har brug for og mangler (et toilet, et brusebad eller badekar, et køleskab, et komfur, en telefon, en røgalarm, senge til familiens simmer), rum uden indgang, ting ingen sim kan nå, rum uden vindue eller lampe. Ctrl+Pil op læser det linje for linje. |
 
 ### Grundens kort
 

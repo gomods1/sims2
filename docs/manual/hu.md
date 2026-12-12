@@ -218,6 +218,7 @@ nyitnak meg. Amikor a menü bezárul, a fókusz visszakerül a tárgyra.
 | Billentyű | Mit csinál |
 |---|---|
 | Control+L | A szoba elrendezése (az építési vagy a térképkurzornál, egyébként ott, ahol a kiválasztott Sim áll): név, szint, mezők, határok, ajtók és ablakok; minden ajtó és ablak a falával és a mögötte lévő szobával a részletek pufferben van. A szoba fényét is elmondja („fény 64%”: ablakok és lámpák), ami a Környezet szükségletbe számít. |
+| Control+Shift+L | Az egész ház: a szintjei és szobái a méretükkel, a mezők bent és kint, aztán amit ellenőrizni kell: ami egy háztartásnak kell és hiányzik (vécé, zuhany vagy kád, hűtő, tűzhely, telefon, füstjelző, ágyak a család simjeinek), bejárat nélküli szobák, tárgyak, amelyeket egy sim sem ér el, ablak vagy lámpa nélküli szobák. A Ctrl+Fel soronként felolvassa. |
 
 ### A telek térképe
 

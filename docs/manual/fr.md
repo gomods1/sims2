@@ -168,6 +168,7 @@ Entrée sur un objet (ou sur un Sim) ouvre le menu d'interactions du jeu. Flèch
 | Touche | Ce qu'elle fait |
 |---|---|
 | Contrôle+L | Le plan de la pièce (au curseur de construction ou au curseur de la carte, sinon là où se tient le Sim sélectionné) : nom, niveau, cases, limites, portes et fenêtres ; chaque porte et fenêtre, avec son mur et la pièce qui est derrière, est dans le tampon des détails. Il dit aussi la lumière de la pièce (« lumière 64 % » : fenêtres et lampes), qui compte pour le besoin Environnement. |
+| Contrôle+Maj+L | Toute la maison : ses étages et ses pièces avec leur taille, les cases dedans et dehors, puis ce qu'il faut vérifier : ce dont un foyer a besoin et qui manque (des toilettes, une douche ou une baignoire, un réfrigérateur, une cuisinière, un téléphone, un détecteur de fumée, des lits pour les Sims de la famille), les pièces sans entrée, les objets qu'aucun Sim n'atteint, les pièces sans fenêtre ni lampe. Contrôle+Haut le lit ligne par ligne. |
 
 ### La carte du terrain
 

@@ -245,7 +245,16 @@ std::string BaseRoomName(int level, int room, const std::vector<LotObject>& all)
     // "sala de estar" while a sofa was tried in it).
     game::HeldObject held;
     game::Ptr heldObject = game::ReadHeldObject(game::CurrentTool(), &held) && held.holding ? held.object : 0;
+    // A room under a roof (a light room of its own; the open air is light room 0) is not "outside",
+    // whatever stands in it (an upstairs room with a punching bag and garden chairs was "Exterior").
+    bool roofed = false;
+    for (const LotObject& o : all)
+        if (!o.person && o.level == level && o.room == room && o.x >= 0) {
+            roofed = game::RoomOfType(o.x, o.y, level, 0) != 0;
+            break;
+        }
     for (const auto& r : kRooms) {
+        if (roofed && r.flag == 0x0010) continue;
         double votes = 0;
         for (const LotObject& o : all) {
             if (o.person || o.level != level || o.room != room || !(o.roomFlags & r.flag)) continue;
@@ -547,6 +556,9 @@ std::string RoomLight(int x, int y, int level) {
     // Outdoors (room 0) the light map reads near 0 at midday (read live 2026-11-10: 0.07 over the
     // Contreras garden at 13:01; it is the rooms' map, daylight is the sun's): left out.
     if (room <= 0) return "";
+    // A fenced yard is a room under the open air (light room 0, read live 2026-12-12): no light
+    // of its own either (it said "luz 100 %").
+    if (game::RoomOfType(x + 0.5f, y + 0.5f, level, 0) == 0) return "";
     // the room's tiles from this one (four ways, a room's own), the light averaged over them;
     // kept 3 s for the same room (the arrows cross it tile by tile)
     static int cachedRoom = -2, cachedLevel = 0;

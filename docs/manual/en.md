@@ -221,6 +221,7 @@ the thing.
 | Key | What it does |
 |---|---|
 | Control+L | The room's layout (at the build cursor or the map cursor, else where the selected Sim stands): name, floor, tiles, bounds, doors and windows; each door and window, with its wall and the room behind it, is in the details buffer. It also says the room's light ("light 64%": windows and lamps), which counts toward the Room need. |
+| Control+Shift+L | The whole house: its floors and rooms with their size, the tiles indoors and outdoors, then what to check: what a household needs and lacks (a toilet, a shower or bath, a fridge, a stove, a phone, a smoke alarm, beds for the family's Sims), rooms with no way in, things no Sim can reach, rooms with no window or lamp. Control+Up reads it line by line. |
 
 ### The lot map
 

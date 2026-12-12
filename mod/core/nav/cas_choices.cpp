@@ -165,6 +165,8 @@ std::string PartLine(Ptr groupKey, const std::string& slot) {
     return out;
 }
 
+bool IsPartTab(Ptr w) { return PartTab(w); }
+
 std::string SlotOf(const Group& g, const Item& it) { return Slot(GroupName(g), it.grid ? it.choice : it.label, it.grid != 0); }
 
 }  // namespace nav::cas_choices

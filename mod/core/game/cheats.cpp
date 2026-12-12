@@ -240,8 +240,8 @@ void DevCommand(const std::string& line) {
         TerrainHeight(a + 1, b, &h[1]);
         TerrainHeight(a, b + 1, &h[2]);
         TerrainHeight(a + 1, b + 1, &h[3]);
-        Log("probe %d,%d level %d: room %d, floor %d \"%s\" (%s) surface %d, water %d, heights %.2f %.2f %.2f %.2f", a, b, c,
-            RoomAt(a + 0.5f, b + 0.5f, c), id, FloorPatternName(id).c_str(), FloorName(c, a, b).c_str(), (int)SurfaceAt(c, a, b), WaterOnTile(a, b) ? 1 : 0,
+        Log("probe %d,%d level %d: room %d (light room %d), floor %d \"%s\" (%s) surface %d, water %d, heights %.2f %.2f %.2f %.2f", a, b, c,
+            RoomAt(a + 0.5f, b + 0.5f, c), RoomOfType(a + 0.5f, b + 0.5f, c, 0), id, FloorPatternName(id).c_str(), FloorName(c, a, b).c_str(), (int)SurfaceAt(c, a, b), WaterOnTile(a, b) ? 1 : 0,
             h[0], h[1], h[2], h[3]);
         const int dx[] = {0, 1, 0, -1}, dy[] = {-1, 0, 1, 0};
         const char* side[] = {"north", "east", "south", "west"};

@@ -123,8 +123,12 @@ bool ButtonToggles(Ptr w) {
     if ((f & addr::btn::kCheckBoxBits) == addr::btn::kCheckBoxBits) return true;
     if (!(f & addr::btn::kFlagChoice)) return false;
     // One of a set of options only beside another alike (a lone dialog button has the bit too).
+    // 0x2000 stays on a button the mouse (or the focus shown on screen, Ctrl+Shift+V) went over,
+    // 0x1000 while it is held: Create a Sim's "Mujer" stopped being a choice once the focus had
+    // been on it (2026-12-12).
+    auto kind = [](uint32_t flags) { return (flags | 1) & ~0x3000u; };
     for (Ptr s : Children(Parent(w)))
-        if (s != w && Visible(s) && IsButton(s) && (ButtonFlags(s) | 1) == (f | 1)) return true;
+        if (s != w && Visible(s) && IsButton(s) && kind(ButtonFlags(s)) == kind(f)) return true;
     return false;
 }
 

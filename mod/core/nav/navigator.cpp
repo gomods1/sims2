@@ -61,6 +61,18 @@ struct State {
         Ptr groupKey = 0;
         int index = -1;
     } beforePie;                   // the focus when the interaction menu opened
+    // A dialog over the main window (Create a Sim's turn-on picker, a notice): where the player was
+    // and what was known, to come back to when it closes instead of reading the screen again.
+    struct {
+        bool saved = false;
+        Ptr widget = 0;
+        int number = 0;
+        std::string label;
+        Ptr groupKey = 0;
+        int index = -1;
+        std::set<Ptr> known, announced;
+    } beforeModal;
+    bool backFromModal = false;
     ULONGLONG pressedAt = 0;
     bool pressedWasOn = false;
     std::string pressedValue;  // the pressed item's value before (a lifetime benefit: "", then "elegido")
@@ -229,6 +241,18 @@ int WizardStep(const std::vector<Group>& groups, std::string* label) {
     return -1;
 }
 
+// Create a Sim's (or a pet's) first name field: its holder's design-time caption is "First Name"
+// (UI 0xcb980e81, the pet's 0xfeed8005; the field's own "Enter First Name" is replaced by its
+// prompt, "Ponle un nombre", shown as its text while it is empty).
+// Only one the mod has seen (another screen's, never shown, holds its own prompt).
+bool IsFirstNameField(Ptr w) {
+    return game::IsTextEdit(w) && game::Caption(game::Parent(w)) == "First Name" && !FieldFirstText(w).empty();
+}
+std::string FieldName(Ptr w) {
+    std::string name = util::CleanForSpeech(game::TextEditText(w));
+    return name == FieldFirstText(w) ? "" : name;  // only the prompt: none
+}
+
 // What is still missing before Create a Sim's "Done" (its button captioned "DONE!"): an empty first
 // name, personality points not given (the "total" bar). Hidden steps are looked at too.
 std::string CasDoneWarnings() {
@@ -242,10 +266,7 @@ std::string CasDoneWarnings() {
         visited++;
         if (!w) continue;
         std::string caption = game::Caption(w);
-        if (name == "?" && game::IsTextEdit(w) && (caption == "Enter First Name" || caption.rfind("Enter Pet", 0) == 0)) {
-            name = util::CleanForSpeech(game::TextEditText(w));
-            if (name == util::CleanForSpeech(caption)) name.clear();  // only the prompt
-        }
+        if (name == "?" && IsFirstNameField(w)) name = FieldName(w);
         int value, steps;
         if (left < 0 && caption == "total" && game::StepBar(w, &value, &steps))
             left = game::Rd<int>(game::Proc(w) + game::addr::stepbar::kValue) / 100;
@@ -388,6 +409,19 @@ bool Relocate() {
                 return true;
             }
         }
+    // A face adjustment by its name in its group: the game builds the adjustments' cells again
+    // after a change, and another adjustment's slider can take the freed window's address (the
+    // focus went from "Tamaño de los ojos" to "Ojo externo abajo-arriba", 2026-12-12).
+    for (int gi = 0; gi < (int)g.groups.size(); gi++) {
+        if (g.groups[gi].key != g.focusGroupKey) continue;
+        for (int ii = 0; ii < (int)g.groups[gi].items.size(); ii++) {
+            const Item& it = g.groups[gi].items[ii];
+            if (it.slider && it.role == Role::Slider && it.label == g.focusLabel) {
+                SetFocus(gi, ii);
+                return true;
+            }
+        }
+    }
     // Same widget with a new label (a value that changed): keep it.
     for (int gi = 0; gi < (int)g.groups.size(); gi++)
         for (int ii = 0; ii < (int)g.groups[gi].items.size(); ii++)
@@ -412,11 +446,12 @@ bool StayInGroup() {
 
 void FocusDefault() {
     // The mod's own groups (the needs, the action queue: Enter there cancels an action) only when
-    // nothing else has a control; the interaction menu is the exception.
+    // nothing else has a control; the interaction menu and the neighborhood's lots are the
+    // exceptions (entering the neighborhood landed on its expansion info buttons, 2026-12-12).
     for (int pass = 0; pass < 2; pass++)
         for (int gi = 0; gi < (int)g.groups.size(); gi++) {
             Ptr key = g.groups[gi].key;
-            bool own = key < 0x10000 && key != kPieGroup;
+            bool own = key < 0x10000 && key != kPieGroup && key != kLotsGroup;
             if (IsTextOnly(g.groups[gi]) || (pass == 0 && own)) continue;
             SetFocus(gi, FirstControl(g.groups[gi]));
             return;
@@ -480,21 +515,66 @@ void Announce() {
     if (anyControl) AnnounceFocus(true);
 }
 
+// The first group that appeared since the last refresh with something to press (an info popup's
+// buttons are all disabled: read, not entered), -1 none; `texts` gets the new groups' texts.
+int NewPanel(std::string* texts = nullptr) {
+    int panel = -1;
+    for (int gi = 0; gi < (int)g.groups.size(); gi++) {
+        const Group& group = g.groups[gi];
+        if (g.knownGroups.count(group.key) || group.key < 0x10000) continue;
+        bool usable = false;
+        for (const Item& it : group.items) {
+            if (it.role == Role::Text) {
+                if (texts) AppendSentence(*texts, it.label);
+            } else if (!it.widget || game::Enabled(it.widget)) {
+                usable = true;
+            }
+        }
+        if (panel < 0 && !IsTextOnly(group) && usable) panel = gi;
+    }
+    return panel;
+}
+
 void Refresh(ULONGLONG now) {
     Ptr root = InputRoot();
     if (root != g.root) {
+        Ptr main = game::MainWindow();
+        auto& before = g.beforeModal;
+        if (g.root == main && root != main) {
+            before.saved = true;
+            before.widget = g.focusWidget;
+            before.number = g.focusNumber;
+            before.label = g.focusLabel;
+            before.groupKey = g.focusGroupKey;
+            before.index = g.index;
+            before.known = g.knownGroups;
+            before.announced = g.announcedGroups;
+        }
+        bool back = root == main && before.saved && g.root != main;
         g.root = root;
         g.announcePending = true;
         g.changedAt = now;
         g.announcedGroups.clear();
         g.knownGroups.clear();
         buffers::ClearDetails();
+        if (back) {  // the dialog closed: back where the player was, the screen's texts not read again
+            g.knownGroups = before.known;
+            g.announcedGroups = before.announced;
+            g.focusWidget = before.widget;
+            g.focusNumber = before.number;
+            g.focusLabel = before.label;
+            g.focusGroupKey = before.groupKey;
+            g.index = before.index;
+            g.backFromModal = true;
+        }
+        if (root == main) before.saved = false;
     }
     g.groups = Collect(root);
     cas_choices::Update(g.groups);
-    // Create a Sim's wizard went to another step: said with the next announcement.
+    // Create a Sim's wizard went to another step: said with the next announcement. Not while a
+    // dialog hides it (the step came back after the turn-on picker and was said again).
     std::string stepLabel;
-    int step = WizardStep(g.groups, &stepLabel);
+    int step = root == game::MainWindow() ? WizardStep(g.groups, &stepLabel) : g.step;
     if (step != g.step) {
         if (step >= 0) g.stepLine = stepLabel;
         g.step = step;
@@ -534,21 +614,50 @@ void Refresh(ULONGLONG now) {
     if (!focusKept && !(g.focusGroupKey && StayInGroup())) FocusDefault();
     if (g.announcePending && now - g.changedAt >= kSettleMs) {
         g.announcePending = false;
-        if (!focusKept || appeared * 2 >= (int)keys.size()) {
-            if (appeared * 2 >= (int)keys.size()) FocusDefault();
-            Announce();
-        } else {
-            // A panel appeared beside the focus (the lot panel, a subpanel): its texts are read,
-            // and focus moves to it when it has controls.
-            int panel = -1;
+        bool back = g.backFromModal;
+        g.backFromModal = false;
+        if (back && focusKept && appeared * 2 < (int)keys.size()) {
+            // Back from a dialog to the same screen: what is new beside it is read, then the focus.
             std::string texts;
-            for (int gi = 0; gi < (int)g.groups.size(); gi++) {
-                const Group& group = g.groups[gi];
+            for (const Group& group : g.groups) {
                 if (g.knownGroups.count(group.key) || group.key < 0x10000) continue;
                 for (const Item& it : group.items)
                     if (it.role == Role::Text) AppendSentence(texts, it.label);
-                if (panel < 0 && !IsTextOnly(group)) panel = gi;
             }
+            if (!texts.empty()) buffers::Event(texts);
+            AnnounceFocus(false);
+        } else if ((appeared * 2 >= (int)keys.size() || !focusKept) &&
+                   !(g.stepLine.empty() && NewPanel() >= 0 &&
+                     (focusKept ? g.focusGroupKey != kModHelpGroup : appeared * 2 < (int)keys.size()))) {
+            // A new screen, or the focus gone. Not a panel that came with the focus still there
+            // (the lot's options: the lot's own groups hide, two new of four groups looked like a
+            // new screen; an apartment building's panel, a group per unit; not the mod's help, all
+            // a loading screen has) or after the button that opened it went.
+            if (appeared * 2 >= (int)keys.size()) FocusDefault();
+            // A new step of Create a Sim's wizard: its first new group with controls, chosen item
+            // first (step 3 landed on the control panel, 2026-12-12).
+            // A grid of choices first (the clothes, not the collections' disabled "Add").
+            if (!g.stepLine.empty())
+                for (int pass = 0; pass < 2; pass++) {
+                    int at = -1;
+                    for (int gi = 0; gi < (int)g.groups.size() && at < 0; gi++) {
+                        const Group& group = g.groups[gi];
+                        if (g.knownGroups.count(group.key) || group.key < 0x10000 || IsTextOnly(group)) continue;
+                        bool grid = false;
+                        for (const Item& it : group.items) grid |= it.grid != 0;
+                        if (pass == 1 || grid) at = gi;
+                    }
+                    if (at < 0) continue;
+                    SetFocus(at, ChosenOrFirst(g.groups[at]));
+                    break;
+                }
+            Announce();
+        } else {
+            // A panel appeared beside the focus (the lot panel, a subpanel): its texts are read,
+            // and focus moves to it when it has controls. Also when the button that opened it went
+            // (the lot's "Opciones" hides while its panel is up: the focus fell to "Modo Vivir").
+            std::string texts;
+            int panel = NewPanel(&texts);
             if (!texts.empty()) buffers::Event(texts);
             // A catalog a buy or build mode press brought: FinishToolPress names it and moves to its
             // first product.
@@ -752,6 +861,18 @@ void Tick() {
 }
 
 // Typing goes to a text field: the focus window is one the player can edit.
+std::string CasFirstName() {
+    std::vector<Ptr> stack = {game::MainWindow()};
+    for (int visited = 0; !stack.empty() && visited < 3000; visited++) {
+        Ptr w = stack.back();
+        stack.pop_back();
+        if (!w) continue;
+        if (IsFirstNameField(w)) return FieldName(w);
+        for (Ptr c : game::Children(w)) stack.push_back(c);
+    }
+    return "";
+}
+
 bool TextEntryActive() {
     Ptr focus = game::FocusWindow();
     bool typing = focus && game::TextEditEditable(focus) && game::ShownOnScreen(focus);
@@ -943,7 +1064,16 @@ void Activate() {
             neighborhood::OpenFamily(item);
             return;
         }
-        if (!neighborhood::OpenLot(item)) return;
+        if (!neighborhood::OpenLot(item)) {
+            // The game reuses an open lot panel's window for the next lot: it is news again
+            // (a second lot opened while one was shown said nothing, 2026-12-12).
+            for (const Group& gr : g.groups)
+                if (gr.proc == "cTSWinProcLotInfoDialog" || gr.proc == "cTSWinProcFamilyDetails") {
+                    g.knownGroups.erase(gr.key);
+                    g.announcedGroups.erase(gr.key);
+                }
+            return;
+        }
         // a building's families, from the first
         g.groups = Collect(g.root);
         for (int gi = 0; gi < (int)g.groups.size(); gi++)

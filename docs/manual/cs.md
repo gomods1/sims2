@@ -207,6 +207,7 @@ zpět na předmětu.
 | Klávesa | Co dělá |
 |---|---|
 | Control+L | Uspořádání místnosti (u kurzoru stavby nebo kurzoru mapy, jinak tam, kde stojí vybraný Sim): název, podlaží, pole, hranice, dveře a okna; každé dveře a okno s jejich stěnou a místností za nimi jsou v paměti podrobností. Řekne také světlo v místnosti („světlo 64 %“: okna a lampy), které se počítá do potřeby Životní prostředí. |
+| Control+Shift+L | Celý dům: jeho podlaží a místnosti s velikostí, políčka uvnitř a venku, pak co zkontrolovat: co domácnost potřebuje a nemá (záchod, sprcha nebo vana, lednice, sporák, telefon, detektor kouře, postele pro simíky rodiny), místnosti bez vstupu, věci, ke kterým se žádný simík nedostane, místnosti bez okna či lampy. Ctrl+šipka nahoru to čte po řádcích. |
 
 ### Mapa pozemku
 

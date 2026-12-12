@@ -22,6 +22,10 @@ void Pressed(const Group& g, const Item& it);
 // What an item would be a choice of (its slot), for PartLine.
 std::string SlotOf(const Group& g, const Item& it);
 
+// A tab that shows a page of a Create a Sim step (the face's parts, the clothes' tops / bottoms /
+// outfits, the makeup page's kinds): no choice of the Sim's, but the one on is the page shown.
+bool IsPartTab(Ptr w);
+
 // Every choice seen, in the order first seen ("Âge : Adulte. Corpulence : mince. ...").
 std::string Summary();
 

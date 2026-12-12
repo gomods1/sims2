@@ -26,7 +26,16 @@ std::string Describe(const Item& it) {
         return label + ", " + S(Str::RoleSlider) + ", " + util::Format(S(Str::ValueOfMax), it.step, it.steps);
     case Role::InventoryItem: return label + (it.value.empty() ? "" : ", " + it.value);
     case Role::Product: return label + ", " + S(Str::RoleButton) + (it.value.empty() ? "" : ", " + it.value);
-    case Role::TextField: return util::Format(S(Str::TextField), label.c_str(), "");
+    case Role::TextField: {
+        // "%s %s, text field" with no value: "Ponle un nombre , campo de texto" had a space before
+        // the comma (read aloud as a pause, shown on a braille display).
+        std::string s = util::Format(S(Str::TextField), label.c_str(), "");
+        for (size_t at; (at = s.find("  ")) != std::string::npos;) s.erase(at, 1);
+        for (const char* comma : {" ,", " \xe3\x80\x81", " \xef\xbc\x8c"})  // ",", "、", "，"
+            for (size_t at; (at = s.find(comma)) != std::string::npos;) s.erase(at, 1);
+        while (!s.empty() && s.back() == ' ') s.pop_back();
+        return s;
+    }
     // A value comes after the role, as a product's does. Only two cells give a button one: a
     // memory's kind ("..., botón, buen recuerdo") and a lifetime benefit's state ("obtenido",
     // "bloqueada"), which already says why it cannot be pressed: "no disponible" is left out then.
@@ -119,6 +128,14 @@ std::string GroupName(const Group& g) {
         {"cTSWinProcLivePanel", Str::GroupLivePanel},
         {"cTSWinProcLivePetPanel", Str::GroupLivePanel},
         {"cTSWinProcSimChooser", Str::GroupFamily},
+        {"cTSWinProcFamilyCatalog", Str::GroupFamilies},  // the neighborhood's family bin (was "Borrar")
+        {"cTSWinProcOptionsPanel", Str::GroupOptions},    // the lot's and neighborhood's (was "botones")
+        {"cTSWinProcNeighborhoodUCPSubPanelFamilies", Str::GroupFamilyTools},  // were "botones"
+        {"cTSWinProcNeighborhoodUCPSubPanelTools", Str::GroupTools},
+        {"cTSWinProcLotCatalog", Str::GroupCatalog},  // the lots and houses or decorations (was "Borrar")
+        {"cTSWinProcCASSimChooserHead", Str::GroupFamily},  // Create a Family's Sims ("botones")
+        {"cTSWinProcRequiredText", Str::GroupNameField},    // its surname ("botones")
+        {"cTSWinProcPanelSimology", Str::GroupPages},       // Personality, Interests... ("botones")
         {"cTSWinProcPanelWantsAndFears", Str::GroupWantsFears},
         {"cTSWinProcPanelMotives", Str::GroupNeeds},
         {"cTSWinProcNeighborhoodUCP", Str::GroupControlPanel},
@@ -215,10 +232,15 @@ std::string GroupName(const Group& g) {
             return name.empty() ? S(plain) : util::Format(S(with), name.c_str());
         }
     }
-    // A text first: a disabled button read as text (the star sign) is no title.
+    // A text first: a disabled button read as text (the star sign) is no title. A heading's colon
+    // goes ("Aspiraciones de alta puntuación:, 7 elementos" was said).
     for (int pass = 0; pass < 2; pass++)
         for (const Item& it : g.items)
-            if (it.role == Role::Text && it.label.size() < 60 && (pass || !it.widget || !game::IsButton(it.widget))) return it.label;
+            if (it.role == Role::Text && it.label.size() < 60 && (pass || !it.widget || !game::IsButton(it.widget))) {
+                std::string title = it.label;
+                while (!title.empty() && (title.back() == ':' || title.back() == ' ')) title.pop_back();
+                if (!title.empty()) return title;
+            }
     // A grid with one button of its own beside it: the makeup page's rows ("Rouge à lèvres" and
     // its five thumbnails were the group "boutons", 2026-12-07).
     {

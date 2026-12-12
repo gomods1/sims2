@@ -296,7 +296,48 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     the same news within 2 s is said once.
   - Not done: a door's collision does not name the door (the things at a tile skip doors and
     windows; the line says "puerta al este"); the floors tool's removal after building removes only
-    the cursor's tile (the mark is cleared after building); a fenced yard says "luz 100 %".
+    the cursor's tile (the mark is cleared after building).
+- 2026-12-12, second pass (Create a Sim, Sims' and houses' descriptions; checked live on the
+  Contreras lot, Cala Belladonna and Create a Family unless said):
+  - **The house overview** (Ctrl+Shift+L on the lot, any mode; ported from the Sims 1 mod's build
+    mode overview, `nav/house.cpp`): floors and rooms with their size, tiles indoors and outdoors,
+    then what to check: a toilet, a shower or bath, a fridge, a stove, a phone, a smoke alarm
+    missing (OBJD sub-sorts and internal names, STRUCTS.md "Buy mode"), beds for fewer Sims than
+    the family's children and up, rooms with no way in (the reach flood), things no Sim can reach,
+    rooms with no window or lamp. Indoors is a room in a light room of its own (light room 0 is the
+    open air: fenced yards are outdoors); the ground under a foundation is left out. Read on the
+    Contreras lot in 16 ms: "2 pisos, 10 habitaciones, 288 casillas dentro; 1019 fuera", nothing
+    missing, one thing to check: an upstairs dining room without window or lamp. A lot that lacks
+    an essential, or a bed, was not tried.
+    Rooms under a roof are no longer named "Exterior" (an upstairs study was), a fenced yard no
+    longer says "luz 100 %" (not heard after the change: the game was closed).
+  - Create a Sim: the ages in their row's order (Infante ... Anciano: the row's buttons stand on
+    one line but at different heights); the chosen hair colour, sex, body shape and a pet's age
+    say "seleccionado" (each hair colour sits in a frame of its own; the hover flag 0x2000 had
+    made a chosen button unlike its siblings); the outfit tab shown is a toggle; a group of
+    choices under a heading takes its name ("Elegir una raza, 11 elementos"); a new step lands on
+    its first group of choices, the face sliders keep the focus while the game rebuilds them, a
+    closing picker (turn-ons) gives the focus back where it was and reads only what is new; an
+    info popup with only disabled buttons (the aspiration's) is read, not entered; a text field
+    has no space before its comma. Ctrl+Shift+E there starts with the first name (it found no
+    name: the field's caption is empty, its holder's is "First Name") and types nothing into a
+    focused field.
+  - Sims on the lot: Ctrl+Shift+E (looks), Ctrl+E (state), the Sims kind and the Sim panel's
+    Simology read well; its tabs are "páginas".
+  - The neighborhood: the lot panel's value without "no disponible"; a second lot opened while a
+    lot panel is up is read (the game reuses the panel's window); the panels are named (family
+    bin "familias", "herramientas de familia", "herramientas", "catálogo", the options
+    "opciones": they were "Borrar" and "botones"); entering the neighborhood lands on its lots
+    (it landed on the expansion info buttons); Create a Family's groups "familia" and "nombre".
+  - The lot's options panel takes the focus when it opens (the "Opciones" button the focus was on
+    is replaced while it is up: the focus fell to "Modo Vivir").
+  - A "label: value" piece is a sentence of its own ("Fondos: 287.628 simoleones cámara: ..." was
+    one phrase).
+  - Not done: an apartment building's unit rows say "Valor neto ..., no disponible" and their
+    buttons the unit's rent ("2.517 simoleones a 2.833 simoleones 1"); the family bin and lot
+    catalog read "Borrar" (their delete target) when they open; Create a Sim's clothes repeat
+    words ("sin mangas, camisa, sin mangas"); a face slider reads one less after the game
+    rebuilds it (53 then 52).
 
 ## Next
 

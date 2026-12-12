@@ -7,6 +7,7 @@
 #include "../game/objects.h"
 #include "../game/mouse.h"
 #include "../game/hooks.h"
+#include "../nav/house.h"
 #include "../nav/buffers.h"
 #include "../nav/cas_choices.h"
 #include "../nav/cues.h"
@@ -21,6 +22,7 @@
 #include "../speech/speech.h"
 #include "../util/log.h"
 #include "../util/strings.h"
+#include "../util/text.h"
 
 namespace input {
 namespace {
@@ -245,6 +247,12 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
         nav::live::SelectMember((int)vk - '1');
         return true;
     case 'L': {
+        // Ctrl+Shift+L the whole house (nav/house.h), Ctrl+L the room
+        if (ctrl && shift && lot) {
+            g_swallowChar = 'l';
+            nav::house::SayOverview();
+            return true;
+        }
         if (!ctrl || shift || !lot) return false;
         g_swallowChar = 'l';
         // The room at the build cursor, else where the selected Sim stands.
@@ -310,6 +318,8 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
                 line = id ? nav::world::SimLookLine(id) : "";
                 if (line.empty()) Log("Ctrl+Shift+E in Create a Sim: no Sim found (person id %d)", id);
             }
+            std::string name = nav::CasFirstName();
+            if (!line.empty() && !name.empty()) line = util::Format(S(Str::LabelValue), name.c_str(), line.c_str());
             speech::Say(line.empty() ? S(Str::NoSimSelected) : line);
             if (!line.empty()) nav::buffers::SetDetails({line});
             return true;
@@ -418,6 +428,9 @@ bool OnChar(WPARAM ch) {
     bool letter = g_swallowChar >= 'a' && g_swallowChar <= 'z';
     bool swallow = g_swallowChar && (ch == g_swallowChar || (letter && (ch == g_swallowChar - 32 || ch == (g_swallowChar & 0x1f))));
     g_swallowChar = 0;
+    // A printable character with Ctrl held (not AltGr, which holds Ctrl and Alt): a shortcut the mod
+    // does not use here, never text (Ctrl+Shift+E in Create a Family typed "e" into the surname).
+    if (!swallow && ch >= 32 && Held(VK_CONTROL) && !Held(VK_MENU) && nav::TextEntryActive()) return true;
     if (!swallow && nav::FindActive()) {
         nav::FindChar(ch);
         return true;

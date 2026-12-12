@@ -154,6 +154,12 @@ int CanUseOn(Floor& f, int objectId) {
 
 }  // namespace
 
+int TileReach(int level, int x, int y) {
+    Floor& f = FloorOf(level);
+    if (!f.Standable(x, y)) return -1;
+    return f.reached[f.At(x, y)] ? 1 : 0;
+}
+
 int CanUse(int objectId) {
     game::LotObject o;
     if (!game::ReadLotObject(objectId, &o)) return 0;

@@ -103,7 +103,11 @@ bool StartsLowercase(const std::string& s) {
 
 void AppendSentence(std::string& out, const std::string& piece) {
     if (piece.empty()) return;
-    if (!out.empty()) out += EndsWithPunctuation(out) || StartsLowercase(piece) ? " " : ". ";
+    // A lowercase piece goes on the sentence before (game text split over windows), unless it is
+    // a "label: value" of its own ("Fondos: 287.628 simoleones cámara: vista cercana" was one).
+    size_t colon = piece.find(':');
+    bool labelled = colon != std::string::npos && colon < 30 && piece.find_first_of(".,;") > colon;
+    if (!out.empty()) out += EndsWithPunctuation(out) || (StartsLowercase(piece) && !labelled) ? " " : ". ";
     out += piece;
 }
 

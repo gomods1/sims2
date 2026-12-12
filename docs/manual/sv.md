@@ -167,6 +167,7 @@ Enter på ett föremål (eller på en sim) öppnar spelets interaktionsmeny. Pil
 | Tangent | Vad den gör |
 |---|---|
 | Ctrl+L | Rummets planlösning (vid byggmarkören eller kartans markör, annars där den valda simmen står): namn, våning, rutor, gränser, dörrar och fönster; varje dörr och fönster, med sin vägg och rummet bakom, finns i detaljbufferten. Den säger också ljuset i rummet ("ljus 64 %": fönster och lampor), som räknas in i behovet Miljö. |
+| Ctrl+Skift+L | Hela huset: våningar och rum med storlek, rutorna inne och ute, sedan vad som bör kollas: vad ett hushåll behöver och saknar (en toalett, en dusch eller ett badkar, ett kylskåp, en spis, en telefon, en brandvarnare, sängar till familjens simmar), rum utan ingång, saker ingen sim når, rum utan fönster eller lampa. Ctrl+Pil upp läser det rad för rad. |
 
 ### Tomtens karta
 

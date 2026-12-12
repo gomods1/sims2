@@ -131,6 +131,14 @@ map") and each pick-up (the scene node's scan): both found by pointers now (STRU
 rooms of the same name say their side ("Baño (este)"); money "140 simoleones"; the build cursor
 follows the floor. `tools/say.py <keys>` posts keys and prints what the mod said; dev `!bench`
 times the map's reads; a tick over 30 ms is logged ("slow tick", per module).
+Later on 2026-12-12 (a pass through Create a Sim, Sims' and houses' descriptions; ROADMAP.md):
+**Ctrl+Shift+L the house overview** (`nav/house.cpp`, from the Sims 1 mod: floors, rooms and their
+size, tiles in and out, essentials and beds missing, rooms with no way in, unreachable things, dark
+rooms; indoors = a light room of its own, **light room 0 is the open air**, STRUCTS.md "Light");
+Create a Sim's ages in order and its chosen hair colour, sex, body and pet age said "seleccionado"
+(button flag 0x2000 is the hover's), its step landing, sliders and pickers keeping the focus,
+Ctrl+Shift+E there with the first name; the neighborhood's panels named and its landing on the lots;
+a lot panel reused for the next lot read again; the lot's options panel taking the focus.
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:
@@ -368,6 +376,9 @@ Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARG
     name, floor, tiles, bounds, doors and windows (the details buffer: each with its wall and the
     room behind). Doors and windows are objects whose parts stand on both sides of their wall
     (OBJD type 8 / 9, sub index 0 is the lead part, facing its direction from the front tile).
+  - Ctrl+Shift+L (lot view, any mode): the house overview (`nav/house.cpp`); its lines in the
+    details buffer. Essentials by OBJD sub-sort and internal name (STRUCTS.md "Buy mode"); indoor
+    rooms are rooms in a light room of their own; the ground under a foundation is dropped.
   - Cheat console (the game's Ctrl+Shift+C, the "Debug Console" window): its input reads
     "consola de trucos: <text>"; Enter on it clicks it (a click gives a text field the keyboard);
     typing is echoed; Enter runs the line (Enter goes to a game field after typing into it since the

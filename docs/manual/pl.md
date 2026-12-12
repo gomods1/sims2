@@ -213,6 +213,7 @@ fokus wraca na obiekt.
 | Klawisz | Co robi |
 |---|---|
 | Control+L | Układ pokoju (przy kursorze budowy lub kursorze mapy, a w innym razie tam, gdzie stoi wybrany Sim): nazwa, kondygnacja, pola, granice, drzwi i okna; każde drzwi i okno, z jego ścianą i pokojem za nim, są w buforze szczegółów. Mówi też, ile światła jest w pokoju („światło 64%”: okna i lampy), co liczy się do potrzeby Wystrój. |
+| Control+Shift+L | Cały dom: jego piętra i pokoje z ich wielkością, pola w środku i na zewnątrz, a potem co sprawdzić: czego gospodarstwo potrzebuje, a nie ma (toaleta, prysznic lub wanna, lodówka, kuchenka, telefon, czujnik dymu, łóżka dla simów rodziny), pokoje bez wejścia, rzeczy, do których żaden sim nie dojdzie, pokoje bez okna i lampy. Control+Strzałka w górę czyta to wiersz po wierszu. |
 
 ### Mapa parceli
 

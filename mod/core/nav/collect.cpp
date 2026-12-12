@@ -16,12 +16,21 @@
 #include "../util/log.h"
 #include "../util/strings.h"
 #include "../util/text.h"
+#include "cas_choices.h"
 #include "cas_words.h"
 #include "live.h"
 #include "nhood_view.h"
 #include "world.h"
 
 namespace nav {
+
+// Each text field's text when first seen: an empty field shows its prompt as its text.
+static std::map<Ptr, std::string> g_fieldFirst;
+
+std::string FieldFirstText(Ptr field) {
+    auto it = g_fieldFirst.find(field);
+    return it == g_fieldFirst.end() ? "" : it->second;
+}
 // A rewards cell's background button (UI script 0x49064805: 0xa001 the button, 0xa003 the price's
 // overlay).
 constexpr uint32_t kRewardCellButton = 0xa001;
@@ -439,13 +448,35 @@ bool ChosenAmongOthers(Ptr w) {
     // 0x780: "Sillas de comedor" was not said chosen).
     auto familyOf = [](Ptr b) { return (game::ButtonFlags(b) | 1) & ~0x3000u; };
     uint32_t family = familyOf(w);
-    int alike = 0, on = 0;
-    for (Ptr s : game::Children(game::Parent(w))) {
-        if (!game::Visible(s) || !game::IsButton(s) || familyOf(s) != family) continue;
-        alike++;
-        if (game::ButtonOn(s)) on++;
+    // Among the parent's buttons alike, then, when another set shares the parent (Create a Sim's
+    // hair colours, ids 0x8800-0x8804, beside the outfit tabs whose chosen one is on too: no colour
+    // was said chosen, 2026-12-12), among those numbered in the same series.
+    uint32_t series = game::WinId(w) >> 8;
+    // The buttons beside it; a button alone in its frame (each hair colour has one, with two
+    // bitmaps) is compared with the buttons of the frames beside its frame.
+    std::vector<Ptr> scope;
+    for (Ptr s : game::Children(game::Parent(w)))
+        if (s != w && game::IsButton(s)) scope.push_back(s);
+    if (scope.empty()) {
+        for (Ptr frame : game::Children(game::Parent(game::Parent(w))))
+            for (Ptr s : game::IsButton(frame) ? std::vector<Ptr>{frame} : game::Children(frame))
+                if (s != w && game::IsButton(s)) scope.push_back(s);
     }
-    return alike >= 4 && on == 1;
+    scope.push_back(w);
+    for (int pass = 0; pass < 2; pass++) {
+        if (pass == 1 && !series) break;
+        int alike = 0, on = 0;
+        for (Ptr s : scope) {
+            if (!game::Visible(s) || !game::IsButton(s) || familyOf(s) != family) continue;
+            if (pass == 1 && game::WinId(s) >> 8 != series) continue;
+            alike++;
+            if (game::ButtonOn(s)) on++;
+        }
+        // Create a Pet's small sections (age: adult and elder, 0x2781 and 0x780) hold two or three.
+        if (alike >= (PetSection(game::Parent(w)) ? 2 : 4) && on == 1) return true;
+        if (on <= 1) break;  // one or none on: the series would not change that
+    }
+    return false;
 }
 
 struct Walker {
@@ -1648,7 +1679,15 @@ struct Walker {
             // A dimmed label (a day off among the workdays).
             // A meter's label is dimmed by the game when its value is low (a pet's interests,
             // all 0): the value says it; a tester heard "no disponible" after each.
-            if (!game::Enabled(k) && !MeterFor(k)) it.label += std::string(", ") + S(Str::Unavailable);
+            // The neighborhood's lot panel dims its value label (0xd004 for a lot for sale, 0xa008
+            // for a family's): "Valor neto: 18.829 simoleones, no disponible" was read. (An
+            // apartment building's unit rows keep it: without it the value became a heading over
+            // the unit's buttons.)
+            bool lotValue = false;
+            if (game::WinId(k) == 0xd004 || game::WinId(k) == 0xa008)
+                for (Ptr p = game::Parent(k), i = 0; p && i < 6; p = game::Parent(p), i++)
+                    lotValue |= game::IsKindOf(game::Proc(p), "cTSWinProcLotInfoDialog");
+            if (!game::Enabled(k) && !MeterFor(k) && !lotValue) it.label += std::string(", ") + S(Str::Unavailable);
             it.detail = rest;
             it.role = Role::Text;
             Add(parent, it);
@@ -1680,7 +1719,11 @@ struct Walker {
             // A value drawn on the button (the funds, the clock): "Fondos: 83.947 simoleones".
             if (game::CaptionShown(k) && !caption.empty() && !title.empty() && caption != title)
                 it.label = util::Format(S(Str::LabelValue), it.label.c_str(), caption.c_str());
-            it.role = game::ButtonToggles(k) || ChosenAmongOthers(k) ? Role::Toggle : Role::Button;
+            // A page tab on is the page shown (the clothes' "Mitad superior" carries a bit its two
+            // siblings lack, 0x27a1 among 0x780: it was not said chosen).
+            it.role = game::ButtonToggles(k) || ChosenAmongOthers(k) || (game::ButtonOn(k) && cas_choices::IsPartTab(k))
+                          ? Role::Toggle
+                          : Role::Button;
             // A value drawn on a disabled button (the clock, the funds) is text to read (the line
             // came before the role's and was overwritten: the clock said "botón, no disponible").
             if (game::CaptionShown(k) && !game::Enabled(k)) it.role = Role::Text;
@@ -1723,9 +1766,8 @@ struct Walker {
             // An empty field shows its prompt as its text ("Ponle un nombre"), which the first
             // key replaces: the text first seen is the field's name once typing has replaced it
             // (text typed after a real value extends it instead).
-            static std::map<Ptr, std::string> s_first;
             if (it.role == Role::TextField) {
-                auto first = s_first.emplace(k, it.label).first;
+                auto first = g_fieldFirst.emplace(k, it.label).first;
                 const std::string& prompt = first->second;
                 if (!prompt.empty() && it.label != prompt && it.label.rfind(prompt, 0) != 0)
                     it.label = util::Format(S(Str::LabelValue), prompt.c_str(),
@@ -1759,6 +1801,41 @@ struct Walker {
 bool TopToBottom(const Item& a, const Item& b) {
     if (a.rect.top / 8 != b.rect.top / 8) return a.rect.top < b.rect.top;
     return a.rect.left < b.rect.left;
+}
+
+// Rows of a group, each read left to right: items whose tops share an 8-pixel band, or that stand
+// on the same line (bottoms within 4 pixels, overlapping). Create a Sim's ages are figures of
+// different heights standing on one line: by their tops they read "adult, teen, elder, child,
+// toddler" (2026-12-12); on their line, toddler to elder as drawn.
+void InRows(std::vector<Item>& items) {
+    std::stable_sort(items.begin(), items.end(), TopToBottom);
+    struct Row {
+        LONG band, top, bottom;
+        std::vector<Item> items;
+    };
+    std::vector<Row> rows;
+    for (const Item& it : items) {
+        Row* into = nullptr;
+        for (Row& r : rows) {
+            bool sameBand = it.rect.top / 8 == r.band;
+            bool sameLine = std::abs(it.rect.bottom - r.bottom) <= 4 && it.rect.top < r.bottom && r.top < it.rect.bottom &&
+                            it.rect.bottom > it.rect.top;
+            if (sameBand || sameLine) {
+                into = &r;
+                break;
+            }
+        }
+        if (!into) {
+            rows.push_back({it.rect.top / 8, it.rect.top, it.rect.bottom, {}});
+            into = &rows.back();
+        }
+        into->items.push_back(it);
+    }
+    items.clear();
+    for (Row& r : rows) {
+        std::stable_sort(r.items.begin(), r.items.end(), [](const Item& a, const Item& b) { return a.rect.left < b.rect.left; });
+        items.insert(items.end(), r.items.begin(), r.items.end());
+    }
 }
 
 // A panel in columns with a column of read-only values (the job page: the job on the left, the
@@ -1869,7 +1946,7 @@ std::vector<Group> Collect(Ptr root) {
         }
         g.items = kept;
         if (g.items.empty()) continue;
-        std::stable_sort(g.items.begin(), g.items.end(), TopToBottom);
+        InRows(g.items);
         ColumnsFirst(g.items);
         // The catalog's products first, its buttons (enlarge, previous / next page: Left / Right turn
         // the pages) after them: the next page's button came in the middle, between two rows.
@@ -1945,14 +2022,40 @@ std::vector<Group> Collect(Ptr root) {
                 std::vector<std::pair<size_t, size_t>> keys;  // (anchor, position)
                 std::vector<Item> sorted;
                 for (size_t i = 0; i < g.items.size(); i++) {
-                    if (g.items[i].role == Role::Text && first.count(g.items[i].label)) continue;
+                    if (g.items[i].role == Role::Text && first.count(g.items[i].label)) {
+                        // A grid's panel title (Create a Pet's "Elegir una raza" over the breeds and
+                        // the two "Guardar raza" buttons) names the group, which was "botones".
+                        bool grid = false;
+                        for (const Item& o : g.items) grid |= o.grid != 0;
+                        if (grid && g.name.empty()) g.name = g.items[i].label;
+                        continue;
+                    }
                     keys.push_back({headings[i].empty() ? i : first[headings[i]], i});
                 }
                 std::stable_sort(keys.begin(), keys.end(),
                                  [](const auto& a, const auto& b) { return a.first < b.first; });
                 for (const auto& k : keys) sorted.push_back(g.items[k.second]);
                 g.items = sorted;
+                // The heading that became the group's name is not said again before each item.
+                if (!g.name.empty()) {
+                    std::string prefix = util::Format(S(Str::LabelValue), g.name.c_str(), "");
+                    for (Item& it : g.items)
+                        if (it.label.size() > prefix.size() && it.label.compare(0, prefix.size(), prefix) == 0)
+                            it.label = it.label.substr(prefix.size());
+                }
             }
+        }
+        // A grid among three buttons or more of other kinds (the breeds among "save breed", "delete
+        // breed", "pack pet"...): the choices first, the buttons after them, as the catalog's.
+        {
+            int grid = 0, others = 0;
+            for (const Item& it : g.items) {
+                if (it.grid) grid++;
+                else if (it.role != Role::Text) others++;
+            }
+            if (grid >= 2 && others >= 3)
+                std::stable_partition(g.items.begin(), g.items.end(),
+                                      [](const Item& it) { return it.grid != 0 || it.role == Role::Text; });
         }
         // Create a Sim's grids: their Previous / Next buttons (hair 0x8cb8c2c3 / 0xacb8c2cf, the face
         // page's 0x4008 / 0x4009) sat among the thumbnails ("Suivant" between 6 and 7 of 9);

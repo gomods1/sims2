@@ -43,6 +43,11 @@
     X(GroupControlPanel, "control panel")                                                                              \
     X(GroupLivePanel, "Sim panel")                                                                                     \
     X(GroupFamily, "family")                                                                                           \
+    X(GroupFamilies, "families")                                                                                       \
+    X(GroupOptions, "options")                                                                                         \
+    X(GroupFamilyTools, "family tools")                                                                                \
+    X(GroupTools, "tools")                                                                                             \
+    X(GroupPages, "pages")                                                                                             \
     X(GroupWantsFears, "wants and fears")                                                                              \
     X(GroupNeeds, "needs")                                                                                             \
     X(GroupControls, "controls")                                                                                       \
@@ -308,7 +313,7 @@
     X(FamilyTreePicked, "%s picked up: Enter on another Sim to join them, Enter again to put down")                    \
     X(FurnitureGone, "%1$s has left the lot, worth %2$s")                                                              \
     X(BuildShutIn, "careful: %2$s has no door and %1$s is inside; Ctrl+Z undoes the wall")                             \
-    X(KeysLotMore, "Control+L the room's layout, Control+N what the narrator says, Control+Shift+F whether the camera follows the Sim.")\
+    X(KeysLotMore, "Control+L the room's layout, Control+Shift+L the whole house, Control+N what the narrator says, Control+Shift+F whether the camera follows the Sim.")\
     X(GroupBusiness, "business")                                                                                       \
     X(GroupSeasons, "seasons")                                                                                         \
     X(GroupDate, "date")                                                                                               \
@@ -1352,4 +1357,25 @@
     X(FwJawSquare, "square") \
     X(FwJawRounded, "rounded") \
     X(FwJawWide, "wide") \
+    /* House overview (Ctrl+Shift+L) */                                                                                \
+    X(HouseRoomItem, "%1$s, %2$d tiles")                                                                               \
+    X(HouseNone, "No house yet: the lot is all outdoors, %d tiles")                                                    \
+    X(HouseSummary, "The house: %1$d floors, %2$d rooms, %3$d tiles indoors; %4$d tiles outdoors")                     \
+    X(HouseSummaryOneFloor, "The house: one floor, %1$d rooms, %2$d tiles indoors; %3$d tiles outdoors")               \
+    X(HouseSummaryOneRoom, "The house: one room, %1$d tiles; %2$d tiles outdoors")                                     \
+    X(HouseFloorRooms, "floor %1$d: %2$s")                                                                             \
+    X(NeedToilet, "a toilet")                                                                                          \
+    X(NeedWash, "a shower or bath")                                                                                    \
+    X(NeedFridge, "a fridge")                                                                                          \
+    X(NeedStove, "a stove")                                                                                            \
+    X(NeedPhone, "a phone")                                                                                            \
+    X(NeedSmokeAlarm, "a smoke alarm")                                                                                 \
+    X(HouseMissing, "missing: %s")                                                                                     \
+    X(HouseBeds, "beds for %1$d of %2$d Sims")                                                                         \
+    X(HouseClosedRooms, "no way in: %s")                                                                               \
+    X(HouseUnreachable, "Sims cannot reach: %s")                                                                       \
+    X(HouseDark, "dark, with no window or lamp: %s")                                                                   \
+    X(HouseAllGood, "nothing missing, nothing blocked")                                                                \
+    X(HouseToCheck, "%d things to check: Control+Up reads them")                                                       \
+    X(HouseToCheckOne, "1 thing to check: Control+Up reads it")                                                        \
     X(FwJawNarrow, "narrow") \

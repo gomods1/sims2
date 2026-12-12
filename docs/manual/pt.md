@@ -168,6 +168,7 @@ Enter em um objeto (ou em um Sim) abre o menu de interações do jogo. Seta para
 | Tecla | O que faz |
 |---|---|
 | Control+L | A planta do cômodo (no cursor de construção ou no cursor do mapa, senão onde o Sim selecionado está): nome, andar, quadrados, limites, portas e janelas; cada porta e janela, com sua parede e o cômodo que fica atrás, está no buffer de detalhes. Também diz a luz do cômodo ("luz 64%": janelas e luminárias), que conta para a necessidade Ambiente. |
+| Control+Shift+L | A casa inteira: seus andares e cômodos com o tamanho, os quadrados dentro e fora, e depois o que verificar: o que uma família precisa e não tem (um vaso sanitário, um chuveiro ou banheira, uma geladeira, um fogão, um telefone, um detector de fumaça, camas para os Sims da família), cômodos sem entrada, coisas que nenhum Sim alcança, cômodos sem janela nem luminária. Control+Seta para cima lê linha por linha. |
 
 ### O mapa do lote
 

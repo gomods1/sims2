@@ -5,6 +5,8 @@
 
 #include <windows.h>
 
+#include <string>
+
 #include "../game/memory.h"
 
 namespace nav {
@@ -14,6 +16,7 @@ void Tick();  // about every 30 ms
 
 // A text field has the keyboard: letters and Space belong to it, not to the mod.
 bool TextEntryActive();
+std::string CasFirstName();  // the first name typed in Create a Sim / Pet, "" none
 
 void Move(int delta);        // previous/next item in the current group (no wrap)
 void MoveToEdge(bool last);  // first/last item in the current group

@@ -45,7 +45,10 @@ enter, 162 mouse exit [vtable 0xa0e52f54; button overrides decompiled 0xa09357ef
 window (slot 3), +0x190 modal nesting count (slot 44).
 
 ### cGZWinBtn (complete object; the cGZWin part is at +4)
-+0xfc button flags (GetBtnFlag 0xa0936a5c): 1 on, 2 toggles on click, 0x1000 held down;
++0xfc button flags (GetBtnFlag 0xa0936a5c): 1 on, 2 toggles on click, 4 one of a choice, 0x1000
+held down, 0x2000 set for good once the pointer (or the mod's show-focus highlight) has been over it
+(read live 2026-12-12: Create a Sim's "Mujer" lost "seleccionado" against its sibling after a hover;
+siblings are compared with 0x3000 masked), 0x20 extra on Create a Sim's clothes tab;
 +0x124 non-zero while the caption is drawn (hypothesis from comparing shown and hidden captions);
 +0x160 style; +0x188 tooltip `cRZString` (std::string at +0x18c). `cTSWinTextLabel` is a button
 subclass used for labels showing a value (tooltip names it).
@@ -53,6 +56,10 @@ subclass used for labels showing a value (tooltip names it).
 ### cGZWinTextEdit (from the cIGZWin pointer)
 +0xfc text `cRZString` (std::string at +0x100); +0x160 flags (cIGZWinTextEdit at +0xf8, IsFlagSet
 0xa09504ec): 1 editable (SimCity 4's TextEditFlags).
+An empty field shows its prompt as its text (the UI script's captionres, "Ponle un nombre" for
+{7f549c7f, 0x820002}); the window's own caption is then empty. Create a Sim's (and a pet's) first
+name field is the text edit whose holder (a cGZWinGen, id 0x8c6b1eb9 / 0xc001) has the design-time
+caption "First Name" (UI 0xcb980e81, 0xfeed8005).
 
 ### cTSWinProcGradientFillBar (a meter; the window's proc)
 +0x70 value, +0x74 min, +0x78 max (needs: -100..100) [live: matched the needs panel].
@@ -72,7 +79,15 @@ subclass used for labels showing a value (tooltip names it).
   +0x34 description (+0x38), +0x54 id, +0x58 home lot (0 = not moved in), +0x70 funds,
   +0x7c/+0x80 members (4 bytes each).
 - Lot info panel: window id 0xcdc02de3, proc `cTSWinProcLotInfoDialog`; its interface at +12,
-  `Show(lotId, familyId, mode)` = 0xa07b7b27 (slot 4; mode 3 keeps the previous mode).
+  `Show(lotId, familyId, mode)` = 0xa07b7b27 (slot 4; mode 3 keeps the previous mode). The game
+  reuses the panel's window for the next lot shown. Its value label is dimmed: id 0xd004 for a lot
+  for sale, 0xa008 for a family's (0xa006 name, 0xa007 address, 0xa002 enter the lot, 0xa00a
+  close); an apartment building's rows are `cTSWinProcFamilyDetails` (one per unit). The value
+  shown is the panel's own (lot 319: 18,829 shown, cTSBaseLotInfo +0x9c 16795).
+- The neighborhood's panels: `cTSWinProcNeighborhoodUCPSubPanelFamilies` (university, new family,
+  move a family), `cTSWinProcFamilyCatalog` (the family bin), `cTSWinProcNeighborhoodUCPSubPanelTools`
+  and `cTSWinProcLotCatalog` (lots and houses, decorations), `cTSWinProcOptionsPanel` (also the
+  lot's; the lot's "Opciones" button stays, the lot's live groups hide while it is up).
 
 ## Lot
 
@@ -369,6 +384,13 @@ lot loaded holds 0 in its own +0x2f4 (its parts point at it) until the lot loads
 
 ## Buy mode
 
+OBJD field 94 (the function's sub-sort), read live 2026-12-12 on the Contreras lot's objects:
+plumbing (0x10) 1 toilet, 2 shower or bath, 4 sink, 8 hot tub; appliances (4) 1 cooking, 2 fridge,
+4 small (microwave); comfort (1) 8 beds; electronics (8) 8 misc (the wall phone and a burglar alarm
+both). Internal names (`LotObject.name`, English): "Toilet - Cheap", "Fridge - Cheap",
+"Phone - Base - Wall" with "Phone - Handset", "Bed - Double - Heart - 0, 2 - Lead",
+"Alarm - Burglar - Sims 2".
+
 - The main toolbar (`cTSMainToolbar`, system service 0xe92db716, iid 1 gives its +4 interface):
   +0x74 the UI mode (`cTSUIModeLive` / `cTSUIModeBuy` / ...), +0x90 the `cTSUserToolHandler` (its
   interface at +8), whose +0x28 is the current user tool. The object tool is replaced when a
@@ -449,7 +471,13 @@ lot loaded holds 0 in its own +0x2f4 (its parts point at it) until the lot loads
 - lm slot 35 (0xa02e0320): thiscall float (short lightRoomId): a light room's six RGB triples at
   [lm+0x1f4] + id x 0x8c, averaged; room 0 reads the time of day's light ([lm+0x98] +
   [lm+0xd0] x 0x214, RGB at +0x24.., intensity +0x30). Light rooms are partition type 0 (the
-  room manager's slot 80 with type 0; the mod's rooms are type 2). Not used yet.
+  room manager's slot 80 with type 0; the mod's rooms are type 2). **Light room 0 is the open
+  air** (read live 2026-12-12 with `!probe`: an open yard and a fenced one, room 14, both 0; a
+  foundation's porch 0; the kitchen 2, a bathroom 5, an upstairs study 9): `game::RoomOfType(x, y,
+  level, 0)` tells a room under a roof from a fenced yard (the house overview's indoor rooms,
+  rooms' light, a roofed room never named "Exterior"). The ground under a foundation is a room of
+  its own for the game (walled in by the foundation, no floor): the house overview leaves out a
+  ground room all under an upper floor with no door and nothing in it.
 
 ## Rewards catalogs (static analysis 2026-11-10, not yet seen live)
 

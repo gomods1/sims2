@@ -168,6 +168,7 @@ Intro sobre un objeto (o sobre un Sim) abre el menú de interacciones del juego.
 | Tecla | Qué hace |
 |---|---|
 | Control+L | La distribución de la habitación (en el cursor de construcción o el del mapa, si no donde está el Sim seleccionado): nombre, piso, casillas, límites, puertas y ventanas; cada puerta y ventana, con su pared y la habitación que hay detrás, está en el búfer de detalles. También dice la luz de la habitación («luz 64 %»: ventanas y lámparas), que cuenta para la necesidad de Entorno. |
+| Control+Mayúsculas+L | Toda la casa: sus pisos y habitaciones con su tamaño, las casillas dentro y fuera, y luego qué revisar: lo que necesita un hogar y le falta (un inodoro, una ducha o bañera, una nevera, una cocina, un teléfono, un detector de humo, camas para los Sims de la familia), habitaciones sin forma de entrar, cosas que ningún Sim alcanza, habitaciones sin ventana ni lámpara. Control+Arriba lo lee línea a línea. |
 
 ### El mapa del solar
 

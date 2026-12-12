@@ -23,9 +23,15 @@ screen, the manual, and the details where it applies.
   proc) or container around a control (`collect.cpp` `GroupOf`), or the mod's own data.
   **Groups keep the window tree's order** (`Walker::order`); screen position never decides what
   belongs together nor the order of groups. Position only orders the items inside one group (a
-  panel's buttons in rows, `TopToBottom`; a column of values before the next, `ColumnsFirst`).
+  panel's buttons in rows, `InRows`: a row is a band of the same height or buttons standing on one
+  line, as Create a Sim's ages; a column of values before the next, `ColumnsFirst`).
 - The mod's own groups come first where they matter: the lot view's needs, action queue, things
   by kind, things by room; the neighborhood's lots.
+- Where the focus lands: a new screen on its first game group with a control (the neighborhood on
+  its lots, an interaction menu on its entries; never the lot's needs or action queue, where Enter
+  cancels); a panel that opens beside the focus (the lot panel, the options, a subpanel) takes it
+  when it has something to press, also when the button that opened it went; back from a dialog,
+  the focus is where it was.
 
 ## The keys
 

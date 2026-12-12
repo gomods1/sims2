@@ -167,6 +167,7 @@ Enter op een object (of op een Sim) opent het interactiemenu van het spel. Pijl 
 | Toets | Wat hij doet |
 |---|---|
 | Ctrl+L | De indeling van de kamer (bij de bouwcursor of de cursor van de plattegrond, anders waar de gekozen Sim staat): naam, verdieping, vakken, grenzen, deuren en ramen; elke deur en elk raam staat met zijn muur en de kamer erachter in de detailsbuffer. Het noemt ook het licht in de kamer ("licht 64%": ramen en lampen), dat meetelt voor de behoefte Omgeving. |
+| Ctrl+Shift+L | Het hele huis: de verdiepingen en kamers met hun grootte, de vakjes binnen en buiten, en dan wat je moet nakijken: wat een huishouden nodig heeft en mist (een toilet, een douche of bad, een koelkast, een fornuis, een telefoon, een rookmelder, bedden voor de Sims van het gezin), kamers zonder ingang, dingen die geen Sim kan bereiken, kamers zonder raam of lamp. Ctrl+Pijl omhoog leest het regel voor regel. |
 
 ### De plattegrond van het kavel
 

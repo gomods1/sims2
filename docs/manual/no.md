@@ -167,6 +167,7 @@ Enter på en gjenstand (eller på en sim) åpner spillets handlingsmeny. Pil opp
 | Tast | Hva den gjør |
 |---|---|
 | Ctrl+L | Rommets planløsning (ved byggmarkøren eller kartets markør, ellers der den valgte simen står): navn, etasje, ruter, grenser, dører og vinduer; hver dør og hvert vindu, med sin vegg og rommet bak, er i detaljbufferen. Den sier også lyset i rommet ("lys 64 %": vinduer og lamper), som teller for behovet Miljø. |
+| Ctrl+Skift+L | Hele huset: etasjer og rom med størrelsen, rutene inne og ute, så hva som bør sjekkes: hva en husholdning trenger og mangler (et toalett, en dusj eller et badekar, et kjøleskap, en komfyr, en telefon, en røykvarsler, senger til familiens simmer), rom uten inngang, ting ingen sim når, rom uten vindu eller lampe. Ctrl+Pil opp leser det linje for linje. |
 
 ### Tomtens kart
 

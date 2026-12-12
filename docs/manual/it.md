@@ -168,6 +168,7 @@ Invio su un oggetto (o su un Sim) apre il menu delle interazioni del gioco. Frec
 | Tasto | Cosa fa |
 |---|---|
 | Control+L | La pianta della stanza (al cursore di costruzione o a quello della mappa, altrimenti dove si trova il Sim selezionato): nome, livello, caselle, confini, porte e finestre; ogni porta e finestra, con il suo muro e la stanza che c'è dietro, è nel buffer dei dettagli. Dice anche la luce della stanza ("luce 64%": finestre e lampade), che conta per il bisogno Ambiente. |
+| Control+Maiusc+L | Tutta la casa: i suoi piani e le stanze con la loro grandezza, le caselle dentro e fuori, poi cosa controllare: ciò che serve a una famiglia e manca (un gabinetto, una doccia o vasca, un frigorifero, un fornello, un telefono, un rilevatore di fumo, letti per i Sim della famiglia), stanze senza ingresso, oggetti che nessun Sim raggiunge, stanze senza finestra né lampada. Control+Su lo legge riga per riga. |
 
 ### La mappa del lotto
 

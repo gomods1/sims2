@@ -20,6 +20,10 @@ int CanUse(int objectId);
 bool Unreachable(int objectId);
 void Forget();  // the lot changed (something placed): read it again
 
+// A tile as Sims walk it: 1 they get there from the entrance, 0 they could stand there but cannot
+// get there, -1 nowhere to stand (furniture, no floor, off the lot).
+int TileReach(int level, int x, int y);
+
 // Whether Sims can use a door standing on this tile (front tile, facing `direction`): 0 usable; 1
 // something stands in its way (`blocker` its name); 2 no way to it from the lot's entrance.
 int CheckDoor(int x, int y, int direction, int level, std::string* blocker);

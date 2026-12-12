@@ -163,6 +163,9 @@ Ptr WorldDB();
 
 // The room at a spot of the lot (tiles, floor 0 = ground), -1 when unknown.
 int RoomAt(float x, float y, int level);
+// The room of a partition type: 2 the rooms (RoomAt), 0 the light rooms (STRUCTS.md "Light"; the
+// open air is light room 0, hypothesis checked by !probe).
+int RoomOfType(float x, float y, int level, int type);
 // The light at a spot as the game scores it for the Room need (its light map: windows, lamps,
 // daylight), about 0 dark to 1 bright; false when unknown. LightThresholds: below dark the game
 // counts it dark, from lit fully lit (its tuning, 0.55 and 0.9 by default).

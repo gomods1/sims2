@@ -168,6 +168,7 @@ Eingabe auf einem Objekt (oder einem Sim) öffnet das Interaktionsmenü des Spie
 | Taste | Was sie tut |
 |---|---|
 | Strg+L | Der Aufbau des Zimmers (am Bau-Cursor oder am Plan-Cursor, sonst dort, wo der ausgewählte Sim steht): Name, Etage, Felder, Grenzen, Türen und Fenster; jede Tür und jedes Fenster steht mit seiner Wand und dem Zimmer dahinter im Details-Puffer. Es sagt auch das Licht des Zimmers („Licht 64 %“: Fenster und Lampen), das für das Bedürfnis Umgebung zählt. |
+| Strg+Umschalt+L | Das ganze Haus: seine Stockwerke und Zimmer mit ihrer Größe, die Felder drinnen und draußen, dann was zu prüfen ist: was ein Haushalt braucht und nicht hat (eine Toilette, eine Dusche oder Badewanne, einen Kühlschrank, einen Herd, ein Telefon, einen Rauchmelder, Betten für die Sims der Familie), Zimmer ohne Zugang, Dinge, die kein Sim erreicht, Zimmer ohne Fenster oder Lampe. Strg+Pfeil nach oben liest es Zeile für Zeile. |
 
 ### Der Grundstücksplan
 

@@ -19,6 +19,9 @@ std::vector<Group> Collect(Ptr root);
 // of 100" (0 is the face as its shape made it), a ready-made shape's "40 percent"; empty if none.
 std::string FaceSliderValue(Ptr slider);
 
+// A text field's text when the mod first saw it (an empty field shows its prompt), "" not seen.
+std::string FieldFirstText(Ptr field);
+
 // The entries of an interaction (pie) menu window, in the game's order.
 Group PieGroup(Ptr menu);
 
