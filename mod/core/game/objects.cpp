@@ -1003,17 +1003,43 @@ Ptr FindCamera(uint32_t vtable) {
 
 namespace {
 
-// The lot's cCameraLive, found once by its vtable (and again when it goes away).
+// The lot's cCameraLive: the scene graph's camera controller manager keeps the cameras (live,
+// build, neighborhood, Create a Sim's...) as interfaces; the live one is the first whose complete
+// object is a cCameraLive with its zoom steps. Read live 2026-12-12: the manager's camera 0 was the
+// camera the memory scan found (an interface 1192 bytes into it). The scan took about 2 s on each
+// lot load, and again every 10 s while it found nothing: kept only as the fallback.
+Ptr ManagedLiveCamera() {
+    Ptr sg = Rd<Ptr>(Va(addr::camera::kSceneGraph));
+    Ptr manager = sg ? Rd<Ptr>(sg + addr::camera::kSceneGraphCameras) : 0;
+    if (!IsKindOf(manager, "cTSCameraControllerManager")) return 0;
+    Ptr b = Rd<Ptr>(manager + addr::camera::kManagerCameras), e = Rd<Ptr>(manager + addr::camera::kManagerCameras + 4);
+    int n = (int)((e - b) / 4);
+    Ptr best = 0;
+    int bestSteps = 0;
+    for (int i = 0; i < n && i < 64; i++) {  // three cCameraLive: the lot's has the most zoom steps
+        Ptr camera = CompleteObject(Rd<Ptr>(b + 4 * i));
+        if (!camera || Rd<uint32_t>(camera) != (uint32_t)Va(addr::camera::kLiveVtable)) continue;
+        int steps = (int)((Rd<Ptr>(camera + addr::camera::kZoomSteps + 4) - Rd<Ptr>(camera + addr::camera::kZoomSteps)) / 4);
+        if (steps <= bestSteps || steps > 32) continue;
+        bestSteps = steps;
+        best = camera;
+    }
+    return best;
+}
+
+// The lot's cCameraLive (found again when it goes away).
 Ptr LiveCamera() {
     static Ptr s_camera = 0;
     static ULONGLONG s_triedAt = 0;
     uint32_t vtable = addr::camera::kLiveVtable;
     if (!s_camera || Rd<uint32_t>(s_camera) != (uint32_t)Va(vtable)) {
-        s_camera = 0;
+        s_camera = ManagedLiveCamera();
+        if (s_camera) return s_camera;
         ULONGLONG now = GetTickCount64();
-        if (s_triedAt && now - s_triedAt < 10000) return 0;
+        if (s_triedAt && now - s_triedAt < 600000) return 0;  // the scan froze the game ~2 s
         s_triedAt = now;
         s_camera = FindCamera(vtable);
+        Log("camera: the manager had none, the scan found %p", (void*)s_camera);
     }
     return s_camera;
 }

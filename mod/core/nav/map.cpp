@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "../game/addresses.h"
+#include "../game/cheats.h"
 #include "../game/lotgrid.h"
 #include "../game/objects.h"
 #include "../speech/speech.h"
@@ -243,7 +244,69 @@ bool CursorTile(int* x, int* y, int* level) {
     return true;
 }
 
+namespace {
+
+// !bench: what each lot read of a cursor step costs, at the selected Sim's tile (microseconds).
+void Bench() {
+    LARGE_INTEGER f, a, b;
+    QueryPerformanceFrequency(&f);
+    auto us = [&] { return (long long)((b.QuadPart - a.QuadPart) * 1000000 / f.QuadPart); };
+    State saved = g;
+    if (!AtSim()) {
+        g.x = g.y = 10;
+        g.level = 0;
+    }
+    QueryPerformanceCounter(&a);
+    size_t objects = game::LotObjects().size();
+    QueryPerformanceCounter(&b);
+    Log("bench: LotObjects %zu objects, %lld us", objects, us());
+    QueryPerformanceCounter(&a);
+    size_t parts = game::PlacedParts().size();
+    QueryPerformanceCounter(&b);
+    Log("bench: PlacedParts %zu parts, %lld us", parts, us());
+    QueryPerformanceCounter(&a);
+    size_t here = world::ThingsAt(g.x, g.y, g.level).size();
+    QueryPerformanceCounter(&b);
+    Log("bench: ThingsAt %zu, %lld us", here, us());
+    QueryPerformanceCounter(&a);
+    std::string room = world::RoomNameAt(g.x + 0.5f, g.y + 0.5f, g.level);
+    QueryPerformanceCounter(&b);
+    Log("bench: RoomNameAt %s, %lld us", room.c_str(), us());
+    cues::Reset();
+    QueryPerformanceCounter(&a);
+    cues::Sense(g.level, g.x, g.y);
+    QueryPerformanceCounter(&b);
+    Log("bench: Sense (parts read) %lld us", us());
+    QueryPerformanceCounter(&a);
+    cues::Sense(g.level, g.x, g.y);
+    QueryPerformanceCounter(&b);
+    Log("bench: Sense (parts kept) %lld us", us());
+    QueryPerformanceCounter(&a);
+    bool wall = game::WallBetween(g.level, g.x, g.y, g.x + 1, g.y, 7);
+    QueryPerformanceCounter(&b);
+    Log("bench: WallBetween %d, %lld us", wall ? 1 : 0, us());
+    QueryPerformanceCounter(&a);
+    std::string floor = game::FloorName(g.level, g.x, g.y);
+    QueryPerformanceCounter(&b);
+    Log("bench: FloorName %s, %lld us", floor.c_str(), us());
+    QueryPerformanceCounter(&a);
+    std::string light = world::RoomLight(g.x, g.y, g.level);
+    QueryPerformanceCounter(&b);
+    Log("bench: RoomLight %s, %lld us", light.c_str(), us());
+    QueryPerformanceCounter(&a);
+    std::string line = Line(true);
+    QueryPerformanceCounter(&b);
+    Log("bench: map line %lld us: %s", us(), line.c_str());
+    g = saved;
+}
+
+}  // namespace
+
 void Tick() {
+    if (game::g_benchRequested) {
+        game::g_benchRequested = false;
+        Bench();
+    }
     if (!g.active) return;
     // An interaction menu or a dialog over the lot only takes the keys for a while (the map's keys
     // work in the lot view alone); leaving the lot or a building tool ends the map.

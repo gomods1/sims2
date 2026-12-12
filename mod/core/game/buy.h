@@ -71,13 +71,13 @@ struct HeldObject {
     Ptr object = 0;        // it (cTSObject)
     uint32_t guid = 0;     // the last held object's GUID (kept after it is put down)
     int direction = 0;   // the way the held object faces and will be put down: 0 -x (west), 2 +y,
-                         // 4 +x, 6 -y, from the tool's rotation (the object faces 2 - rotation)
+                         // 4 +x, 6 -y: the object's own (facing); with none held, the tool's
+                         // rotation's (the object faces 2 - rotation)
     float x = 0, y = 0;  // the snapped spot (tile centres)
     int level = 0;       // 1 = ground floor
     bool overLot = false;
     int objectType = 0;  // OBJD type of the held object: 8 door, 9 window (objd::kType)
-    // The held object's own direction variable (-1 unknown): the game's , and . update it, the
-    // mod's rotation writes do not, so it can be stale; `direction` is what is put down.
+    // The held object's own direction variable (-1 none held): what it is put down facing.
     int facing = -1;
 };
 // The tiles a multi-tile object (its lead part) covers facing `direction` with its lead on (x, y),
@@ -90,12 +90,13 @@ bool ReadHeldObject(Ptr tool, HeldObject* out);
 // contra una pared"), as a click would show it; empty when it fits or nothing is known. *code: the
 // game's error code (0x0c: it overlaps other objects).
 std::string PlacementReason(Ptr tool, int* code = nullptr);
-// Turns the held object to a direction (0, 2, 4, 6) as the game's , and . keys do, by the tool's
-// rotation (the next pick shows it). False when the tool holds nothing.
+// Turns the held object to a direction (0, 2, 4, 6) as the game's , and . keys do: the tool's
+// rotation and the object itself (the next pick judges it). False when the tool is no object tool.
 bool SetHeldDirection(Ptr tool, int direction);
-// The tool's raw rotation, to put back exactly what trials changed.
+// The tool's raw rotation, to put back exactly what trials changed (the object turned with it,
+// unless turnObject is false: the rotation made to agree with the object).
 int HeldRotation(Ptr tool);
-bool SetHeldRotation(Ptr tool, int rotation);
+bool SetHeldRotation(Ptr tool, int rotation, bool turnObject = true);
 
 // Moves the held object to a spot right away (the tool's own mouse-move handling, with the pick
 // answering this spot) and returns the tool's verdict: 1 fits, 0 not, -1 no verdict (the tool

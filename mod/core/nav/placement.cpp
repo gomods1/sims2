@@ -43,6 +43,9 @@ struct Spot {
     int dirs = 0;     // the directions it fits in: bit d / 2 for direction d (0 west ... 6 north)
     int serves = 0;   // a seat here, turned to serveDir, is how this thing is used (a computer), 0 none
     int serveDir = 0;
+    // The turn (game::SetHeldDirection's direction) that gave each of dirs: the same on the floor; on
+    // a surface the game turns the object from the surface's own direction.
+    int turn[4] = {-1, -1, -1, -1};
 };
 
 struct State {
@@ -388,6 +391,7 @@ std::string FitHint(int direction) {
     int rawRotation = game::HeldRotation(tool);
     int lastX = g.x, lastY = g.y;  // the tool judges only a spot that differs from the last one
 
+    int got = direction;  // what the object faced at the last check (on a surface, not d)
     auto fits = [&](int x, int y, int d) {
         game::SetHeldDirection(tool, d);
         if (x == lastX && y == lastY) {
@@ -396,12 +400,15 @@ std::string FitHint(int direction) {
         }
         lastX = x;
         lastY = y;
-        return game::CheckSpot(tool, x + 0.5f, y + 0.5f, g.level) == 1;
+        bool ok = game::CheckSpot(tool, x + 0.5f, y + 0.5f, g.level) == 1;
+        game::HeldObject h;
+        got = game::ReadHeldObject(tool, &h) ? h.direction : d;
+        return ok;
     };
     std::string hint;
     for (int k = 1; k < 4 && hint.empty(); k++) {
         int d = (direction + 2 * k) % 8;
-        if (fits(g.x, g.y, d)) hint = util::Format(S(Str::FitsTurned), Facing(d).c_str());
+        if (fits(g.x, g.y, d) && got != direction) hint = util::Format(S(Str::FitsTurned), Facing(got).c_str());
     }
     if (hint.empty()) {
         int room = game::RoomAt(g.x + 0.5f, g.y + 0.5f, g.level);
@@ -410,7 +417,9 @@ std::string FitHint(int direction) {
             for (int dx = -kNearestFitRadius; dx <= kNearestFitRadius; dx++) {
                 int x = g.x + dx, y = g.y + dy;
                 if ((dx == 0 && dy == 0) || !OnLot(x, y)) continue;
-                int key = (dx * dx + dy * dy) * 2 + (game::RoomAt(x + 0.5f, y + 0.5f, g.level) == room ? 0 : 1);
+                // the cursor's room first at any distance (the arrows stop at its walls: "1 tile
+                // east" through a wall was no help), then the others
+                int key = (dx * dx + dy * dy) + (game::RoomAt(x + 0.5f, y + 0.5f, g.level) == room ? 0 : 1000);
                 around.push_back({key, {x, y}});
             }
         std::stable_sort(around.begin(), around.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
@@ -424,7 +433,7 @@ std::string FitHint(int direction) {
                 bestKey = c.first;
                 bestX = c.second.first;
                 bestY = c.second.second;
-                bestDir = d;
+                bestDir = got;
                 break;
             }
         }
@@ -432,6 +441,7 @@ std::string FitHint(int direction) {
             int dx = bestX - g.x, dy = bestY - g.y;
             std::string offset = AwayWords({{-dy, 0}, {dx, 2}, {dy, 4}, {-dx, 6}});
             hint = util::Format(S(Str::NearestFit), offset.c_str(), Facing(bestDir).c_str());
+            if (bestKey >= 1000) hint += ", " + world::RoomNameAt(bestX + 0.5f, bestY + 0.5f, g.level);
         } else {
             hint = util::Format(S(Str::NoFitNearby), kNearestFitRadius);
         }
@@ -484,14 +494,16 @@ std::string SpotLine(bool withFacing, bool full = false) {
         g.lastRoomName = name;
     }
     std::string wall = WallPart(g.x, g.y, g.level);
-    // On a surface (a desk, a table) the object takes the surface's facing turned by the tool's
-    // rotation: the held object's container is the surface while it stands on one (read live
-    // 2026-12-07: a computer at rotation 2 faced 0 on a table facing 0 and 4 on a desk facing 4,
-    // where the line had said west).
+    // What the object faces, its own direction: on a surface (a desk, a table) the game turns it
+    // from the surface's facing (read live 2026-12-07: a computer at rotation 2 faced 0 on a table
+    // facing 0 and 4 on a desk facing 4, where the line had said west).
     int facing = held.direction;
-    game::LotObject surface;
-    if (int c = heldId ? game::ContainerOf(heldId) : 0)
-        if (game::ReadLotObject(c, &surface)) facing = (held.direction + surface.direction) & 7;
+    // What it stands on (a computer on a desk): the spots of such a thing are all on surfaces.
+    if (heldId) {
+        game::LotObject surface;
+        if (int c = game::ContainerOf(heldId))
+            if (game::ReadLotObject(c, &surface)) parts.push_back(util::Format(S(Str::OnSurface), world::DisplayName(surface).c_str()));
+    }
     if (!wall.empty()) parts.push_back(wall);
     else {
         std::string edges = cues::EdgesLine(cues::Sense(g.level, g.x, g.y, heldId));  // the walls around it
@@ -523,7 +535,28 @@ std::string SpotLine(bool withFacing, bool full = false) {
     return line;
 }
 
+// The tool's rotation made to agree with what the held object faces, without turning it: a moved
+// object keeps its own facing while the rotation is still the last object's (read live 2026-12-12: a
+// counter facing north picked up at rotation 2, west), and the mod's turns and the scan's restoring
+// write both. Over a surface the rotation counts from the surface's facing.
+void SyncRotation() {
+    game::Ptr tool = game::CurrentTool();
+    game::HeldObject held;
+    if (!game::ReadHeldObject(tool, &held) || !held.object || held.facing < 0) return;
+    int surface = 0;
+    game::LotObject c;
+    if (int heldId = HeldId(held))
+        if (int container = game::ContainerOf(heldId))
+            if (game::ReadLotObject(container, &c)) surface = c.direction;
+    int want = ((2 - held.facing + surface) % 8 + 8) % 8;
+    int r = game::HeldRotation(tool);
+    if (((r % 8) + 8) % 8 == want) return;
+    Log("placing: rotation %d made %d (the object faces %d, surface %d)", r, want, held.facing, surface);
+    game::SetHeldRotation(tool, want, false);
+}
+
 void Say(bool withFacing, bool full = false) {
+    if (g.sizePending) SyncRotation();
     // The first line comes before the tool has judged the new object (read live: no verdict, then
     // one for a spot off the lot): judge the cursor's spot now, from a neighbour (a spot judged
     // last is not judged again).
@@ -541,7 +574,8 @@ void Say(bool withFacing, bool full = false) {
     bool tool = game::ReadHeldObject(game::CurrentTool(), &held);
     int heldId = tool ? HeldId(held) : 0;
     std::string size = SizeLine(HeldTiles(heldId));
-    LogVerbose("placing line: held object %p (#%d), size \"%s\"", (void*)held.object, heldId, size.c_str());
+    LogVerbose("placing line: held object %p (#%d, type %d), size \"%s\", rotation %d, object facing %d", (void*)held.object,
+               heldId, held.objectType, size.c_str(), game::HeldRotation(game::CurrentTool()), held.facing);
     if (g.sizePending && tool && held.object) {  // not before the tool holds it
         g.sizePending = false;
         if (!size.empty()) line = size + ". " + line;
@@ -656,6 +690,39 @@ void Scan() {
     std::map<long long, size_t> seen;  // spot -> index in g.spots
     int original = Direction();
     int rawRotation = game::HeldRotation(tool);
+    // The tiles worth asking the tool about, by floor (a scan of every tile of every floor took 1.4 s
+    // on the Contreras lot, 40 by 30, during which the game stands still): the terrain except under
+    // a foundation (no floor there, a floor above), and upstairs a floor's tiles and the tiles beside
+    // them (a window snaps to an outer wall from outside).
+    std::vector<std::vector<char>> worth(kScanLevels, std::vector<char>((size_t)width * depth, 0));
+    for (int level = 0; level < kScanLevels; level++)
+        for (int x = 0; x < width; x++)
+            for (int y = 0; y < depth; y++) {
+                bool floor = game::FloorPatternAt(level, x, y) != 0;
+                if (level == 0) {
+                    worth[0][(size_t)x * depth + y] = floor || !game::FloorPatternAt(1, x, y);
+                } else if (floor) {
+                    for (int k = -1; k < 4; k++) {  // the tile itself (-1) and its four neighbours
+                        int nx = k < 0 ? x : x + kStepX[k], ny = k < 0 ? y : y + kStepY[k];
+                        if (nx < 0 || ny < 0 || nx >= width || ny >= depth) continue;
+                        worth[level][(size_t)nx * depth + ny] = 1;
+                    }
+                }
+            }
+    // A door or window goes in a wall (each check of one took 0.36 ms, the scan 2.4 s): only tiles
+    // with a wall on a side.
+    game::HeldObject heldNow;
+    if (game::ReadHeldObject(tool, &heldNow) && (heldNow.objectType == 8 || heldNow.objectType == 9)) {
+        for (int level = 0; level < kScanLevels; level++)
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < depth; y++) {
+                    char& w = worth[level][(size_t)x * depth + y];
+                    if (!w) continue;
+                    bool wall = false;
+                    for (int k = 0; k < 4 && !wall; k++) wall = game::WallBetween(level, x, y, x + kStepX[k], y + kStepY[k], 7);  // fences too (gates)
+                    w = wall;
+                }
+    }
     for (int pass = 0; pass < 4; pass++) {
     int direction = (original + 2 * pass) % 8;
     game::SetHeldDirection(tool, direction);
@@ -663,28 +730,37 @@ void Scan() {
         int onLot = 0;
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < depth; y++) {
+                if (!worth[level][(size_t)x * depth + y]) continue;
                 int v = game::CheckSpot(tool, x + 0.5f, y + 0.5f, level);
                 checked++;
                 if (v == -2) continue;
                 onLot++;
                 if (v != 1) continue;
                 // Where the tool put it (a door snaps to the nearest wall): several tiles can give
-                // the same spot, kept once.
+                // the same spot, kept once; and the way it faces there (on a surface the game turns
+                // it from the surface's own facing).
                 game::HeldObject held;
                 int sx = x, sy = y;
                 int facing = direction;
-                if (game::ReadHeldObject(tool, &held) && held.x >= 0) {
-                    sx = (int)std::floor(held.x);
-                    sy = (int)std::floor(held.y);
+                if (game::ReadHeldObject(tool, &held)) {
+                    if (held.x >= 0) {
+                        sx = (int)std::floor(held.x);
+                        sy = (int)std::floor(held.y);
+                    }
+                    if (held.object) facing = held.direction;
                 }
+                int bit = (facing / 2) & 3;
                 long long key = ((long long)level << 40) | ((long long)(sx & 0xfffff) << 20) | (sy & 0xfffff);
                 auto known = seen.find(key);
                 if (known != seen.end()) {
-                    g.spots[known->second].dirs |= 1 << ((facing / 2) & 3);
+                    Spot& k = g.spots[known->second];
+                    k.dirs |= 1 << bit;
+                    if (k.turn[bit] < 0) k.turn[bit] = direction;
                     continue;
                 }
                 seen[key] = g.spots.size();
-                Spot s = {sx, sy, level, game::RoomAt(sx + 0.5f, sy + 0.5f, level), 0, 1 << ((facing / 2) & 3)};
+                Spot s = {sx, sy, level, game::RoomAt(sx + 0.5f, sy + 0.5f, level), 0, 1 << bit};
+                s.turn[bit] = direction;
                 if (haveSim) {
                     s.distance = std::hypot(sx + 0.5 - sim.x, sy + 0.5 - sim.y);
                     if (level != sim.level) s.distance += 1000.0 * std::abs(level - sim.level);
@@ -694,11 +770,19 @@ void Scan() {
                 g.spots.push_back(s);
             }
         }
-        if (!onLot) break;
+        if (!onLot && level > 0) break;
     }
     }
     game::SetHeldRotation(tool, rawRotation);
-    std::stable_sort(g.spots.begin(), g.spots.end(), [](const Spot& a, const Spot& b) { return a.distance < b.distance; });
+    // The Sim's room first (a moved object's own), then nearest: the nearest spot was often behind a
+    // wall, in a room the arrows do not reach without going round.
+    int homeRoom = haveSim ? game::RoomAt(sim.x, sim.y, sim.level) : -1;
+    int homeLevel = haveSim ? sim.level : 0;
+    std::stable_sort(g.spots.begin(), g.spots.end(), [&](const Spot& a, const Spot& b) {
+        bool ah = a.level == homeLevel && a.room == homeRoom, bh = b.level == homeLevel && b.room == homeRoom;
+        if (ah != bh) return ah;
+        return a.distance < b.distance;
+    });
     // A seat: the spots where it would be how something is used sitting down (the chair for the
     // computer on a desk) come first, turned to face it.
     game::HeldObject held;
@@ -755,17 +839,32 @@ void GoTo(const Spot& s, int index, int count, const std::string& prefix) {
     g.level = s.level;
     // Turned to a direction it fits in there (the current one if it does); a seat toward what it serves.
     int now = Direction();
+    auto turnTo = [&](int bit) { game::SetHeldDirection(game::CurrentTool(), s.turn[bit] >= 0 ? s.turn[bit] : 2 * bit); };
     if (s.serves) {
-        game::SetHeldDirection(game::CurrentTool(), s.serveDir);
-    } else if (!(s.dirs & (1 << (now / 2)))) {
+        turnTo((s.serveDir / 2) & 3);
+    } else if (!(s.dirs & (1 << ((now / 2) & 3)))) {
         for (int d = 0; d < 4; d++)
             if (s.dirs & (1 << d)) {
-                game::SetHeldDirection(game::CurrentTool(), 2 * d);
+                turnTo(d);
                 break;
             }
+    } else if (s.turn[(now / 2) & 3] >= 0) {
+        turnTo((now / 2) & 3);  // on a surface the same facing can need another turn than here
     }
     // A room's summary names the room already.
     std::string line = prefix.empty() ? world::RoomNameAt(s.x + 0.5f, s.y + 0.5f, s.level) : "";
+    // What it would stand on there (a computer's spots are desks and tables): judged now, so the
+    // held object is there to ask.
+    {
+        game::Ptr tool = game::CurrentTool();
+        game::CheckSpot(tool, s.x + 0.5f, s.y + 0.5f, s.level);
+        game::HeldObject held;
+        int heldId = game::ReadHeldObject(tool, &held) ? HeldId(held) : 0;
+        game::LotObject surface;
+        if (int c = heldId ? game::ContainerOf(heldId) : 0)
+            if (game::ReadLotObject(c, &surface))
+                line += (line.empty() ? "" : ", ") + util::Format(S(Str::OnSurface), world::DisplayName(surface).c_str());
+    }
     std::string wall = WallPart(s.x, s.y, s.level);
     if (!wall.empty()) line += (line.empty() ? "" : ", ") + wall;
     // The directions it fits in, unless any (doors and windows face their wall); a seat's spot by
@@ -862,6 +961,38 @@ void NextThing(int delta) {
     int rawRotation = game::HeldRotation(tool);
     bool found = false;
     int bestX = -1, bestY = -1, bestDir = original;
+    // A door or window goes in a wall, not on the floor beside a thing: the nearest spot of a wall
+    // of the thing's room (the tool snaps it there), within four tiles of the thing.
+    if (held.objectType == 8 || held.objectType == 9) {
+        int room = game::RoomAt(target.x, target.y, g.level);
+        std::vector<std::pair<int, std::pair<int, int>>> around;
+        for (int dy = -4; dy <= 4; dy++)
+            for (int dx = -4; dx <= 4; dx++) {
+                int x = (int)target.x + dx, y = (int)target.y + dy;
+                if (!OnLot(x, y) || game::RoomAt(x + 0.5f, y + 0.5f, g.level) != room) continue;
+                bool wall = false;
+                for (int k = 0; k < 4 && !wall; k++) wall = game::WallBetween(g.level, x, y, x + kStepX[k], y + kStepY[k], 7);
+                if (wall) around.push_back({dx * dx + dy * dy, {x, y}});
+            }
+        std::stable_sort(around.begin(), around.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+        for (const auto& c : around) {
+            for (int k = 0; k < 4 && !found; k++) {
+                int d = (original + 2 * k) % 8;
+                game::SetHeldDirection(tool, d);
+                if (game::CheckSpot(tool, c.second.first + 0.5f, c.second.second + 0.5f, g.level) != 1) continue;
+                found = true;
+                bestX = c.second.first;
+                bestY = c.second.second;
+                bestDir = d;
+            }
+            if (found) break;
+        }
+        if (!found) {
+            game::SetHeldRotation(tool, rawRotation);
+            speech::Say(util::Format(S(Str::BesideThing), world::DisplayName(target).c_str()) + ": " + S(Str::PlaceBlocked));
+            return;
+        }
+    }
     for (int pass = 0; pass < 2 && !found; pass++)
         for (const auto& f : body) {
             for (int side = 0; side < 4 && !found; side++) {
@@ -1073,7 +1204,7 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
             // 0xa0680d8b: 0, 2, 4, 6) and applies it mod 8 (slot 74): the same facing, wrapped.
             int r = game::HeldRotation(game::CurrentTool());
             if (r < 0 || r > 7) {
-                game::SetHeldRotation(game::CurrentTool(), ((r % 8) + 8) % 8);
+                game::SetHeldRotation(game::CurrentTool(), ((r % 8) + 8) % 8, false);
                 Log("placing: rotation %d wrapped to %d", r, ((r % 8) + 8) % 8);
             }
             game::HeldObject h;
@@ -1266,6 +1397,11 @@ void Tick() {
     if (g.pending && now > g.sentAt) {
         uint32_t n = 0;
         game::PlacementVerdict(&n);
+        // A door or window turned and snapped to a wall leaves the hand empty for a moment (read
+        // live 2026-12-12: "held object 0" right after the verdict, held again a second later): the
+        // line waits for it, or it reads as furniture with nothing named.
+        game::HeldObject h;
+        if (game::ReadHeldObject(game::CurrentTool(), &h) && !h.holding && now - g.sentAt < 1000) return;
         if (n != g.verdictsBefore || now - g.sentAt > 400) {
             g.pending = false;
             Say(g.sayFacing);

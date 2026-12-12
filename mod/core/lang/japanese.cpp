@@ -63,6 +63,7 @@ const Translation kEntries[] = {
     {Str::GroupBuyPanel, "購入モード"},
     {Str::GroupBuildPanel, "建築モード"},
     {Str::GroupCatalog, "カタログ"},
+    {Str::GroupCategories, "カテゴリー"},
     {Str::GroupStarSign, "星座"},
     {Str::GroupSongs, "曲"},
     {Str::GroupAspiration, "願望"},
@@ -337,6 +338,8 @@ const Translation kEntries[] = {
     {Str::FacingThing, "%sの方へ"},
     {Str::FacingThingAway, "%1$sの方へ、%2$dマス先"},
     {Str::RoomChange, "%1$sを出て%2$sへ"},
+    {Str::RoomWithSide, "%s (%s)"},
+    {Str::RoomMiddle, "中央"},
     {Str::BesideThing, "%sの隣"},
     {Str::KeysPlacingThings, "Ctrl+Shift+Page DownとPage Up：区画の次のオブジェクトの隣に置きます。近い順。"},
     // Sound cues and the lot map
@@ -1140,6 +1143,7 @@ const Translation kEntries[] = {
     {Str::AnimWalking, "歩いている"},
     {Str::AnimNone, "%s: 再生中のアニメーションなし"},
     {Str::SeatFor, "座って%sを使うため"},
+    {Str::OnSurface, "%sの上"},
     {Str::UsedFromSeat, "%sから使います"},
     {Str::KeysShowFocusThings, "オンのとき、マウスポインターも区画の選択中の物へ移動します。"},
     // Placing: where it fits, its parts; catalog sizes and pages

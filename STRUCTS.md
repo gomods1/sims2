@@ -110,8 +110,13 @@ subclass used for labels showing a value (tooltip names it).
   getNumQueuedInteractions, getQueuedInteractionObjectId) read a deque at its +0x2a8 that was empty
   with an action running: not what the icons show.
 - Camera: `nTSSG::cCameraLive` (vtable 0xa0dba6fc, three instances; the lot's has the most zoom steps,
-  and it stays in use in buy and build mode, `cCameraBuild` stays at the origin). No path from the
-  globals was found: `game::CameraView` finds it by its vtable once (0.4 s). +0x2c float x, y, z (tiles;
+  and it stays in use in buy and build mode, `cCameraBuild` stays at the origin). The path from the
+  globals (2026-12-12, from the main toolbar's "Center on active Sim" 0xa061b36c): [0xa10cc458]
+  (nTSSG::cTSSGSystem) +0xb4 (its slot 53) is the `cTSCameraControllerManager`; its +0x10 is a
+  std::vector of 29 camera interfaces (live, build, neighborhood, Create a Sim's...), +0x1c the
+  current one's index (slot 37 returns it); the first was the live camera's `cCameraLive@1192`
+  interface. Before that `game::CameraView` scanned memory for the vtable (1.8 to 2.2 s, every
+  lot load: the scan is only the fallback now). +0x2c float x, y, z (tiles;
   z up); +0x38 float x, y, z, w orientation, the view's direction being it turning +y: (2(xy - wz),
   1 - 2(x^2 + z^2), 2(yz + wx)), checked against the motion a zoom makes; +0x70 std::vector<float> zoom
   distances (70, 40, 25, 15, 8, 3); +0xe0 the distance it is going to. Keys Z and X; the accelerators have
@@ -378,9 +383,19 @@ lot loaded holds 0 in its own +0x2f4 (its parts point at it) until the lot loads
 - `cTSUserToolObject` (the buy mode hand and placement tool): +0x50 u8 the last pick is on the
   lot; +0x54 float x, y, int level: the last pick; +0x60 u8 a pick is stored; +0x80 float x, y,
   int level: where the held object stands (tile centres); +0xa0 int rotation (steps of 2, not
-  wrapped; the game's , and . add -2 / +2; the object's direction); +0xa4 the last held GUID;
-  +0xd0 the held object's scene node. 0xa067be89 (thiscall) is "holding", 0xa067cb69 the held
-  cTSObject. Mouse messages reach the tool's dispatcher 0xa078dc91: 3 move (slot 42 pick, then
+  wrapped; the game's , and . add -2 / +2; the object faces (2 - rotation) mod 8); +0xa4 the last
+  held GUID; +0xd0 the held object's scene node. 0xa067be89 (thiscall) is "holding", 0xa067cb69
+  the held cTSObject. **Writing +0xa0 does not turn the held object** (2026-12-12: a chair said
+  "facing west" went down facing south): the turn message 0xacb3a629 (handler 0xa067c600) adds the
+  step to +0xa0 (C-style % 8) and calls slot 75 (0xa0682893), which takes the object's direction
+  ((10 - var) mod 8 of the object's +0xa8 through 0xa07dcde0), adds the step and passes it to slot
+  74 (0xa0681513, thiscall bool (int* direction): the object turns, then a rotate sound). The mod
+  writes +0xa0 and calls slot 74 itself (`game::SetHeldRotation`). On a surface the game sets the
+  object's direction to (surface + 2 - rotation) mod 8 at each move; a picked-up lot object keeps
+  its own direction while +0xa0 holds the tool's last one, so the mod syncs +0xa0 from the object.
+  A lot object's scene node (for the object pick): [object +0x78] +4 is an interface of it (a
+  cAnimatable's at +0x1a8, a cObject's at +0x13c); its complete object holds the object at +0x88
+  (read live 2026-12-12 on a computer, a counter and a table; it replaced a 1.5 s memory scan). Mouse messages reach the tool's dispatcher 0xa078dc91: 3 move (slot 42 pick, then
   slot 45 move: the held object goes to the pick and is judged, slot 71; the verdict tints it
   through slot 86), 4 down, 5 up, 6 the cursor left the view (slot 48 clears +0x50).
 - Placement errors (static analysis 2026-11-10, read live on the Contreras lot: a loveseat against

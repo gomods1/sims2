@@ -139,6 +139,8 @@ De zoom en de kijkrichting van de camera worden gezegd als ze veranderen (Z en X
 
 Alles op het kavel staat in twee groepen: **objecten per soort** (Sims, dan de categorieën van de koopmodus: zitmeubels, oppervlakken, huishoudelijke apparatuur..., dan overige) en **objecten per kamer** (eerst de kamer van de gekozen Sim, dan de andere, elk met zijn verdieping). Meubels van meerdere vakken (bedden, banken, tafels) tellen één keer. Enter op een soort of een kamer toont de objecten ervan, dichtstbijzijnde eerst, als "Koelkast, keuken, 6 tegels naar het noordoosten" vanaf de gekozen Sim. Backspace gaat terug naar de soorten of kamers. De namen van de kamers raadt de mod aan de hand van wat erin staat.
 
+Kamers met dezelfde naam zeggen aan welke kant van het perceel ze liggen: "Badkamer (oost)", "Badkamer (west)".
+
 Je hoeft er niet met Tab naartoe: de Page-toetsen bladeren van overal op het kavel door de objecten, in de modus Leven, Kopen en Bouwen.
 
 | Toets | Wat hij doet |
@@ -213,6 +215,8 @@ F2 opent de koopmodus. De producten van de catalogus zijn knoppen: elk product n
 | Pijl links, pijl rechts | De vorige of volgende pagina van de catalogus, vanaf het eerste product ("laatste pagina" aan het eind); pijl omhoog en pijl omlaag gaan product voor product. |
 | Backspace | Terug van een subcategorie (eetkamerstoelen) naar de categorieën. |
 
+De categorieën van de modus (zitmeubels, oppervlakken...) en de subcategorieën van een categorie vormen een eigen groep, direct na de gereedschappen van de modus; de catalogus noemt eerst zijn producten. Backspace gaat ook in bouwmodus terug uit een subcategorie.
+
 ### Een object plaatsen
 
 Enter op een product pakt het op. De mod vindt elke plek op het kavel waar het past, in elke richting, de plekken het dichtst bij de gekozen Sim eerst.
@@ -231,6 +235,8 @@ Enter op een product pakt het op. De mod vindt elke plek op het kavel waar het p
 | Escape | Stoppen met plaatsen (een verplaatst object gaat terug). |
 | Delete | Het vastgehouden object verkopen. |
 | R | De plek nog eens noemen, volledig. |
+
+Plekken in de kamer van de geselecteerde Sim komen eerst, daarna de dichtstbijzijnde. Een plek op een bureau, aanrecht of tafel zegt waarop het voorwerp staat ("op Bureau"). Deuren en ramen gaan alleen in muren: hun plekken liggen langs muren, en Ctrl+Shift+Page Down zet er een in de dichtstbijzijnde muur van de kamer van het ding. Het dichtstbijzijnde vak waar het past, wordt eerst in de kamer van de cursor gezocht; een vak in een andere kamer noemt die kamer.
 
 Een object van meerdere vakken zegt hoeveel vloer het beslaat ("beslaat 2 vakken: 2 van west naar oost, 1 van noord naar zuid"). De eerste regel, elke draai en R zeggen ook op welk deel ervan de cursor staat en waar de rest naartoe gaat ("cursor op de rand in het westen, het loopt door 2 tegels naar het oosten").
 
@@ -264,6 +270,8 @@ Enter op een stijl van muur, hek, fundering, vloer of zwembad start de bouwcurso
 | Home | Terug naar de gekozen Sim. |
 | R | Alles over de cursor. |
 | Escape | De cursor verlaten. |
+
+De cursor volgt zelf de vloer, net als bij plaatsen: uit een huis op een fundering naar beneden de tuin in, en weer omhoog op de fundering; het niveau wordt gezegd als het verandert.
 
 Nadat een muur is gebouwd, wordt een Sim van het gezin gemeld die opgesloten zit in een kamer zonder deur; Ctrl+Z van het spel maakt de muur ongedaan.
 

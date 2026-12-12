@@ -66,6 +66,7 @@ const Translation kEntries[] = {
     {Str::GroupBuyPanel, "구매 모드"},
     {Str::GroupBuildPanel, "건축 모드"},
     {Str::GroupCatalog, "카탈로그"},
+    {Str::GroupCategories, "카테고리"},
     {Str::GroupStarSign, "별자리"},
     {Str::GroupSongs, "노래"},
     {Str::GroupAspiration, "야망"},
@@ -340,6 +341,8 @@ const Translation kEntries[] = {
     {Str::FacingThing, "%s 쪽으로"},
     {Str::FacingThingAway, "%1$s 쪽으로, %2$d칸 거리"},
     {Str::RoomChange, "%1$s에서 나와 %2$s(으)로"},
+    {Str::RoomWithSide, "%s (%s)"},
+    {Str::RoomMiddle, "중앙"},
     {Str::BesideThing, "%s 옆"},
     {Str::KeysPlacingThings, "Ctrl+Shift+Page Down과 Page Up: 부지의 다음 물건 옆에 놓습니다. 가까운 것부터."},
     // Sound cues and the lot map
@@ -1143,6 +1146,7 @@ const Translation kEntries[] = {
     {Str::AnimWalking, "걷는 중"},
     {Str::AnimNone, "%s: 재생 중인 애니메이션 없음"},
     {Str::SeatFor, "앉아서 %s 사용"},
+    {Str::OnSurface, "%s 위"},
     {Str::UsedFromSeat, "%s에서 사용"},
     {Str::KeysShowFocusThings, "켜 두면 마우스 포인터도 부지에서 선택한 물건으로 갑니다."},
     // Placing: where it fits, its parts; catalog sizes and pages

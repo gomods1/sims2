@@ -140,6 +140,8 @@ El zoom y hacia dónde mira la cámara se dicen cuando cambian (Z y X acercan y 
 
 Todo lo que hay en el solar está en dos grupos: **objetos por tipo** (los Sims, luego las categorías del modo Comprar: asientos, superficies, electrodomésticos..., luego otros) y **objetos por habitación** (primero la habitación del Sim seleccionado, luego las demás, cada una con su piso). Los muebles de varias casillas (camas, sofás, mesas) cuentan una sola vez. Intro sobre un tipo o una habitación lista sus objetos, del más cercano al más lejano, como «Frigorífico, cocina, a 6 casillas al noreste» desde el Sim seleccionado. Retroceso vuelve a los tipos o las habitaciones. Los nombres de las habitaciones los deduce el mod de lo que hay en ellas.
 
+Las habitaciones con el mismo nombre dicen en qué lado del solar están: «Baño (este)», «Baño (oeste)».
+
 No hace falta ir hasta allí con Tab: las teclas de página recorren los objetos desde cualquier punto del solar, en los modos Vivir, Comprar y Construir.
 
 | Tecla | Qué hace |
@@ -214,6 +216,8 @@ F2 abre el modo Comprar. Los productos del catálogo son botones: cada producto 
 | Izquierda, Derecha | La página anterior o siguiente del catálogo, desde su primer producto («última página» al final); Arriba y Abajo van producto a producto. |
 | Retroceso | Vuelve de una subcategoría (sillas de comedor) a las categorías. |
 
+Las categorías del modo (asientos, superficies...) y las subcategorías de una categoría son un grupo propio, justo después de las herramientas del modo; el catálogo nombra primero sus productos. Retroceso vuelve de una subcategoría también en el modo Construir.
+
 ### Colocar un objeto
 
 Intro sobre un producto lo recoge. El mod encuentra todos los sitios del solar donde cabe, en todas las direcciones, los más cercanos al Sim seleccionado primero.
@@ -232,6 +236,8 @@ Intro sobre un producto lo recoge. El mod encuentra todos los sitios del solar d
 | Escape | Deja de colocar (un objeto movido vuelve a su sitio). |
 | Suprimir | Vende el objeto que sostienes. |
 | R | Repite el sitio, completo. |
+
+Los sitios de la habitación del Sim seleccionado van primero, luego los más cercanos. Un sitio sobre un escritorio, una encimera o una mesa dice sobre qué queda el objeto («sobre Escritorio»). Las puertas y ventanas solo van en paredes: sus sitios están a lo largo de las paredes, y Control+Mayúsculas+Avance de página pone una en la pared más cercana de la habitación de la cosa. La casilla más cercana donde cabe se busca primero en la habitación del cursor; si está en otra habitación, la nombra.
 
 Un objeto de varias casillas dice cuánto suelo ocupa («ocupa 2 casillas: 2 de oeste a este, 1 de norte a sur»). Su primera línea, cada giro y R dicen también en qué parte de él está el cursor y hacia dónde va el resto («cursor en su borde oeste, se extiende a 2 casillas al este»).
 
@@ -265,6 +271,8 @@ Intro sobre un estilo de pared, valla, cimientos, suelo o piscina inicia el curs
 | Inicio | Vuelve al Sim seleccionado. |
 | R | Todo sobre el cursor. |
 | Escape | Sale del cursor. |
+
+El cursor sigue el suelo por sí solo, como al colocar: de una casa sobre cimientos baja al jardín y vuelve a subir a los cimientos; el nivel se dice cuando cambia.
 
 Después de construir una pared, se avisa si un Sim de la familia ha quedado encerrado en una habitación sin puerta; el Control+Z del juego deshace la pared.
 

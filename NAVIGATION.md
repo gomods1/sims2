@@ -65,6 +65,10 @@ screen, the manual, and the details where it applies.
   procs); pressing a tool that changes the catalog moves the focus to its first style, in the
   catalog group named after the tool (`nav::FinishToolPress`); Tab goes back to the tools. Tools
   that change no style (day and night, undo) leave the focus alone.
+- **Buy and build mode's categories are a group** (2026-12-12): the panel's category and
+  subcategory buttons (a container without a proc inside the panel) are the group "categories",
+  right after the mode's tools, in window id order; the catalog group lists its products before its
+  page buttons. Backspace presses the panel's "Back" (from a subcategory) in both modes.
 - When the focused item goes away (a thing the Sim picked up), the focus stays in its group
   (the item now at its place). When an interaction menu closes, the focus returns to where it
   was opened from.
@@ -76,7 +80,7 @@ When the task is a place, the arrows move in space:
 | Tool | Arrows | PageDown / PageUp | Ctrl+PageDown / PageUp | Shift+PageDown / PageUp | Tab / Shift+Tab | Other |
 |---|---|---|---|---|---|---|
 | Placing (buy mode, `nav/placement.cpp`) | one tile, Shift five; walls, fences and windows stop it, Alt+arrows go through | the spots where it fits (a seat: where something is used sitting first; a moved object: nearest where it stood) | the rooms with spots | turn it (the game's period / comma) | the spots too | Ctrl+Shift+PageDown/Up beside the lot's things, Alt+PageUp/Down the floor (the arrows also follow the floor: out of a house on a foundation onto the yard and back), comma / period turn (the game's), Home back to the Sim, Enter puts it down, Delete sells, Escape stops |
-| Build cursor (`nav/build.cpp`) | one tile, Shift five | the level above / below | | | (none yet) | Space marks, Enter builds, Ctrl+Enter removes, Home back to the Sim, Escape |
+| Build cursor (`nav/build.cpp`) | one tile, Shift five; they follow the floor (off a foundation onto the terrain and back) | the level above / below | | | (none yet) | Space marks, Enter builds, Ctrl+Enter removes, Home back to the Sim, Escape |
 | Lot map (`nav/map.cpp`, Ctrl+M) | one tile, Shift five; walls, fences and windows stop it, Alt+arrows go through | the lot's things (the map goes to each) | the rooms, as the lot's things | the kinds, as the lot's things | the groups as usual | comma / period the layer each step says (everything, objects, floors, walls, rooms), Ctrl+Shift+PageUp/Down the floors, Enter the menu of what stands there, Ctrl+Enter walks there, Home back to the Sim, R, Escape or Ctrl+M leaves |
 
 A spatial tool that walks the house stops at walls (a Sims 1 tester's "Zones" idea, 2026-11-06: a

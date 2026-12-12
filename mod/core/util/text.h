@@ -31,7 +31,7 @@ bool StartsLowercase(const std::string& utf8);
 // "Pausa - P" -> "Pausa". Labels without one ("Ver de cerca +") are returned unchanged.
 std::string WithoutHotkey(const std::string& label);
 
-// Money: "$1,200" in English, "$1.200" in Spanish (util::DigitGroupSeparator).
+// Money: "1,200 simoleons" in English, "1.200 simoleones" in Spanish (util::DigitGroupSeparator).
 // "11.100": a number with the language's digit groups, as the game shows points.
 std::string Grouped(int amount);
 std::string Money(int amount);

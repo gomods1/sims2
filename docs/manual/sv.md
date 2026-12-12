@@ -139,6 +139,8 @@ Zoomen och kamerans riktning sägs när de ändras (Z och X zoomar), och kontrol
 
 Allt på tomten finns i två grupper: **föremål efter sort** (simmar, sedan köplägets kategorier: sittmöbler, ytor, apparater..., sedan övrigt) och **föremål efter rum** (den valda simmens rum först, sedan de andra, vart och ett med sin våning). Möbler över flera rutor (sängar, soffor, bord) räknas en gång. Enter på en sort eller ett rum listar dess föremål, de närmaste först, som "Kylskåp, kök, 6 rutor åt nordost" från den valda simmen. Backspace går tillbaka till sorterna eller rummen. Rummens namn är moddens gissning utifrån vad som finns i dem.
 
+Rum med samma namn säger vilken sida av tomten de ligger på: "Badrum (öster)", "Badrum (väster)".
+
 Du behöver inte gå dit med Tabb: Page-tangenterna bläddrar genom föremålen var som helst på tomten, i boende-, köp- och byggläge.
 
 | Tangent | Vad den gör |
@@ -213,6 +215,8 @@ F2 öppnar köpläget. Katalogens produkter är knappar: varje produkt säger si
 | Pil vänster, Pil höger | Katalogens föregående eller nästa sida, från dess första produkt ("sista sidan" i slutet); Pil upp och Pil ned går produkt för produkt. |
 | Backspace | Tillbaka från en underkategori (matstolar) till kategorierna. |
 
+Lägets kategorier (sittplatser, ytor...) och en kategoris underkategorier är en egen grupp, direkt efter lägets verktyg; katalogen räknar upp sina produkter först. Backspace går tillbaka från en underkategori i byggläget också.
+
 ### Placera ett föremål
 
 Enter på en produkt plockar upp den. Modden hittar varje plats på tomten där den får plats, åt alla håll, de närmaste den valda simmen först.
@@ -231,6 +235,8 @@ Enter på en produkt plockar upp den. Modden hittar varje plats på tomten där 
 | Escape | Slutar placera (ett flyttat föremål går tillbaka). |
 | Delete | Säljer föremålet du håller. |
 | R | Säger platsen igen, i sin helhet. |
+
+Platser i den valda simmens rum kommer först, sedan de närmaste. En plats på ett skrivbord, en bänk eller ett bord säger vad föremålet står på ("på Skrivbord"). Dörrar och fönster går bara i väggar: deras platser ligger längs väggarna, och Ctrl+Skift+Page Down sätter ett i den närmaste väggen i sakens rum. Den närmaste rutan där det får plats söks först i markörens rum; en ruta i ett annat rum nämner det rummet.
 
 Ett föremål som tar flera rutor säger hur mycket golv det tar ("tar 2 rutor: 2 från väst till öst, 1 från norr till söder"). Dess första rad, varje vridning och R säger också vilken del av det markören står på och åt vilket håll resten går ("markören på kanten mot väster, den sträcker sig 2 rutor åt öster").
 
@@ -264,6 +270,8 @@ Enter på en stil för väggar, staket, underlag, golv eller pooler startar bygg
 | Home | Tillbaka till den valda simmen. |
 | R | Allt om markören. |
 | Escape | Lämnar markören. |
+
+Markören följer golvet av sig själv, som när du placerar: ut ur ett hus på grund ner i trädgården och tillbaka upp på grunden; nivån sägs när den ändras.
 
 När en vägg har byggts meddelas det om en sim i familjen är instängd i ett rum utan dörr; spelets Ctrl+Z ångrar väggen.
 

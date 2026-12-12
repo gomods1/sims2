@@ -87,6 +87,17 @@ Ptr FindNode(Ptr object) {
     auto it = g_nodes.find(object);
     if (it != g_nodes.end() && Rd<Ptr>(it->second + addr::scenenode::kObject) == object && NodeInterface(it->second))
         return it->second;
+    // The object's own way to its node (read live 2026-12-12 on a computer, a counter and a coffee
+    // table: [object +0x78] +4 is an interface of the node, a cAnimatable's at +0x1a8 or a cObject's
+    // at +0x13c, whose complete object holds the object at +0x88). The scan below took 1.5 to 1.8 s
+    // of frozen game each time a lot object was picked up.
+    if (Ptr handle = Rd<Ptr>(object + addr::scenenode::kObjectHandle)) {
+        Ptr node = CompleteObject(Rd<Ptr>(handle + 4));
+        if (node && Rd<Ptr>(node + addr::scenenode::kObject) == object && NodeInterface(node)) {
+            g_nodes[object] = node;
+            return node;
+        }
+    }
     ULONGLONG t0 = GetTickCount64();
     MEMORY_BASIC_INFORMATION mbi;
     Ptr found = 0;
@@ -419,7 +430,7 @@ bool ReadHeldObject(Ptr tool, HeldObject* out) {
     out->level = Rd<int>(tool + addr::tool::kSnapped + 8);
     out->overLot = Rd<uint8_t>(tool + addr::tool::kOverLot) != 0;
     int rotation = ((Rd<int>(tool + addr::tool::kRotation) % 8) + 8) % 8;
-    out->direction = (10 - rotation) % 8;  // addr::tool::kRotation: the object faces 2 - rotation
+    out->direction = (10 - rotation) % 8;  // addr::tool::kRotation: the object faces 2 - rotation (no object held)
     typedef char(__thiscall * BoolFn)(Ptr);
     typedef Ptr(__thiscall * PtrFn)(Ptr);
     if (FunctionOk(addr::tool::kIsHolding) && FunctionOk(addr::tool::kHeldObject)) {
@@ -429,9 +440,15 @@ bool ReadHeldObject(Ptr tool, HeldObject* out) {
         });
         Ptr objd = out->object ? Rd<Ptr>(out->object + addr::object::kDefinition) : 0;
         if (objd) out->objectType = Rd<uint16_t>(objd + addr::objd::kType);
-        // the object's own direction variable: only the game's turning keys update it while it is
-        // held (the mod's rotation writes do not), so `direction` comes from the rotation
-        if (out->object) out->facing = ((Rd<int16_t>(out->object + addr::object::kDirection) % 8) + 8) % 8;
+        // The object's own direction variable: what it goes down facing. The game turns it with the
+        // rotation (so does SetHeldDirection); a moved object keeps its own while the rotation is
+        // the last object's; over a surface the game sets it to the surface's direction turned by
+        // the rotation, (surface + 2 - rotation) mod 8 (read live 2026-12-12: a computer picked up
+        // off a desk facing east faced east at rotation 2).
+        if (out->object) {
+            out->facing = ((Rd<int16_t>(out->object + addr::object::kDirection) % 8) + 8) % 8;
+            out->direction = out->facing;
+        }
     }
     return true;
 }
@@ -484,21 +501,65 @@ std::string PlacementReason(Ptr tool, int* code) {
 
 int HeldRotation(Ptr tool) { return IsKindOf(tool, "cTSUserToolObject") ? Rd<int>(tool + addr::tool::kRotation) : 0; }
 
-bool SetHeldRotation(Ptr tool, int rotation) {
-    return IsKindOf(tool, "cTSUserToolObject") && WriteU32(tool + addr::tool::kRotation, (uint32_t)rotation);
+namespace {
+
+// The held object itself turned to an internal direction (0..7, as the tool's rotation counts), as
+// the game's turning message does after it changes the rotation (slot 75 without its sound: a scan
+// turns the object a dozen times).
+bool TurnHeldObject(Ptr tool, int internal) {
+    if (!FunctionOk(addr::tool::kHeldObject)) return false;
+    typedef Ptr(__thiscall * PtrFn)(Ptr);
+    typedef char(__thiscall * SetFn)(Ptr, int*);
+    Ptr object = 0;
+    Guarded([&] { object = ((PtrFn)Va(addr::tool::kHeldObject))(tool); });
+    if (!object) return false;
+    int now = ((10 - Rd<int16_t>(object + addr::object::kDirection)) % 8 + 8) % 8;
+    if (now == internal) return true;
+    auto set = (SetFn)Rd<Ptr>(Rd<Ptr>(tool) + addr::tool::kSlotSetDirection * 4);
+    if (!InImage((Ptr)set)) return false;
+    int arg = internal & 7;
+    char ok = 0;
+    Guarded([&] { ok = set(tool, &arg); });
+    return ok != 0;
+}
+
+}  // namespace
+
+bool SetHeldRotation(Ptr tool, int rotation, bool turnObject) {
+    if (!IsKindOf(tool, "cTSUserToolObject") || !WriteU32(tool + addr::tool::kRotation, (uint32_t)rotation)) return false;
+    if (turnObject) TurnHeldObject(tool, ((rotation % 8) + 8) % 8);
+    return true;
 }
 
 bool SetHeldDirection(Ptr tool, int direction) {
     if (!IsKindOf(tool, "cTSUserToolObject")) return false;
-    int r = Rd<int>(tool + addr::tool::kRotation);
-    int now = ((r % 8) + 8) % 8;
     int want = (10 - (direction & 7)) % 8;  // the rotation that makes the object face `direction`
-    int turn = ((want - now) % 8 + 8) % 8;  // the rotation is not wrapped: keep its sense
-    return WriteU32(tool + addr::tool::kRotation, (uint32_t)(r + turn));
+    return SetHeldRotation(tool, want);
 }
+
+namespace {
+int CheckSpotOnce(Ptr tool, float x, float y, int level);
+}  // namespace
 
 int CheckSpot(Ptr tool, float x, float y, int level) {
     if (!IsKindOf(tool, "cTSUserToolObject")) return -1;
+    // The tool judges only a spot that differs from its last pick: a turn on the same tile gave no
+    // verdict, so "beside a thing" found nothing fitting where it fitted turned (2026-12-12). The
+    // same spot again is judged from a neighbour first.
+    if (Rd<float>(tool + addr::tool::kPicked) == x && Rd<float>(tool + addr::tool::kPicked + 4) == y &&
+        Rd<int>(tool + addr::tool::kPicked + 8) == level)
+        CheckSpotOnce(tool, x >= 1.0f ? x - 1.0f : x + 1.0f, y, level);
+    int v = CheckSpotOnce(tool, x, y, level);
+    if (v == -1) {  // no verdict all the same: the pick may keep the spot otherwise than given
+        CheckSpotOnce(tool, x >= 1.0f ? x - 1.0f : x + 1.0f, y, level);
+        v = CheckSpotOnce(tool, x, y, level);
+    }
+    return v;
+}
+
+namespace {
+
+int CheckSpotOnce(Ptr tool, float x, float y, int level) {
     bool wasOn = g_override;
     float ox = g_x, oy = g_y;
     int ol = g_level;
@@ -529,5 +590,7 @@ int CheckSpot(Ptr tool, float x, float y, int level) {
     if (off) return -2;
     return g_verdicts != before ? g_verdict : -1;
 }
+
+}  // namespace
 
 }  // namespace game

@@ -1,5 +1,8 @@
 #include "buffers.h"
 
+#include <windows.h>
+
+
 #include "../speech/speech.h"
 #include "../util/strings.h"
 #include "../util/text.h"
@@ -76,6 +79,14 @@ void ClearDetails() {
 }
 
 void Event(const std::string& text) {
+    // The same news twice in a row within two seconds is said once: a press that brings a panel
+    // (live mode's) reads its new texts, and the panel appearing read them again.
+    static std::string last;
+    static ULONGLONG lastAt = 0;
+    ULONGLONG now = GetTickCount64();
+    if (text == last && now - lastAt < 2000) return;
+    last = text;
+    lastAt = now;
     speech::Say(text);
     Record(text);
 }

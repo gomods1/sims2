@@ -550,9 +550,12 @@ void Refresh(ULONGLONG now) {
                 if (panel < 0 && !IsTextOnly(group)) panel = gi;
             }
             if (!texts.empty()) buffers::Event(texts);
+            // A catalog a buy or build mode press brought: FinishToolPress names it and moves to its
+            // first product.
+            if (panel >= 0 && g.toolAt && g.groups[panel].proc == "cTSWinProcCatalog") panel = -1;
             if (panel >= 0) {
                 SetFocus(panel, FirstControl(g.groups[panel]));
-                AnnounceFocus(false);
+                AnnounceFocus(true);  // a panel the player was not in: its name and size first
             }
         }
         g.knownGroups = keys;
@@ -600,14 +603,19 @@ void FinishToolPress(ULONGLONG now) {
     g.groups = Collect(g.root);
     std::string contents = CatalogContents(g.groups);
     if (contents.empty() || contents == g.toolBefore) return;
-    SetCatalogName(g.toolName);
-    g.catalogNamed = true;
+    // Build mode's catalog is named after its tool ("Herramienta de Pared"); buy mode's keeps its
+    // name (a category opens on one of its subcategories).
+    if (game::CurrentModeClass() == "cTSUIModeBuild") {
+        SetCatalogName(g.toolName);
+        g.catalogNamed = true;
+    }
     for (int gi = 0; gi < (int)g.groups.size(); gi++) {
         const Group& gr = g.groups[gi];
         if (gr.proc != "cTSWinProcCatalog") continue;
         int at = FirstControl(gr);
         for (int i = (int)gr.items.size() - 1; i >= 0; i--)
             if (gr.items[i].role == Role::Product) at = i;
+        if (g.group == gi && g.index == at) return;  // the catalog appeared on it: said already
         SetFocus(gi, at);
         AnnounceFocus(true);
         return;
@@ -706,12 +714,24 @@ void Tick() {
     // A dialog or menu came up, or the lot went away: the typing is the game's again.
     if (g_find.active && (InputRoot() != game::MainWindow() || (!g_find.screen && !world::LotViewActive())))
         g_find.active = false;
-    world::Tick();
-    live::Tick();
-    placement::Tick();
-    build::Tick();
-    map::Tick();
-    console::Tick();
+    LARGE_INTEGER freq, t0, t1, t2;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&t0);
+    long long part[6] = {};
+    auto timed = [&](int i, void (*fn)()) {
+        LARGE_INTEGER a, b;
+        QueryPerformanceCounter(&a);
+        fn();
+        QueryPerformanceCounter(&b);
+        part[i] = (b.QuadPart - a.QuadPart) * 1000 / freq.QuadPart;
+    };
+    timed(0, world::Tick);
+    timed(1, live::Tick);
+    timed(2, placement::Tick);
+    timed(3, build::Tick);
+    timed(4, map::Tick);
+    timed(5, console::Tick);
+    QueryPerformanceCounter(&t1);
     if (g_caret.field && ++g_caret.ticks >= 2) {  // the game handles the key after the mod's hook
         Ptr field = g_caret.field;
         bool word = g_caret.word;
@@ -722,6 +742,13 @@ void Tick() {
     if (now - g.lastCollect < kRefreshMs) return;
     g.lastCollect = now;
     Refresh(now);
+    // A tick the game waits for: every key and frame waits with it (a tester found the map "very
+    // slow at times").
+    QueryPerformanceCounter(&t2);
+    long long modules = (t1.QuadPart - t0.QuadPart) * 1000 / freq.QuadPart, refresh = (t2.QuadPart - t1.QuadPart) * 1000 / freq.QuadPart;
+    if (modules + refresh > 30)
+        Log("slow tick: %lld ms (world %lld, live %lld, placing %lld, build %lld, map %lld, console %lld; refresh %lld)",
+            modules + refresh, part[0], part[1], part[2], part[3], part[4], part[5], refresh);
 }
 
 // Typing goes to a text field: the focus window is one the player can edit.
@@ -1013,7 +1040,8 @@ void Activate() {
     g.pressedAt = GetTickCount64();
     g.pressedWasOn = game::ButtonOn(it->widget);
     g.pressedValue = it->value;
-    if (g.groups[g.group].proc == "cTSWinProcBuildPanel" && it->role != Role::Product) {
+    if ((g.groups[g.group].proc == "cTSWinProcBuildPanel" || g.groups[g.group].proc == "cTSWinProcBuyPanel") &&
+        it->role != Role::Product) {
         g.toolAt = GetTickCount64();
         g.toolName = it->label;
         g.toolBefore = CatalogContents(g.groups);
@@ -1049,17 +1077,19 @@ void RightClick() {
 }
 
 // Buy mode's "Atrás" (back from a subcategory to the categories), window id 0xb110 in the buy
-// panel (cTSWinProcBuyPanel; read live 2026-11-10): Backspace presses it, as the Sims 1 mod's.
-constexpr uint32_t kBuyPanelBack = 0xb110;
+// panel (cTSWinProcBuyPanel; read live 2026-11-10), build mode's 0xb310 in the build panel (read
+// live 2026-12-12: Backspace did nothing there): Backspace presses it, as the Sims 1 mod's.
+constexpr uint32_t kBuyPanelBack = 0xb110, kBuildPanelBack = 0xb310;
 
 bool CatalogBack() {
     if (!world::LotViewActive()) return false;
     for (int gi = 0; gi < (int)g.groups.size(); gi++) {
         const Group& gr = g.groups[gi];
-        if (gr.proc != "cTSWinProcBuyPanel") continue;
+        if (gr.proc != "cTSWinProcBuyPanel" && gr.proc != "cTSWinProcBuildPanel") continue;
         for (int ii = 0; ii < (int)gr.items.size(); ii++) {
             Ptr w = gr.items[ii].widget;
-            if (!w || game::WinId(w) != kBuyPanelBack || !game::Visible(w) || !game::Enabled(w)) continue;
+            uint32_t id = w ? game::WinId(w) : 0;
+            if (!w || (id != kBuyPanelBack && id != kBuildPanelBack) || !game::Visible(w) || !game::Enabled(w)) continue;
             Log("buy panel: back");
             game::Press(w);
             // the categories come back in the panel's group (the refresh says where the focus

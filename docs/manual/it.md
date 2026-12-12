@@ -140,6 +140,8 @@ Lo zoom e la direzione della telecamera vengono detti quando cambiano (Z e X zoo
 
 Tutto ciò che c'è nel lotto sta in due gruppi: **oggetti per tipo** (i Sim, poi le categorie della modalità Compra: sedute, superfici, elettrodomestici..., poi altro) e **oggetti per stanza** (prima la stanza del Sim selezionato, poi le altre, ognuna con il suo livello). I mobili di più caselle (letti, divani, tavoli) contano una volta sola. Invio su un tipo o una stanza elenca i suoi oggetti, prima i più vicini, come "Frigorifero, cucina, a 6 caselle a nord-est" dal Sim selezionato. Backspace torna ai tipi o alle stanze. I nomi delle stanze sono dedotti dalla mod in base a ciò che contengono.
 
+Le stanze con lo stesso nome dicono da che lato del lotto si trovano: «Bagno (est)», «Bagno (ovest)».
+
 Non serve arrivarci con Tab: i tasti Pagina scorrono gli oggetti da qualsiasi punto del lotto, in modalità Vivi, Compra e Costruisci.
 
 | Tasto | Cosa fa |
@@ -214,6 +216,8 @@ F2 apre la modalità Compra. I prodotti del catalogo sono pulsanti: ogni prodott
 | Freccia sinistra, freccia destra | La pagina precedente o successiva del catalogo, dal suo primo prodotto ("ultima pagina" alla fine); freccia su e freccia giù vanno di prodotto in prodotto. |
 | Backspace | Torna da una sottocategoria (sedie da pranzo) alle categorie. |
 
+Le categorie della modalità (sedute, superfici...) e le sottocategorie di una categoria sono un gruppo a sé, subito dopo gli strumenti della modalità; il catalogo elenca prima i suoi prodotti. Backspace torna indietro da una sottocategoria anche in modalità costruzione.
+
 ### Posizionare un oggetto
 
 Invio su un prodotto lo prende. La mod trova tutti i posti del lotto dove entra, in ogni direzione, prima i più vicini al Sim selezionato.
@@ -232,6 +236,8 @@ Invio su un prodotto lo prende. La mod trova tutti i posti del lotto dove entra,
 | Esc | Smette di posizionare (un oggetto spostato torna al suo posto). |
 | Canc | Vende l'oggetto che tieni. |
 | R | Ripete il posto, per intero. |
+
+I posti nella stanza del Sim selezionato vengono prima, poi i più vicini. Un posto su una scrivania, un piano di lavoro o un tavolo dice su cosa poggia l'oggetto («su Scrivania»). Porte e finestre vanno solo nei muri: i loro posti sono lungo i muri, e Control+Maiusc+Pagina giù ne mette una nel muro più vicino della stanza della cosa. La casella più vicina dove entra si cerca prima nella stanza del cursore; una in un'altra stanza nomina quella stanza.
 
 Un oggetto di più caselle dice quanto pavimento occupa ("occupa 2 caselle: 2 da ovest a est, 1 da nord a sud"). La sua prima riga, ogni rotazione e R dicono anche su quale parte dell'oggetto si trova il cursore e dove va il resto ("cursore sul suo lato ovest, si estende per 2 caselle a est").
 
@@ -265,6 +271,8 @@ Invio su uno stile di muro, recinto, fondamenta, pavimento o piscina avvia il cu
 | Inizio | Torna al Sim selezionato. |
 | R | Tutto sul cursore. |
 | Esc | Esce dal cursore. |
+
+Il cursore segue il pavimento da solo, come quando si colloca: da una casa sulle fondamenta scende in giardino e risale sulle fondamenta; il livello viene detto quando cambia.
 
 Dopo la costruzione di un muro, viene annunciato un Sim della famiglia chiuso in una stanza senza porta; il Control+Z del gioco annulla il muro.
 

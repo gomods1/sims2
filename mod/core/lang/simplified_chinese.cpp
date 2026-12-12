@@ -63,6 +63,7 @@ const Translation kEntries[] = {
     {Str::GroupBuyPanel, "购买模式"},
     {Str::GroupBuildPanel, "建造模式"},
     {Str::GroupCatalog, "目录"},
+    {Str::GroupCategories, "类别"},
     {Str::GroupStarSign, "星座"},
     {Str::GroupSongs, "歌曲"},
     {Str::GroupAspiration, "志向"},
@@ -337,6 +338,8 @@ const Translation kEntries[] = {
     {Str::FacingThing, "朝向%s"},
     {Str::FacingThingAway, "朝向%1$s，相距%2$d格"},
     {Str::RoomChange, "离开%1$s，进入%2$s"},
+    {Str::RoomWithSide, "%s (%s)"},
+    {Str::RoomMiddle, "中间"},
     {Str::BesideThing, "在%s旁边"},
     {Str::KeysPlacingThings, "Ctrl+Shift+Page Down 和 Page Up：放到地块上下一个物品旁边，近的在前。"},
     // Sound cues and the lot map
@@ -1137,6 +1140,7 @@ const Translation kEntries[] = {
     {Str::AnimWalking, "走路"},
     {Str::AnimNone, "%s：没有正在播放的动画"},
     {Str::SeatFor, "坐着使用%s"},
+    {Str::OnSurface, "在%s上"},
     {Str::UsedFromSeat, "从%s上使用"},
     {Str::KeysShowFocusThings, "开启时，鼠标指针也会移到地块上获得焦点的东西。"},
     // Placing: where it fits, its parts; catalog sizes and pages

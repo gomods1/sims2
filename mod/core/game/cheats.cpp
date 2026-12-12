@@ -24,6 +24,7 @@ namespace game {
 bool g_screenDumpRequested = false;
 bool g_doorCheckRequested = false;
 bool g_reachCheckRequested = false;
+bool g_benchRequested = false;
 bool g_shutInCheckRequested = false;
 namespace {
 
@@ -83,6 +84,7 @@ void DevCommand(const std::string& line) {
     else if (!strcmp(name, "screen")) g_screenDumpRequested = true;
     else if (!strcmp(name, "doors")) g_doorCheckRequested = true;
     else if (!strcmp(name, "reach")) g_reachCheckRequested = true;
+    else if (!strcmp(name, "bench")) g_benchRequested = true;
     else if (!strcmp(name, "objd")) {
         // !objd <id>: the object's OBJD u16 fields 0..119, ten a line
         for (int row = 0; row < 120; row += 10) {

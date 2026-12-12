@@ -187,6 +187,8 @@ legközelebbitől, így: "Hűtőszekrény, konyha, 6 mező, északkeletre" a kiv
 Backspace visszalép a fajtákhoz vagy a szobákhoz. A szobák neve a mod tippje az alapján, ami bennük
 van.
 
+Az azonos nevű szobák megmondják, a telek melyik oldalán vannak: „Fürdőszoba (kelet)”, „Fürdőszoba (nyugat)”.
+
 Nem kell odamenned Tabbal: a Page billentyűk a telek bármely pontjáról böngészik a tárgyakat, élet,
 vásárlás és építés módban.
 
@@ -273,6 +275,8 @@ utolsó termékén (vagy az első elé), lapoz.
 | Balra, Jobbra nyíl | A katalógus előző vagy következő oldala, az első termékétől („utolsó oldal” a végén); a Fel és a Le nyíl termékenként halad. |
 | Backspace | Vissza egy alkategóriából (étkezőszékek) a kategóriákhoz. |
 
+Az üzemmód kategóriái (ülőhelyek, felületek...) és egy kategória alkategóriái külön csoportot alkotnak, közvetlenül az üzemmód eszközei után; a katalógus először a termékeit sorolja. A Backspace építési módban is visszalép az alkategóriából.
+
 ### Egy tárgy elhelyezése
 
 Az Enter egy terméken felveszi. A mod megkeresi a telken minden helyet, ahová elfér, minden
@@ -292,6 +296,8 @@ irányban, a kiválasztott Simhez legközelebbitől kezdve.
 | Escape | Befejezi az elhelyezést (egy áthelyezett tárgy visszakerül). |
 | Delete | Eladja a kézben tartott tárgyat. |
 | R | Újra elmondja a helyet, teljes egészében. |
+
+Először a kiválasztott sim szobájának helyei jönnek, aztán a legközelebbiek. Az íróasztalon, pulton vagy asztalon lévő hely megmondja, min áll a tárgy („felületen: Íróasztal”). Ajtó és ablak csak falba kerülhet: a helyeik a falak mentén vannak, és a Control+Shift+Page Down a dolog szobájának legközelebbi falába teszi. A legközelebbi mezőt, ahová befér, először a kurzor szobájában keresi; ha másik szobában van, megnevezi azt a szobát.
 
 A több mezős tárgy elmondja, mennyi padlót foglal ("2 mezőt foglal: 2 nyugatról keletre, 1
 északról délre"). Az első sora, minden forgatás és az R azt is elmondja, a tárgy melyik részén áll a kurzor, és merre terjed a többi ("kurzor a szélén: nyugatra, kiterjed: 2 mező, keletre").
@@ -329,6 +335,8 @@ mezőket fednek le.
 | Home | Vissza a kiválasztott Simhez. |
 | R | Minden a kurzorról. |
 | Escape | Kilép a kurzorból. |
+
+A kurzor magától követi a padlót, mint elhelyezéskor: alapzaton álló házból le az udvarra, majd vissza fel az alapzatra; a szintet kimondja, amikor változik.
 
 Egy fal megépítése után a mod bejelenti, ha a család egy Simje ajtó nélküli szobába zárult; a
 játék Control+Z billentyűje visszavonja a falat.

@@ -319,13 +319,18 @@ constexpr int kErrorSet = 0x118;
 constexpr int kErrorCount = 0x11c;
 constexpr int kErrorValue = 0x10;
 constexpr uint32_t kErrorText = 0xa07f0c00;
-// kRotation is not the object's facing (read live 2026-11-10 on a chair and a sofa: the game's
-// , and . turned rotation 0, 2, 4, 6 into the object's direction variable 2, 0, 6, 4, and three
-// sofas put down at rotation 4, 2, 2 faced 6, 0, 0): the object faces (2 - rotation) mod 8. The
-// held object's own direction variable follows only the game's turning keys, not a rotation the
-// mod writes (it read 0 at rotations 4 and 2 after the mod's turns), so the mod uses the formula.
-constexpr int kRotation = 0xa0;             // int, the held object's direction: steps of 2 (8 = a turn),
-                                            // not wrapped (the game's , and . add -2 / +2)
+// kRotation is the held object's direction in the object's own internal sense: the object faces
+// (2 - rotation) mod 8 (read live 2026-11-10: the game's , and . turned rotation 0, 2, 4, 6 into the
+// object's direction variable 2, 0, 6, 4; the object's slot 43, 0xa07dcde0, is (10 - variable) mod 8).
+// The game's turning message 0xacb3a629 (handler at 0xa067c600) adds its step to the rotation, wraps
+// it as C's % (-7..7), then turns the object by the same step through slot 75 (0xa0682893: the
+// object's internal direction plus the step, given to slot 74, then the turn's sound). A rotation
+// written alone leaves the object as it was, and the object goes down as it faces, not as the
+// rotation says (2026-12-12: a chair turned by the mod, then by the period key, was said facing
+// west and went down facing south): game::SetHeldDirection turns both.
+constexpr int kRotation = 0xa0;             // int, steps of 2 (8 = a turn), -7..7
+constexpr int kSlotSetDirection = 74;       // thiscall bool (int* internal): turns the held object (the
+                                            // object's slot 97 added; 0 for what the mod holds)
 constexpr int kSlotMouseMessage = 42;       // thiscall (int message, int pos[2] screen): 3 = move; runs
                                             // the pick (slot 31) and keeps it
 constexpr int kSlotMouseMove = 45;          // thiscall (int pos[2]): after 42 for a move; the object
@@ -354,6 +359,7 @@ constexpr int kEvictMode = 0x7d;
 // Scene graph nodes (nTSSG::cObject and subclasses): what the tools' object pick returns.
 namespace scenenode {
 constexpr int kObject = 0x88;  // -> the lot object (cTSObject / cTSPerson, the object module's entry)
+constexpr int kObjectHandle = 0x78;  // on the lot object: [+0x78] +4 is an interface of its scene node
 // The interface the pick returns sits at a class-dependent offset (re/classes.tsv, 135 slots).
 constexpr struct {
     const char* cls;
@@ -592,6 +598,13 @@ constexpr int kObjectId = 0x0e;
 // stays at the origin).
 namespace camera {
 constexpr uint32_t kLiveVtable = 0xa0dba6fc;
+// The cameras: [kSceneGraph] (nTSSG::cTSSGSystem) +0xb4 (its slot 53) is the
+// cTSCameraControllerManager, whose +0x10 is a std::vector of camera interfaces (+0x1c the current
+// one's index; slot 37 returns it, the main toolbar's "Center on active Sim" 0xa061b36c goes this
+// way). Read live 2026-12-12: 29 cameras, the first the cCameraLive@1192 interface of the live camera.
+constexpr uint32_t kSceneGraph = 0xa10cc458;
+constexpr int kSceneGraphCameras = 0xb4;
+constexpr int kManagerCameras = 0x10;
 constexpr int kOrientation = 0x38;  // float x, y, z, w: the view's direction is this turning +y
 constexpr int kZoomSteps = 0x70;    // std::vector<float>, the distances, farthest first
 constexpr int kZoomTarget = 0xe0;   // float: the distance it is going to

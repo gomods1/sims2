@@ -139,6 +139,8 @@ Zoom og kameraets retning siges, når de ændrer sig (Z og X zoomer), og kontrol
 
 Alt på grunden er i to grupper: **genstande efter slags** (Simmere, så købetilstandens kategorier: siddemøbler, overflader, apparater..., så andet) og **genstande efter værelse** (den valgte Sims værelse først, så de andre, hver med sin etage). Møbler over flere felter (senge, sofaer, borde) tælles én gang. Enter på en slags eller et værelse viser dens genstande, de nærmeste først, som "Køleskab, køkken, 6 fliser mod nordøst" fra den valgte Sim. Backspace går tilbage til slagsene eller værelserne. Værelsernes navne er moddens gæt ud fra det, der står i dem.
 
+Rum med samme navn siger, hvilken side af grunden de ligger på: "Badeværelse (øst)", "Badeværelse (vest)".
+
 Du behøver ikke at gå derhen med Tab: Page-tasterne går gennem genstandene fra hvor som helst på grunden, i Lev!, Køb og Byg.
 
 | Tast | Hvad den gør |
@@ -213,6 +215,8 @@ F2 åbner købetilstanden. Katalogets produkter er knapper: hvert produkt siger 
 | Venstre pil, Højre pil | Katalogets forrige eller næste side, fra dens første produkt ("sidste side" til sidst); Pil op og Pil ned går produkt for produkt. |
 | Backspace | Tilbage fra en underkategori (spisestole) til kategorierne. |
 
+Tilstandens kategorier (siddepladser, overflader...) og en kategoris underkategorier er en gruppe for sig, lige efter tilstandens værktøjer; kataloget viser sine produkter først. Backspace går også tilbage fra en underkategori i byggetilstand.
+
 ### Placér en genstand
 
 Enter på et produkt samler det op. Modden finder hver plads på grunden, hvor den kan stå, i alle retninger, de nærmeste til den valgte Sim først.
@@ -231,6 +235,8 @@ Enter på et produkt samler det op. Modden finder hver plads på grunden, hvor d
 | Escape | Stopper placeringen (en flyttet genstand går tilbage). |
 | Delete | Sælger den genstand, du holder. |
 | R | Siger pladsen igen, helt. |
+
+Pladser i den valgte Sims rum kommer først, derefter de nærmeste. En plads på et skrivebord, et køkkenbord eller et bord siger, hvad genstanden står på ("på Skrivebord"). Døre og vinduer kan kun sidde i vægge: deres pladser ligger langs væggene, og Ctrl+Skift+Page Down sætter en i den nærmeste væg i tingens rum. Det nærmeste felt, hvor den passer, søges først i markørens rum; et felt i et andet rum nævner det rum.
 
 En genstand på flere felter siger, hvor meget gulv den fylder ("fylder 2 felter: 2 fra vest til øst, 1 fra nord til syd"). Dens første linje, hver drejning og R siger også, hvilken del af den markøren er på, og hvor resten går hen ("markøren på kanten mod vest, den strækker sig 2 fliser mod øst").
 
@@ -264,6 +270,8 @@ Enter på en stil for vægge, hegn, sokler, gulve eller pools starter byggemark�
 | Home | Tilbage til den valgte Sim. |
 | R | Alt om markøren. |
 | Escape | Forlader markøren. |
+
+Markøren følger selv gulvet, som når man placerer: ud af et hus på et fundament ned i haven og tilbage op på fundamentet; niveauet siges, når det skifter.
 
 Når en væg er bygget, meldes det, hvis en Sim fra familien er lukket inde i et værelse uden dør; spillets Ctrl+Z fortryder væggen.
 

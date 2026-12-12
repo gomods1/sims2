@@ -182,6 +182,8 @@ najbliższych, na przykład "Lodówka, kuchnia, w kierunku północnego wschodu,
 Sima. Backspace wraca do rodzajów lub pokojów. Nazwy pokojów to przypuszczenia moda na podstawie
 tego, co w nich jest.
 
+Pomieszczenia o tej samej nazwie mówią, po której stronie parceli są: „Łazienka (wschód)”, „Łazienka (zachód)”.
+
 Nie musisz tam przechodzić Tabem: klawisze Page przeglądają obiekty z każdego miejsca parceli, w
 trybie życia, kupowania i budowania.
 
@@ -266,6 +268,8 @@ pierwszy) przewraca stronę.
 | Strzałka w lewo, strzałka w prawo | Poprzednia lub następna strona katalogu, od jej pierwszego produktu („ostatnia strona” na końcu); strzałki w górę i w dół idą produkt po produkcie. |
 | Backspace | Powrót z podkategorii (krzesła do jadalni) do kategorii. |
 
+Kategorie trybu (siedziska, powierzchnie...) i podkategorie kategorii są osobną grupą, zaraz po narzędziach trybu; katalog wymienia najpierw swoje produkty. Backspace wraca z podkategorii także w trybie budowania.
+
 ### Ustawianie obiektu
 
 Enter na produkcie podnosi go. Mod znajduje każde miejsce na parceli, w którym się mieści, w
@@ -285,6 +289,8 @@ każdym kierunku, najpierw najbliższe wybranego Sima.
 | Escape | Kończy ustawianie (przenoszony obiekt wraca na miejsce). |
 | Delete | Sprzedaje trzymany obiekt. |
 | R | Powtarza miejsce w całości. |
+
+Najpierw są miejsca w pomieszczeniu wybranego Sima, potem najbliższe. Miejsce na biurku, blacie lub stole mówi, na czym stoi przedmiot („na: Biurko”). Drzwi i okna wchodzą tylko w ściany: ich miejsca są wzdłuż ścian, a Control+Shift+Page Down wstawia je w najbliższą ścianę pomieszczenia danej rzeczy. Najbliższe pole, na którym się mieści, jest szukane najpierw w pomieszczeniu kursora; pole w innym pomieszczeniu podaje jego nazwę.
 
 Obiekt zajmujący kilka pól mówi, ile podłogi zajmuje ("zajmuje pól: 2, 2 z zachodu na wschód, 1
 z północy na południe"). Jego pierwszy wiersz, każdy obrót i R mówią też, na której części obiektu jest kursor i dokąd sięga reszta ("kursor na krawędzi od zachodu, sięga w kierunku wschodu, pól: 2").
@@ -322,6 +328,8 @@ pokrywają pola.
 | Home | Wraca do wybranego Sima. |
 | R | Wszystko o kursorze. |
 | Escape | Zamyka kursor. |
+
+Kursor sam podąża za podłogą, jak przy stawianiu: z domu na fundamencie schodzi do ogrodu i wraca na fundament; poziom jest podawany, gdy się zmienia.
 
 Po zbudowaniu ściany mod ogłasza, jeśli Sim z rodziny został zamknięty w pokoju bez drzwi;
 Control+Z gry cofa ścianę.

@@ -181,6 +181,8 @@ lasketaan kerran. Enter lajin tai huoneen kohdalla luettelee sen esineet, lähin
 "Jääkaappi, keittiö, 6 ruutua koillissuuntaan" valitusta simistä. Askelpalautin palaa lajeihin tai
 huoneisiin. Huoneiden nimet ovat modin arvauksia sen perusteella, mitä niissä on.
 
+Samannimiset huoneet kertovat, millä puolella tonttia ne ovat: "Kylpyhuone (itä)", "Kylpyhuone (länsi)".
+
 Sinun ei tarvitse siirtyä sinne Sarkaimella: Page-näppäimet selaavat esineitä mistä tahansa
 tontilla, elämä-, osto- ja rakennustilassa.
 
@@ -265,6 +267,8 @@ ensimmäistä edemmäs), sivu kääntyy.
 | Nuoli vasemmalle, nuoli oikealle | Luettelon edellinen tai seuraava sivu sen ensimmäisestä tuotteesta alkaen (lopussa "viimeinen sivu"); nuoli ylös ja nuoli alas kulkevat tuote kerrallaan. |
 | Askelpalautin | Takaisin alaluokasta (ruokapöydän tuolit) luokkiin. |
 
+Tilan luokat (istuimet, pinnat...) ja luokan alaluokat ovat oma ryhmänsä heti tilan työkalujen jälkeen; luettelo luettelee ensin tuotteensa. Askelpalautin palaa alaluokasta myös rakennustilassa.
+
 ### Esineen sijoittaminen
 
 Enter tuotteen kohdalla nostaa sen. Modi etsii tontilta jokaisen paikan, johon se mahtuu, joka
@@ -284,6 +288,8 @@ suuntaan, lähimmät valittua simiä ensin.
 | Escape | Lopeta sijoittaminen (siirretty esine palaa paikalleen). |
 | Delete | Myy pidetty esine. |
 | R | Sano paikka uudelleen kokonaan. |
+
+Valitun simin huoneen paikat tulevat ensin, sitten lähimmät. Paikka kirjoituspöydällä, työtasolla tai pöydällä kertoo, minkä päällä esine on ("alustana Kirjoituspöytä"). Ovet ja ikkunat käyvät vain seiniin: niiden paikat ovat seinien vieressä, ja Control+Vaihto+Page Down asettaa sellaisen kohteen huoneen lähimpään seinään. Lähintä ruutua, johon se mahtuu, etsitään ensin kohdistimen huoneesta; toisessa huoneessa oleva ruutu nimeää sen huoneen.
 
 Usean ruudun esine kertoo, kuinka paljon lattiaa se vie ("vie 2 ruutua: 2 lännestä itään, 1
 pohjoisesta etelään"). Sen ensimmäinen rivi, jokainen käännös ja R kertovat myös, minkä sen osan kohdalla kohdistin on ja mihin loput ulottuvat ("kohdistin sen länsireunalla, se ulottuu 2 ruutua itäsuuntaan").
@@ -321,6 +327,8 @@ peittävät ruutuja.
 | Home | Takaisin valitun simin luo. |
 | R | Kaikki kohdistimesta. |
 | Escape | Poistu kohdistimesta. |
+
+Kohdistin seuraa lattiaa itsestään, kuten sijoittaessa: perustuksilla olevasta talosta alas pihalle ja takaisin ylös perustuksille; taso sanotaan, kun se vaihtuu.
 
 Kun seinä on rakennettu, modi ilmoittaa, jos perheen simi jäi suljetuksi huoneeseen, jossa ei ole
 ovea; pelin Control+Z peruu seinän.

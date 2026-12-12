@@ -140,6 +140,8 @@ Zoom und Blickrichtung der Kamera werden gesagt, wenn sie sich ändern (Z und X 
 
 Alles auf dem Grundstück steht in zwei Gruppen: **Objekte nach Art** (Sims, dann die Kategorien des Kaufmodus: Sitzgelegenheiten, Oberflächen, Haushaltsgeräte..., dann Sonstiges) und **Objekte nach Zimmer** (zuerst das Zimmer des ausgewählten Sims, dann die anderen, jedes mit seiner Etage). Möbel über mehrere Felder (Betten, Sofas, Tische) zählen nur einmal. Eingabe auf einer Art oder einem Zimmer listet deren Objekte auf, die nächsten zuerst, als „Kühlschrank, Küche, 6 Felder Richtung Nordosten“ vom ausgewählten Sim aus. Die Rücktaste geht zurück zu den Arten oder Zimmern. Die Zimmernamen errät der Mod aus dem, was darin steht.
 
+Räume mit demselben Namen sagen, auf welcher Seite des Grundstücks sie liegen: „Badezimmer (Osten)“, „Badezimmer (Westen)“.
+
 Du musst nicht mit Tab dorthin: die Bild-Tasten gehen von überall auf dem Grundstück durch die Objekte, im Live-, Kauf- und Baumodus.
 
 | Taste | Was sie tut |
@@ -214,6 +216,8 @@ F2 öffnet den Kaufmodus. Die Produkte des Katalogs sind Schalter: jedes Produkt
 | Pfeil nach links, Pfeil nach rechts | Die vorherige oder nächste Seite des Katalogs, ab ihrem ersten Produkt („letzte Seite“ am Ende); Pfeil nach oben und Pfeil nach unten gehen von Produkt zu Produkt. |
 | Rücktaste | Von einer Unterkategorie (Esszimmerstühle) zurück zu den Kategorien. |
 
+Die Kategorien des Modus (Sitzgelegenheiten, Oberflächen...) und die Unterkategorien einer Kategorie sind eine eigene Gruppe, gleich nach den Werkzeugen des Modus; der Katalog nennt zuerst seine Produkte. Rücktaste geht auch im Baumodus aus einer Unterkategorie zurück.
+
 ### Ein Objekt platzieren
 
 Eingabe auf einem Produkt nimmt es auf. Der Mod findet jeden Platz des Grundstücks, an den es passt, in jeder Richtung, die dem ausgewählten Sim nächsten zuerst.
@@ -232,6 +236,8 @@ Eingabe auf einem Produkt nimmt es auf. Der Mod findet jeden Platz des Grundstü
 | Esc | Beendet das Platzieren (ein verschobenes Objekt kehrt zurück). |
 | Entf | Verkauft das gehaltene Objekt. |
 | R | Sagt den Platz noch einmal, vollständig. |
+
+Plätze im Raum des ausgewählten Sims kommen zuerst, dann die nächsten. Ein Platz auf einem Schreibtisch, einer Arbeitsfläche oder einem Tisch sagt, worauf der Gegenstand steht („auf Schreibtisch“). Türen und Fenster gehen nur in Wände: ihre Plätze liegen an Wänden, und Strg+Umschalt+Bild ab setzt eines in die nächste Wand im Raum des Dings. Das nächste Feld, auf das er passt, wird zuerst im Raum des Cursors gesucht; eines in einem anderen Raum nennt diesen Raum.
 
 Ein Objekt über mehrere Felder sagt, wie viel Boden es belegt („belegt 2 Felder: 2 von West nach Ost, 1 von Nord nach Süd“). Seine erste Zeile, jede Drehung und R sagen auch, an welchem Teil davon der Cursor ist und wohin der Rest reicht („Cursor an seinem Rand im Westen, es reicht 2 Felder Richtung Osten“).
 
@@ -265,6 +271,8 @@ Eingabe auf einem Stil für Wände, Zäune, Fundamente, Böden oder Pools starte
 | Pos1 | Zurück zum ausgewählten Sim. |
 | R | Alles über den Cursor. |
 | Esc | Verlässt den Cursor. |
+
+Der Cursor folgt dem Boden von selbst, wie beim Platzieren: aus einem Haus auf einem Fundament hinunter in den Garten, zurück hinauf auf das Fundament; die Ebene wird gesagt, wenn sie wechselt.
 
 Nachdem eine Wand gebaut ist, wird ein Sim der Familie angesagt, der in einem Zimmer ohne Tür eingesperrt ist; Strg+Z des Spiels macht die Wand rückgängig.
 

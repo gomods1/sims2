@@ -139,6 +139,8 @@ Zoom og kameraets retning sies når de endres (Z og X zoomer), og kontrollpanele
 
 Alt på tomten er i to grupper: **gjenstander etter slag** (simmer, så kjøpemodusens kategorier: sittemøbler, overflater, apparater..., så annet) og **gjenstander etter rom** (rommet til den valgte simen først, så de andre, hvert med sin etasje). Møbler over flere ruter (senger, sofaer, bord) telles én gang. Enter på et slag eller et rom lister opp gjenstandene der, de nærmeste først, som "Kjøleskap, kjøkken, 6 fliser mot nordøst" fra den valgte simen. Backspace går tilbake til slagene eller rommene. Rommenes navn er moddens gjetning ut fra det som står i dem.
 
+Rom med samme navn sier hvilken side av tomten de ligger på: "Bad (øst)", "Bad (vest)".
+
 Du trenger ikke å gå dit med Tab: Page-tastene blar gjennom gjenstandene fra hvor som helst på tomten, i lev-, kjøpe- og byggmodus.
 
 | Tast | Hva den gjør |
@@ -213,6 +215,8 @@ F2 åpner kjøpemodus. Katalogens produkter er knapper: hvert produkt sier navne
 | Venstre pil, Høyre pil | Katalogens forrige eller neste side, fra det første produktet ("siste side" på slutten); Pil opp og Pil ned går produkt for produkt. |
 | Backspace | Tilbake fra en underkategori (spisestoler) til kategoriene. |
 
+Modusens kategorier (sitteplasser, overflater...) og en kategoris underkategorier er en egen gruppe, rett etter modusens verktøy; katalogen viser produktene sine først. Backspace går tilbake fra en underkategori i byggemodus også.
+
 ### Plassere en gjenstand
 
 Enter på et produkt plukker det opp. Modden finner hver plass på tomten der den får plass, i alle retninger, de nærmeste den valgte simen først.
@@ -231,6 +235,8 @@ Enter på et produkt plukker det opp. Modden finner hver plass på tomten der de
 | Escape | Slutter å plassere (en flyttet gjenstand går tilbake). |
 | Delete | Selger gjenstanden du holder. |
 | R | Sier plassen igjen, i sin helhet. |
+
+Plasser i rommet til den valgte simen kommer først, deretter de nærmeste. En plass på et skrivebord, en benk eller et bord sier hva gjenstanden står på ("på Skrivebord"). Dører og vinduer går bare i vegger: plassene deres ligger langs veggene, og Ctrl+Skift+Page Down setter en i den nærmeste veggen i tingens rom. Den nærmeste ruten der den passer, søkes først i markørens rom; en rute i et annet rom nevner det rommet.
 
 En gjenstand som tar flere ruter, sier hvor mye gulv den tar ("tar 2 ruter: 2 fra vest til øst, 1 fra nord til sør"). Den første linjen, hver dreining og R sier også hvilken del av den markøren står på, og hvor resten går ("markøren på kanten mot vest, den strekker seg 2 fliser mot øst").
 
@@ -264,6 +270,8 @@ Enter på en stil for vegger, gjerder, grunnmurer, gulv eller bassenger starter 
 | Home | Tilbake til den valgte simen. |
 | R | Alt om markøren. |
 | Escape | Forlater markøren. |
+
+Markøren følger gulvet av seg selv, som når du plasserer: ut av et hus på fundament ned i hagen, og tilbake opp på fundamentet; nivået sies når det endres.
 
 Når en vegg er bygget, varsles det om en sim i familien som er stengt inne i et rom uten dør; spillets Ctrl+Z angrer veggen.
 

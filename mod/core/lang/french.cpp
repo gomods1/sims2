@@ -74,6 +74,7 @@ const Translation kEntries[] = {
     {Str::GroupBuyPanel, "mode Achat"},
     {Str::GroupBuildPanel, "mode Construction"},
     {Str::GroupCatalog, "catalogue"},
+    {Str::GroupCategories, "catégories"},
     {Str::GroupStarSign, "signe astrologique"},
     {Str::GroupSongs, "chansons"},
     {Str::GroupAspiration, "aspiration"},
@@ -354,6 +355,8 @@ const Translation kEntries[] = {
     {Str::FacingThing, "vers %s"},
     {Str::FacingThingAway, "vers %1$s, à %2$d cases"},
     {Str::RoomChange, "sortie de %1$s, entrée dans %2$s"},
+    {Str::RoomWithSide, "%s (%s)"},
+    {Str::RoomMiddle, "centre"},
     {Str::BesideThing, "à côté de %s"},
     {Str::KeysPlacingThings,
      "Contrôle Maj Page suivante et Page précédente : le pose à côté de l'objet suivant du terrain, le plus "
@@ -1178,6 +1181,7 @@ const Translation kEntries[] = {
     {Str::AnimWalking, "marche"},
     {Str::AnimNone, "%s : aucune animation en cours"},
     {Str::SeatFor, "pour utiliser %s assis"},
+    {Str::OnSurface, "sur %s"},
     {Str::UsedFromSeat, "s'utilise depuis %s"},
     {Str::KeysShowFocusThings, "Activé, le pointeur de la souris va aussi sur l'objet du terrain sélectionné."},
     // Placing: where it fits, its parts; catalog sizes and pages

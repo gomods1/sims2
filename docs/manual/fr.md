@@ -140,6 +140,8 @@ Le zoom et l'orientation de la caméra sont annoncés quand ils changent (Z et X
 
 Tout ce qui se trouve sur le terrain est dans deux groupes : **objets par type** (les Sims, puis les catégories du mode Achat : sièges, surfaces, électroménager..., puis les autres) et **objets par pièce** (d'abord la pièce du Sim sélectionné, puis les autres, chacune avec son niveau). Les meubles de plusieurs cases (lits, canapés, tables) ne comptent qu'une fois. Entrée sur un type ou une pièce liste ses objets, les plus proches d'abord, comme « Réfrigérateur, cuisine, à 6 cases direction nord-est » depuis le Sim sélectionné. Retour arrière revient aux types ou aux pièces. Les noms des pièces sont déduits par le mod de ce qu'elles contiennent.
 
+Les pièces de même nom disent de quel côté du terrain elles sont : « Salle de bains (est) », « Salle de bains (ouest) ».
+
 Pas besoin d'y aller avec Tab : les touches Page parcourent les objets depuis n'importe où sur le terrain, en mode Vie, Achat et Construction.
 
 | Touche | Ce qu'elle fait |
@@ -214,6 +216,8 @@ F2 ouvre le mode Achat. Les produits du catalogue sont des boutons : chaque prod
 | Flèche gauche, flèche droite | La page précédente ou suivante du catalogue, depuis son premier produit (« dernière page » à la fin) ; flèche haut et flèche bas vont de produit en produit. |
 | Retour arrière | Revient d'une sous-catégorie (chaises de salle à manger) aux catégories. |
 
+Les catégories du mode (sièges, surfaces...) et les sous-catégories d'une catégorie forment un groupe à part, juste après les outils du mode ; le catalogue donne d'abord ses produits. Retour arrière revient d'une sous-catégorie en mode construction aussi.
+
 ### Placer un objet
 
 Entrée sur un produit le prend. Le mod trouve toutes les places du terrain où il tient, dans toutes les directions, les plus proches du Sim sélectionné d'abord.
@@ -232,6 +236,8 @@ Entrée sur un produit le prend. Le mod trouve toutes les places du terrain où 
 | Échap | Arrête le placement (un objet déplacé revient à sa place). |
 | Suppr | Vend l'objet tenu. |
 | R | Redit la place, en entier. |
+
+Les emplacements de la pièce du Sim sélectionné viennent d'abord, puis les plus proches. Un emplacement sur un bureau, un plan de travail ou une table dit sur quoi l'objet est posé (« sur Bureau »). Portes et fenêtres ne vont que dans les murs : leurs emplacements longent les murs, et Contrôle+Maj+Page suivante en pose une dans le mur le plus proche de la pièce de la chose. La case la plus proche où il tient est d'abord cherchée dans la pièce du curseur ; une case dans une autre pièce nomme cette pièce.
 
 Un objet de plusieurs cases dit la surface qu'il occupe (« occupe 2 cases : 2 d'ouest en est, 1 du nord au sud »). Sa première ligne, chaque rotation et R disent aussi sur quelle partie de l'objet est le curseur et où va le reste (« curseur sur son bord ouest, il s'étend sur 2 cases vers l'est »).
 
@@ -265,6 +271,8 @@ Entrée sur un style de mur, de clôture, de fondation, de sol ou de piscine lan
 | Origine | Revient au Sim sélectionné. |
 | R | Tout sur le curseur. |
 | Échap | Quitte le curseur. |
+
+Le curseur suit le sol de lui-même, comme pour placer : d'une maison sur fondations il descend dans le jardin, et remonte sur les fondations ; le niveau est dit quand il change.
 
 Après la construction d'un mur, un Sim de la famille enfermé dans une pièce sans porte est annoncé ; le Contrôle+Z du jeu annule le mur.
 

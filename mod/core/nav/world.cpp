@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <map>
 #include <set>
 #include <vector>
 
@@ -231,7 +232,7 @@ bool InCategory(const LotObject& o, int c) {
 
 // A room's name from what stands in it: each object votes for the buy mode rooms it is sold for
 // (an object meant for many rooms votes less), the most votes wins. Room 0 is outside.
-std::string RoomName(int level, int room, const std::vector<LotObject>& all) {
+std::string BaseRoomName(int level, int room, const std::vector<LotObject>& all) {
     static const struct {
         uint16_t flag;
         int nameIndex;  // UIText.package STR# 150
@@ -259,6 +260,129 @@ std::string RoomName(int level, int room, const std::vector<LotObject>& all) {
         }
     }
     return game::GameString("UIText.package", kCategoryNames, bestIndex);
+}
+
+// Rooms of a floor that get the same name (two bathrooms, the yards a fence closes off, all
+// "Exterior": the rooms list read "Exterior, piso 1" three times) are told apart by where each lies
+// from the others, "Baño (oeste)", "Baño (este)"; the open outdoors (room 0) keeps the plain name.
+// The names of every room with something in it are worked out together and kept a second.
+struct RoomNames {
+    ULONGLONG at = 0;
+    Ptr world = 0;
+    std::map<std::pair<int, int>, std::string> names;           // (level, room) -> the name said
+    std::map<std::pair<int, std::string>, std::pair<double, double>> centre;  // (floor shown, base) -> the rooms' mean
+    std::map<std::pair<int, std::string>, int> count;            // (floor shown, base) -> rooms so named
+} g_roomNames;
+
+// The floor a level is said as (level 0 is the terrain, 1 a foundation's floor: both "floor 1"), and
+// the open air of a floor (its room 0; a foundation's room 0 is a porch, said apart from the yard).
+int ShownFloor(int level) { return std::max(level, 1); }
+bool OpenAir(int level, int room) { return room == 0 && level != 1; }
+
+// "oeste" from a point to another (+x east, +y south), or "" when they are less than a tile apart.
+Str SideFrom(double fromX, double fromY, double x, double y) {
+    double dx = x - fromX, dy = y - fromY;
+    if (std::hypot(dx, dy) < 1.0) return Str::Count;
+    static const Str kDirs[] = {Str::DirEast, Str::DirSouthEast, Str::DirSouth, Str::DirSouthWest,
+                                Str::DirWest, Str::DirNorthWest, Str::DirNorth, Str::DirNorthEast};
+    int octant = ((int)std::lround(std::atan2(dy, dx) / (3.14159265358979 / 4)) + 8) % 8;
+    return kDirs[octant];
+}
+
+void BuildRoomNames(const std::vector<LotObject>& all) {
+    g_roomNames.names.clear();
+    g_roomNames.centre.clear();
+    g_roomNames.count.clear();
+    // each room's things' middle
+    std::map<std::pair<int, int>, std::pair<double, double>> sum;
+    std::map<std::pair<int, int>, int> things;
+    for (const LotObject& o : all) {
+        if (o.person || o.room < 0 || o.x < 0) continue;
+        auto key = std::make_pair(o.level, o.room);
+        sum[key].first += o.x;
+        sum[key].second += o.y;
+        things[key]++;
+    }
+    std::map<std::pair<int, int>, std::string> base;
+    for (const auto& r : things) base[r.first] = BaseRoomName(r.first.first, r.first.second, all);
+    // the rooms of a floor sharing a name, and the middle of them (the open outdoors left out)
+    std::map<std::pair<int, std::string>, std::vector<std::pair<int, int>>> same;
+    for (const auto& b : base) same[{ShownFloor(b.first.first), b.second}].push_back(b.first);
+    for (const auto& group : same) {
+        std::vector<std::pair<int, int>> rooms;
+        for (const auto& r : group.second)
+            if (!OpenAir(r.first, r.second)) rooms.push_back(r);
+        g_roomNames.count[group.first] = (int)group.second.size();
+        if (group.second.size() < 2 || rooms.empty()) {
+            for (const auto& r : group.second) g_roomNames.names[r] = group.first.second;
+            continue;
+        }
+        double cx = 0, cy = 0;
+        for (const auto& r : rooms) {
+            cx += sum[r].first / things[r];
+            cy += sum[r].second / things[r];
+        }
+        cx /= rooms.size();
+        cy /= rooms.size();
+        // one room besides the open outdoors: where it lies on the lot
+        if (rooms.size() == 1) {
+            int w = 0, h = 0;
+            if (game::LotSize(&w, &h)) {
+                cx = w / 2.0;
+                cy = h / 2.0;
+            }
+        }
+        g_roomNames.centre[group.first] = {cx, cy};
+        std::map<std::string, int> used;
+        for (const auto& r : group.second) {
+            std::string name = group.first.second;
+            if (!OpenAir(r.first, r.second)) {
+                Str side = SideFrom(cx, cy, sum[r].first / things[r], sum[r].second / things[r]);
+                name = util::Format(S(Str::RoomWithSide), name.c_str(), S(side == Str::Count ? Str::RoomMiddle : side));
+                if (++used[name] > 1) name += " " + std::to_string(used[name]);
+            }
+            g_roomNames.names[r] = name;
+        }
+    }
+}
+
+std::string RoomName(int level, int room, const std::vector<LotObject>& all) {
+    ULONGLONG now = GetTickCount64();
+    Ptr world = game::WorldDB();
+    if (!g_roomNames.at || now - g_roomNames.at > 1000 || g_roomNames.world != world) {
+        BuildRoomNames(all);
+        g_roomNames.at = now;
+        g_roomNames.world = world;
+    }
+    auto known = g_roomNames.names.find({level, room});
+    if (known != g_roomNames.names.end()) return known->second;
+    // A room with nothing in it (the map, the build cursor): its name, told apart from the rooms of
+    // that name by where its tiles lie.
+    std::string name = BaseRoomName(level, room, all);
+    auto centre = g_roomNames.centre.find({ShownFloor(level), name});
+    if (OpenAir(level, room) || (centre == g_roomNames.centre.end() && !g_roomNames.count.count({ShownFloor(level), name})))
+        return name;
+    int w = 80, h = 80;
+    game::LotSize(&w, &h);
+    double sx = 0, sy = 0;
+    int tiles = 0;
+    for (int x = 0; x < w; x++)
+        for (int y = 0; y < h; y++)
+            if (game::RoomAt(x + 0.5f, y + 0.5f, level) == room) {
+                sx += x + 0.5;
+                sy += y + 0.5;
+                tiles++;
+            }
+    if (!tiles) return name;
+    double cx = w / 2.0, cy = h / 2.0;
+    if (centre != g_roomNames.centre.end()) {
+        cx = centre->second.first;
+        cy = centre->second.second;
+    }
+    Str side = SideFrom(cx, cy, sx / tiles, sy / tiles);
+    name = util::Format(S(Str::RoomWithSide), name.c_str(), S(side == Str::Count ? Str::RoomMiddle : side));
+    g_roomNames.names[{level, room}] = name;  // kept with the others until they are worked out again
+    return name;
 }
 
 bool SimPosition(LotObject* sim) {

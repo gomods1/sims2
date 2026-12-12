@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <vector>
 
 #include "../game/buy.h"
 #include "../game/cheats.h"
@@ -100,6 +101,35 @@ void SayCorner(bool full = false) {
     else cues::Corner(g.level, g.x, g.y);
 }
 
+// The level the cursor works on at (x, y), coming from `level`, between the yard and a house on a
+// foundation: down to the terrain off the foundation's floor (a wall drawn at the foundation's
+// height over the yard built nothing: "nothing changed", 2026-12-12), up onto it from the yard. A
+// corner touches the four tiles around it; a tile tool's cursor is its tile. Upper floors stay as
+// the player chose them (a second storey's walls go up before its floor).
+int FollowFloor(int x, int y, int level, bool tiles) {
+    int w = 80, h = 80;
+    game::LotSize(&w, &h);
+    std::vector<std::pair<int, int>> around;
+    if (tiles) around = {{x, y}};
+    else around = {{x - 1, y - 1}, {x, y - 1}, {x - 1, y}, {x, y}};
+    bool at0 = false, at1 = false, any = false;
+    for (const auto& t : around) {
+        if (t.first < 0 || t.second < 0 || t.first >= w || t.second >= h) continue;
+        any = true;
+        at0 |= game::FloorPatternAt(0, t.first, t.second) != 0;
+        at1 |= game::FloorPatternAt(1, t.first, t.second) != 0;
+    }
+    if (!any) return level;
+    if (level == 1 && !at1 && !at0) return 0;  // off the foundation, onto the yard
+    if (level == 0 && !at0 && at1) {           // onto a foundation's floor, all of it around
+        for (const auto& t : around)
+            if (t.first >= 0 && t.second >= 0 && t.first < w && t.second < h && !game::FloorPatternAt(1, t.first, t.second))
+                return 0;
+        return 1;
+    }
+    return level;
+}
+
 // An arrow: one corner (Shift five), not past the lot's edge.
 void MoveBy(int dx, int dy) {
     int w = 80, h = 80;
@@ -112,6 +142,11 @@ void MoveBy(int dx, int dy) {
     }
     g.x = x;
     g.y = y;
+    int level = FollowFloor(x, y, g.level, KindOf(game::CurrentTool()) == Kind::Tiles);
+    if (level != g.level) {
+        g.level = level;
+        speech::Say(util::Format(S(Str::FloorNumber), g.level));
+    }
     SayCorner();
 }
 
@@ -197,6 +232,8 @@ void Begin(const std::string& toolName) {
     Log("build cursor for %s from %d,%d floor %d", toolName.c_str(), g.x, g.y, g.level);
     speech::Say(util::Format(S(Str::BuildBegin), toolName.c_str()));
     cues::Reset();
+    // Where it starts, as an arrow says it (the first line said nothing of the place).
+    SayCorner(true);
 }
 
 bool OnKey(WPARAM vk, bool shift, bool ctrl) {

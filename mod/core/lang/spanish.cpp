@@ -73,6 +73,7 @@ const Translation kEntries[] = {
     {Str::GroupBuyPanel, "modo Comprar"},
     {Str::GroupBuildPanel, "modo Construir"},
     {Str::GroupCatalog, "catálogo"},
+    {Str::GroupCategories, "categorías"},
     {Str::GroupStarSign, "signo del zodiaco"},
     {Str::GroupSongs, "canciones"},
     {Str::GroupAspiration, "aspiración"},
@@ -354,6 +355,8 @@ const Translation kEntries[] = {
     {Str::FacingThing, "hacia %s"},
     {Str::FacingThingAway, "hacia %1$s, a %2$d casillas"},
     {Str::RoomChange, "sales de %1$s, entras en %2$s"},
+    {Str::RoomWithSide, "%s (%s)"},
+    {Str::RoomMiddle, "centro"},
     {Str::BesideThing, "junto a %s"},
     {Str::KeysPlacingThings,
      "Control Mayúsculas Avance de página y Retroceso de página: lo pone junto al siguiente objeto del solar, el "
@@ -1177,6 +1180,7 @@ const Translation kEntries[] = {
     {Str::AnimWalking, "caminando"},
     {Str::AnimNone, "%s: ninguna animación en curso"},
     {Str::SeatFor, "para usar %s sentado"},
+    {Str::OnSurface, "sobre %s"},
     {Str::UsedFromSeat, "se usa desde %s"},
     {Str::KeysShowFocusThings, "Activado, el puntero del ratón también va a la cosa del solar que tiene el foco."},
     // Placing: where it fits, its parts; catalog sizes and pages

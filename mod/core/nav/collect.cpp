@@ -235,8 +235,15 @@ std::string LeftoverFood(Ptr dialog, Ptr button, const std::string& title) {
 // chemistry, Petology...), where disabled buttons only show something.
 bool OnSimPanelPage(Ptr w) {
     for (Ptr p = game::Parent(w), i = 0; p && i < 8; p = game::Parent(p), i++)
-        if (Ptr proc = game::Proc(p))
+        if (Ptr proc = game::Proc(p)) {
+            // Buy and build mode's panels sit in the same sub-panel: their undo and redo, disabled
+            // with nothing to undo, are buttons (they were read as news on entering buy mode).
+            std::string cls = game::ClassName(proc);
+            if (cls == "cTSWinProcBuyPanel" || cls == "cTSWinProcBuildPanel" || cls == "cTSWinProcBuildBusinessPanel" ||
+                cls == "cTSWinProcSellPanel" || cls.find("Catalog") != std::string::npos)
+                return false;
             if (game::IsKindOf(proc, "cTSWinProcUCPSubPanel")) return true;
+        }
     return false;
 }
 
@@ -428,10 +435,13 @@ bool PetSection(Ptr w) {
 // Plain buttons are also on for other reasons (Accept and Cancel after a press), hence the count.
 bool ChosenAmongOthers(Ptr w) {
     if (!game::ButtonOn(w)) return false;
-    uint32_t family = game::ButtonFlags(w) | 1;
+    // 0x1000 is the mouse holding it down; 0x2000 marks buy mode's chosen subcategory (0x2781 among
+    // 0x780: "Sillas de comedor" was not said chosen).
+    auto familyOf = [](Ptr b) { return (game::ButtonFlags(b) | 1) & ~0x3000u; };
+    uint32_t family = familyOf(w);
     int alike = 0, on = 0;
     for (Ptr s : game::Children(game::Parent(w))) {
-        if (!game::Visible(s) || !game::IsButton(s) || (game::ButtonFlags(s) | 1) != family) continue;
+        if (!game::Visible(s) || !game::IsButton(s) || familyOf(s) != family) continue;
         alike++;
         if (game::ButtonOn(s)) on++;
     }
@@ -504,12 +514,28 @@ struct Walker {
                 // (The collections: CollectionsKey above.)
             }
         }
+        // Buy and build mode's panels keep their categories (and a category's subcategories, with
+        // "Back") in a container of their own: a group apart from the tools, undo and the views,
+        // which they were mixed with row by row. It keeps the panel's proc (a press moves to the
+        // catalog as a tool's does) and is named "categories".
+        bool categories = false;
+        std::string panelProc = game::ProcClass(groupKey);
+        if (it.widget && (panelProc == "cTSWinProcBuyPanel" || panelProc == "cTSWinProcBuildPanel" ||
+                          panelProc == "cTSWinProcBuildBusinessPanel")) {
+            Ptr child = it.widget;
+            for (int depth = 0; child && game::Parent(child) != groupKey && depth < 8; depth++) child = game::Parent(child);
+            if (child && child != it.widget && game::Parent(child) == groupKey && game::ProcClass(child).empty()) {
+                groupKey = child;
+                categories = true;
+            }
+        }
         auto found = groups.find(groupKey);
         if (found == groups.end()) {
             order.push_back(groupKey);
             Group g;
             g.key = groupKey;
-            g.proc = game::ProcClass(groupKey);
+            g.proc = categories ? panelProc : game::ProcClass(groupKey);
+            if (categories) g.name = S(Str::GroupCategories);
             found = groups.emplace(groupKey, g).first;
         }
         found->second.items.push_back(std::move(it));
@@ -1845,6 +1871,16 @@ std::vector<Group> Collect(Ptr root) {
         if (g.items.empty()) continue;
         std::stable_sort(g.items.begin(), g.items.end(), TopToBottom);
         ColumnsFirst(g.items);
+        // The catalog's products first, its buttons (enlarge, previous / next page: Left / Right turn
+        // the pages) after them: the next page's button came in the middle, between two rows.
+        if (g.proc == "cTSWinProcCatalog")
+            std::stable_partition(g.items.begin(), g.items.end(), [](const Item& it) { return it.role == Role::Product; });
+        // Buy and build mode's categories in the game's own order, their window ids (walls 0xa100,
+        // foundations 0xa200, doors and windows 0xa300...; a subcategory's "Back" first): their
+        // icons differ in size, and rows by pixels mixed the two rows up.
+        if (g.name == S(Str::GroupCategories))
+            std::stable_sort(g.items.begin(), g.items.end(),
+                             [](const Item& a, const Item& b) { return game::WinId(a.widget) < game::WinId(b.widget); });
         // A text the game wrapped over several windows (the next piece starts in lowercase) is one item.
         std::vector<Item> merged;
         for (const Item& it : g.items) {
@@ -2054,7 +2090,20 @@ std::vector<Group> Collect(Ptr root) {
     }
     // The groups stay in the order the game built its windows (walker.order: the window tree),
     // never sorted by where they are drawn (NAVIGATION.md); position only orders the items
-    // inside one group (above).
+    // inside one group (above). Buy and build mode's categories, a part of their panel, come
+    // right after it (build mode's catalog came between them: the press leads there).
+    for (size_t i = 0; i < out.size(); i++) {
+        if (out[i].name != S(Str::GroupCategories)) continue;
+        Ptr panel = game::Parent(out[i].key);
+        for (size_t j = 0; j < out.size(); j++) {
+            if (out[j].key != panel || j + 1 == i) continue;
+            Group moved = std::move(out[i]);
+            out.erase(out.begin() + i);
+            size_t at = j < i ? j + 1 : j;
+            out.insert(out.begin() + at, std::move(moved));
+            break;
+        }
+    }
     // The lot view: the selected Sim's needs and action queue first (from the Sim's data), then
     // the lot's things by kind and by room.
     if (root == game::MainWindow() && world::LotViewActive()) {

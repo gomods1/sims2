@@ -140,6 +140,8 @@ O zoom e a direção da câmera são ditos quando mudam (Z e X aproximam e afast
 
 Tudo o que há no lote está em dois grupos: **objetos por tipo** (os Sims, depois as categorias do modo Compra: assentos, superfícies, eletrodomésticos..., depois outros) e **objetos por cômodo** (primeiro o cômodo do Sim selecionado, depois os outros, cada um com seu andar). Móveis de vários quadrados (camas, sofás, mesas) contam uma vez só. Enter em um tipo ou cômodo lista seus objetos, os mais próximos primeiro, como "Geladeira, cozinha, a 6 quadrados ao nordeste" a partir do Sim selecionado. Backspace volta aos tipos ou cômodos. Os nomes dos cômodos são deduzidos pelo mod a partir do que há neles.
 
+Cômodos com o mesmo nome dizem de que lado do lote estão: "Banheiro (leste)", "Banheiro (oeste)".
+
 Você não precisa ir até lá com Tab: as teclas Page percorrem os objetos de qualquer ponto do lote, nos modos Simulação, Compra e Construção.
 
 | Tecla | O que faz |
@@ -214,6 +216,8 @@ F2 abre o modo Compra. Os produtos do catálogo são botões: cada produto diz s
 | Seta para a esquerda, Seta para a direita | A página anterior ou seguinte do catálogo, a partir do seu primeiro produto ("última página" no fim); Seta para cima e Seta para baixo vão produto a produto. |
 | Backspace | Volta de uma subcategoria (cadeiras de jantar) para as categorias. |
 
+As categorias do modo (assentos, superfícies...) e as subcategorias de uma categoria formam um grupo próprio, logo depois das ferramentas do modo; o catálogo lista primeiro os produtos. Backspace volta de uma subcategoria também no modo construção.
+
 ### Posicionar um objeto
 
 Enter em um produto o pega. O mod encontra todos os lugares do lote onde ele cabe, em todas as direções, os mais próximos do Sim selecionado primeiro.
@@ -232,6 +236,8 @@ Enter em um produto o pega. O mod encontra todos os lugares do lote onde ele cab
 | Esc | Para de posicionar (um objeto movido volta ao lugar). |
 | Delete | Vende o objeto que você está segurando. |
 | R | Diz o lugar de novo, completo. |
+
+Os lugares no cômodo do Sim selecionado vêm primeiro, depois os mais próximos. Um lugar sobre uma escrivaninha, bancada ou mesa diz sobre o que o objeto fica ("sobre Escrivaninha"). Portas e janelas só vão em paredes: seus lugares ficam ao longo das paredes, e Control+Shift+Page Down coloca uma na parede mais próxima do cômodo da coisa. A casa mais próxima onde cabe é procurada primeiro no cômodo do cursor; uma em outro cômodo diz o nome dele.
 
 Um objeto de vários quadrados diz quanto piso ocupa ("ocupa 2 quadrados: 2 de oeste a leste, 1 de norte a sul"). A primeira linha, cada giro e R também dizem em que parte dele o cursor está e para onde vai o resto ("cursor na sua borda oeste, ele se estende 2 quadrados a leste").
 
@@ -265,6 +271,8 @@ Enter em um estilo de parede, cerca, fundação, piso ou piscina inicia o cursor
 | Home | Volta ao Sim selecionado. |
 | R | Tudo sobre o cursor. |
 | Esc | Sai do cursor. |
+
+O cursor segue o piso sozinho, como ao posicionar: de uma casa sobre fundação desce para o quintal e volta a subir para a fundação; o nível é dito quando muda.
 
 Depois que uma parede é construída, um Sim da família preso em um cômodo sem porta é anunciado; o Control+Z do jogo desfaz a parede.
 

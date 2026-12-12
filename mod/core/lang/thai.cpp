@@ -71,6 +71,7 @@ const Translation kEntries[] = {
     {Str::GroupBuyPanel, "โหมดซื้อ"},
     {Str::GroupBuildPanel, "โหมดก่อสร้าง"},
     {Str::GroupCatalog, "แคตตาล็อก"},
+    {Str::GroupCategories, "หมวดหมู่"},
     {Str::GroupStarSign, "ราศี"},
     {Str::GroupSongs, "เพลง"},
     {Str::GroupAspiration, "ปณิธาน"},
@@ -345,6 +346,8 @@ const Translation kEntries[] = {
     {Str::FacingThing, "หันไปทาง %s"},
     {Str::FacingThingAway, "หันไปทาง %1$s ห่าง %2$d ช่อง"},
     {Str::RoomChange, "ออกจาก %1$s เข้าสู่ %2$s"},
+    {Str::RoomWithSide, "%s (%s)"},
+    {Str::RoomMiddle, "ตรงกลาง"},
     {Str::BesideThing, "ข้าง %s"},
     {Str::KeysPlacingThings, "Ctrl+Shift+Page Down และ Page Up: วางไว้ข้างสิ่งของถัดไปในที่ดิน ที่ใกล้ที่สุดก่อน"},
     // Sound cues and the lot map
@@ -1162,6 +1165,7 @@ const Translation kEntries[] = {
     {Str::AnimWalking, "กำลังเดิน"},
     {Str::AnimNone, "%s: ไม่มีแอนิเมชันที่กำลังเล่น"},
     {Str::SeatFor, "เพื่อใช้ %s แบบนั่ง"},
+    {Str::OnSurface, "บน %s"},
     {Str::UsedFromSeat, "ใช้จาก %s"},
     {Str::KeysShowFocusThings, "เมื่อเปิดอยู่ ตัวชี้เมาส์จะไปที่สิ่งของในที่ดินที่กำลังโฟกัสด้วย"},
     // Placing: where it fits, its parts; catalog sizes and pages

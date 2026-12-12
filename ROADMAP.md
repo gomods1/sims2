@@ -253,6 +253,50 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     Date/outing Score", the want popup 0x49064903 its icons 0xa01a / 0xa01b) and the dean's visit
     (University). Where the panel reads the score was not found statically: look at it live during
     a date.
+- 2026-12-12, a pass through buy and build mode, the map's slowness and what read badly, in the
+  game on the Contreras lot (Carlos; every item below heard live unless said).
+  - **Placing said one facing and put the object down in another** (the tester's chairs): the mod
+    wrote the object tool's rotation, but the held object only turns with the game's turn message
+    (handler 0xa067c600: the rotation and then slot 75, which calls slot 74 with the object's new
+    direction). `game::SetHeldRotation` now turns the held object through slot 74 too; the line
+    reads the object's own direction (+0xa8), and a moved object's rotation is synced from it
+    (a counter facing north had been said "mirando al oeste"). Heard: a chair said "mirando al
+    oeste" went down facing west; a table turned with period went down as said.
+  - The spots' scan: 19272 checks in 1.4 s for a chair became 6648 in 0.3 s (only tiles with a
+    floor, or terrain, on each level); doors and windows only check tiles beside a wall or fence
+    (2.4 s to 1.4 s); spots in the selected Sim's room come first, then the nearest. The tool gave
+    no verdict for the same tile turned (its pick had not moved): a repeated spot is judged from a
+    neighbour first.
+  - Placing says what a held object stands on, in the spots and the arrows' line ("sobre Escritorio
+    económico..."); the nearest fit is looked for in the cursor's room first (it had offered "1 tile
+    east" through a wall) and names another room. Ctrl+Shift+PageDown with a door or window puts it
+    in the nearest wall of the thing's room ("junto a Puerta de nogal: cabe, pared norte"). A door or
+    window snapped to a wall leaves the hand empty for a moment: the line waits for it.
+  - **The freezes**: finding the live camera scanned the game's memory (1.8 to 2.2 s, on every lot
+    load, and again every 10 s while it found none), and picking up a lot object scanned it for the
+    object's scene node (1.5 to 1.8 s each). The camera now comes from the scene graph's camera
+    manager ([0xa10cc458] +0xb4, its cameras at +0x10), the node from the object ([+0x78] +4, an
+    interface of the node); the scans stay as fallbacks. This is the likeliest cause of "the map is
+    slow": the map's own steps took 1 to 2 ms on the Contreras lot (`!bench`: things at a tile 0.1
+    ms, the room name 0.4 ms, a whole line under 1 ms; the first step loads the floor names, 70 ms).
+    A tick over 30 ms is logged with each module's share ("slow tick").
+  - Buy and build mode: the panel's category buttons are a group of their own ("categorías"),
+    right after the mode's tools, in their window order; the catalog lists its products before its
+    page buttons; buy mode's chosen subcategory says "seleccionado"; a tool's press in buy mode no
+    longer renames the catalog; Backspace presses build mode's "Atrás" too (0xb310); undo and redo
+    were read as news ("Deshacer - Ctrl-Z. Rehacer - Ctrl-Y") after Escape. A new panel says its
+    name and size.
+  - Rooms with the same name are told apart by their side of the lot ("Baño (este)", "Baño
+    (oeste)", "Exterior (noreste), piso 2"); the yard on the terrain and a foundation's porch are
+    both floor 1 in the lists, so they are one name group.
+  - Money is said "140 simoleones", not "$140" (NVDA read the dollar sign).
+  - The build cursor follows the floor as placing's arrows do: out of a house on a foundation it
+    went on at level 1 over the yard ("nothing changed" for a wall there); now "piso 0" and on.
+  - The live panel's news (mood, influence, aspiration) were said twice when the panel came back:
+    the same news within 2 s is said once.
+  - Not done: a door's collision does not name the door (the things at a tile skip doors and
+    windows; the line says "puerta al este"); the floors tool's removal after building removes only
+    the cursor's tile (the mark is cleared after building); a fenced yard says "luz 100 %".
 
 ## Next
 

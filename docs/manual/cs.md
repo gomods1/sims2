@@ -176,6 +176,8 @@ pohovky, stoly) se počítá jednou. Enter na druhu nebo místnosti vypíše jeh
 první, jako "Lednička, kuchyně, 6 polí na severovýchod" od vybraného Sima. Backspace se vrátí k
 druhům nebo místnostem. Názvy místností jsou odhady modu podle toho, co v nich je.
 
+Místnosti se stejným názvem říkají, na které straně pozemku jsou: „Koupelna (východ)“, „Koupelna (západ)“.
+
 Nemusíte tam chodit Tabem: klávesy Page procházejí předměty odkudkoli na pozemku, v režimu
 života, nákupu i stavby.
 
@@ -258,6 +260,8 @@ první) otočí stránku.
 | Šipka vlevo, šipka vpravo | Předchozí nebo další stránka katalogu, od jejího prvního výrobku (na konci „poslední stránka“); šipky nahoru a dolů jdou po jednotlivých výrobcích. |
 | Backspace | Zpět z podkategorie (jídelní židle) ke kategoriím. |
 
+Kategorie režimu (sezení, povrchy...) a podkategorie kategorie tvoří vlastní skupinu hned za nástroji režimu; katalog uvádí nejprve své produkty. Backspace se vrací z podkategorie i v režimu stavby.
+
 ### Umístění předmětu
 
 Enter na výrobku ho zvedne. Mod najde každé místo pozemku, kam se vejde, v každém směru,
@@ -277,6 +281,8 @@ nejbližší k vybranému Simovi první.
 | Escape | Ukončí umísťování (přesouvaný předmět se vrátí). |
 | Delete | Prodá držený předmět. |
 | R | Zopakuje místo celé. |
+
+Nejprve přijdou místa v místnosti vybraného simíka, pak ta nejbližší. Místo na psacím stole, lince nebo stole říká, na čem předmět stojí („na: Psací stůl“). Dveře a okna jdou jen do zdí: jejich místa jsou podél zdí a Control+Shift+Page Down je vloží do nejbližší zdi místnosti dané věci. Nejbližší políčko, kam se vejde, se hledá nejprve v místnosti kurzoru; políčko v jiné místnosti tu místnost pojmenuje.
 
 Předmět na více polích řekne, kolik podlahy zabírá ("zabírá polí: 2, 2 ze západu na východ, 1 ze
 severu na jih"). Jeho první řádek, každé otočení a R také řeknou, na které jeho části je kurzor a kam sahá zbytek ("kurzor na okraji: západ, sahá 2 polí na východ").
@@ -313,6 +319,8 @@ Zdi, ploty a základy vedou od rohu k rohu; podlahy a bazény pokrývají pole.
 | Home | Zpět k vybranému Simovi. |
 | R | Vše o kurzoru. |
 | Escape | Opustí kurzor. |
+
+Kurzor sám sleduje podlahu jako při umísťování: z domu na základech dolů na zahradu a zpět nahoru na základy; při změně řekne úroveň.
 
 Po postavení zdi mod ohlásí Sima z rodiny zavřeného v místnosti bez dveří; Control+Z hry zeď
 vrátí.

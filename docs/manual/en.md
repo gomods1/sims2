@@ -190,6 +190,8 @@ once. Enter on a kind or a room lists its things,
 nearest first, as "Fridge, kitchen, 6 tiles north-east" from the selected Sim. Backspace goes
 back to the kinds or rooms. Room names are the mod's guess from what is in them.
 
+Rooms with the same name say which side of the lot they are on: "Bathroom (east)", "Bathroom (west)".
+
 You do not need to Tab there: the Page keys browse the things from anywhere on the lot, in live,
 buy and build mode.
 
@@ -276,6 +278,8 @@ description. Moving past a page's last product (or before its first) turns the p
 | Left, Right | The previous or next page of the catalog, from its first product ("last page" at the end); Up and Down go product by product. |
 | Backspace | Back from a subcategory (dining chairs) to the categories. |
 
+The mode's categories (seating, surfaces...) and a category's subcategories are a group of their own, right after the mode's tools; the catalog lists its products first. Backspace goes back from a subcategory in build mode too.
+
 ### Placing an object
 
 Enter on a product picks it up. The mod finds every spot of the lot where it fits, in every
@@ -295,6 +299,8 @@ direction, nearest to the selected Sim first.
 | Escape | Stop placing (a moved object goes back). |
 | Delete | Sell the held object. |
 | R | Say the spot again, in full. |
+
+Spots in the selected Sim's room come first, then the nearest. A spot on a desk, counter or table says what the object stands on ("on Desk"). Doors and windows go only in walls: their spots are along walls, and Control+Shift+Page Down puts one in the nearest wall of the thing's room. The nearest tile where it fits is looked for in the cursor's room first; one in another room names that room.
 
 A multi-tile object says how much floor it takes ("takes 2 tiles: 2 west to east, 1 north to
 south"). Its first line, each turn and R also say which part of it the cursor is on and where
@@ -335,6 +341,8 @@ Sim. Walls, fences and foundations go from corner to corner; floors and pools co
 | Home | Back to the selected Sim. |
 | R | Everything about the cursor. |
 | Escape | Leave the cursor. |
+
+The cursor follows the floor on its own, as placing does: out of a house on a foundation down onto the yard, back up onto the foundation; the level is said when it changes.
 
 After a wall is built, a Sim of the family shut in a room without a door is announced; the
 game's Control+Z undoes the wall.

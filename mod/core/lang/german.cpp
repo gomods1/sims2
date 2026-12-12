@@ -76,6 +76,7 @@ const Translation kEntries[] = {
     {Str::GroupBuyPanel, "Kaufmodus"},
     {Str::GroupBuildPanel, "Baumodus"},
     {Str::GroupCatalog, "Katalog"},
+    {Str::GroupCategories, "Kategorien"},
     {Str::GroupStarSign, "Sternzeichen"},
     {Str::GroupSongs, "Lieder"},
     {Str::GroupAspiration, "Bestreben"},
@@ -356,6 +357,8 @@ const Translation kEntries[] = {
     {Str::FacingThing, "zu %s hin"},
     {Str::FacingThingAway, "zu %1$s hin, %2$d Felder entfernt"},
     {Str::RoomChange, "verlässt %1$s, betritt %2$s"},
+    {Str::RoomWithSide, "%s (%s)"},
+    {Str::RoomMiddle, "Mitte"},
     {Str::BesideThing, "neben %s"},
     {Str::KeysPlacingThings,
      "Strg Umschalt Bild ab und Bild auf: neben das nächste Objekt des Grundstücks stellen, das nächstgelegene "
@@ -1179,6 +1182,7 @@ const Translation kEntries[] = {
     {Str::AnimWalking, "geht"},
     {Str::AnimNone, "%s: keine Animation läuft"},
     {Str::SeatFor, "um %s im Sitzen zu benutzen"},
+    {Str::OnSurface, "auf %s"},
     {Str::UsedFromSeat, "wird von %s aus benutzt"},
     {Str::KeysShowFocusThings, "Eingeschaltet geht auch der Mauszeiger zum gewählten Ding des Grundstücks."},
     // Placing: where it fits, its parts; catalog sizes and pages

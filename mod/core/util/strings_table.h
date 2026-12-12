@@ -49,6 +49,7 @@
     X(GroupBuyPanel, "buy mode")                                                                                       \
     X(GroupBuildPanel, "build mode")                                                                                   \
     X(GroupCatalog, "catalog")                                                                                         \
+    X(GroupCategories, "categories")                                                                                   \
     X(GroupStarSign, "star sign")                                                                                      \
     X(GroupSongs, "songs")                                                                                             \
     X(GroupAspiration, "aspiration")                                                                                   \
@@ -323,6 +324,8 @@
     X(FacingThing, "toward %s")                                                                                     \
     X(FacingThingAway, "toward %1$s, %2$d tiles away")                                                                 \
     X(RoomChange, "leaving %1$s, entering %2$s")                                                                    \
+    X(RoomWithSide, "%s (%s)")                                                                                      \
+    X(RoomMiddle, "middle")                                                                                         \
     X(BesideThing, "beside %s")                                                                                     \
     X(KeysPlacingThings, "Control Shift Page Down and Page Up: put it beside the next thing of the lot, nearest first.")\
     /* Sound cues and the lot map */                                                                                \
@@ -1118,6 +1121,7 @@
     X(AnimWalking, "walking")                                                                                          \
     X(AnimNone, "%s: no animation running")                                                                            \
     X(SeatFor, "to use %s sitting down")                                                                               \
+    X(OnSurface, "on %s")                                                                                              \
     X(UsedFromSeat, "used from %s")                                                                                    \
     X(KeysShowFocusThings, "With it on, the mouse pointer also goes to the lot's thing in focus.")                     \
     /* Placing: where it fits, its parts; catalog sizes and pages */                                                   \

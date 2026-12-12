@@ -120,6 +120,17 @@ game's reason; it had said "colocado" for chairs left in the hand) and wraps a n
 before Enter; the mood meter is read; the aspiration meter adds its popup's level name, lifetime
 want and texts (`game::ReadAspirationState`); pets' neutral pairs say "ni X ni Y"; slow map steps
 are logged. `tools/decompile.py` finds Ghidra and Java without scoop's `current` junction.
+Since 2026-12-12 (a pass through buy and build mode in the game, Contreras lot; ROADMAP.md): placing
+turns the held object itself (writing the tool's rotation +0xa0 never turned it: objects went
+down facing another way than said; `game::SetHeldRotation` calls the tool's slot 74), the spots'
+scan is 4x faster (doors and windows only beside walls), spots in the Sim's room first, the surface
+said ("sobre Escritorio"), the nearest fit in the same room; **the game froze 1.5 to 2.2 s** on each
+lot load (the camera's memory scan, repeated every 10 s while it found none: likely the "slow
+map") and each pick-up (the scene node's scan): both found by pointers now (STRUCTS.md "Camera",
+"Buy mode"); buy and build mode's categories are a group, Backspace presses build mode's "Atrás";
+rooms of the same name say their side ("Baño (este)"); money "140 simoleones"; the build cursor
+follows the floor. `tools/say.py <keys>` posts keys and prints what the mod said; dev `!bench`
+times the map's reads; a tick over 30 ms is logged ("slow tick", per module).
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:

@@ -147,8 +147,9 @@ std::string Grouped(int amount) {
 }
 
 std::string Money(int amount) {
+    // In simoleons, as the game's own amounts are read ("$140" was read as dollars).
     std::string digits = Grouped(amount < 0 ? -amount : amount);
-    return (amount < 0 ? "-$" : "$") + digits;
+    return (amount < 0 ? "-" : "") + digits + " " + S(Str::Simoleons);
 }
 
 std::string Format(const char* fmt, ...) {
