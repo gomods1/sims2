@@ -427,8 +427,11 @@ constexpr int kRoomManagerSlotRoomAt = 80;
 namespace grid {
 constexpr int kInterface = 0x1c;         // cIWorldDB inside cWorldDB
 constexpr int kFloorPatterns = 0x94;     // cWorldDB: c3DArray<cFloorPatternStorageTile>*: +8 x count,
-                                         // +0xc y count, +0x10 levels, +0x14 data; [level+1][x][y],
-                                         // 4 u16 pattern ids a tile (its quarters; 0 none)
+                                         // +0xc y count, +0x10 levels, +0x14 data;
+                                         // [level - lowest][x][y], 4 u16 pattern ids a tile (its
+                                         // quarters; 0 none)
+constexpr int kLowestLevel = 0x2c;       // cWorldDB: int, the arrays' first level (0, or -1 with a
+                                         // pool), as the game's 0xa0d13780 takes it from a tile
 constexpr int kPatternNames = 0xc0;      // cWorldDB: cStringMap<u16>*: pattern id <-> name
 constexpr int kPatternById = 0x18;       //   its std::map<u16, std::string*> (head pointer)
 constexpr int kPartitionSlotLayer = 40;  // cPartitionManager: thiscall (int layer) -> the walls of

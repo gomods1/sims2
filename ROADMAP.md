@@ -143,6 +143,15 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   Two other voice notes in the same batch were about another game (health crystals, a base, a
   battlefield): not this mod.
 
+- 2026-12-24, a tester's message (Germán): building, "as if I were on the ground with the camera", the
+  kitchen's kind of floor heard but not its things, and no way up: "nothing is built on floor 1". The
+  mod took every lot's floors to start at level -1, as on the Contreras lot (it has a pool); on 340
+  of the game's 408 lots they start at 0, so it read the floor above everywhere: the map, the build
+  cursor and placing following the floor, the floors' names, reach, the check after a door, the house
+  overview. Read from the lot now (STRUCTS.md "The lot grid"). Checked outside the game: the mod's
+  `FloorPatternAt` over the 408 lots' own floors, 340 misread before (that message on 110 of the 131
+  whose top floor is 1), 0 after. Not seen live: a house on a foundation without a pool.
+
 - 2026-12-05, a tester's messages (Sims 2), found by static analysis, then checked live on the
   Contreras lot the same day (a dog adopted by phone for the pet pages):
   - Chemistry: in Create a Sim he could not be sure which slot took which trait, and the Sim

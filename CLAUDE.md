@@ -164,6 +164,9 @@ Since 2026-12-24: every animation a body can run has a description in both games
 languages (`python tools/anim_keys.py check`; 224 keys added: the holiday pack, a Servo being
 repaired, the living statue, small dogs and womrats, the Sims 1 dragons). Checked through the mods'
 own lookup outside the game, not heard live.
+Also 2026-12-24 (a tester could not build): **a lot's floors start at its own lowest level**, 0 on
+most lots, -1 on those with a pool like the Contreras lot; the mod assumed -1 and read the floor above
+everywhere else (`game::FloorPatternAt`). Test on a lot without a pool too. Not seen live.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:
 `STRUCTS.md`.
 

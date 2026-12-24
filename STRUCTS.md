@@ -248,14 +248,19 @@ caption "First Name" (UI 0xcb980e81, 0xfeed8005).
 ## The lot grid (world database; verified on the Contreras lot, 2026-11-01)
 
 - The world service (`world::kServiceId`) hands out `nTSWorld::cWorldDB`'s `cIWorldDB` interface
-  at +0x1c. Primary object fields: +0x24/+0x28/+0x2c origins (0, 0, -1), +0x7c `cWorldTerrain`,
+  at +0x1c. Primary object fields: +0x24/+0x28/+0x2c origins (x, y 0; the level, below), +0x7c `cWorldTerrain`,
   +0x80 roof, +0x84 pool, +0x88 curved pool, +0x8c `cPartitionManager` (interface slot 39 returns
   it: the "room manager" whose slot 80 is RoomAt), +0x94 `c3DArray<cFloorPatternStorageTile>`,
   +0x98 rotations, +0xc0 `cStringMap<u16>` (pattern names), +0xc4 vertex layer.
 - Floors: the array's +8 x count, +0xc y count, +0x10 levels, +0x14 data; entry
-  `((level + 1) * nx + x) * ny + y`, 8 bytes = the u16 pattern of each quarter (0 none), `level`
+  `((level - lowest) * nx + x) * ny + y`, 8 bytes = the u16 pattern of each quarter (0 none), `level`
   as `LotObject::level` (the terrain's sidewalk and road are level 0; a pool's floor is level -1).
-  On a 40x30 lot nx = 40, ny = 30, 6 levels.
+  On a 40x30 lot nx = 40, ny = 30, 6 levels. **`lowest` is the lot's own** (+0x2c; the game takes
+  it off in 0xa0d13780, cIWorldDB slot 88 returns it): 0 on 340 of the game's 408 lots, -1 on the
+  68 with something below the ground, as the Contreras lot has its pool (2026-12-24, read from the
+  lots' packages: `cWorldDB` 0x49ff7d76, three first and three last indices; the floors are the
+  `c3DArray` 0x2A51171B instance 0). An object's level has no such origin: the game takes a fixed 1
+  off slot 36's (0xa07dcc50).
 - Pattern names: the string map's +0x18 is a `std::map<u16, const char*>` (left +0, parent +4,
   right +8, is-nil +0xd, key +0x10, value +0x14): "sidewalk", "road_asphalt",
   "floor_plywoodfoundation", "floor_poolroundedlipblue", or a bought floor's GUID in hex

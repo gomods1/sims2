@@ -23,11 +23,15 @@ Ptr Primary() {
     return w ? w - addr::grid::kInterface : 0;
 }
 
-// The floor pattern array: c3DArray<cFloorPatternStorageTile>, [level + 1][x][y], 8 bytes a tile
-// (the pattern of each quarter).
+// The floor pattern array: c3DArray<cFloorPatternStorageTile>, [level - lowest][x][y], 8 bytes a
+// tile (the pattern of each quarter). The lowest level is the lot's own: 0 on most, -1 where
+// something lies below the ground (a pool). Taken for -1 everywhere until 2026-12-24, which read
+// the floor above on 340 of the game's 408 lots (a kitchen on a foundation: its floor heard on the
+// ground, without its objects, and "nothing is built on floor 1").
 struct Floors {
     Ptr data = 0;
     int nx = 0, ny = 0, nl = 0;
+    int lowest = 0;
 };
 
 bool ReadFloors(Floors* f) {
@@ -38,7 +42,8 @@ bool ReadFloors(Floors* f) {
     f->ny = Rd<int>(arr + 0x0c);
     f->nl = Rd<int>(arr + 0x10);
     f->data = Rd<Ptr>(arr + 0x14);
-    return f->data && f->nx > 0 && f->nx <= 256 && f->ny > 0 && f->ny <= 256 && f->nl > 0 && f->nl <= 16;
+    f->lowest = Rd<int>(p + addr::grid::kLowestLevel);
+    return f->data && f->lowest >= -16 && f->lowest <= 0 && f->nx > 0 && f->nx <= 256 && f->ny > 0 && f->ny <= 256 && f->nl > 0 && f->nl <= 16;
 }
 
 std::map<int, Surface> g_bySurface;  // pattern id -> surface, for the lot loaded (names can repeat)
@@ -79,7 +84,7 @@ Surface FromName(const std::string& name) {
 int FloorPatternAt(int level, int x, int y) {
     Floors f;
     if (!ReadFloors(&f)) return 0;
-    int l = level + 1;
+    int l = level - f.lowest;
     if (x < 0 || y < 0 || x >= f.nx || y >= f.ny || l < 0 || l >= f.nl) return 0;
     uint16_t q[4] = {};
     Read(f.data + (((size_t)l * f.nx + x) * f.ny + y) * 8, q, sizeof q);
