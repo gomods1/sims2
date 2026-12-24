@@ -1,9 +1,10 @@
 """Animation descriptions: the keys of both games' Sim animations, the work chunks for writing
 their descriptions, and the merged files the mods load.
 
-  python tools/anim_keys.py collect        every animation name of both games -> extracted/anims/names_s1.tsv, names_s2.tsv
-  python tools/anim_keys.py chunks [n]     the keys to describe, n a chunk (150) -> extracted/anims/en_in/NNN.tsv
-  python tools/anim_keys.py tchunks [n]    the English descriptions in chunks of n (300) for translating -> extracted/anims/tr_in/NNN.tsv
+  python tools/anim_keys.py collect        every animation name of the games installed -> extracted/anims/names_s1.tsv, names_s2.tsv
+  python tools/anim_keys.py check          every name a Sim can run has a description, in every language (exit 1 if not)
+  python tools/anim_keys.py chunks [n]     the keys not yet in a chunk, n a chunk (150) -> new extracted/anims/en_in/NNN.tsv
+  python tools/anim_keys.py tchunks [n]    the English descriptions not yet in a chunk, n a chunk (300), for translating -> new tr_in/NNN.tsv
   python tools/anim_keys.py status         what is done per language
   python tools/anim_keys.py glossin        lines naming things the game has its own word for -> gloss_in/<lang>.tsv
   python tools/anim_keys.py glossapply     gloss_out/<lang>.tsv (the game-term pass's changes) -> the chunks
@@ -16,6 +17,7 @@ in lowercase words: "a2o-bed-relax-loop-loop2_anim" -> "bed relax". Loop marks, 
 key at runtime (sims2 nav/anim_names.cpp, the Sims 1 mod's copy): change both together.
 The work files are game material (names): extracted/ is never committed. The merged descriptions
 (mod/anims/<lang>.tsv: key TAB text) are the mod's own writing; "-" means "say nothing" (blinking).
+The games are looked for in Steam's usual folders; SIMS1_GAME and SIMS2_GAME name others.
 """
 
 import glob
@@ -30,8 +32,19 @@ REPO = os.path.dirname(HERE)
 WORK = os.path.join(REPO, "extracted", "anims")
 OUT = os.path.join(REPO, "mod", "anims")
 SIMS1_OUT = os.path.join(os.path.dirname(REPO), "sims", "mod", "anims")
-S2_ROOT = r"S:\steam\steamapps\common\The Sims 2 Legacy Collection"
-S1_ROOT = r"S:\steam\steamapps\common\The Sims Legacy Collection"
+
+
+def game_root(env, folder):
+    """Where the game is installed, "" when it is not on this PC."""
+    for g in (os.environ.get(env, ""), os.path.join(r"C:\Program Files (x86)\Steam\steamapps\common", folder),
+              os.path.join(r"S:\steam\steamapps\common", folder)):
+        if g and os.path.isdir(g):
+            return g
+    return ""
+
+
+S2_ROOT = game_root("SIMS2_GAME", "The Sims 2 Legacy Collection")
+S1_ROOT = game_root("SIMS1_GAME", "The Sims Legacy Collection")
 LANGS = ["en", "es", "fr", "de", "it", "nl", "da", "sv", "no", "fi", "pt", "pl", "cs", "hu", "ru", "ja", "ko",
          "zh-hans", "zh-hant", "th"]
 
@@ -84,7 +97,7 @@ def who(raw: str) -> str:
 
 
 def is_sim(raw: str) -> bool:
-    """Run by a Sim or a pet: not an object's own ("o", "o2a")."""
+    """Run by a Sim or a pet, going by its name: not an object's own ("o", "o2a")."""
     w = who(raw)
     return bool(w) and not re.match(r"^\d*o", w)
 
@@ -116,65 +129,137 @@ def _unpack(data, limit):
     return bytes(out)
 
 
+BODY = re.compile(rb"[a-z]uskel\0")
+
+
+def _resource_name(body):
+    """An ANIM resource's own name and where it ends: the RCOL header (links, block types), then
+    the block's class, id, version, "cSGResource", id, version, name."""
+    def text(i):
+        n = shift = 0
+        while True:
+            c = body[i]
+            i += 1
+            n |= (c & 0x7F) << shift
+            shift += 7
+            if c < 0x80:
+                return body[i:i + n].decode("latin1"), i + n
+    i, link = (4, 16) if struct.unpack_from("<I", body)[0] == 0xFFFF0001 else (0, 12)
+    i += 4 + struct.unpack_from("<I", body, i)[0] * link
+    i += 4 + struct.unpack_from("<I", body, i)[0] * 4
+    _cls, i = text(i)
+    _base, i = text(i + 8)
+    return text(i + 8)
+
+
 def collect_s2():
-    """The name of every ANIM resource (0xFB00791E) of every pack."""
-    names = {}
-    paths = glob.glob(S2_ROOT + r"\*\TSData\Res*\Sims3D\*.package") + glob.glob(S2_ROOT + r"\*\TSData\Res*\3D\*.package")
-    for path in sorted(paths):
-        with open(path, "rb") as f:
-            d = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
+    """The name of every ANIM resource (0xFB00791E) of every package: most are in the packs' Sims3D
+    and 3D folders, the holiday pack's in Base's Catalog/Bins. With its pack, "body" when the first
+    thing it moves is a body's skeleton (auskel an adult's, cuskel, puskel, buskel, duskel a dog's,
+    kuskel, muskel a womrat's...): some are named as an object's (a Servo repaired,
+    "o2a-servo-repair-repairee-loop"; the living statue; small dogs) and some have no who."""
+    names, broken = {}, 0
+    for path in sorted(glob.glob(os.path.join(S2_ROOT, "**", "*.package"), recursive=True)):
+        if os.path.getsize(path) < 96:
+            continue
+        with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as d:
+            if d[:4] != b"DBPF":
+                continue
             count, off, _ = struct.unpack_from("<III", d, 0x24)
             esz = 24 if struct.unpack_from("<I", d, 0x3C)[0] == 2 else 20
             for k in range(count):
                 p = off + k * esz
-                t, o, s = (struct.unpack_from("<I", d, p)[0], *struct.unpack_from("<II", d, p + esz - 8))
-                if t != 0xFB00791E:
+                if struct.unpack_from("<I", d, p)[0] != 0xFB00791E:
                     continue
+                o, s = struct.unpack_from("<II", d, p + esz - 8)
                 raw = d[o:o + min(s, 2000)]
-                body = _unpack(raw[9:], 600) if raw[4:6] == b"\x10\xfb" else raw
-                m = re.search(rb"([A-Za-z0-9][\w\-\. ]{2,120}?)_anim", body)
-                if m:
-                    names.setdefault(m.group(1).decode("latin1"), os.path.relpath(path, S2_ROOT).split(os.sep)[0])
+                try:
+                    body = _unpack(raw[9:], 600) if raw[4:6] == b"\x10\xfb" else raw
+                    n, end = _resource_name(body)
+                except (IndexError, struct.error):
+                    broken += 1
+                    continue
+                n = n[:-5] if n.lower().endswith("_anim") else n
+                moves = "body" if BODY.search(body, end, end + 80) else ""
+                names.setdefault(n, os.path.relpath(path, S2_ROOT).split(os.sep)[0] + "\t" + moves)
+    if broken:
+        print("sims 2:", broken, "animation resources not read")
     return names
+
+
+def _far(data):
+    """The files of a Sims 1 archive ("FAR!byAZ", version 1): (name, bytes)."""
+    p = struct.unpack_from("<I", data, 12)[0]
+    count = struct.unpack_from("<I", data, p)[0]
+    p += 4
+    for _ in range(count):
+        size, _size, at, n = struct.unpack_from("<4I", data, p)
+        yield data[p + 16:p + 16 + n].decode("latin1"), data[at:at + size]
+        p += 16 + n
+
+
+def _skills(b):
+    """The names of the skills (animations) in a Sims 1 .bcf: skeletons, suits, then the skills, each
+    a name, its .cfp, five numbers and the bones it moves with the events on their time lines."""
+    at = 0
+
+    def number():
+        nonlocal at
+        at += 4
+        return struct.unpack_from("<I", b, at - 4)[0]
+
+    def text():
+        nonlocal at
+        start = at + 1
+        at = start + b[at]
+        return b[start:at].decode("latin1")
+
+    def pairs():
+        for _ in range(number()):
+            text(), text()
+
+    if number():
+        return []  # a skeleton's file: no skills beside it
+    for _ in range(number()):  # suits
+        text(), number()
+        for _ in range(number()):
+            pairs()
+        for _ in range(number()):
+            text(), text(), number()
+            for _ in range(number()):
+                pairs()
+    out = []
+    for _ in range(number()):
+        out.append(text())
+        text()
+        at += 20
+        for _ in range(number()):  # the bones moved
+            text()
+            at += 24
+            for _ in range(number()):
+                pairs()
+            for _ in range(number()):
+                for _ in range(number()):
+                    number(), pairs()
+    return out
 
 
 def collect_s1():
-    """Animation names as they appear in the game's archives (Animation.far, the packs' .far)."""
-    pat = re.compile(rb"(?<![\w-])((?:\d?[a-z]{1,2}2[a-z]{1,2}|[a-z])-[A-Za-z0-9][\w\-]{2,80})")
+    """The name of every skill of the .bcf files, in the archives and loose. Only bodies have them
+    (Sims, pets, dragons), so each is marked "body"."""
     names = {}
     for dp, _dn, fn in os.walk(S1_ROOT):
-        if "UserData" in dp or "SimsAccess" in dp:
-            continue
         for f in fn:
-            if not f.lower().endswith((".far", ".bcf", ".cmx", ".iff")):
+            path, low = os.path.join(dp, f), f.lower()
+            if not low.endswith((".far", ".bcf")):
                 continue
-            p = os.path.join(dp, f)
-            try:
-                d = open(p, "rb").read()
-            except OSError:
-                continue
-            for m in pat.finditer(d):
-                n = s1_clean(m.group(1).decode("latin1"))
-                if n:
-                    names.setdefault(n, os.path.relpath(p, S1_ROOT).split(os.sep)[0])
+            with open(path, "rb") as h:
+                data = h.read()
+            for name, b in _far(data) if low.endswith(".far") else [(low, data)]:
+                if name.lower().endswith(".bcf"):
+                    for n in _skills(b):
+                        names.setdefault(n, os.path.relpath(path, S1_ROOT).split(os.sep)[0] + "\tbody")
     return names
-
-
-def s1_clean(n):
-    """The archives' names run into each other ("...-loop0xskill-a2a-...", "artistic2a2o-...") and
-    binary data looks like names ("q-esf"): cut the joins, keep Sim animations with real words."""
-    n = n.split("xskill")[0]
-    m = re.search(r"(?<=[a-z0-9])\d?[ackd]2[aockd]-", n[4:])
-    if m:
-        n = n[:4 + m.start()]
-    n = n.rstrip("-_0123456789") or n
-    w, k = who(n), key(n)
-    if not re.fullmatch(r"\d?[ackd](2[aockd])?", w) or not k:
-        return ""
-    t = k.split()
-    if max(len(x) for x in t) < 4 or sum(len(x) < 3 for x in t) * 2 > len(t):
-        return ""
-    return n
 
 
 def write_names(path, names):
@@ -184,11 +269,13 @@ def write_names(path, names):
 
 
 def read_names(game):
+    """The names a Sim's or an animal's body can run -> their pack."""
     out = {}
     with open(os.path.join(WORK, f"names_{game}.tsv"), encoding="utf-8") as f:
         for line in f:
-            n, src = line.rstrip("\n").split("\t")
-            out[n] = src
+            n, src, *moves = line.rstrip("\n").split("\t")
+            if is_sim(n) or moves == ["body"]:
+                out[n] = src
     return out
 
 
@@ -198,9 +285,7 @@ def all_keys():
     """key -> (games, example names), Sim animations of both games."""
     keys = {}
     for game in ("s2", "s1"):
-        for n, src in read_names(game).items():
-            if not is_sim(n):
-                continue
+        for n in read_names(game):
             k = key(n)
             if not k or k.isdigit() or len(k) < 3:
                 continue
@@ -211,17 +296,25 @@ def all_keys():
     return keys
 
 
+def write_new_chunks(folder, lines, size):
+    """Puts the lines whose key is in none of the folder's chunks into new chunks after the last:
+    the chunks written before keep their numbers, which their translations go by."""
+    d = os.path.join(WORK, folder)
+    os.makedirs(d, exist_ok=True)
+    old = sorted(glob.glob(os.path.join(d, "*.tsv")))
+    have = {k for p in old for k in read_tsv(p)}
+    new = [l for l in lines if l.split("\t", 1)[0] not in have]
+    first = int(os.path.basename(old[-1])[:-4]) + 1 if old else 0
+    for c in range(0, len(new), size):
+        with open(os.path.join(d, f"{first + c // size:03d}.tsv"), "w", encoding="utf-8", newline="\n") as f:
+            f.writelines(l + "\n" for l in new[c:c + size])
+    n = (len(new) + size - 1) // size
+    print(len(new), "new of", len(lines), "in", n, "chunks" + (f", from {first:03d}" if n else ""))
+
+
 def chunks(size=150):
     keys = all_keys()
-    d = os.path.join(WORK, "en_in")
-    os.makedirs(d, exist_ok=True)
-    ordered = sorted(keys)
-    for c in range(0, len(ordered), size):
-        with open(os.path.join(d, f"{c // size:03d}.tsv"), "w", encoding="utf-8") as f:
-            for k in ordered[c:c + size]:
-                games, ex = keys[k]
-                f.write(f"{k}\t{'+'.join(sorted(games))}\t{' | '.join(ex)}\n")
-    print(len(keys), "keys in", (len(ordered) + size - 1) // size, "chunks of", size)
+    write_new_chunks("en_in", [f"{k}\t{'+'.join(sorted(keys[k][0]))}\t{' | '.join(keys[k][1])}" for k in sorted(keys)], size)
 
 
 def read_tsv(path):
@@ -246,14 +339,30 @@ def english():
 
 def tchunks(size=300):
     en = english()
-    d = os.path.join(WORK, "tr_in")
-    os.makedirs(d, exist_ok=True)
-    ordered = [k for k in sorted(en) if en[k] != "-"]
-    for c in range(0, len(ordered), size):
-        with open(os.path.join(d, f"{c // size:03d}.tsv"), "w", encoding="utf-8") as f:
-            for k in ordered[c:c + size]:
-                f.write(f"{k}\t{en[k]}\n")
-    print(len(ordered), "descriptions in", (len(ordered) + size - 1) // size, "chunks")
+    write_new_chunks("tr_in", [f"{k}\t{en[k]}" for k in sorted(en) if en[k] != "-"], size)
+
+
+def check():
+    """Every animation name a Sim can run has a description, and every language has them all."""
+    langs = {lang: read_tsv(os.path.join(OUT, f"{lang}.tsv")) for lang in LANGS}
+    en, bad = langs["en"], 0
+    for game in ("s2", "s1"):
+        names = [n for n in read_names(game) if key(n)]
+        miss = sorted(n for n in names if not en.get(key(n)))
+        bad += len(miss)
+        print(f"{game}: {len(names)} names, {len(miss)} without a description", *miss[:20])
+    for lang, t in langs.items():
+        gaps = [k for k in en if not t.get(k) or (t[k] == "-") != (en[k] == "-")]
+        odd = [k for k in t if k not in en]
+        same = [] if lang == "en" else [k for k in en if en[k] != "-" and t.get(k) == en[k]]
+        bad += len(gaps) + len(odd) + len(same)
+        print(f"{lang}: {len(t)} descriptions, {len(gaps)} missing, {len(odd)} not in English, "
+              f"{len(same)} not translated", *(gaps + odd + same)[:10])
+        sims1 = os.path.join(SIMS1_OUT, f"{lang}.tsv")
+        if os.path.exists(sims1) and read_tsv(sims1) != t:
+            bad += 1
+            print(f"{lang}: the Sims 1 mod's copy differs (merge writes both)")
+    return 1 if bad else 0
 
 
 def status():
@@ -344,11 +453,13 @@ def main(argv):
     cmd = argv[0] if argv else ""
     if cmd == "collect":
         os.makedirs(WORK, exist_ok=True)
-        s2 = collect_s2()
-        write_names(os.path.join(WORK, "names_s2.tsv"), s2)
-        s1 = collect_s1()
-        write_names(os.path.join(WORK, "names_s1.tsv"), s1)
-        print("sims 2:", len(s2), "sims 1:", len(s1))
+        for game, root, collect in (("s2", S2_ROOT, collect_s2), ("s1", S1_ROOT, collect_s1)):
+            names = collect() if root else {}
+            if names:  # a game that is not on this PC keeps the names collected before
+                write_names(os.path.join(WORK, f"names_{game}.tsv"), names)
+            print(f"{game}:", len(names) if names else "not found, its names kept as they were")
+    elif cmd == "check":
+        return check()
     elif cmd == "chunks":
         chunks(int(argv[1]) if len(argv) > 1 else 150)
     elif cmd == "tchunks":

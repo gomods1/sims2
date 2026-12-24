@@ -160,6 +160,10 @@ interaction ("Saludar, con Josefina"); wants and fears Sims tell each other ("Jo
 Entretener", "Josefina teme: ¡Fuego!"); pets' looks in Create a Pet ("especie: Perro grande").
 `!reach` draws the flood around what it finds unreachable. Not seen: an interrupted action (a
 visitor's social and a fire replaced the running one).
+Since 2026-12-24: every animation a body can run has a description in both games, in the 20
+languages (`python tools/anim_keys.py check`; 224 keys added: the holiday pack, a Servo being
+repaired, the living statue, small dogs and womrats, the Sims 1 dragons). Checked through the mods'
+own lookup outside the game, not heard live.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:
 `STRUCTS.md`.
 
@@ -340,8 +344,9 @@ Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARG
     described in the player's language (`mod/anims/<tag>.tsv`, key TAB text, deployed to
     `Sims2Access\anims`; `nav/anim_names.cpp`), the focused Sim else the selected one
     (`world::SimAnimationLine`, `game::ObjectAnimations`, STRUCTS.md "Animations"; dev `!anims`,
-    `!animkeys <in> <out>`). The descriptions serve both mods: `tools/anim_keys.py` (collect, chunks,
-    tchunks, status, merge: merge also writes the Sims 1 mod's `mod/anims`), style in
+    `!animkeys <in> <out>`). The descriptions serve both mods: `tools/anim_keys.py` (collect, check,
+    chunks, tchunks, status, merge: merge also writes the Sims 1 mod's `mod/anims`; it finds the
+    games in Steam's folders, else `SIMS1_GAME` / `SIMS2_GAME`), style in
     `tools/anim_style.md`; work files (game names) only in `extracted/anims`.
   - Create a Sim's thumbnails (2026-12-02, the player's wish: the Sims 1 mod describes its heads
     and bodies): each grid button's caption is a resource key, `nav/cas_words.cpp` reads its

@@ -768,6 +768,14 @@ both). Internal names (`LotObject.name`, English): "Toilet - Cheap", "Fridge - C
   (a need's scream); `a2o-bed-relax-getin-stop`; the skunk `f2o-skunk-eat-loopChew`; the plumbob
   `o-plumbob-spin`. Names: who (a adult, e elder, c child, p toddler, f skunk...) 2 with what (o
   object, a another Sim), then the action.
+- On disk (2026-12-24, all 25,275 names): ANIM resources (type 0xFB00791E) are in the packs' `Sims3D`
+  / `3D` packages and in `Base\TSData\Res\Catalog\Bins\H05` and `H06.bundle.package` (the holiday
+  pack). RCOL: the block `cAnimResourceConst`, then `cSGResource`, the name with "_anim", then the
+  first thing it moves: a body's skeleton (`auskel` adult, `cuskel` child, `puskel` toddler, `buskel`
+  baby, `duskel` `luskel` dogs, `kuskel` cat, `fuskel`, `wuskel`, `muskel` womrat) or a prop
+  (`accessorysimolean`). The skeleton says whose animation it is, the name not always: 149 named
+  `o-` / `o2a-` move a body (`o2a-servo-repair-repairee-loop`), about 20 named as a Sim's a prop. No
+  prop's animation has a skeleton further inside.
 
 ## SimAntics: the effects primitive and the balloons (verified)
 

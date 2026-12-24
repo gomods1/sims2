@@ -132,6 +132,14 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   33,414 names with `!animkeys`; written by subagents in small resumable chunks after
   `tools/anim_style.md`, the work files in `extracted/anims`). "Carlos Contreras: playing the
   piano" style. An animation the scan missed is said by its key's words.
+  2026-12-24: the scan had missed some. Both games are now read exactly instead of by patterns
+  (Sims 2: the name inside each ANIM resource of every package; Sims 1: the skills of each .bcf):
+  the holiday pack's animations (`Base\TSData\Res\Catalog\Bins\H05`), the ones named as an
+  object's that move a body (a Servo being repaired, the living statue, small dogs, womrats), and in
+  the Sims 1 the dragons and other names the old filter took for noise. 224 keys written in the 20
+  languages; `anim_keys.py check` finds 0 of 26,589 names without one, and the mods' own
+  `nav/anim_names.cpp`, compiled outside the game, says the right text for all of them in every
+  language. Not heard live (the holiday objects, a Servo's repair, a dragon).
   Two other voice notes in the same batch were about another game (health crystals, a base, a
   battlefield): not this mod.
 

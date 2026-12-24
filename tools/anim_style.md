@@ -88,5 +88,11 @@ guessed (`PYTHONIOENCODING=utf-8 python tools/dbpf.py str <EPn>/TSData/Res/Objec
 <STR# language byte>`): the genie's lamp is the game's "magic lamp" in ja (魔法のランプ), ko (마법
 램프), th (ตะเกียงวิเศษ), zh-hans 神灯 with the genie 妖怪王; ru "генератор погоды" for the weather
 machine; th spells the Grim Reaper ยมฑูต as the game does; ja keeps one word each for vampire and
-werewolf (ヴァンパイア, 狼男; the game uses both forms). For new lines later: `collect`, `chunks`,
-`tchunks`, translate only the new chunks, `glossin` / the pass / `glossapply`, `merge`.
+werewolf (ヴァンパイア, 狼男; the game uses both forms). For new lines later: `collect`, `check`
+(what is missing), `chunks`, `tchunks`, translate only the new chunks, `glossin` / the pass /
+`glossapply`, `merge`, `check`.
+
+2026-12-24: 224 keys added (en chunk 101, translations chunk 074; 15310 lines each). `chunks` and
+`tchunks` only add chunks now: they numbered all of them again before, which would have put every
+translation beside another chunk. A key both the Sim and the animal run ("dragon feed", from a2f and
+f2a) is worded so it is true of both: "feeding the dragon".
