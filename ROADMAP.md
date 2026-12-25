@@ -431,6 +431,28 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     la puerta, esperando un saludo". No interrupted action came: a visitor's social and the fire
     took the running action's place instead of queueing it.
 
+- 2026-12-25, a tester still could not place a bed (his log of that day, the schlude lot, buy mode).
+  Reproduced with v0.14.1 on a 1280x800 window (the second PC, Contreras lot) and fixed; everything
+  below checked live there unless said.
+  - Every bed bought was judged to fit, Enter clicked, and the hand still held it with no reason
+    from the game, indoors and on the open lawn (11 tries); the side table and the table moved in
+    build mode went down. The virtual mouse's point, (1280, 640), was made for a 2560x1600 window.
+    Measured at 1280x800: nothing arrives from x 1280 (the window's edge) nor from y 656 (the buy
+    catalog). His screen is likely 768 high (not known): the point on the catalog in buy mode, free
+    in build mode, whose panel is narrower.
+  - The verdicts were stale: "cabe" for a bed through an east wall was the one left by the search
+    for the nearest fit; v0.14.1 said "cabe" on two tiles of the Contreras lot where the bed ran
+    into a door and into the stairs.
+  - Now: `game::ScenePoint` (a free point of the 3D view, by the window tree), `Judge` (the tool's
+    verdict asked directly when the mouse brings none, and on an Enter pressed before the line),
+    and the click sent through the tool's dispatcher when the object stays in the hand without a
+    reason. Heard: a single and a double bed (turned), a chair, a door placed; a toilet picked up
+    and put back in buy mode; Ctrl+Enter walking; arrows answered in 30 ms (430 before). The
+    dispatcher's click heard with a test build that kept the old point. The neighborhood's clicks
+    use the point too: not tried.
+  - Seen on the way, not fixed: F2 while holding a product empties the hand, and the mod still says
+    "cabe" and "colocado" for it, and "no cabe en ningún sitio".
+
 ## Next
 
 - The 2026-12-07 tester feedback, still open: the leftovers' pairing of cells with stored dishes

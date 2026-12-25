@@ -167,6 +167,13 @@ own lookup outside the game, not heard live.
 Also 2026-12-24 (a tester could not build): **a lot's floors start at its own lowest level**, 0 on
 most lots, -1 on those with a pool like the Contreras lot; the mod assumed -1 and read the floor above
 everywhere else (`game::FloorPatternAt`). Test on a lot without a pool too. Not seen live.
+Since 2026-12-25 (a tester's log: beds "fit" and never went down; reproduced with v0.14.1 at 1280x800
+and checked live, Contreras lot): neither the virtual mouse's moves nor its clicks reached the object
+tool in buy mode, the point being fixed at (1280, 640), made for a 2560x1600 window: off a 1280 wide
+one, on the buy catalog of a 768 high one. **Never use fixed client pixels, and test at a small
+resolution**: `game::ScenePoint` finds a point of the 3D view no panel covers. The verdicts were stale too ("cabe"
+through a wall): with none from the mouse the mod now asks the tool itself (`Judge`), and an object
+still in the hand with no reason against it gets the click straight through the tool's dispatcher.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:
 `STRUCTS.md`.
 

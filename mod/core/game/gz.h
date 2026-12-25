@@ -94,6 +94,11 @@ bool RightClickWindow(Ptr w);
 bool DragWindow(Ptr from, Ptr to);
 // UI coordinates (the main window's, 1478x924 on a 2560x1600 client) to client pixels.
 POINT UiToClient(int x, int y);
+// A point of the 3D view no panel or popup covers now, in client pixels: where the virtual mouse
+// clicks the lot (the picks answer with the mod's tile, but the message must reach the 3D view).
+POINT ScenePoint();
+// The window under a client point, in front of the 3D view ("none" when nothing is): for the log.
+std::string CoverAt(POINT client);
 bool PressAt(Ptr w, int x, int y);   // window coordinates
 // The mouse-enter a real pointer over the window would send (the game draws it lit), and the
 // mouse-exit that ends it.

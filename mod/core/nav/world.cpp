@@ -1059,7 +1059,8 @@ void Tick() {
             if (GetTickCount64() - g_walkAskedAt < 5000) return;
         }
         g_walkClickPending = false;
-        game::MouseClick(1280, 640);
+        POINT p = game::ScenePoint();
+        game::MouseClick(p.x, p.y);
         g_walkAskedAt = GetTickCount64();
     } else if (g_walkAskedAt) {
         Ptr modal = game::ModalWindow();

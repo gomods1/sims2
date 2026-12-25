@@ -111,7 +111,8 @@ namespace {
 // stack 4 bytes off). LotAtScreen answers with the lot. A dialog the click opens runs its loop
 // inside this call; the mod keeps ticking meanwhile, so the player hears and answers it.
 bool ClickLot(Ptr tool, int lotId) {
-    const int x = 1280, y = 640;
+    const POINT p = ScenePoint();
+    const int x = p.x, y = p.y;
     MouseMove(x, y);  // the tool reads mouse input only while a cursor shows
     g_forcedLot = lotId;
     bool ok = ToolMessage(tool, 0, addr::nhoodtool::kMsgDown, x, y);

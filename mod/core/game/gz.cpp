@@ -330,6 +330,76 @@ POINT UiToClient(int x, int y) {
     return {(int)((long long)x * client.right / uw), (int)((long long)y * client.bottom / uh)};
 }
 
+namespace {
+
+// The visible window in front of the 3D view at a UI point, 0 when none. The windows as large as
+// the screen are layers (the main window, the 3D view with the panels as its children, the
+// transparent ones): what covers the point is a smaller window inside one of them.
+Ptr CoverIn(Ptr w, int x, int y, int screenW, int screenH, int depth) {
+    for (Ptr c : Children(w)) {
+        if (!Visible(c)) continue;
+        RECT r = Area(c);
+        if (x < r.left || x >= r.right || y < r.top || y >= r.bottom) continue;
+        bool layer = (r.right - r.left) * 10 >= screenW * 9 && (r.bottom - r.top) * 10 >= screenH * 9;
+        if (!layer) return c;
+        if (depth >= 8) continue;
+        if (Ptr hit = CoverIn(c, x - r.left, y - r.top, screenW, screenH, depth + 1)) return hit;
+    }
+    return 0;
+}
+
+std::string DescribeCover(Ptr w) {
+    if (!w) return "none";
+    RECT r = ScreenRect(w);
+    char buf[160];
+    sprintf_s(buf, " id %08x [%ld,%ld,%ld,%ld] proc ", WinId(w), r.left, r.top, r.right, r.bottom);
+    return ClassName(w) + buf + ProcClass(w) + " \"" + Caption(w) + "\"";
+}
+
+}  // namespace
+
+POINT ScenePoint() {
+    Ptr main = MainWindow();
+    RECT ui = main ? Area(main) : RECT{};
+    int w = ui.right - ui.left, h = ui.bottom - ui.top;
+    if (w <= 0 || h <= 0) {  // no window manager yet: the middle of the client area
+        RECT client = {};
+        GetClientRect(GameWindow(), &client);
+        return {client.right / 2, client.bottom * 2 / 5};
+    }
+    // Percent of the screen, the middle first (1280, 640 on the 2560x1600 this was written on), away
+    // from the edges (the camera scrolls there).
+    static const int kX[] = {50, 40, 60, 30, 70, 20, 80}, kY[] = {40, 30, 20, 50, 12, 60};
+    static Ptr lastCover = 0;
+    for (int py : kY) {
+        for (int px : kX) {
+            int x = w * px / 100, y = h * py / 100;
+            Ptr cover = CoverIn(main, x, y, w, h, 0);
+            bool middle = py == kY[0] && px == kX[0];
+            if (middle && cover != lastCover) {
+                lastCover = cover;
+                if (cover) Log("scene point: the middle is covered by %s", DescribeCover(cover).c_str());
+            }
+            if (!cover) return UiToClient(x, y);
+        }
+    }
+    Log("scene point: no free point of the 3D view");
+    return UiToClient(w / 2, h * 2 / 5);
+}
+
+std::string CoverAt(POINT client) {
+    Ptr main = MainWindow();
+    RECT ui = main ? Area(main) : RECT{}, area = {};
+    GetClientRect(GameWindow(), &area);
+    int w = ui.right - ui.left, h = ui.bottom - ui.top;
+    if (w <= 0 || h <= 0 || area.right <= 0 || area.bottom <= 0) return "?";
+    int x = (int)((long long)client.x * w / area.right), y = (int)((long long)client.y * h / area.bottom);
+    char size[64];
+    sprintf_s(size, " (window %ldx%ld)", area.right, area.bottom);
+    if (client.x < 0 || client.y < 0 || client.x >= area.right || client.y >= area.bottom) return std::string("outside") + size;
+    return DescribeCover(CoverIn(main, x, y, w, h, 0)) + size;
+}
+
 bool ClickWindow(Ptr w) {
     RECT r = ScreenRect(w);
     POINT p = UiToClient((r.left + r.right) / 2, (r.top + r.bottom) / 2);

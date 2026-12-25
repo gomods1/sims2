@@ -10,6 +10,7 @@
 
 #include "../game/addresses.h"
 #include "../game/buy.h"
+#include "../game/gz.h"
 #include "../game/rtti.h"
 #include "../game/cheats.h"
 #include "../game/lotgrid.h"
@@ -29,9 +30,9 @@
 namespace nav::placement {
 namespace {
 
-// Where the virtual mouse rests while placing: the middle of the 3D view (client coordinates of
-// the 2560x1600 window), away from the panels. The pick answers with the cursor's spot anyway.
-constexpr int kSceneX = 1280, kSceneY = 640;
+// How long a move waits for the tool's verdict on the mouse's move before the mod asks the tool
+// itself (a turn waits for the game's key).
+constexpr ULONGLONG kVerdictWait = 150, kTurnWait = 400;
 // The scan looks this far from the lot's corner for its edges, and at these floors (0 = the
 // terrain; a floor with no tile on the lot ends it).
 constexpr int kScanTiles = 80;
@@ -80,6 +81,8 @@ struct State {
     int placedId = 0;             // Enter put down this object (not a door): can Sims get to it?
     uint32_t placedGuid = 0;      // and its GUID
     game::Ptr placedObject = 0;   // the object the hand held at Enter: still held after it, nothing went down
+    bool direct = false;          // that click was sent again straight to the tool
+    POINT mouse = {};             // where the virtual mouse was sent last (client pixels, a free spot of the 3D view)
     int doorX = 0, doorY = 0, doorDirection = 0;
     // The room the last line named (said again when it changes: "leaving X, entering Y").
     int lastRoom = -2, lastRoomLevel = 0;
@@ -101,11 +104,27 @@ State g;
 void Send() {
     game::SetPickOverride(true, g.x + 0.5f, g.y + 0.5f, g.level);
     // The tool picks on mouse moves: move by a pixel so the game sees one.
+    // A free point of the 3D view: with one fixed for a 2560x1600 window (1280, 640) neither the moves
+    // nor the clicks reached the tool on a smaller one (2026-12-25, a tester's buy mode; measured at
+    // 1280x800: nothing arrives from x 1280, the window's edge, nor from y 656, the buy catalog).
     g.jitter = !g.jitter;
-    game::MouseMove(kSceneX + (g.jitter ? 1 : 0), kSceneY);
+    g.mouse = game::ScenePoint();
+    if (g.jitter) g.mouse.x++;
+    game::MouseMove(g.mouse.x, g.mouse.y);
     game::PlacementVerdict(&g.verdictsBefore);
     g.pending = true;
     g.sentAt = GetTickCount64();
+}
+
+// The tool's verdict on the cursor's spot, asked of the tool itself, from a neighbour (a spot judged
+// last is not judged again).
+void Judge() {
+    game::Ptr tool = game::CurrentTool();
+    game::HeldObject held;
+    if (!tool || !game::ReadHeldObject(tool, &held) || !held.holding) return;
+    int px = g.x >= 1 ? g.x - 1 : g.x + 1;
+    game::CheckSpot(tool, px + 0.5f, g.y + 0.5f, g.level);
+    game::CheckSpot(tool, g.x + 0.5f, g.y + 0.5f, g.level);
 }
 
 void Stop() {
@@ -570,17 +589,8 @@ void SyncRotation() {
 void Say(bool withFacing, bool full = false) {
     if (g.sizePending) SyncRotation();
     // The first line comes before the tool has judged the new object (read live: no verdict, then
-    // one for a spot off the lot): judge the cursor's spot now, from a neighbour (a spot judged
-    // last is not judged again).
-    if (g.sizePending || game::PlacementVerdict() < 0) {
-        game::Ptr tool = game::CurrentTool();
-        game::HeldObject held;
-        if (tool && game::ReadHeldObject(tool, &held) && held.holding) {
-            int px = OnLot(g.x + 1, g.y) ? g.x + 1 : g.x - 1;
-            game::CheckSpot(tool, px + 0.5f, g.y + 0.5f, g.level);
-            game::CheckSpot(tool, g.x + 0.5f, g.y + 0.5f, g.level);
-        }
-    }
+    // one for a spot off the lot): judge the cursor's spot now.
+    if (g.sizePending || game::PlacementVerdict() < 0) Judge();
     std::string line = SpotLine(withFacing, full);
     game::HeldObject held;
     bool tool = game::ReadHeldObject(game::CurrentTool(), &held);
@@ -1132,7 +1142,8 @@ void BeginMove(game::Ptr object, uint32_t guid, const std::string& name, float x
     // The hand picks up what is under the cursor on a click: the object pick answers with this
     // object, the ground pick with its tile.
     game::SetPickOverride(true, g.x + 0.5f, g.y + 0.5f, g.level);
-    game::MouseClick(kSceneX, kSceneY);
+    g.mouse = game::ScenePoint();
+    game::MouseClick(g.mouse.x, g.mouse.y);
     g.active = true;
     g.pickingUp = true;
     g.pickGuid = guid;
@@ -1204,6 +1215,7 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
         return true;
     case VK_RETURN: {
         if (ctrl) return false;
+        if (g.pending) Judge();  // Enter right after an arrow: the verdict was still the last tile's
         int verdict = game::PlacementVerdict();
         if (verdict != 1) {
             speech::Say(S(Str::PlaceBlocked));
@@ -1232,7 +1244,9 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
         g.placedId = g.door || held.objectType == 9 ? 0 : HeldId(held);
         g.placedGuid = held.guid;
         g.placedObject = held.holding ? held.object : 0;
-        game::MouseClick(kSceneX + (g.jitter ? 1 : 0), kSceneY);
+        g.direct = false;
+        g.mouse = game::ScenePoint();
+        game::MouseClick(g.mouse.x, g.mouse.y);
         g.placing = true;
         g.placedAt = GetTickCount64();
         return true;
@@ -1366,7 +1380,24 @@ void Tick() {
         // reason the game shows the sighted player on the click.
         if (holding && g.placedObject && held.object == g.placedObject) {
             std::string reason = game::PlacementReason(game::CurrentTool());
-            Log("not placed: still holding %p (%s)", (void*)held.object, reason.c_str());
+            Log("not placed: still holding %p (%s), clicked at %ld,%ld, in front of the 3D view there: %s", (void*)held.object,
+                reason.c_str(), g.mouse.x, g.mouse.y, game::CoverAt(g.mouse).c_str());
+            // Judged to fit, no reason against it and still in the hand: the click did not reach the
+            // tool. Down and up go to the tool itself, as build mode's drags do (the tool's own
+            // handlers place and charge). A dialog the click opens runs its loop inside this call.
+            if (reason.empty() && !g.direct) {
+                g.direct = true;
+                Judge();
+                reason = game::PlacementReason(game::CurrentTool());
+                if (game::PlacementVerdict() == 1) {
+                    game::Ptr tool = game::CurrentTool();
+                    g.placedAt = now;
+                    bool sent = game::ToolMessage(tool, 1, 4, g.mouse.x, g.mouse.y) &&
+                                game::ToolMessage(tool, 1, 5, g.mouse.x, g.mouse.y);
+                    Log("placing: the click sent to the tool itself, %s", sent ? "sent" : "failed");
+                    return;
+                }
+            }
             std::string line = util::Format(S(Str::PlaceNotPlaced), g.name.c_str());
             if (!reason.empty()) line += ": " + util::CleanForSpeech(reason);
             speech::Say(line);
@@ -1428,8 +1459,11 @@ void Tick() {
         // line waits for it, or it reads as furniture with nothing named.
         game::HeldObject h;
         if (game::ReadHeldObject(game::CurrentTool(), &h) && !h.holding && now - g.sentAt < 1000) return;
-        if (n != g.verdictsBefore || now - g.sentAt > 400) {
+        if (n != g.verdictsBefore || now - g.sentAt > (g.sayFacing ? kTurnWait : kVerdictWait)) {
             g.pending = false;
+            // No verdict from the mouse's move: the last one is another tile's (a tester heard "fits"
+            // facing east against an east wall, a verdict left by the search for the nearest fit).
+            if (n == g.verdictsBefore) Judge();
             Say(g.sayFacing);
             g.sayFacing = false;
         }
