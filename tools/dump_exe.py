@@ -19,8 +19,9 @@ from collections import Counter
 
 import pefile
 import pymem
+import paths
 
-GAME_EXE = r"S:\steam\steamapps\common\The Sims 2 Legacy Collection\EP9\TSBin\Sims2EP9.exe"
+GAME_EXE = paths.EXE
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dumps")
 
 

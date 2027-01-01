@@ -234,7 +234,7 @@ Enter på et produkt plukker det opp. Modden finner hver plass på tomten der de
 | Home | Tilbake til den valgte simen. |
 | Enter | Kjøper den der; spillet gir deg et nytt eksemplar til du trykker Escape. |
 | Escape | Slutter å plassere (en flyttet gjenstand går tilbake). |
-| Delete | Selger gjenstanden du holder. |
+| Delete | Selger gjenstanden du holder; et produkt du ikke har kjøpt ennå, legges bort. |
 | R | Sier plassen igjen, i sin helhet. |
 
 Plasser i rommet til den valgte simen kommer først, deretter de nærmeste. En plass på et skrivebord, en benk eller et bord sier hva gjenstanden står på ("på Skrivebord"). Dører og vinduer går bare i vegger: plassene deres ligger langs veggene, og Ctrl+Skift+Page Down setter en i den nærmeste veggen i tingens rom. Den nærmeste ruten der den passer, søkes først i markørens rom; en rute i et annet rom nevner det rommet.
@@ -268,6 +268,7 @@ Enter på en stil for vegger, gjerder, grunnmurer, gulv eller bassenger starter 
 | Mellomrom | Markerer starten. |
 | Enter | Bygger fra starten til markøren; kostnaden sies. |
 | Ctrl+Enter | Fjerner fra starten til markøren. |
+| Skift+Enter, Ctrl+Skift+Enter | Med et gulv: legger hele rommet under markøren eller fjerner gulvet. |
 | Home | Tilbake til den valgte simen. |
 | R | Alt om markøren. |
 | Escape | Forlater markøren. |
@@ -307,7 +308,7 @@ Disse hører til spillet og virker fortsatt:
 | 1, 2, 3 | Normal, rask, raskeste hastighet. |
 | Mellomrom, N | Velger neste sim. |
 | Z, X | Zoomer inn og ut. |
-| Ctrl+Z | Angre i kjøpe- og byggmodus. |
+| Ctrl+Z, Ctrl+Y | Angre og gjør om i kjøpe- og byggmodus; modden sier pengene. |
 
 ## Innstillinger
 

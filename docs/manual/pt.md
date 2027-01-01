@@ -235,7 +235,7 @@ Enter em um produto o pega. O mod encontra todos os lugares do lote onde ele cab
 | Home | Volta ao Sim selecionado. |
 | Enter | Compra ali; o jogo entrega outra cópia até você pressionar Esc. |
 | Esc | Para de posicionar (um objeto movido volta ao lugar). |
-| Delete | Vende o objeto que você está segurando. |
+| Delete | Vende o objeto que você está segurando; um produto ainda não comprado é guardado. |
 | R | Diz o lugar de novo, completo. |
 
 Os lugares no cômodo do Sim selecionado vêm primeiro, depois os mais próximos. Um lugar sobre uma escrivaninha, bancada ou mesa diz sobre o que o objeto fica ("sobre Escrivaninha"). Portas e janelas só vão em paredes: seus lugares ficam ao longo das paredes, e Control+Shift+Page Down coloca uma na parede mais próxima do cômodo da coisa. A casa mais próxima onde cabe é procurada primeiro no cômodo do cursor; uma em outro cômodo diz o nome dele.
@@ -269,6 +269,7 @@ Enter em um estilo de parede, cerca, fundação, piso ou piscina inicia o cursor
 | Espaço | Marca o início. |
 | Enter | Constrói do início até o cursor; o custo é dito. |
 | Control+Enter | Remove do início até o cursor. |
+| Shift+Enter, Control+Shift+Enter | Com um piso: cobre todo o cômodo sob o cursor, ou retira o piso dele. |
 | Home | Volta ao Sim selecionado. |
 | R | Tudo sobre o cursor. |
 | Esc | Sai do cursor. |
@@ -308,7 +309,7 @@ Elas são do jogo e continuam funcionando:
 | 1, 2, 3 | Velocidade normal, rápida, mais rápida. |
 | Espaço, N | Seleciona o próximo Sim. |
 | Z, X | Aproxima e afasta o zoom. |
-| Control+Z | Desfaz nos modos Compra e Construção. |
+| Control+Z, Control+Y | Desfaz e refaz nos modos Compra e Construção; o mod diz o dinheiro. |
 
 ## Configurações
 

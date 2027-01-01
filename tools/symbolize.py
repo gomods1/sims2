@@ -13,8 +13,9 @@ import ctypes.wintypes as wt
 import os
 import re
 import sys
+import paths
 
-GAME_MOD_DIR = r"S:\steam\steamapps\common\The Sims 2 Legacy Collection\EP9\TSBin\Sims2Access"
+GAME_MOD_DIR = paths.MOD_DIR
 dbghelp = ctypes.WinDLL("dbghelp")
 
 

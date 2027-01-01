@@ -79,10 +79,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from cas_archetypes import parse_cpf, parse_3idr  # noqa: E402
+import paths  # noqa: E402
 
-GAME = next((g for g in (os.environ.get("SIMS2_GAME", ""),
-                          r"C:\Program Files (x86)\Steam\steamapps\common\The Sims 2 Legacy Collection",
-                          r"S:\steam\steamapps\common\The Sims 2 Legacy Collection") if g and os.path.isdir(g)), "")
+GAME = paths.GAME
 OUT = os.path.join(HERE, "cas_clothes.tsv")
 
 T_SKIN, T_3IDR = 0xEBCF3E27, 0xAC506764

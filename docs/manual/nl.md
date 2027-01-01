@@ -234,7 +234,7 @@ Enter op een product pakt het op. De mod vindt elke plek op het kavel waar het p
 | Home | Terug naar de gekozen Sim. |
 | Enter | Het daar kopen; het spel geeft je nog een exemplaar tot je op Escape drukt. |
 | Escape | Stoppen met plaatsen (een verplaatst object gaat terug). |
-| Delete | Het vastgehouden object verkopen. |
+| Delete | Het vastgehouden object verkopen; een nog niet gekocht product wordt weggelegd. |
 | R | De plek nog eens noemen, volledig. |
 
 Plekken in de kamer van de geselecteerde Sim komen eerst, daarna de dichtstbijzijnde. Een plek op een bureau, aanrecht of tafel zegt waarop het voorwerp staat ("op Bureau"). Deuren en ramen gaan alleen in muren: hun plekken liggen langs muren, en Ctrl+Shift+Page Down zet er een in de dichtstbijzijnde muur van de kamer van het ding. Het dichtstbijzijnde vak waar het past, wordt eerst in de kamer van de cursor gezocht; een vak in een andere kamer noemt die kamer.
@@ -268,6 +268,7 @@ Enter op een stijl van muur, hek, fundering, vloer of zwembad start de bouwcurso
 | Spatie | Het begin markeren. |
 | Enter | Bouwen van het begin tot de cursor; de kosten worden genoemd. |
 | Ctrl+Enter | Verwijderen van het begin tot de cursor. |
+| Shift+Enter, Ctrl+Shift+Enter | Met een vloer: de hele kamer onder de cursor bedekken, of de vloer weghalen. |
 | Home | Terug naar de gekozen Sim. |
 | R | Alles over de cursor. |
 | Escape | De cursor verlaten. |
@@ -307,7 +308,7 @@ Deze zijn van het spel en werken nog steeds:
 | 1, 2, 3 | Normale, snelle, snelste snelheid. |
 | Spatie, N | De volgende Sim selecteren. |
 | Z, X | In- en uitzoomen. |
-| Ctrl+Z | Ongedaan maken in de koop- en bouwmodus. |
+| Ctrl+Z, Ctrl+Y | Ongedaan maken en opnieuw doen in de koop- en bouwmodus; de mod noemt het geld. |
 
 ## Instellingen
 

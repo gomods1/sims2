@@ -1,6 +1,7 @@
 """Name the function of the mod core at an RVA (from a CRASH line in the log): python maplookup.py 0x35a21"""
-import re, sys
-MAP = r"C:\Users\Nitropc\code\mods\sims2\mod\out\Sims2Access.map"
+import os, re, sys
+import paths
+MAP = os.path.join(paths.REPO, "mod", "out", "Sims2Access.map")
 text = open(MAP, encoding="latin1").read()
 base = int(re.search(r"Preferred load address is ([0-9a-f]+)", text).group(1), 16)
 syms = []

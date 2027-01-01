@@ -280,7 +280,7 @@ nejbližší k vybranému Simovi první.
 | Home | Zpět k vybranému Simovi. |
 | Enter | Koupí ho tam; hra vám dává další kus, dokud nestisknete Escape. |
 | Escape | Ukončí umísťování (přesouvaný předmět se vrátí). |
-| Delete | Prodá držený předmět. |
+| Delete | Prodá držený předmět; ještě nekoupený výrobek se odloží. |
 | R | Zopakuje místo celé. |
 
 Nejprve přijdou místa v místnosti vybraného simíka, pak ta nejbližší. Místo na psacím stole, lince nebo stole říká, na čem předmět stojí („na: Psací stůl“). Dveře a okna jdou jen do zdí: jejich místa jsou podél zdí a Control+Shift+Page Down je vloží do nejbližší zdi místnosti dané věci. Nejbližší políčko, kam se vejde, se hledá nejprve v místnosti kurzoru; políčko v jiné místnosti tu místnost pojmenuje.
@@ -317,6 +317,7 @@ Zdi, ploty, základy a bazény vedou od rohu k rohu; podlahy pokrývají pole.
 | Mezerník | Označí začátek. |
 | Enter | Postaví od začátku ke kurzoru; cena se řekne. |
 | Control+Enter | Odstraní od začátku ke kurzoru. |
+| Shift+Enter, Control+Shift+Enter | S podlahou: položí celou místnost pod kurzorem, nebo její podlahu odstraní. |
 | Home | Zpět k vybranému Simovi. |
 | R | Vše o kurzoru. |
 | Escape | Opustí kurzor. |
@@ -363,7 +364,7 @@ Tyto klávesy patří hře a dál fungují:
 | 1, 2, 3 | Normální, rychlá, nejrychlejší rychlost. |
 | Mezerník, N | Vybere dalšího Sima. |
 | Z, X | Přiblíží a oddálí. |
-| Control+Z | Zpět v režimu nákupu a výstavby. |
+| Control+Z, Control+Y | Zpět a znovu v režimu nákupu a výstavby; mod řekne peníze. |
 
 ## Nastavení
 

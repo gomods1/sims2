@@ -1,6 +1,7 @@
 #include "describe.h"
 
 #include "../game/gz.h"
+#include "../game/rtti.h"
 #include "../util/strings.h"
 #include "../util/text.h"
 #include "buffers.h"
@@ -116,8 +117,16 @@ std::string FacePartName(Ptr component) {
 
 void SetCatalogName(const std::string& name) { g_catalogName = name; }
 
+bool InNotice(Ptr w) {
+    for (int depth = 0; w && depth < 6; depth++, w = game::Parent(w))
+        if (game::IsKindOf(w, "cTSWinNotification")) return true;
+    return false;
+}
+
 std::string GroupName(const Group& g) {
     if (!g.name.empty()) return g.name;
+    if (g.key > 0x10000 && InNotice(g.key))
+        return S(Str::GroupNotice);
     if (g.proc == "cTSWinProcCatalog" && !g_catalogName.empty()) return g_catalogName;
     // Panels known by their proc.
     static const struct {

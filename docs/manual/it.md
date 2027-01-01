@@ -235,7 +235,7 @@ Invio su un prodotto lo prende. La mod trova tutti i posti del lotto dove entra,
 | Inizio | Torna al Sim selezionato. |
 | Invio | Lo compra lì; il gioco te ne dà un'altra copia fino a Esc. |
 | Esc | Smette di posizionare (un oggetto spostato torna al suo posto). |
-| Canc | Vende l'oggetto che tieni. |
+| Canc | Vende l'oggetto che tieni; un prodotto non ancora comprato viene messo via. |
 | R | Ripete il posto, per intero. |
 
 I posti nella stanza del Sim selezionato vengono prima, poi i più vicini. Un posto su una scrivania, un piano di lavoro o un tavolo dice su cosa poggia l'oggetto («su Scrivania»). Porte e finestre vanno solo nei muri: i loro posti sono lungo i muri, e Control+Maiusc+Pagina giù ne mette una nel muro più vicino della stanza della cosa. La casella più vicina dove entra si cerca prima nella stanza del cursore; una in un'altra stanza nomina quella stanza.
@@ -269,6 +269,7 @@ Invio su uno stile di muro, recinto, fondamenta, pavimento o piscina avvia il cu
 | Spazio | Segna l'inizio. |
 | Invio | Costruisce dall'inizio al cursore; viene detto il costo. |
 | Control+Invio | Rimuove dall'inizio al cursore. |
+| Maiusc+Invio, Control+Maiusc+Invio | Con un pavimento: copre tutta la stanza sotto il cursore, o ne toglie il pavimento. |
 | Inizio | Torna al Sim selezionato. |
 | R | Tutto sul cursore. |
 | Esc | Esce dal cursore. |
@@ -308,7 +309,7 @@ Sono del gioco, e funzionano ancora:
 | 1, 2, 3 | Velocità normale, alta, massima. |
 | Spazio, N | Seleziona il Sim successivo. |
 | Z, X | Zoom avanti e indietro. |
-| Control+Z | Annulla in modalità Compra e Costruisci. |
+| Control+Z, Control+Y | Annulla e ripristina in modalità Compra e Costruisci; la mod dice il denaro. |
 
 ## Impostazioni
 

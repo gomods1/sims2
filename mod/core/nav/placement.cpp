@@ -22,7 +22,9 @@
 #include "../util/strings.h"
 #include "../util/text.h"
 #include "buffers.h"
+#include "build.h"
 #include "cues.h"
+#include "live.h"
 #include "map.h"
 #include "reach.h"
 #include "world.h"
@@ -98,8 +100,27 @@ struct State {
     bool hasOrigin = false;
     int originX = 0, originY = 0, originLevel = 0;
     std::string wallAfter;        // an arrow stopped at a wall after a few steps: said after the line
+    ULONGLONG emptySince = 0;     // the hand holds nothing since (F2 rebuilds buy mode and empties it)
+    bool everHeld = false;        // it has held the object since placing began
+    bool quiet = false;           // the next copy's first verdict is not said (it stands on the one just put down)
+    std::string fundsBefore;      // at Enter, Delete: what it cost or brought
+    ULONGLONG enterAt = 0;        // Enter came while a door, snapping to its wall, was out of the hand
+    bool answer = false;          // the next line answers a movement key: it cuts off what is being said
 };
 State g;
+
+bool HandHolds(game::HeldObject* held = nullptr) {
+    game::HeldObject h;
+    bool holds = game::ReadHeldObject(game::CurrentTool(), &h) && h.holding;
+    if (held) *held = h;
+    return holds;
+}
+
+// ". 140 simoleones, quedan 9.360 simoleones": what the funds did since fundsBefore, "" for nothing.
+std::string MoneyPart() {
+    std::string line = build::FundsChange(g.fundsBefore);
+    return line.empty() ? "" : ". " + line;
+}
 
 void Send() {
     game::SetPickOverride(true, g.x + 0.5f, g.y + 0.5f, g.level);
@@ -114,6 +135,7 @@ void Send() {
     game::PlacementVerdict(&g.verdictsBefore);
     g.pending = true;
     g.sentAt = GetTickCount64();
+    g.emptySince = 0;  // a door snaps anew with each move
 }
 
 // The tool's verdict on the cursor's spot, asked of the tool itself, from a neighbour (a spot judged
@@ -508,7 +530,11 @@ std::string SpotLine(bool withFacing, bool full = false) {
         // else the game's own reason, as a click would show it ("Debe estar contra una pared")
         int code = 0;
         std::string reason = tool ? util::CleanForSpeech(game::PlacementReason(game::CurrentTool(), &code)) : "";
-        if (!in.empty()) parts.push_back(util::Format(S(Str::CollidesWith), in.c_str()));
+        // What stands there is the reason only when the game says so: a computer over a coffee table
+        // "runs into Coffee Table" hid that it goes on a desk (rugs and lamps were blamed too).
+        bool intersects = code == game::kReasonIntersects || reason.empty();
+        if (!intersects) parts.push_back(reason);
+        else if (!in.empty()) parts.push_back(util::Format(S(Str::CollidesWith), in.c_str()));
         else if (!reason.empty()) parts.push_back(reason);
     }
     int room = game::RoomAt(g.x + 0.5f, g.y + 0.5f, g.level);
@@ -638,6 +664,7 @@ int GroundLevel(int x, int y, int level) {
 }
 
 void MoveBy(int dx, int dy, bool throughWalls = false) {
+    g.things.clear();  // "beside" starts again from here
     int steps = std::max(std::abs(dx), std::abs(dy));
     int sx = dx > 0 ? 1 : dx < 0 ? -1 : 0, sy = dy > 0 ? 1 : dy < 0 ? -1 : 0;
     int moved = 0, levelBefore = g.level;
@@ -650,7 +677,7 @@ void MoveBy(int dx, int dy, bool throughWalls = false) {
         g.level = GroundLevel(g.x, g.y, g.level);
         moved++;
     }
-    if (g.level != levelBefore) g.prefix = util::Format(S(Str::FloorNumber), g.level);
+    if (g.level != levelBefore) g.prefix = util::Format(S(Str::FloorNumber), world::CursorFloor(g.level));
     if (moved == 0) {
         if (!wall.empty()) {
             speech::Say(wall);
@@ -856,6 +883,7 @@ std::vector<const Spot*> CurrentList() {
 }
 
 void GoTo(const Spot& s, int index, int count, const std::string& prefix) {
+    g.things.clear();
     g.x = s.x;
     g.y = s.y;
     g.level = s.level;
@@ -1085,22 +1113,33 @@ std::string UsedHow(int placedId) {
 
 bool Active() { return g.active; }
 
+bool CursorTile(int* x, int* y, int* level) {
+    if (!g.active || g.pickingUp || g.takingOut) return false;
+    *x = g.x;
+    *y = g.y;
+    *level = g.level;
+    return true;
+}
+
 void ChangeFloor(int delta) {
     if (!g.active || g.pickingUp || g.removing) return;
     int want = g.level + delta;
     if (want < 0 || want > kScanLevels || !map::FloorExists(want)) {
-        speech::Say(util::Format(S(Str::MapNoFloor), std::max(want, 1)));
+        speech::Say(want < 0 ? std::string(S(Str::MapNoFloorBelow)) : util::Format(S(Str::MapNoFloor), world::CursorFloor(want)));
         return;
     }
     g.level = want;
+    g.answer = true;
+    g.things.clear();
     g.spotIndex = -1;
     g.cueAfter = true;
-    g.prefix = util::Format(S(Str::FloorNumber), g.level);
+    g.prefix = util::Format(S(Str::FloorNumber), world::CursorFloor(g.level));
     Send();
 }
 
 void Move(int dx, int dy, bool throughWalls) {
     if (!g.active || g.pickingUp || g.removing) return;
+    g.answer = true;
     MoveBy(dx, dy, throughWalls);
 }
 
@@ -1168,6 +1207,8 @@ void BeginTakeOut(const std::string& name) {
 bool OnKey(WPARAM vk, bool shift, bool ctrl) {
     if (!g.active || g.pickingUp || g.removing || g.takingOut) return false;
     int step = shift ? 5 : 1;
+    // What these move is said once the tool has judged it: that line is their answer.
+    if (vk != VK_RETURN && vk != VK_DELETE && vk != VK_ESCAPE) g.answer = true;
     switch (vk) {
     case VK_UP: if (ctrl) return false; MoveBy(0, -step); return true;
     case VK_DOWN: if (ctrl) return false; MoveBy(0, step); return true;
@@ -1193,7 +1234,11 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
     case VK_HOME: {
         game::LotObject sim;
         int id = game::SelectedSimId();
-        if (!id || !game::ReadLotObject(id, &sim) || sim.x < 0) return true;
+        if (!id || !game::ReadLotObject(id, &sim) || sim.x < 0) {
+            speech::Say(S(id ? Str::SimNotHere : Str::NoSimSelected));
+            return true;
+        }
+        g.things.clear();
         g.x = (int)std::floor(sim.x);
         g.y = (int)std::floor(sim.y);
         g.level = sim.level;
@@ -1216,9 +1261,19 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
     case VK_RETURN: {
         if (ctrl) return false;
         if (g.pending) Judge();  // Enter right after an arrow: the verdict was still the last tile's
+        // Nothing in the hand: the tool's last verdict means nothing (putting it away sets "fits").
+        if (!HandHolds()) {
+            if (g.everHeld) {  // a door between two walls: it goes down once the hand has it again (Tick)
+                g.enterAt = GetTickCount64();
+                return true;
+            }
+            speech::Say(util::Format(S(Str::PlaceHandEmpty), g.name.c_str()));
+            return true;
+        }
         int verdict = game::PlacementVerdict();
         if (verdict != 1) {
-            speech::Say(S(Str::PlaceBlocked));
+            std::string reason = util::CleanForSpeech(game::PlacementReason(game::CurrentTool()));
+            speech::Say(std::string(S(Str::PlaceBlocked)) + (reason.empty() ? "" : ": " + reason));
             return true;
         }
         {
@@ -1245,13 +1300,18 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
         g.placedGuid = held.guid;
         g.placedObject = held.holding ? held.object : 0;
         g.direct = false;
+        g.fundsBefore = live::FundsText();
         g.mouse = game::ScenePoint();
         game::MouseClick(g.mouse.x, g.mouse.y);
         g.placing = true;
         g.placedAt = GetTickCount64();
         return true;
     }
+    case VK_BACK: case VK_END:  // lists' keys: here they would drop the object or read another item
+        Say(false);
+        return true;
     case VK_DELETE:
+        g.fundsBefore = live::FundsText();
         g.selling = true;
         g.sellAt = GetTickCount64();
         return false;  // the game sells the held object
@@ -1337,6 +1397,7 @@ void Tick() {
             return;
         }
         if (g.removing) {  // the game sells what the hand holds on its own Delete, and refunds it
+            g.fundsBefore = live::FundsText();
             input::PostGameKey(VK_DELETE);
             g.selling = true;
             g.sellAt = now;
@@ -1355,16 +1416,19 @@ void Tick() {
         game::HeldObject held;
         bool still = game::ReadHeldObject(game::CurrentTool(), &held) && held.holding;
         if (g.removing) {
-            std::string name = g.name;
+            std::string name = g.name, money = MoneyPart();
             Stop();
             if (still) input::PostGameKey(VK_ESCAPE);  // put it back
             if (still) speech::Say(util::Format(S(Str::PortalNotRemoved), name.c_str()));
-            else buffers::Event(util::Format(S(Str::PortalRemoved), name.c_str()));
+            else buffers::Event(util::Format(S(Str::PortalRemoved), name.c_str()) + money);
             return;
         }
-        if (!still) {
-            buffers::Event(util::Format(S(Str::PlaceSold), g.name.c_str()));
+        if (!still) {  // a product not bought yet is only put away: nothing was sold
+            std::string money = MoneyPart();
+            buffers::Event(g.moving || !money.empty() ? util::Format(S(Str::PlaceSold), g.name.c_str()) + money : std::string(S(Str::Cancelled)));
             Stop();
+        } else {  // refused ("there is something on it": the game keeps that reason to itself, 0xa067b37d)
+            speech::Say(util::Format(S(Str::PlaceNotSold), g.name.c_str()));
         }
         return;
     }
@@ -1409,7 +1473,7 @@ void Tick() {
             return;
         }
         g.placedObject = 0;
-        std::string line = util::Format(S(Str::PlacePlaced), g.name.c_str());
+        std::string line = util::Format(S(Str::PlacePlaced), g.name.c_str()) + MoneyPart();
         if (g.door) {
             std::string blocker;
             int check = reach::CheckDoor(g.doorX, g.doorY, g.doorDirection, g.level, &blocker);
@@ -1443,12 +1507,38 @@ void Tick() {
                 line += ". " + util::Format(S(Str::PlaceBegin), g.name.c_str());
             }
         }
+        // The next copy stands on the one just put down: "does not fit, runs into" it would be
+        // the next thing heard. That another one is in hand is what matters.
+        if (holding && !g.moving && held.guid == g.placedGuid) {
+            line += ". " + std::string(S(Str::AnotherInHand));
+            g.quiet = true;
+        }
         buffers::Event(line);
         g.placing = false;
         g.scanned = false;  // that spot is taken now
         g.things.clear();   // and the things beside it changed
         if (!holding) Stop();
         else Send();
+        return;
+    }
+    // The hand went empty: F2, F1, F3 and the other tools' keys put the object away, and the mod
+    // went on saying "fits" and "placed" (a tester, 2026-12-25). A door that snaps to a wall lets go
+    // for under a second.
+    if (HandHolds()) {
+        g.emptySince = 0;
+        g.everHeld = true;
+        if (g.enterAt) {
+            g.enterAt = 0;
+            OnKey(VK_RETURN, false, false);
+            return;
+        }
+    } else if (!g.emptySince) {
+        g.emptySince = now;
+    } else if (now - g.emptySince > (g.everHeld ? 1300u : 2500u)) {
+        std::string line = util::Format(S(g.everHeld ? Str::PlaceHandEmpty : Str::PlaceCannotPick), g.name.c_str());
+        Log("placing ends: nothing in the hand, tool %s", game::ClassName(game::CurrentTool()).c_str());
+        Stop();
+        speech::Say(line);
         return;
     }
     if (g.pending && now > g.sentAt) {
@@ -1458,12 +1548,18 @@ void Tick() {
         // live 2026-12-12: "held object 0" right after the verdict, held again a second later): the
         // line waits for it, or it reads as furniture with nothing named.
         game::HeldObject h;
-        if (game::ReadHeldObject(game::CurrentTool(), &h) && !h.holding && now - g.sentAt < 1000) return;
+        if (game::ReadHeldObject(game::CurrentTool(), &h) && !h.holding) return;  // (or for good: the end is said above)
         if (n != g.verdictsBefore || now - g.sentAt > (g.sayFacing ? kTurnWait : kVerdictWait)) {
             g.pending = false;
             // No verdict from the mouse's move: the last one is another tile's (a tester heard "fits"
             // facing east against an east wall, a verdict left by the search for the nearest fit).
             if (n == g.verdictsBefore) Judge();
+            if (g.quiet) {
+                g.quiet = g.sayFacing = false;
+                return;
+            }
+            speech::Reply reply(g.answer);
+            g.answer = false;
             Say(g.sayFacing);
             g.sayFacing = false;
         }

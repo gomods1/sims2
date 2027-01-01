@@ -86,6 +86,7 @@ struct HeldObject {
 std::vector<std::pair<int, int>> HeldFootprint(Ptr object, int direction, int x, int y);
 // The object placement tool's state; false when the tool is no object tool.
 bool ReadHeldObject(Ptr tool, HeldObject* out);
+constexpr int kReasonIntersects = 0x0c;  // PlacementReason's code for "another object is there"
 // Why the held object does not fit where the tool last judged it, in the game's words ("Debe estar
 // contra una pared"), as a click would show it; empty when it fits or nothing is known. *code: the
 // game's error code (0x0c: it overlaps other objects).

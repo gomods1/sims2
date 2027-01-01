@@ -235,7 +235,7 @@ Entrée sur un produit le prend. Le mod trouve toutes les places du terrain où 
 | Origine | Revient au Sim sélectionné. |
 | Entrée | L'achète à cet endroit ; le jeu vous en donne un autre exemplaire jusqu'à Échap. |
 | Échap | Arrête le placement (un objet déplacé revient à sa place). |
-| Suppr | Vend l'objet tenu. |
+| Suppr | Vend l'objet tenu ; un produit pas encore acheté est rangé. |
 | R | Redit la place, en entier. |
 
 Les emplacements de la pièce du Sim sélectionné viennent d'abord, puis les plus proches. Un emplacement sur un bureau, un plan de travail ou une table dit sur quoi l'objet est posé (« sur Bureau »). Portes et fenêtres ne vont que dans les murs : leurs emplacements longent les murs, et Contrôle+Maj+Page suivante en pose une dans le mur le plus proche de la pièce de la chose. La case la plus proche où il tient est d'abord cherchée dans la pièce du curseur ; une case dans une autre pièce nomme cette pièce.
@@ -269,6 +269,7 @@ Entrée sur un style de mur, de clôture, de fondation, de sol ou de piscine lan
 | Espace | Marque le départ. |
 | Entrée | Construit du départ au curseur ; le coût est annoncé. |
 | Contrôle+Entrée | Enlève du départ au curseur. |
+| Maj+Entrée, Contrôle+Maj+Entrée | Avec un sol : couvre toute la pièce sous le curseur, ou enlève son sol. |
 | Origine | Revient au Sim sélectionné. |
 | R | Tout sur le curseur. |
 | Échap | Quitte le curseur. |
@@ -308,7 +309,7 @@ Ce sont celles du jeu, et elles fonctionnent toujours :
 | 1, 2, 3 | Vitesse normale, rapide, très rapide. |
 | Espace, N | Sélectionne le Sim suivant. |
 | Z, X | Zoom avant et arrière. |
-| Contrôle+Z | Annule en mode Achat et Construction. |
+| Contrôle+Z, Contrôle+Y | Annule et rétablit en mode Achat et Construction ; le mod dit l'argent concerné. |
 
 ## Réglages
 

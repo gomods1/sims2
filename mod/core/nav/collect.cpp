@@ -473,7 +473,12 @@ bool ChosenAmongOthers(Ptr w) {
             if (game::ButtonOn(s)) on++;
         }
         // Create a Pet's small sections (age: adult and elder, 0x2781 and 0x780) hold two or three.
-        if (alike >= (PetSection(game::Parent(w)) ? 2 : 4) && on == 1) return true;
+        // So do the three speeds and a family's portraits (one to eight): the one on was "botón" like
+        // the rest in a family of three.
+        bool few = PetSection(game::Parent(w)) || game::ProcClass(game::Parent(w)) == "cTSWinProcUCP" ||
+                   game::ProcClass(game::Parent(game::Parent(w))) == "cTSWinProcSimChooser" || game::ProcClass(game::Parent(w)) == "cTSWinProcSimChooser";
+        bool portrait = few && game::ProcClass(game::Parent(w)) != "cTSWinProcUCP" && !PetSection(game::Parent(w));
+        if (alike >= (portrait ? 1 : few ? 2 : 4) && on == 1) return true;  // a family of one: its portrait
         if (on <= 1) break;  // one or none on: the series would not change that
     }
     return false;
@@ -1991,6 +1996,18 @@ std::vector<Group> Collect(Ptr root) {
         }
         g.items = kept;
         if (g.items.empty()) continue;
+        // A date's meter draws all seven ratings, the six that do not count dimmed: one line says the
+        // one that does, with the time left (live::DateLine).
+        if (g.proc == "cTSWinProcDatingScoreMeter") {
+            std::string line = live::DateLine();
+            if (!line.empty()) {
+                Item meter = g.items.front();
+                meter.role = Role::Text;
+                meter.label = line;
+                g.items.erase(std::remove_if(g.items.begin(), g.items.end(), [](const Item& it) { return it.role == Role::Text; }), g.items.end());
+                g.items.insert(g.items.begin(), meter);
+            }
+        }
         InRows(g.items);
         ColumnsFirst(g.items);
         // The catalog's products first, its buttons (enlarge, previous / next page: Left / Right turn

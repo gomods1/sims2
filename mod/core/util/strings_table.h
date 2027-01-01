@@ -39,6 +39,7 @@
     X(GroupSummary, "%s, %d items")                                                                                    \
     X(GroupSummaryOne, "%s, 1 item")                                                                                   \
     X(GroupButtons, "buttons")                                                                                         \
+    X(GroupNotice, "notice")                                                                                          \
     X(GroupText, "text")                                                                                               \
     X(GroupControlPanel, "control panel")                                                                              \
     X(GroupLivePanel, "Sim panel")                                                                                     \
@@ -122,6 +123,10 @@
     X(WalkingThere, "walking there")                                                                                   \
     X(CannotWalk, "cannot walk there")                                                                                 \
     X(NoSimSelected, "no Sim selected")                                                                                \
+    X(SimNotHere, "the selected Sim is not on the lot")                                                               \
+    X(SimAway, "away from the lot")                                                                                   \
+    X(DateLine, "Date with %1$s: %2$s, %3$s left")                                                                    \
+    X(OutingLine, "Outing: %1$s, %2$s left")                                                                          \
     /* Needs */                                                                                                        \
     X(MotiveValue, "%s, %d percent")                                                                                   \
     /* Lot: status (Ctrl+E) and action queue */                                                                        \
@@ -252,6 +257,14 @@
     X(PlaceMoving, "moving %s: PageDown finds spots, Enter puts it down, Delete sells it, Escape puts it back")        \
     X(PlaceCannotPick, "%s cannot be picked up")                                                                       \
     X(PlaceSold, "%s sold")                                                                                            \
+    X(PlaceNotSold, "%s was not sold")                                                                                \
+    X(PlaceHandEmpty, "%s is no longer in the hand")                                                                  \
+    X(AnotherInHand, "another one in hand, Escape to stop")                                                           \
+    X(ToolNotHand, "another tool is in hand: H brings the hand back")                                                 \
+    X(Undone, "undone")                                                                                               \
+    X(Redone, "redone")                                                                                               \
+    X(NothingToUndo, "nothing to undo")                                                                               \
+    X(NothingToRedo, "nothing to redo")                                                                               \
     /* Build mode */                                                                                                   \
     X(BuildBegin, "%s: arrows move the corner, Space marks the start, Enter builds, Control+Enter removes, Escape leaves")\
     X(BuildCorner, "corner %1$d, %2$d")                                                                                \
@@ -260,6 +273,9 @@
     X(BuildDone, "built for %1$s, %2$s left")                                                                                          \
     X(BuildRemoved, "removed, %1$s back, %2$s")                                                                                     \
     X(BuildNothing, "nothing changed")                                                                                 \
+    X(BuildCursorEnd, "build cursor off")                                                                             \
+    X(ToolNotYet, "the keyboard cannot use this tool yet")                                                            \
+    X(KeysFillRoom, "With a floor, Shift+Enter lays the whole room under the cursor and Control+Shift+Enter takes it away. Control+Z undoes, Control+Y does it again.")\
     X(BalloonThinks, "%1$s thinks: %2$s")                                                                              \
     X(BalloonDreams, "%1$s dreams: %2$s")                                                                              \
     X(BalloonSays, "%1$s talks about %2$s")                                                                            \
@@ -358,6 +374,8 @@
     X(MapOn, "Lot map. Control+F1 says the keys.")                                                                  \
     X(MapOff, "map off")                                                                                            \
     X(MapNoFloor, "nothing is built on floor %d")                                                                   \
+    X(MapNoFloorBelow, "nothing is built below")                                                                      \
+    X(MapNotNow, "no map while an object or the build cursor is in hand")                                             \
     X(MapNothingHere, "nothing to use here")                                                                        \
     X(MapLotEdge, "edge of the lot")                                                                                \
     X(KeysMap, "Lot map: arrows move one tile, with Shift five; each tile says what stands there and which way it faces, the room and the floor when they change, and the walls, fences, railings, doors and windows around it, stairs and slopes, with a sound for each. Home goes back to the selected Sim. Page Down and Page Up go through the lot's things as always, and the map goes to each one. Control+Shift+Page Up and Page Down change floor. Enter opens the menu of what stands there; Control+Enter walks the selected Sim there. R says everything, Control+L the room's layout. Control+Shift+S turns the sounds off and on. Escape or Control+M leaves the map.")\

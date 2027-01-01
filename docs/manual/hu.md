@@ -295,7 +295,7 @@ irányban, a kiválasztott Simhez legközelebbitől kezdve.
 | Home | Vissza a kiválasztott Simhez. |
 | Enter | Megveszi ott; a játék újabb példányt ad, amíg meg nem nyomod az Escape-et. |
 | Escape | Befejezi az elhelyezést (egy áthelyezett tárgy visszakerül). |
-| Delete | Eladja a kézben tartott tárgyat. |
+| Delete | Eladja a kézben tartott tárgyat; a még meg nem vett termék visszakerül. |
 | R | Újra elmondja a helyet, teljes egészében. |
 
 Először a kiválasztott sim szobájának helyei jönnek, aztán a legközelebbiek. Az íróasztalon, pulton vagy asztalon lévő hely megmondja, min áll a tárgy („felületen: Íróasztal”). Ajtó és ablak csak falba kerülhet: a helyeik a falak mentén vannak, és a Control+Shift+Page Down a dolog szobájának legközelebbi falába teszi. A legközelebbi mezőt, ahová befér, először a kurzor szobájában keresi; ha másik szobában van, megnevezi azt a szobát.
@@ -332,6 +332,7 @@ kiválasztott Simnél. A falak, kerítések, alapok és medencék saroktól saro
 | Szóköz | Megjelöli a kezdetet. |
 | Enter | Épít a kezdettől a kurzorig; az árát kimondja. |
 | Control+Enter | Lebont a kezdettől a kurzorig. |
+| Shift+Enter, Control+Shift+Enter | Padlónál: lefedi a kurzor alatti egész szobát, vagy leszedi a padlóját. |
 | Home | Vissza a kiválasztott Simhez. |
 | R | Minden a kurzorról. |
 | Escape | Kilép a kurzorból. |
@@ -379,7 +380,7 @@ Ezek a játéké, és továbbra is működnek:
 | 1, 2, 3 | Normál, gyors, leggyorsabb sebesség. |
 | Szóköz, N | A következő Sim kiválasztása. |
 | Z, X | Nagyítás és kicsinyítés. |
-| Control+Z | Visszavonás vásárlás és építés módban. |
+| Control+Z, Control+Y | Visszavonás és újra vásárlás és építés módban; a mod megmondja a pénzt. |
 
 ## Beállítások
 

@@ -70,6 +70,10 @@ std::string DisplayName(const game::LotObject& o);
 // A Sim's job on the lot as the game knows it (person data 155: "camarero", "cartero"), empty for
 // none or for a type the mod has not confirmed.
 std::string SimRole(int objectId);
+// The spoken number of a level. A house without a foundation has its ground floor on level 0, the
+// terrain's; with one, level 0 is the yard and 1 the ground floor.
+int ShownFloor(int level);   // for things and rooms: the yard counts as the first floor
+int CursorFloor(int level);  // for the cursors: 0 is the yard around a foundation
 bool IsListed(int objectId);  // a thing the lists show (a Sim, an object a player knows)
 // What stands on a tile (whole objects and the parts of multi-tile ones), each thing once, Sims
 // first; doors and windows left out (they are the walls' openings).

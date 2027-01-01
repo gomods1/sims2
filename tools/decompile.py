@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _scoop(app: str, rel: str) -> str:
     """scoop's `current` junction, else the newest versioned folder (Windows may refuse to follow
     the junction as an untrusted mount point)."""
-    base = os.path.join(r"C:\Users\Nitropc\scoop\apps", app)
+    base = os.path.join(os.path.expanduser("~"), "scoop", "apps", app)
     current = os.path.join(base, "current")
     if os.path.exists(os.path.join(current, rel)):
         return current

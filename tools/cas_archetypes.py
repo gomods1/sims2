@@ -59,10 +59,9 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dbpf  # noqa: E402
+import paths  # noqa: E402
 
-GAME = next((g for g in (os.environ.get("SIMS2_GAME", ""),
-                          r"C:\Program Files (x86)\Steam\steamapps\common\The Sims 2 Legacy Collection",
-                          r"S:\steam\steamapps\common\The Sims 2 Legacy Collection") if g and os.path.isdir(g)), "")
+GAME = paths.GAME
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "cas_archetypes.tsv")
 OUT_PHRASES = os.path.join(HERE, "cas_archetype_phrases.tsv")

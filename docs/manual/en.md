@@ -298,7 +298,7 @@ direction, nearest to the selected Sim first.
 | Home | Back to the selected Sim. |
 | Enter | Buy it there; the game hands you another copy until Escape. |
 | Escape | Stop placing (a moved object goes back). |
-| Delete | Sell the held object. |
+| Delete | Sell the held object; a product you have not bought yet is put away. |
 | R | Say the spot again, in full. |
 
 Spots in the selected Sim's room come first, then the nearest. A spot on a desk, counter or table says what the object stands on ("on Desk"). Doors and windows go only in walls: their spots are along walls, and Control+Shift+Page Down puts one in the nearest wall of the thing's room. The nearest tile where it fits is looked for in the cursor's room first; one in another room names that room.
@@ -339,6 +339,7 @@ Sim. Walls, fences, foundations and pools go from corner to corner; floors cover
 | Space | Mark the start. |
 | Enter | Build from the start to the cursor; the cost is said. |
 | Control+Enter | Remove from the start to the cursor. |
+| Shift+Enter, Control+Shift+Enter | With a floor: lay the whole room under the cursor, or take its floor away. |
 | Home | Back to the selected Sim. |
 | R | Everything about the cursor. |
 | Escape | Leave the cursor. |
@@ -386,7 +387,7 @@ These are the game's, and still work:
 | 1, 2, 3 | Normal, fast, fastest speed. |
 | Space, N | Select the next Sim. |
 | Z, X | Zoom in and out. |
-| Control+Z | Undo in buy and build mode. |
+| Control+Z, Control+Y | Undo and redo in buy and build mode; the mod says the money they move. |
 
 ## Settings
 

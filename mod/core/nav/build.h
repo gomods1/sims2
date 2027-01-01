@@ -18,6 +18,9 @@
 namespace nav::build {
 
 bool Active();
+// "-140 simoleones, quedan 9.360 simoleones" since the funds read `before` (live::FundsText), "" when unchanged.
+std::string FundsChange(const std::string& before);
+void NoteUndo(bool redo);  // Ctrl+Z / Ctrl+Y went to the game in buy or build mode
 bool PaperCursor();  // the cursor is the wallpaper tool's (a room at a time)
 // The level a tile cursor works on at (x, y), coming from `level`: down to the terrain off a
 // foundation's floor, up onto it from the yard (the map's arrows, as placing's and the build cursor's).

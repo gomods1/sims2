@@ -96,7 +96,7 @@ void SayKeyHelp() {
     if (lot && nav::placement::Active())
         speech::Say(std::string(S(Str::KeysPlacement)) + " " + S(Str::KeysPlacingWalls) + " " + S(Str::KeysPlacingFloors) + " " + S(Str::KeysPlacingThings) + " " + S(Str::KeysCuesHint));
     else if (lot && nav::build::PaperCursor()) speech::Say(std::string(S(Str::KeysPaperCursor)) + " " + S(Str::KeysCuesHint));
-    else if (lot && nav::build::Active()) speech::Say(std::string(S(Str::KeysBuild)) + " " + S(Str::KeysCuesHint));
+    else if (lot && nav::build::Active()) speech::Say(std::string(S(Str::KeysBuild)) + " " + S(Str::KeysFillRoom) + " " + S(Str::KeysCuesHint));
     else if (lot && nav::map::Active()) speech::Say(std::string(S(Str::KeysMap)) + " " + S(Str::KeysMapMore));
     else if (lot && nav::FindActive()) speech::Say(S(Str::FindPrompt));
     else if (lot) speech::Say(std::string(S(Str::KeysLot)) + " " +
@@ -150,6 +150,7 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
             if (vk == 'R') g_swallowChar = 'r';
             if (vk == VK_RETURN) g_swallowChar = '\r';
             if (vk == VK_TAB) g_swallowChar = '\t';
+            if (vk == VK_BACK) g_swallowChar = '\b';
             return true;
         }
         if (vk == VK_ESCAPE || vk == VK_OEM_COMMA || vk == VK_OEM_PERIOD) return false;
@@ -258,11 +259,12 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
         g_swallowChar = 'l';
         // The room at the build cursor, else where the selected Sim stands.
         int x, y, level;
-        if (!nav::build::CursorTile(&x, &y, &level) && !nav::map::CursorTile(&x, &y, &level)) {
+        if (!nav::build::CursorTile(&x, &y, &level) && !nav::placement::CursorTile(&x, &y, &level) &&
+            !nav::map::CursorTile(&x, &y, &level)) {
             game::LotObject sim;
             int id = game::SelectedSimId();
             if (!id || !game::ReadLotObject(id, &sim) || sim.x < 0) {
-                speech::Say(S(Str::NoSimSelected));
+                speech::Say(S(id ? Str::SimNotHere : Str::NoSimSelected));
                 return true;
             }
             x = (int)sim.x;
@@ -372,9 +374,21 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
 
 }  // namespace
 
+bool InBuildOrBuy() {
+    std::string mode = game::CurrentModeClass();
+    return mode == "cTSUIModeBuy" || mode == "cTSUIModeBuild";
+}
+
+// Keys that move the focus or a review cursor: their answer cuts off what is being said.
+bool MovesCursor(WPARAM vk) {
+    return vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT || vk == VK_HOME || vk == VK_END ||
+           vk == VK_TAB || vk == VK_PRIOR || vk == VK_NEXT || vk == VK_OEM_COMMA || vk == VK_OEM_PERIOD || vk == VK_BACK;
+}
+
 bool OnKeyDown(WPARAM vk, LPARAM lp) {
     if (vk >= 256) return false;
     if (lp & kGameKey) return false;
+    speech::Reply reply(MovesCursor(vk));
     if (vk == VK_BACK && nav::FindActive()) {
         nav::FindErase();
         g_consumed[vk] = true;
@@ -403,6 +417,8 @@ bool OnKeyDown(WPARAM vk, LPARAM lp) {
     bool ctrlKey = vk == VK_F1 || vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT || vk == 'E' || vk == 'F' || vk == 'N' || vk == 'T' || vk == 'L' || (vk >= '1' && vk <= '9') ||
                    vk == VK_PRIOR || vk == VK_NEXT || vk == VK_RETURN || vk == 'M' ||
                    ((vk == 'S' || vk == 'V' || vk == 'A') && Held(VK_SHIFT));  // the mod's Ctrl combinations
+    if (ctrl && (vk == 'Z' || vk == 'Y') && !nav::TextEntryActive() && nav::world::LotViewActive() && InBuildOrBuy())
+        nav::build::NoteUndo(vk == 'Y');  // the game's: what it did is said a moment later
     if (Held(VK_MENU) || (ctrl && !ctrlKey)) return false;
     g_consumed[vk] = true;
     if (Dispatch(vk, Held(VK_SHIFT), ctrl)) return true;
@@ -433,6 +449,7 @@ bool OnChar(WPARAM ch) {
     // does not use here, never text (Ctrl+Shift+E in Create a Family typed "e" into the surname).
     if (!swallow && ch >= 32 && Held(VK_CONTROL) && !Held(VK_MENU) && nav::TextEntryActive()) return true;
     if (!swallow && nav::FindActive()) {
+        speech::Reply reply;  // the best match so far takes the focus
         nav::FindChar(ch);
         return true;
     }
@@ -461,6 +478,7 @@ bool g_swallowSysChar = false;
 
 bool OnSysKeyDown(WPARAM vk, LPARAM lp) {
     if (lp & kGameKey) return false;
+    speech::Reply reply;
     g_synthetic = (lp & kSyntheticKey) != 0;
     bool lot = !nav::TextEntryActive() && nav::world::LotViewActive();
     // Alt+arrows: the map's or placing's cursor through a wall (the plain arrows stop at walls).

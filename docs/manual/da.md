@@ -234,7 +234,7 @@ Enter på et produkt samler det op. Modden finder hver plads på grunden, hvor d
 | Home | Tilbage til den valgte Sim. |
 | Enter | Køber den der; spillet giver dig et nyt eksemplar, indtil du trykker Escape. |
 | Escape | Stopper placeringen (en flyttet genstand går tilbage). |
-| Delete | Sælger den genstand, du holder. |
+| Delete | Sælger den genstand, du holder; et produkt, du ikke har købt endnu, lægges væk. |
 | R | Siger pladsen igen, helt. |
 
 Pladser i den valgte Sims rum kommer først, derefter de nærmeste. En plads på et skrivebord, et køkkenbord eller et bord siger, hvad genstanden står på ("på Skrivebord"). Døre og vinduer kan kun sidde i vægge: deres pladser ligger langs væggene, og Ctrl+Skift+Page Down sætter en i den nærmeste væg i tingens rum. Det nærmeste felt, hvor den passer, søges først i markørens rum; et felt i et andet rum nævner det rum.
@@ -268,6 +268,7 @@ Enter på en stil for vægge, hegn, sokler, gulve eller pools starter byggemark�
 | Mellemrum | Markerer starten. |
 | Enter | Bygger fra starten til markøren; prisen siges. |
 | Ctrl+Enter | Fjerner fra starten til markøren. |
+| Skift+Enter, Ctrl+Skift+Enter | Med et gulv: lægger hele rummet under markøren eller fjerner dets gulv. |
 | Home | Tilbage til den valgte Sim. |
 | R | Alt om markøren. |
 | Escape | Forlader markøren. |
@@ -307,7 +308,7 @@ Disse hører til spillet og virker stadig:
 | 1, 2, 3 | Normal, hurtig, hurtigste hastighed. |
 | Mellemrum, N | Vælger den næste Sim. |
 | Z, X | Zoomer ind og ud. |
-| Ctrl+Z | Fortryd i købe- og byggetilstand. |
+| Ctrl+Z, Ctrl+Y | Fortryd og gentag i købe- og byggetilstand; moddet siger pengene. |
 
 ## Indstillinger
 

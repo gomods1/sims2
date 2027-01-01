@@ -62,6 +62,14 @@ struct State {
         Ptr groupKey = 0;
         int index = -1;
     } beforePie;                   // the focus when the interaction menu opened
+    struct {
+        Ptr widget = 0;
+        int number = 0;
+        std::string label;
+        Ptr groupKey = 0;
+        int index = 0;
+        Ptr notice = 0;
+    } beforeNotice;                // the focus when the player went into a notice
     // A dialog over the main window (Create a Sim's turn-on picker, a notice): where the player was
     // and what was known, to come back to when it closes instead of reading the screen again.
     struct {
@@ -382,10 +390,23 @@ void SayCaret(Ptr field, bool word) {
     speech::Say(text.substr(caret, end == std::string::npos ? std::string::npos : end - caret));
 }
 
+// What the game shows on its own while the player is doing something else: a notice (a skill point, a
+// badge), the special events camera, a date's meter. Read as it comes; the focus stays where it is.
+// Its buttons sit in a window inside the notice's own.
+bool NoticeKey(Ptr key) { return key > 0x10000 && InNotice(key); }
+bool IsNotice(const Group& group) {
+    return NoticeKey(group.key) || group.proc == "cTSWinProcPIP" || group.proc == "cTSWinProcDatingScoreMeter" ||
+           group.proc == "cTSWinProcTextNotification";
+}
+
 void SetFocus(int group, int index) {
+    int indexBefore = g.index;
     g.group = group;
     g.index = index;
     const Item* it = Focused();
+    // Into a notice by Tab: where the player was, to come back to when it closes.
+    if (it && IsNotice(g.groups[group]) && g.focusGroupKey && g.focusGroupKey != g.groups[group].key && !NoticeKey(g.focusGroupKey))
+        g.beforeNotice = {g.focusWidget, g.focusNumber, g.focusLabel, g.focusGroupKey, indexBefore, g.groups[group].key};
     g.focusWidget = it ? it->widget : 0;
     g.focusNumber = it ? it->number : 0;
     g.focusLabel = it ? it->label : "";
@@ -516,6 +537,13 @@ void Announce() {
     if (anyControl) AnnounceFocus(true);
 }
 
+// Live mode's standing panels: back after buy mode or a dialog they are no news. Their texts (the
+// meters, the clock, "Wants", "Fears") were read for fifteen seconds each time.
+bool IsHud(const Group& group) {
+    return group.proc == "cTSWinProcLivePanel" || group.proc == "cTSWinProcLivePetPanel" || group.proc == "cTSWinProcUCP" ||
+           group.proc == "cTSWinProcPanelWantsAndFears" || group.proc == "cTSWinProcSimChooser";
+}
+
 // The first group that appeared since the last refresh with something to press (an info popup's
 // buttons are all disabled: read, not entered), -1 none; `texts` gets the new groups' texts.
 int NewPanel(std::string* texts = nullptr) {
@@ -526,12 +554,12 @@ int NewPanel(std::string* texts = nullptr) {
         bool usable = false;
         for (const Item& it : group.items) {
             if (it.role == Role::Text) {
-                if (texts) AppendSentence(*texts, it.label);
+                if (texts && !IsHud(group)) AppendSentence(*texts, it.label);
             } else if (!it.widget || game::Enabled(it.widget)) {
                 usable = true;
             }
         }
-        if (panel < 0 && !IsTextOnly(group) && usable) panel = gi;
+        if (panel < 0 && !IsTextOnly(group) && usable && !IsNotice(group)) panel = gi;  // (a notice is only read)
     }
     return panel;
 }
@@ -604,14 +632,24 @@ void Refresh(ULONGLONG now) {
     g.hadPie = hasPie;
     // The mod's own groups (needs, action queue, lots) come and go with the game's state: they
     // are no new panel, and never take the focus; the interaction menu is one (it is news).
-    int appeared = 0;
+    int appeared = 0, notices = 0;
     for (Ptr k : keys)
-        if (!g.knownGroups.count(k) && (k >= 0x10000 || k == kPieGroup)) appeared++;
-    if (appeared > 0 && !g.announcePending) {
+        if (!g.knownGroups.count(k) && (k >= 0x10000 || k == kPieGroup)) (NoticeKey(k) ? notices : appeared)++;
+    if (appeared + notices > 0 && !g.announcePending) {
         g.announcePending = true;
         g.changedAt = now;
     }
     bool focusKept = (g.focusWidget || g.focusNumber) && Relocate();
+    if (!focusKept && g.beforeNotice.notice && g.focusGroupKey == g.beforeNotice.notice && !keys.count(g.focusGroupKey)) {
+        g.focusWidget = g.beforeNotice.widget;  // the notice the player closed
+        g.focusNumber = g.beforeNotice.number;
+        g.focusLabel = g.beforeNotice.label;
+        g.focusGroupKey = g.beforeNotice.groupKey;
+        g.index = g.beforeNotice.index;
+        g.beforeNotice = {};
+        focusKept = Relocate();
+        if (focusKept) AnnounceFocus(true);
+    }
     if (!focusKept && !(g.focusGroupKey && StayInGroup())) FocusDefault();
     if (g.announcePending && now - g.changedAt >= kSettleMs) {
         g.announcePending = false;
@@ -621,7 +659,7 @@ void Refresh(ULONGLONG now) {
             // Back from a dialog to the same screen: what is new beside it is read, then the focus.
             std::string texts;
             for (const Group& group : g.groups) {
-                if (g.knownGroups.count(group.key) || group.key < 0x10000) continue;
+                if (g.knownGroups.count(group.key) || group.key < 0x10000 || IsHud(group)) continue;
                 for (const Item& it : group.items)
                     if (it.role == Role::Text) AppendSentence(texts, it.label);
             }
@@ -935,6 +973,7 @@ bool TurnCatalogPage(int delta, bool toFirst = false) {
 // The turned page's first (or last) product, once the catalog has refilled its thumbnails.
 void FinishPageTurn(ULONGLONG now) {
     if (!g.pageGroup || now - g.pageAt < 200) return;
+    speech::Reply reply;  // the answer to the key that turned the page
     Ptr key = g.pageGroup;
     int delta = g.pageDelta;
     bool toFirst = g.pageToFirst;
@@ -1100,6 +1139,7 @@ void Activate() {
         g.groups = Collect(g.root);
         for (int gi = 0; gi < (int)g.groups.size(); gi++)
             if (g.groups[gi].key == key) SetFocus(gi, 0);
+        speech::Reply reply;
         AnnounceFocus(true);
         return;
     }
@@ -1221,7 +1261,13 @@ void RightClick() {
 // Buy mode's "Atrás" (back from a subcategory to the categories), window id 0xb110 in the buy
 // panel (cTSWinProcBuyPanel; read live 2026-11-10), build mode's 0xb310 in the build panel (read
 // live 2026-12-12: Backspace did nothing there): Backspace presses it, as the Sims 1 mod's.
-constexpr uint32_t kBuyPanelBack = 0xb110, kBuildPanelBack = 0xb310;
+// Every category has one of its own (UI 0x49060003 build, 0x49060004 buy): only two of buy mode's nine
+// and two of build mode's twelve answered.
+bool IsCatalogBack(uint32_t id) {
+    static const uint32_t kBack[] = {0xb110, 0xb210, 0xb310, 0xb410, 0xb510, 0xb610, 0xb710, 0xb810, 0xb910, 0xba10, 0xbb10, 0xbc10,
+                                     0xda00, 0xb1000, 0xb2000, 0xb3000, 0xb4000, 0xb5000};
+    return std::find(std::begin(kBack), std::end(kBack), id) != std::end(kBack);
+}
 
 bool CatalogBack() {
     if (!world::LotViewActive()) return false;
@@ -1231,7 +1277,7 @@ bool CatalogBack() {
         for (int ii = 0; ii < (int)gr.items.size(); ii++) {
             Ptr w = gr.items[ii].widget;
             uint32_t id = w ? game::WinId(w) : 0;
-            if (!w || (id != kBuyPanelBack && id != kBuildPanelBack) || !game::Visible(w) || !game::Enabled(w)) continue;
+            if (!w || !IsCatalogBack(id) || !game::Visible(w) || !game::Enabled(w)) continue;
             Log("buy panel: back");
             game::Press(w);
             // the categories come back in the panel's group (the refresh says where the focus

@@ -10,9 +10,10 @@ import os
 import subprocess
 import sys
 import time
+import paths
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOG = r"S:\steam\steamapps\common\The Sims 2 Legacy Collection\EP9\TSBin\Sims2Access\Sims2Access.log"
+LOG = paths.LOG
 
 
 def lines():

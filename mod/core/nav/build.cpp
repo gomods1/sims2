@@ -1,11 +1,13 @@
 #include "build.h"
 
 #include <algorithm>
+#include <cstring>
 #include <cmath>
 #include <vector>
 
 #include "../game/buy.h"
 #include "../game/cheats.h"
+#include "../game/gz.h"
 #include "../game/hooks.h"
 #include "../game/lotgrid.h"
 #include "../game/objects.h"
@@ -17,6 +19,7 @@
 #include "buffers.h"
 #include "cues.h"
 #include "live.h"
+#include "map.h"
 #include "world.h"
 
 namespace nav::build {
@@ -31,14 +34,22 @@ struct State {
     ULONGLONG begunAt = 0;
     int dragStep = 0;             // a drag in progress, one mouse message per tick (0 none)
     bool dragCtrl = false;
+    bool dragShift = false;       // the whole room (the game's Shift+click)
+    bool keptMark = false;
+    int keptX = 0, keptY = 0;
     bool waiting = false;         // a drag was made: say what it cost once the funds show it
     bool removing = false;
     std::string fundsBefore;
     ULONGLONG draggedAt = 0;
     int lastRoom = -2, lastRoomLevel = 0;  // the room the cursor's line named last
     std::string lastRoomName;
+    bool toolSeen = false;        // the game gave a tool the cursor knows
+    bool introduced = false;      // and its keys were said
 };
 State g;
+ULONGLONG g_undoAt = 0;           // Ctrl+Z or Ctrl+Y went to the game: what it did is said a moment later
+bool g_undoRedo = false;
+std::string g_undoFunds;
 
 // The dragged tools: walls, fences and rooms, foundations and decks go from corner to corner;
 // floors and pools cover tiles; wallpaper goes on the walls of the room under a tile.
@@ -52,6 +63,7 @@ Kind KindOf(game::Ptr tool) {
     return Kind::None;
 }
 bool IsDragTool(game::Ptr tool) { return KindOf(tool) != Kind::None; }
+
 
 // The funds as a number, from the control panel's text ("49.129 simoleones"); -1 when unknown.
 long long FundsValue(const std::string& text) {
@@ -160,7 +172,7 @@ void MoveBy(int dx, int dy) {
     int level = FollowFloor(x, y, g.level, kind == Kind::Tiles || kind == Kind::Paper);
     if (level != g.level) {
         g.level = level;
-        speech::Say(util::Format(S(Str::FloorNumber), g.level));
+        speech::Say(util::Format(S(Str::FloorNumber), world::CursorFloor(g.level)));
     }
     SayCorner();
 }
@@ -197,6 +209,23 @@ void PaperRoom(bool strip) {
     speech::Say(util::Format(S(strip ? Str::PaperStripped : Str::PaperDone), count));
     g.waiting = true;  // the cost, once the funds show it
     g.draggedAt = GetTickCount64();
+}
+
+// Shift+Enter with a floor: the whole room under the cursor, whatever its shape (the game's
+// Shift+click, its building tip 13); with Ctrl the room's floor is taken away.
+void FillRoom(bool remove) {
+    g.keptMark = g.marked;  // the player's own start, for after it
+    g.keptX = g.markX;
+    g.keptY = g.markY;
+    g.marked = true;
+    g.markX = g.x;
+    g.markY = g.y;
+    g.fundsBefore = live::FundsText();
+    g.removing = remove;
+    g.dragCtrl = remove;
+    g.dragShift = true;
+    g.dragStep = 1;
+    Log("build: fill the room at %d,%d floor %d%s", g.x, g.y, g.level, remove ? " (remove)" : "");
 }
 
 void Drag(bool remove) {
@@ -283,10 +312,44 @@ void Begin(const std::string& toolName) {
         g.x = g.y = 10;
     }
     Log("build cursor for %s from %d,%d floor %d", toolName.c_str(), g.x, g.y, g.level);
-    speech::Say(util::Format(S(Str::BuildBegin), toolName.c_str()));
+}
+
+// Said once the game has given the tool: a style whose tool the cursor does not know never teaches
+// keys that would not work.
+void Introduce() {
+    g.introduced = true;
+    speech::Say(util::Format(S(Str::BuildBegin), g.name.c_str()));
     cues::Reset();
     // Where it starts, as an arrow says it (the first line said nothing of the place).
     SayCorner(true);
+}
+
+std::string FundsChange(const std::string& beforeText) {
+    std::string funds = live::FundsText();
+    long long before = FundsValue(beforeText), after = FundsValue(funds);
+    if (funds == beforeText || before < 0 || after < 0 || before == after) return "";
+    std::string change = (after < before ? "-" : "+") + util::Money((int)std::llabs(after - before));
+    return util::Format(S(Str::FundsChanged), change.c_str(), funds.c_str());
+}
+
+// The panel's own button, by its design-time caption ("Undo" in buy mode, "undo" in build mode).
+game::Ptr UndoButton(game::Ptr w, const char* caption, int depth = 0) {
+    if (!w || depth > 25 || !game::Visible(w)) return 0;
+    if (game::IsButton(w) && _stricmp(game::Caption(w).c_str(), caption) == 0) return w;
+    for (game::Ptr c : game::Children(w))
+        if (game::Ptr found = UndoButton(c, caption, depth + 1)) return found;
+    return 0;
+}
+
+void NoteUndo(bool redo) {
+    game::Ptr button = UndoButton(game::MainWindow(), redo ? "redo" : "undo");
+    if (button && !game::Enabled(button)) {
+        speech::Say(S(redo ? Str::NothingToRedo : Str::NothingToUndo));
+        return;
+    }
+    g_undoAt = GetTickCount64();
+    g_undoRedo = redo;
+    g_undoFunds = live::FundsText();
 }
 
 bool OnKey(WPARAM vk, bool shift, bool ctrl) {
@@ -299,8 +362,16 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
     case VK_RIGHT: if (ctrl) return false; MoveBy(step, 0); return true;
     case VK_PRIOR: case VK_NEXT:
         // Level 0 is the terrain, 1 the floor of a house on a foundation (or the floor above).
+        // One floor above what is built, for its walls; no further.
+        if (vk == VK_PRIOR && g.level >= 1 && !map::FloorExists(g.level) && !map::FloorExists(g.level + 1)) {
+            speech::Say(util::Format(S(Str::MapNoFloor), world::CursorFloor(g.level + 1)));
+            return true;
+        }
         g.level = std::max(0, g.level + (vk == VK_PRIOR ? 1 : -1));
-        speech::Say(util::Format(S(Str::FloorNumber), g.level));
+        speech::Say(util::Format(S(Str::FloorNumber), world::CursorFloor(g.level)));
+        SayCorner(true);
+        return true;
+    case VK_TAB:  // no list to walk here, and the focus stays: Enter builds
         SayCorner(true);
         return true;
     case VK_SPACE:
@@ -315,6 +386,7 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
         return true;
     case VK_RETURN:
         if (KindOf(game::CurrentTool()) == Kind::Paper) PaperRoom(ctrl);
+        else if (shift && game::IsKindOf(game::CurrentTool(), "cTSUserToolFloorPattern")) FillRoom(ctrl);
         else Drag(ctrl);
         return true;
     case VK_HOME: {
@@ -342,6 +414,11 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
 }
 
 void Tick() {
+    if (g_undoAt && GetTickCount64() - g_undoAt > 600) {  // the game's Ctrl+Z / Ctrl+Y: what it did with the money
+        g_undoAt = 0;
+        std::string money = FundsChange(g_undoFunds);
+        buffers::Event(std::string(S(g_undoRedo ? Str::Redone : Str::Undone)) + (money.empty() ? "" : ". " + money));
+    }
     if (game::g_shutInCheckRequested) {
         game::g_shutInCheckRequested = false;
         CheckShutIn();
@@ -354,10 +431,15 @@ void Tick() {
     // The tool changed (another style, another build tool, buy mode): the cursor is done.
     game::Ptr tool = game::CurrentTool();
     if (GetTickCount64() - g.begunAt > 1000 && !IsDragTool(tool)) {
+        // A tool the cursor does not know yet (roofs, terrain, railings): its keys would die in silence.
         Log("build cursor ends: tool %s", game::ClassName(tool).c_str());
+        bool known = g.toolSeen;
         g = State();
+        speech::Say(S(known ? Str::BuildCursorEnd : Str::ToolNotYet));
         return;
     }
+    g.toolSeen = g.toolSeen || IsDragTool(tool);
+    if (!g.introduced && g.toolSeen) Introduce();
     if (g.dragStep) {
         // 1: move to the start, 2: press, 3-4: move to the end, 5: release.
         int step = g.dragStep++;
@@ -365,12 +447,21 @@ void Tick() {
         float centre = KindOf(tool) == Kind::Tiles ? 0.5f : 0.0f;  // tiles by their centre, corners exactly
         game::SetPickOverride(true, (atEnd ? g.x : g.markX) + centre, (atEnd ? g.y : g.markY) + centre, g.level);
         if (g.dragCtrl) game::SetSyntheticModifier(VK_CONTROL, true);
+        if (g.dragShift) game::SetSyntheticModifier(VK_SHIFT, true);
         int message = step == 2 ? 4 : step == 5 ? 5 : 3;
         int picks = game::PickCount();
         bool sent = game::ToolMessage(tool, step == 1 ? 0 : 1, message, 1280 + step, 640);
         LogVerbose("build drag step %d: message %d %s, %d picks", step, message, sent ? "sent" : "failed", game::PickCount() - picks);
         if (step == 5) {
             if (g.dragCtrl) game::SetSyntheticModifier(VK_CONTROL, false);
+            bool filled = g.dragShift;
+            if (filled) {
+                game::SetSyntheticModifier(VK_SHIFT, false);
+                g.dragShift = false;
+                g.marked = g.keptMark;
+                g.markX = g.keptX;
+                g.markY = g.keptY;
+            }
             game::SetPickOverride(false);
             g.dragStep = 0;
             g.waiting = true;

@@ -13,6 +13,7 @@ namespace nav::live {
 Group NeedsGroup();        // kNeedsGroup: each need with its level, lowest first
 Group QueueGroup();        // kQueueGroup: the selected Sim's queued actions, current first
 
+std::string DateLine();  // "Cita con Nina: Bien, quedan 0:42", "" when the selected Sim is on none
 void CancelQueued(const Item& it);  // Enter on a queued action: the game's cancel (a click)
 void SayStatus();                   // Ctrl+E
 void Tick();                        // speed and pause changes, the family watch

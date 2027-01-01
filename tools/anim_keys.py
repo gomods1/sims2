@@ -26,6 +26,7 @@ import os
 import re
 import struct
 import sys
+import paths
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -36,11 +37,7 @@ SIMS1_OUT = os.path.join(os.path.dirname(REPO), "sims", "mod", "anims")
 
 def game_root(env, folder):
     """Where the game is installed, "" when it is not on this PC."""
-    for g in (os.environ.get(env, ""), os.path.join(r"C:\Program Files (x86)\Steam\steamapps\common", folder),
-              os.path.join(r"S:\steam\steamapps\common", folder)):
-        if g and os.path.isdir(g):
-            return g
-    return ""
+    return paths.find_game(env, folder)
 
 
 S2_ROOT = game_root("SIMS2_GAME", "The Sims 2 Legacy Collection")

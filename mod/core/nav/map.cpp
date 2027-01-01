@@ -129,7 +129,7 @@ void SayHere(bool full = false) {
         if (!o.person && o.price > 0) where += ", " + util::Money(o.price);
         details.push_back(where);
     }
-    details.push_back(util::Format(S(Str::FloorNumber), g.level));
+    details.push_back(util::Format(S(Str::FloorNumber), world::CursorFloor(g.level)));
     buffers::SetDetails(details);
     ULONGLONG t2 = GetTickCount64();
     speech::Say(line);
@@ -177,13 +177,13 @@ void NextLayer(int delta) {
 void ChangeFloor(int delta) {
     int want = g.level + delta;
     if (want < 0 || want > kMaxLevel || !FloorExists(want)) {
-        speech::Say(util::Format(S(Str::MapNoFloor), std::max(want, 1)));
+        speech::Say(want < 0 ? std::string(S(Str::MapNoFloorBelow)) : util::Format(S(Str::MapNoFloor), world::CursorFloor(want)));
         return;
     }
     g.level = want;
     std::string line = Line(true);
     buffers::SetDetails({line});
-    speech::Say(util::Format(S(Str::FloorNumber), g.level) + ". " + line);
+    speech::Say(util::Format(S(Str::FloorNumber), world::CursorFloor(g.level)) + ". " + line);
     cues::Tile(g.level, g.x, g.y);
 }
 
@@ -235,7 +235,7 @@ void Move(int dx, int dy, bool throughWalls) {
     int level = build::FloorAt(g.x, g.y, g.level);
     if (level != g.level) {
         g.level = level;
-        speech::Say(util::Format(S(Str::FloorNumber), g.level));
+        speech::Say(util::Format(S(Str::FloorNumber), world::CursorFloor(g.level)));
     }
     SayHere();
     if (!wall.empty()) speech::Say(wall);  // stopped before it after a few steps (Shift)
@@ -329,7 +329,10 @@ void Toggle() {
         return;
     }
     if (!world::LotViewActive()) return;
-    if (build::Active() || placement::Active()) return;  // those cursors own the space already
+    if (build::Active() || placement::Active()) {  // those cursors own the space already
+        speech::Say(S(Str::MapNotNow));
+        return;
+    }
     if (!AtSim()) {
         g.x = g.y = 10;
         g.level = 0;

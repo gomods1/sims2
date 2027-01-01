@@ -1,4 +1,5 @@
 #include "live.h"
+#include <set>
 
 #include <cmath>
 
@@ -28,16 +29,73 @@ namespace nav::live {
 namespace {
 
 // The Sim's motives (game/objects.h SimMotive) with the index of their name in Live.package
-// STR# 130, the needs panel's order.
+// STR# 130 (the entry after it: the panel's hover text), in the needs panel's order. A few needs are
+// no motives but person data (`datum`).
 struct Need {
     int motive;
     int nameIndex;
+    int datum = -1;
+    unsigned table = 130;
+    int Key() const { return datum >= 0 ? 1000 + datum : motive; }
+    bool Room() const { return motive == 13 && datum < 0; }
 };
-const Need kNeeds[] = {{7, 1}, {5, 3}, {6, 5}, {15, 7}, {8, 9}, {14, 11}, {9, 13}, {13, 15}};
 constexpr unsigned kNeedNames = 130;
+constexpr int kPowerDatum = 104, kSunlightDatum = 111, kFlagsDatum = 84, kPlantSimBit = 0x100, kSpectralCat = 66;
+
+// Each kind of Sim has its own needs: the game registers nine layouts (0xa0623aea) and picks one in
+// 0xa0622e65. A dog has Chew and no Environment, a PlantSim Sunlight, Water and Love only, a Servo
+// Power. With one table for all, those needs were neither read nor ever warned about.
+std::set<int> g_servos;  // neighbor ids, forgotten with the lot (another neighborhood repeats them)
+
+const std::vector<Need>& NeedsOf(int simId) {
+    static const std::vector<Need> kAdult = {{7, 1}, {5, 3}, {6, 5}, {15, 7}, {8, 9}, {14, 11}, {9, 13}, {13, 15}};
+    static const std::vector<Need> kChild = {{7, 1}, {5, 3}, {6, 5}, {15, 7}, {8, 9}, {14, 11}, {9, 13}};
+    static const std::vector<Need> kToddler = {{7, 1}, {5, 3}, {15, 7}, {8, 9}, {14, 11}, {9, 13}};
+    static const std::vector<Need> kServo = {{0, 0, kPowerDatum, 0xda}, {15, 7}, {14, 11}, {13, 15}};
+    static const std::vector<Need> kPlant = {{0, 43, kSunlightDatum}, {8, 39}, {14, 41}};
+    static const std::vector<Need> kDog = {{7, 20}, {5, 22}, {6, 24}, {15, 26}, {8, 28}, {14, 30}, {9, 32}, {1, 36}};
+    static const std::vector<Need> kCat = {{7, 20}, {5, 22}, {6, 24}, {15, 26}, {8, 28}, {14, 30}, {9, 32}, {1, 34}};
+    static const std::vector<Need> kPuppy = {{7, 20}, {5, 22}, {6, 24}, {14, 30}, {9, 32}};
+    static const std::vector<Need> kGhostCat = {{7, 20}, {5, 22}, {6, 24}, {15, 26}, {8, 28}, {14, 30}, {1, 34}};
+    namespace person = game::addr::person;
+    auto data = [&](int index) {
+        int v = 0;
+        return game::PersonDatum(simId, index, &v) ? v : 0;
+    };
+    int species = data(person::kDataSpecies), age = data(person::kDataAge);
+    if (species != 0) {
+        if (data(person::kDataNpcType) == kSpectralCat) return kGhostCat;
+        if (age <= 18) return kPuppy;
+        return species == 3 ? kCat : kDog;
+    }
+    if (data(kFlagsDatum) & kPlantSimBit) return kPlant;
+    // Only a Servo has Power; the value can pass through 0, so one that had it keeps it.
+    std::set<int>& servos = g_servos;
+    int neighbor = data(person::kDataNeighborId);
+    if (data(kPowerDatum) != 0) servos.insert(neighbor);
+    if (servos.count(neighbor)) return kServo;
+    return age <= 2 ? kToddler : age <= 15 ? kChild : kAdult;
+}
+
+bool NeedValueOf(int simId, const Need& n, float* value) {
+    if (n.datum < 0) return game::SimMotive(simId, n.motive, value);
+    int v = 0;
+    if (!game::PersonDatum(simId, n.datum, &v)) return false;
+    *value = (float)v;
+    return true;
+}
 constexpr int kLowPercent = 35;  // a need at or below this is "low" in the status line
 
-std::string NeedName(const Need& n) { return game::GameString("Live.package", kNeedNames, n.nameIndex); }
+std::string NeedName(const Need& n) { return game::GameString("Live.package", n.table, n.nameIndex); }
+
+// What the panel says over a need: "Hambre|La nevera es la primera parada...".
+std::string NeedHelp(const Need& n) {
+    std::string text = game::GameString("Live.package", n.table, n.nameIndex + 1);
+    size_t bar = text.find('|');
+    if (bar == std::string::npos) return "";
+    size_t end = text.find('|', bar + 1);  // then the panel's bitmap ids
+    return util::CleanForSpeech(text.substr(bar + 1, end == std::string::npos ? end : end - bar - 1));
+}
 
 // Whether a need rises or falls, as the needs panel's arrows show it (a tester asked for them):
 // the game's cTSWinProcMotiveBar samples the motive (int, -100..100) every 500 ms, keeps the last
@@ -65,10 +123,10 @@ void SampleTrends(int simId) {
         g_trendSim = simId;
     }
     if (!simId) return;
-    for (const Need& n : kNeeds) {
+    for (const Need& n : NeedsOf(simId)) {
         float v = 0;
-        if (!game::SimMotive(simId, n.motive, &v)) continue;
-        Trend& t = g_trends[n.motive];
+        if (!NeedValueOf(simId, n, &v)) continue;
+        Trend& t = g_trends[n.Key()];
         t.samples.push_back((int)v);
         if (t.samples.size() > 10) t.samples.erase(t.samples.begin());
         int sum = 0;
@@ -102,6 +160,7 @@ struct NeedValue {
     std::string name;
     int percent;
     int trend = 0;  // -3..3 (the selected Sim's only)
+    std::string help;  // the panel's hover text
 };
 
 // "Hambre, 40 por ciento, sube deprisa".
@@ -113,11 +172,11 @@ std::string NeedLine(const NeedValue& n) {
 
 std::vector<NeedValue> Needs(int simId) {
     std::vector<NeedValue> out;
-    for (const Need& n : kNeeds) {
+    for (const Need& n : NeedsOf(simId)) {
         float v = 0;
-        if (!game::SimMotive(simId, n.motive, &v)) continue;
+        if (!NeedValueOf(simId, n, &v)) continue;
         int percent = (int)((v + 100.0f) / 2.0f + 0.5f);
-        out.push_back({NeedName(n), std::clamp(percent, 0, 100), simId == g_trendSim ? NeedTrend(n.motive) : 0});
+        out.push_back({NeedName(n), std::clamp(percent, 0, 100), simId == g_trendSim ? NeedTrend(n.Key()) : 0, NeedHelp(n)});
     }
     return out;
 }
@@ -179,7 +238,7 @@ ULONGLONG g_lastCheck = 0;
 // The family watch: the selected Sim's current action and needs as they change.
 int g_watchedSim = 0;
 std::string g_lastAction;          // the queue's first entry at the last check
-std::vector<int> g_needLevels;     // 0 fine, 1 low, 2 urgent, per kNeeds entry
+std::vector<int> g_needLevels;     // 0 fine, 1 low, 2 urgent, per NeedsOf entry
 constexpr int kUrgentPercent = 15;
 
 // A Sim's first name (what the narrator says), else its internal name's end.
@@ -517,12 +576,12 @@ void WatchFamily() {
     if (first) s_said.clear();
     std::string moving;
     ULONGLONG now = GetTickCount64();
-    for (const Need& n : kNeeds) {
+    for (const Need& n : NeedsOf(sim)) {
         // The room (Entorno) jumps each time the Sim walks into another room: the list has it.
-        if (n.nameIndex == 15) continue;
-        int level = NeedTrend(n.motive);
+        if (n.Room()) continue;
+        int level = NeedTrend(n.Key());
         int way = level >= 2 ? 1 : level <= -2 ? -1 : 0;
-        Said& st = s_said[n.motive];
+        Said& st = s_said[n.Key()];
         if (level == 0) st.active = 0;  // stopped: the next start is news
         if (way == 0 || way == st.active) continue;
         st.active = way;
@@ -551,6 +610,7 @@ Group NeedsGroup() {
         it.role = Role::Text;
         it.number = ++order;  // identifies the row across refreshes
         it.label = NeedLine(n);
+        it.detail = n.help;
         g.items.push_back(it);
     }
     return g;
@@ -579,6 +639,49 @@ Group QueueGroup() {
     return g;
 }
 
+// A date or an outing (Nightlife): person data 189 the seconds left, 190 the score, 194 the
+// partner's neighbor id (0: an outing with a group). The meter draws seven ratings, six of them dimmed
+// (0xa062b62b); the names are Live STR# 0xd4, a date's up from 0, an outing's down from 18.
+namespace {
+constexpr int kDateSeconds = 189, kDateScore = 190, kDatePartner = 194;
+
+bool ReadDate(int sim, int* level, int* seconds, std::string* partner) {
+    int score = 0, with = 0;
+    if (!sim || !game::PersonDatum(sim, kDateSeconds, seconds) || *seconds <= 0) return false;
+    game::PersonDatum(sim, kDateScore, &score);
+    game::PersonDatum(sim, kDatePartner, &with);
+    static const int kCuts[] = {100, 200, 300, 425, 650, 950};  // the controllers' BCON 0x100d
+    *level = 0;
+    for (int cut : kCuts) *level += score >= cut;
+    partner->clear();
+    if (with > 0) game::NeighborName(with, partner, nullptr);
+    return true;
+}
+
+std::string DateRating(int level, bool date) { return game::GameString("Live.package", 0xd4, date ? level : 18 - level); }
+
+void WatchDate(int sim) {
+    static int s_sim = 0, s_level = -1;
+    int level = -1, seconds = 0;
+    std::string partner;
+    bool on = ReadDate(sim, &level, &seconds, &partner);
+    if (on != (s_level >= 0) || level != s_level)
+        Log("date: sim %d, %s, level %d (was %d), %d s, with '%s'", sim, on ? "on" : "off", level, s_level, seconds, partner.c_str());
+    if (sim == s_sim && on && s_level >= 0 && level != s_level) Narrate(DateLine(), true);
+    s_sim = sim;
+    s_level = on ? level : -1;
+}
+}  // namespace
+
+std::string DateLine() {
+    int level = 0, seconds = 0;
+    std::string partner;
+    if (!ReadDate(game::SelectedSimId(), &level, &seconds, &partner)) return "";
+    std::string left = util::Format("%d:%02d", seconds / 60, seconds % 60), rating = DateRating(level, !partner.empty());
+    return partner.empty() ? util::Format(S(Str::OutingLine), rating.c_str(), left.c_str())
+                           : util::Format(S(Str::DateLine), partner.c_str(), rating.c_str(), left.c_str());
+}
+
 void CancelQueued(const Item& it) {
     Log("cancel queued action \"%s\"", it.label.c_str());
     game::ClickWindow(it.widget);
@@ -594,7 +697,8 @@ void SayStatus() {
     }
     std::string line = SimName(sim);
     Group q = QueueGroup();
-    line += ", " + (q.items.empty() ? std::string(S(Str::StatusIdle)) : q.items[0].label);
+    // At work or at school the queue is empty: "doing nothing" was wrong.
+    line += ", " + (o.x < 0 ? std::string(S(Str::SimAway)) : q.items.empty() ? std::string(S(Str::StatusIdle)) : q.items[0].label);
     std::vector<NeedValue> needs = Needs(sim);
     std::sort(needs.begin(), needs.end(), [](const NeedValue& a, const NeedValue& b) { return a.percent < b.percent; });
     std::string low;
@@ -833,6 +937,7 @@ void Tick() {
         g_visitorsPrimed = false;
         g_aspiration.clear();
         g_temperature.clear();
+        g_servos.clear();
         g_lastFunds = -1;  // another lot, another family: its funds are not a payment
         g_furniturePrimed = false;
         g_viewZoom = -1;
@@ -846,6 +951,7 @@ void Tick() {
     WatchFurniture();
     WatchFunds();
     WatchAspiration();
+    WatchDate(game::SelectedSimId());
     WatchTemperature();
     FollowTick();
     // 0 paused, else the chosen speed (the speed buttons show the choice, not the pause).

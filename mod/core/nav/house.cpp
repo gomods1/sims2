@@ -33,7 +33,7 @@ bool Has(const std::string& name, const char* word) { return name.find(word) != 
 
 // The floor a level is said as: level 0 (the terrain) and 1 (a foundation's floor) are both the
 // first floor, as in the lists and on the map.
-int ShownFloor(int level) { return std::max(level, 1); }
+int ShownFloor(int level) { return world::ShownFloor(level); }
 
 // What a household needs, from the objects' buy catalog place (OBJD function and its sub-sort,
 // field 94, read live on the Contreras lot 2026-12-12: plumbing 1 toilet, 2 shower or bath, 4 sink,
@@ -243,7 +243,7 @@ void SayOverview() {
 
     lines.insert(lines.end(), problems.begin(), problems.end());
     if (problems.empty()) lines.push_back(S(Str::HouseAllGood));
-    buffers::SetDetails(lines);
+    buffers::SetDetails(lines, spoken);
     std::string say;
     for (int i = 0; i < spoken && i < (int)lines.size(); i++) say += (say.empty() ? "" : ". ") + lines[i];
     say += ". " + (problems.empty()          ? std::string(S(Str::HouseAllGood))

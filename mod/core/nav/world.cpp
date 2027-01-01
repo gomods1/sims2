@@ -285,7 +285,6 @@ struct RoomNames {
 
 // The floor a level is said as (level 0 is the terrain, 1 a foundation's floor: both "floor 1"), and
 // the open air of a floor (its room 0; a foundation's room 0 is a porch, said apart from the yard).
-int ShownFloor(int level) { return std::max(level, 1); }
 bool OpenAir(int level, int room) { return room == 0 && level != 1; }
 
 // "oeste" from a point to another (+x east, +y south), or "" when they are less than a tile apart.
@@ -417,7 +416,7 @@ double Distance(const LotObject& a, const LotObject& b) { return std::hypot(a.x 
 std::string Where(const LotObject& o, const LotObject* sim) {
     if (!sim) return "";
     // Level 0 is the terrain, 1 the floor of a house on a foundation: both the ground floor.
-    int floor = std::max(o.level, 1), simFloor = std::max(sim->level, 1);
+    int floor = ShownFloor(o.level), simFloor = ShownFloor(sim->level);
     if (floor != simFloor) return util::Format(S(Str::FloorNumber), floor);
     double dx = o.x - sim->x, dy = o.y - sim->y;
     int tiles = (int)std::lround(std::hypot(dx, dy));
@@ -552,7 +551,7 @@ void SayLayout(int x, int y, int level) {
         }
         lines.push_back(line);
     }
-    std::string summary = util::Format(S(Str::LayoutSummary), name.c_str(), std::max(level, 1), count, x0, y0, x1, y1);
+    std::string summary = util::Format(S(Str::LayoutSummary), name.c_str(), ShownFloor(level), count, x0, y0, x1, y1);
     summary += ", " + util::Format(S(Str::LayoutOpenings), doors, windows);
     std::string light = RoomLight(x, y, level);
     if (!light.empty()) summary += ", " + light;
@@ -908,7 +907,7 @@ Group RoomsGroup() {
         for (const LotObject& o : all)
             if (Listed(o) && o.level == r.first && o.room == r.second) n++;
         std::string name = RoomName(r.first, r.second, all) + ", " +
-                           util::Format(S(Str::FloorNumber), std::max(r.first, 1));
+                           util::Format(S(Str::FloorNumber), ShownFloor(r.first));
         Item it;
         it.role = Role::Level;
         it.number = RoomNumber(r.first, r.second);
@@ -976,7 +975,15 @@ void Interact() {
     }
     // Buy mode, and build mode's hand: Enter picks the object up to move (or sell) it.
     std::string mode = game::CurrentModeClass();
-    if (mode == "cTSUIModeBuy" || (mode == "cTSUIModeBuild" && game::IsKindOf(game::CurrentTool(), "cTSUserToolObject"))) {
+    bool hand = game::IsKindOf(game::CurrentTool(), "cTSUserToolObject");
+    if (mode == "cTSUIModeBuy" && !hand) {
+        // The sledgehammer, the eyedropper, the design tool: the click that should pick the thing up
+        // would destroy it, copy it or paint it (the sledgehammer's 0xa06b0b73).
+        Log("buy mode's tool is %s, not the hand", game::ClassName(game::CurrentTool()).c_str());
+        speech::Say(S(Str::ToolNotHand));
+        return;
+    }
+    if (mode == "cTSUIModeBuy" || (mode == "cTSUIModeBuild" && hand)) {
         if (o.person) {
             speech::Say(util::Format(S(Str::PlaceCannotPick), DisplayName(o).c_str()));
             return;
@@ -992,8 +999,9 @@ bool RemoveFocusedPortal() {
     LotObject o;
     if (g_focusId < 0 || !game::ReadLotObject(g_focusId, &o) || (o.type != 8 && o.type != 9)) return false;
     std::string mode = game::CurrentModeClass();
-    if (mode != "cTSUIModeBuy" && !(mode == "cTSUIModeBuild" && game::IsKindOf(game::CurrentTool(), "cTSUserToolObject"))) {
-        speech::Say(S(Str::PortalNeedsHand));
+    bool hand = game::IsKindOf(game::CurrentTool(), "cTSUserToolObject");
+    if (!hand || (mode != "cTSUIModeBuy" && mode != "cTSUIModeBuild")) {
+        speech::Say(S(mode == "cTSUIModeBuy" ? Str::ToolNotHand : Str::PortalNeedsHand));
         return true;
     }
     placement::BeginRemove(o.ptr, o.guid, DisplayName(o), o.x, o.y, o.level);
@@ -1020,6 +1028,30 @@ void WalkTo(bool run) {
     g_walkAskedAt = GetTickCount64();
     g_walkRun = run;
 }
+
+// Whether the house stands right on the terrain: its indoor floors (a light room of their own) are
+// on level 0. A garage or a shed beside a house on a foundation is there too, but smaller than the
+// house's ground floor, which is then level 1. (The ground under a foundation has no floor.)
+bool IndoorsOnTerrain() {
+    static ULONGLONG at = 0;
+    static bool found = false;
+    if (at && GetTickCount64() - at < 5000) return found;
+    at = GetTickCount64();
+    int w = 80, h = 80, indoors[2] = {0, 0};
+    game::LotSize(&w, &h);
+    for (int level = 0; level < 2; level++)
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                indoors[level] += game::FloorPatternAt(level, x, y) != 0 && game::RoomOfType(x + 0.5f, y + 0.5f, level, 0) > 0;
+    bool now = indoors[0] > 0 && indoors[0] * 4 >= indoors[1] * 3;
+    if (now != found || !at) Log("floors: %d tiles indoors on the terrain, %d above: the ground floor is level %d", indoors[0], indoors[1], now ? 0 : 1);
+    LogVerbose("floors: indoors %d and %d, %llu ms", indoors[0], indoors[1], GetTickCount64() - at);
+    return found = now;
+}
+
+int ShownFloor(int level) { return std::max(IndoorsOnTerrain() ? level + 1 : level, 1); }
+
+int CursorFloor(int level) { return IndoorsOnTerrain() ? level + 1 : level; }
 
 bool IsListed(int objectId) {
     LotObject o;
@@ -1053,6 +1085,15 @@ void WalkToSpot(float x, float y, int level, bool run) {
     g_walkRun = run;
 }
 
+// "Run Here" in the ground's menu: the second entry there, unless another (Watch Clouds, Build a
+// Snowman) came between. The game's own word for it, from the ground object's menu texts.
+size_t RunEntry(const Group& pie) {
+    std::string run = util::CleanForSpeech(game::ObjectString(0x7f1f956a, 0x80, 1, false, true));
+    for (size_t i = 0; i < pie.items.size() && !run.empty(); i++)
+        if (pie.items[i].label == run) return i;
+    return run.empty() ? 1 : 0;  // no running from here (a toddler, deep snow): walk
+}
+
 void Tick() {
     if (g_walkClickPending) {
         if (game::ModifierHeld(VK_CONTROL) || game::ModifierHeld(VK_SHIFT)) {
@@ -1070,7 +1111,7 @@ void Tick() {
             game::ClearObjectPick();
             g_walkAskedAt = 0;
             Group pie = menu ? PieGroup(modal) : Group();
-            size_t choice = g_walkRun ? 1 : 0;
+            size_t choice = g_walkRun ? RunEntry(pie) : 0;
             if (pie.items.size() > choice) {
                 Log("walk: choosing \"%s\"", pie.items[choice].label.c_str());
                 game::ClickWindow(pie.items[choice].widget);

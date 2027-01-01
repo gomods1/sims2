@@ -12,9 +12,10 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dbpf
+import paths
 
 T_BHAV = 0x42484156
-GAME = r"S:\steam\steamapps\common\The Sims 2 Legacy Collection"
+GAME = paths.GAME
 
 
 def instructions(b: bytes):

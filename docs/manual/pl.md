@@ -288,7 +288,7 @@ każdym kierunku, najpierw najbliższe wybranego Sima.
 | Home | Wraca do wybranego Sima. |
 | Enter | Kupuje go tam; gra daje kolejny egzemplarz aż do Escape. |
 | Escape | Kończy ustawianie (przenoszony obiekt wraca na miejsce). |
-| Delete | Sprzedaje trzymany obiekt. |
+| Delete | Sprzedaje trzymany obiekt; produkt jeszcze niekupiony zostaje odłożony. |
 | R | Powtarza miejsce w całości. |
 
 Najpierw są miejsca w pomieszczeniu wybranego Sima, potem najbliższe. Miejsce na biurku, blacie lub stole mówi, na czym stoi przedmiot („na: Biurko”). Drzwi i okna wchodzą tylko w ściany: ich miejsca są wzdłuż ścian, a Control+Shift+Page Down wstawia je w najbliższą ścianę pomieszczenia danej rzeczy. Najbliższe pole, na którym się mieści, jest szukane najpierw w pomieszczeniu kursora; pole w innym pomieszczeniu podaje jego nazwę.
@@ -325,6 +325,7 @@ wybranym Simie. Ściany, płoty, fundamenty i baseny biegną od narożnika do na
 | Spacja | Zaznacza początek. |
 | Enter | Buduje od początku do kursora; koszt jest mówiony. |
 | Control+Enter | Usuwa od początku do kursora. |
+| Shift+Enter, Control+Shift+Enter | Przy podłodze: pokrywa cały pokój pod kursorem albo zdejmuje jego podłogę. |
 | Home | Wraca do wybranego Sima. |
 | R | Wszystko o kursorze. |
 | Escape | Zamyka kursor. |
@@ -372,7 +373,7 @@ Te klawisze należą do gry i nadal działają:
 | 1, 2, 3 | Prędkość normalna, szybka, najszybsza. |
 | Spacja, N | Wybiera następnego Sima. |
 | Z, X | Przybliża i oddala. |
-| Control+Z | Cofa w trybie kupowania i budowy. |
+| Control+Z, Control+Y | Cofa i ponawia w trybie kupowania i budowy; mod podaje kwotę. |
 
 ## Ustawienia
 

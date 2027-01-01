@@ -234,7 +234,7 @@ Enter på en produkt plockar upp den. Modden hittar varje plats på tomten där 
 | Home | Tillbaka till den valda simmen. |
 | Enter | Köper den där; spelet ger dig ett nytt exemplar tills du trycker Escape. |
 | Escape | Slutar placera (ett flyttat föremål går tillbaka). |
-| Delete | Säljer föremålet du håller. |
+| Delete | Säljer föremålet du håller; en produkt du inte köpt än läggs undan. |
 | R | Säger platsen igen, i sin helhet. |
 
 Platser i den valda simmens rum kommer först, sedan de närmaste. En plats på ett skrivbord, en bänk eller ett bord säger vad föremålet står på ("på Skrivbord"). Dörrar och fönster går bara i väggar: deras platser ligger längs väggarna, och Ctrl+Skift+Page Down sätter ett i den närmaste väggen i sakens rum. Den närmaste rutan där det får plats söks först i markörens rum; en ruta i ett annat rum nämner det rummet.
@@ -268,6 +268,7 @@ Enter på en stil för väggar, staket, underlag, golv eller pooler startar bygg
 | Mellanslag | Markerar början. |
 | Enter | Bygger från början till markören; kostnaden sägs. |
 | Ctrl+Enter | Tar bort från början till markören. |
+| Skift+Enter, Ctrl+Skift+Enter | Med ett golv: lägger hela rummet under markören eller tar bort dess golv. |
 | Home | Tillbaka till den valda simmen. |
 | R | Allt om markören. |
 | Escape | Lämnar markören. |
@@ -307,7 +308,7 @@ Dessa hör till spelet och fungerar fortfarande:
 | 1, 2, 3 | Normal, snabb, snabbaste hastighet. |
 | Mellanslag, N | Väljer nästa sim. |
 | Z, X | Zoomar in och ut. |
-| Ctrl+Z | Ångra i köp- och byggläge. |
+| Ctrl+Z, Ctrl+Y | Ångra och gör om i köp- och byggläge; modden säger pengarna. |
 
 ## Inställningar
 

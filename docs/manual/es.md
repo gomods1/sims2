@@ -235,7 +235,7 @@ Intro sobre un producto lo recoge. El mod encuentra todos los sitios del solar d
 | Inicio | Vuelve al Sim seleccionado. |
 | Intro | Lo compra ahí; el juego te da otra copia hasta que pulses Escape. |
 | Escape | Deja de colocar (un objeto movido vuelve a su sitio). |
-| Suprimir | Vende el objeto que sostienes. |
+| Suprimir | Vende el objeto que sostienes; un producto sin comprar se guarda. |
 | R | Repite el sitio, completo. |
 
 Los sitios de la habitación del Sim seleccionado van primero, luego los más cercanos. Un sitio sobre un escritorio, una encimera o una mesa dice sobre qué queda el objeto («sobre Escritorio»). Las puertas y ventanas solo van en paredes: sus sitios están a lo largo de las paredes, y Control+Mayúsculas+Avance de página pone una en la pared más cercana de la habitación de la cosa. La casilla más cercana donde cabe se busca primero en la habitación del cursor; si está en otra habitación, la nombra.
@@ -269,6 +269,7 @@ Intro sobre un estilo de pared, valla, cimientos, suelo o piscina inicia el curs
 | Espacio | Marca el inicio. |
 | Intro | Construye desde el inicio hasta el cursor; se dice el coste. |
 | Control+Intro | Quita desde el inicio hasta el cursor. |
+| Mayúsculas+Intro, Control+Mayúsculas+Intro | Con un suelo: cubre toda la habitación bajo el cursor, o le quita el suelo. |
 | Inicio | Vuelve al Sim seleccionado. |
 | R | Todo sobre el cursor. |
 | Escape | Sale del cursor. |
@@ -308,7 +309,7 @@ Son del juego y siguen funcionando:
 | 1, 2, 3 | Velocidad normal, rápida, máxima. |
 | Espacio, N | Selecciona el siguiente Sim. |
 | Z, X | Acercar y alejar. |
-| Control+Z | Deshacer en los modos Comprar y Construir. |
+| Control+Z, Control+Y | Deshacer y rehacer en los modos Comprar y Construir; el mod dice el dinero. |
 
 ## Ajustes
 

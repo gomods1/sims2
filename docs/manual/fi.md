@@ -287,7 +287,7 @@ suuntaan, lähimmät valittua simiä ensin.
 | Home | Takaisin valitun simin luo. |
 | Enter | Osta se siihen; peli antaa uuden kappaleen, kunnes painat Escape. |
 | Escape | Lopeta sijoittaminen (siirretty esine palaa paikalleen). |
-| Delete | Myy pidetty esine. |
+| Delete | Myy pidetty esine; vielä ostamaton tuote pannaan pois. |
 | R | Sano paikka uudelleen kokonaan. |
 
 Valitun simin huoneen paikat tulevat ensin, sitten lähimmät. Paikka kirjoituspöydällä, työtasolla tai pöydällä kertoo, minkä päällä esine on ("alustana Kirjoituspöytä"). Ovet ja ikkunat käyvät vain seiniin: niiden paikat ovat seinien vieressä, ja Control+Vaihto+Page Down asettaa sellaisen kohteen huoneen lähimpään seinään. Lähintä ruutua, johon se mahtuu, etsitään ensin kohdistimen huoneesta; toisessa huoneessa oleva ruutu nimeää sen huoneen.
@@ -324,6 +324,7 @@ valitun simin kohdalta. Seinät, aidat, perustukset ja altaat kulkevat kulmasta 
 | Välilyönti | Merkitse alku. |
 | Enter | Rakenna alusta kohdistimeen; hinta kerrotaan. |
 | Control+Enter | Poista alusta kohdistimeen. |
+| Vaihto+Enter, Control+Vaihto+Enter | Lattian kanssa: peitä koko kohdistimen alla oleva huone tai poista sen lattia. |
 | Home | Takaisin valitun simin luo. |
 | R | Kaikki kohdistimesta. |
 | Escape | Poistu kohdistimesta. |
@@ -371,7 +372,7 @@ Nämä ovat pelin omia ja toimivat yhä:
 | 1, 2, 3 | Normaali, nopea, nopein nopeus. |
 | Välilyönti, N | Valitse seuraava simi. |
 | Z, X | Lähennä ja loitonna. |
-| Control+Z | Kumoa osto- ja rakennustilassa. |
+| Control+Z, Control+Y | Kumoa ja tee uudelleen osto- ja rakennustilassa; modi kertoo rahan. |
 
 ## Asetukset
 

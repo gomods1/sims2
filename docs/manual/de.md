@@ -235,7 +235,7 @@ Eingabe auf einem Produkt nimmt es auf. Der Mod findet jeden Platz des Grundstü
 | Pos1 | Zurück zum ausgewählten Sim. |
 | Eingabe | Kauft es dort; das Spiel gibt Dir ein weiteres Exemplar, bis Du Esc drückst. |
 | Esc | Beendet das Platzieren (ein verschobenes Objekt kehrt zurück). |
-| Entf | Verkauft das gehaltene Objekt. |
+| Entf | Verkauft das gehaltene Objekt; ein noch nicht gekauftes Produkt wird weggelegt. |
 | R | Sagt den Platz noch einmal, vollständig. |
 
 Plätze im Raum des ausgewählten Sims kommen zuerst, dann die nächsten. Ein Platz auf einem Schreibtisch, einer Arbeitsfläche oder einem Tisch sagt, worauf der Gegenstand steht („auf Schreibtisch“). Türen und Fenster gehen nur in Wände: ihre Plätze liegen an Wänden, und Strg+Umschalt+Bild ab setzt eines in die nächste Wand im Raum des Dings. Das nächste Feld, auf das er passt, wird zuerst im Raum des Cursors gesucht; eines in einem anderen Raum nennt diesen Raum.
@@ -269,6 +269,7 @@ Eingabe auf einem Stil für Wände, Zäune, Fundamente, Böden oder Pools starte
 | Leertaste | Markiert den Start. |
 | Eingabe | Baut vom Start bis zum Cursor; die Kosten werden gesagt. |
 | Strg+Eingabe | Entfernt vom Start bis zum Cursor. |
+| Umschalt+Eingabe, Strg+Umschalt+Eingabe | Mit einem Boden: legt den ganzen Raum unter dem Cursor aus oder nimmt seinen Boden weg. |
 | Pos1 | Zurück zum ausgewählten Sim. |
 | R | Alles über den Cursor. |
 | Esc | Verlässt den Cursor. |
@@ -308,7 +309,7 @@ Diese gehören zum Spiel und funktionieren weiterhin:
 | 1, 2, 3 | Normale, schnelle, schnellste Geschwindigkeit. |
 | Leertaste, N | Wählt den nächsten Sim aus. |
 | Z, X | Heranzoomen und Wegzoomen. |
-| Strg+Z | Rückgängig im Kauf- und Baumodus. |
+| Strg+Z, Strg+Y | Rückgängig und Wiederherstellen im Kauf- und Baumodus; der Mod nennt das Geld. |
 
 ## Einstellungen
 

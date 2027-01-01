@@ -31,6 +31,7 @@
 namespace nav::placement {
 
 bool Active();
+bool CursorTile(int* x, int* y, int* level);  // where the object in hand is; false when not placing
 void Move(int dx, int dy, bool throughWalls);  // the arrows (Alt: through walls)
 void ChangeFloor(int delta);  // Alt+PageUp / PageDown: the floor above / below
 void Begin(const std::string& productName);

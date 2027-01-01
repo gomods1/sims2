@@ -174,11 +174,35 @@ one, on the buy catalog of a 768 high one. **Never use fixed client pixels, and 
 resolution**: `game::ScenePoint` finds a point of the 3D view no panel covers. The verdicts were stale too ("cabe"
 through a wall): with none from the mouse the mod now asks the tool itself (`Judge`), and an object
 still in the hand with no reason against it gets the click straight through the tool's dispatcher.
+Since 2027-01-01 (an independent review, `REVIEWS.md`, and its fixes; checked live on the Contreras,
+Romarote and Verdoso lots unless it says otherwise): focus interrupts speech; the details buffer starts on the
+line just said; **each kind of Sim has its own needs** (`NeedsOf` in `nav/live.cpp`, the game's nine layouts at
+0xa0623aea; pets, children and PlantSims not seen live, Servo by person data 104 a hypothesis) with the panel's help on Enter;
+a date's or outing's rating and time left (person data 189 seconds, 190 score, 194 partner; simulated with
+`!setpd`, no real date seen); notices are read without taking the focus; placing ends when the hand goes empty (F2
+emptied it and the mod went on saying "fits": putting the tool away calls its verdict with "fits"), says the
+game's reason, the cost and the funds left; Backspace from every category; floors numbered from where the
+house stands (`world::ShownFloor`: most houses have no foundation, and their first two floors were both
+"floor 1"); Shift+Enter floors a room; undo and redo said; tools without a keyboard cursor say so.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:
 `STRUCTS.md`.
 
 ## Working on this machine (read first)
 
+- **More than one PC** (since 2027-01-01): `tools/paths.py` finds the game through Steam's own library list
+  (`SIMS2_GAME` overrides it) and Prism beside the mods folder; no tool names a drive or a user any more. the drive
+  and home folder in the notes below are the first PC's. Ghidra is only there; elsewhere use `tools/disasm.py`.
+- **Launching**: `python tools/game.py launch` starts the exe itself with its app id in the environment: no
+  Steam prompt for arguments, and it works while the Steam window is stuck (Steam must be running).
+- **The game stays behind the user's windows** while `Sims2Access\stay_behind.txt` is there (launch makes it): each time it
+  takes the foreground the dev core hands it back. Without it a game that had come to the front took the
+  user's typing (2027-01-01). **Run `python tools/game.py front` when done**, or nobody can play on that PC.
+- **Dev loop**: `mod\build.bat quick` compiles only what changed and deploys the core (5 s for a file; a new string
+  recompiles everything). `deploy` first, and before a release.
+- `python tools/say.py <keys>` presses keys and prints what the mod said, each key as soon as the last one was
+  answered: `down*text` presses until the text is heard and stops when the answers repeat, `until:text` listens, `ok`
+  closes notices. Put a whole path in one call: a later call acts even when an earlier one failed.
+- `python tools/mod_strings.py add <json>` puts new strings into every language at once (`{id: {language: text}}`).
 - **The user uses this PC while sessions run.** Never move the real mouse, steal focus, or grab
   the screen. Screenshots: `python tools/game.py shot <name>` (the dev core saves the D3D9 back
   buffer on the next Present; PrintWindow sees nothing of the game). Clicks: the mod's own virtual
@@ -242,8 +266,7 @@ Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARG
   and swallowed; `python tools/symbolize.py --log` names function, file and line from the PDB.
   **MSVC 14.44 /O2 miscompiled an inlined helper once** (`FirstControl` in a loop read an unwritten
   stack slot): the helper is out of line now (`nav/model.h`).
-- Launching: `python tools/game.py launch` (`steam://rungameid/3314070`; no arguments, so Steam asks
-  nothing). `python tools/drive_to_lot.py [neighborhood] [family]` drives the menus by keyboard from
+- Launching: `python tools/game.py launch` (the exe itself, above). `python tools/drive_to_lot.py [neighborhood] [family]` drives the menus by keyboard from
   the neighborhood chooser into a lot (about 3 minutes with the welcome dialogs).
 - `python tools/keys.py tab down enter` posts keys (bit 25 of lParam marks them); the mod hooks
   `GetKeyState`/`GetAsyncKeyState` so the game also sees the tool's Ctrl/Shift/Alt as held

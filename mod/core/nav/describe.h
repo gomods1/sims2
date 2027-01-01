@@ -9,6 +9,7 @@
 namespace nav {
 
 std::string Describe(const Item& it);          // "Salir, botón"; toggles add their state
+bool InNotice(Ptr w);  // w is one of the game's notices or inside one (a skill point, a visitor's message)
 std::string GroupName(const Group& g);
 // While set, build mode's catalog is named after the tool that offers it ("Puertas": its styles).
 void SetCatalogName(const std::string& name);         // a title found in the group, else its kind

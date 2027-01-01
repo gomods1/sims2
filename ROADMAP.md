@@ -265,7 +265,7 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     logged now with where the time went ("map: slow step"). Ask for a log after it happens.
   - "Tracking objects in build mode to place things near them no longer works": nothing in the
     log; the keys are unchanged (Ctrl+Shift+PageDown/PageUp while placing). Ask what he pressed.
-  - **Not done**: a date's progress (Nightlife's date / outing score, Live STR# 0xd4 "Horrible"
+  - **Done 2027-01-01, simulated only** (a real date still to hear): a date's progress (Nightlife's date / outing score, Live STR# 0xd4 "Horrible"
     .. "Dream Date", "Rockin'" .. "Disaster"; the wants panel UI 0x49064900 has a "Popup Anchor
     Date/outing Score", the want popup 0x49064903 its icons 0xa01a / 0xa01b) and the dean's visit
     (University). Where the panel reads the score was not found statically: look at it live during
